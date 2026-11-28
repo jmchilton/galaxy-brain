@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: release_25.1
+related_records: galaxy/branches/stock_tools_known_findings
 ---
 # Declarative spec, codes and docs for the tool security review
 
