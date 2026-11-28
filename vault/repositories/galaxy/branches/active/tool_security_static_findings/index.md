@@ -32,6 +32,7 @@ READY. Implemented, re-scoped and re-hardened. The history was squashed to 6 com
   - Both are now in `tool_security_review_spec` (`9f36eccfacd`, `52a1224c47c`) with the same static code, so re-syncs carry them from the source.
   - A file param's job-check data is now a `text` ref, which branch 3 must read as a text value.
 - Source pin `1452f233609` (2026-11-27). The pin before it was `6eb4ad6ae71`, rebased as `6f4d79bd578`. Each spec commit after `d5f7cb05e91` is one commit here (`cherry picked from` trailer), messages reworded to static behaviour; spec cases keep `review` only (no `code`/`red`/`green`) and new spec tools are listed in `MANIFEST.in`.
+- Definition of "unsure" (John, 2026-11-28): for every rule the review reports, each place a user value reaches is a finding, clean (the review can show the value cannot cause that harm there) or unsure (an uncheckable code). Silence is not a fourth result: a known gap inside a rule's scope reports as unsure until it is fixed. The review is silent only about harms outside its stated claims, and the docs list those explicitly. Known gaps are pinned as spec cases, so the tests fail if one reads as clean.
 
 ## Children
 
