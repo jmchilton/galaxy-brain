@@ -4,6 +4,7 @@ related_records:
   - galaxy/branches/tool_security_static_findings
   - galaxy/branches/tool_security_runtime
   - galaxy/branches/tool_patches_static_findings
+  - galaxy/branches/stock_tools_known_findings
 ---
 # Stock tools that pass the static security review (upload1 without getVar)
 
@@ -12,9 +13,9 @@ related_records:
 
 ## Status
 
-READY with decisions (`implementation_debrief.md`). Head `22ff539f97a`, 38 commits on `release_25.1`: the 26 stock-tool commits, then 12 commits that clean up the framework test tools. The last 4 of those switch element identifiers to the IUC regex. The 26.1 version is `_alt_release_26_1`, at `d7fce338706`, with the same 12 commits on top. Both are pushed to `jmchilton`.
+READY with decisions (`implementation_debrief.md`). Head `08ce32c304e`, 41 commits on `release_25.1`: the 26 stock-tool commits, 13 test-tool commits, and the sample sheet baseline test and fix; the 26.1 alt `_alt_release_26_1` is at `a5565d6c7f9` with the same commits, and both are pushed to `jmchilton`. The accepted findings of the framework test tools are listed and checked on the child-of-branch-1 branch `stock_tools_known_findings`.
 
-Merging forward into 26.2 and dev conflicts in `identifier_{single,collection,all_collection_types}.xml`. To resolve it, take the dev-form versions from `22feb23fb4b` as whole files. They keep `shlex.quote` behind dev's `'identifier '` prefix. That is an exception to the regex rule at 26.2+, because dev's tests assert the raw identifier (`implementation_debrief.md`).
+Merging forward into 26.2 and dev conflicts in `identifier_{single,collection,all_collection_types}.xml`; take the dev-form versions from `22feb23fb4b` as whole files (`implementation_debrief.md` in `earlier_drafts/6/`).
 
 No PR; CI not run.
 
@@ -34,3 +35,5 @@ No PR; CI not run.
 - `identifier_single` is cleaned up here as well. Branch 4's red case moves to a new `identifier_single_unsanitized` tool on branch 4 (`tool_patches_static_findings`), not here.
 - On 25.1, the three `collection_type_source*` tools that 25.1 lacks are dropped. The three identifier tools whose dev-only prefix form 25.1 lacks are quoted in their 25.1 form. `config_vars` drops its `$__app__` branch, because no test on 25.1, 26.1 or dev reaches it.
 - Framework test tools clean element identifiers with the IUC regex; real tools keep shlex.quote for exact values (John, 2026-11-28). Collection element keys count as identifiers. Collection names, `directory_uri`, `unicode_stream` and `cheetah_casting` keep `shlex.quote`. The regex-everywhere evaluation stays on `_alt_regex_identifiers` (`alts/regex_identifiers.md`).
+- Acceptance pass with the spec analyser `e4da83767c8` (2026-11-28): every remaining stock-tool finding is exempt (own tools), an analyser false positive (listed in `implementation_debrief.md` for the spec branch), or HiGlass' unreachable `uploaded_genomes`. Test-tool findings are known failures in `framework_tools_known_findings.yml` on `stock_tools_known_findings`, checked by a unit test there.
+- The sample_sheet newlines are fixed (tab, CR and LF become a space). HiGlass `uploaded_genomes` stays: its code raises before rendering, and fixing it would switch on an untested feature.

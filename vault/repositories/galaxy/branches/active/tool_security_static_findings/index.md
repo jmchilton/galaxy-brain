@@ -3,6 +3,7 @@ upstream_base_branch: dev
 child_branches:
   - tool_patches_static_findings
   - tool_security_runtime
+  - stock_tools_known_findings
   - tool_security_findings_docs
 related_records:
   - galaxy/branches/tool_patches
@@ -38,6 +39,7 @@ READY. Implemented, re-scoped and re-hardened. The history was squashed to 6 com
 
 - `tool_patches_static_findings`.
 - `tool_security_runtime`: runtime enforcement on top, built in parallel.
+- `stock_tools_known_findings`: the accepted findings of the framework test tools, and a unit test that checks them.
 
 Both carry shared commit S `e04753dca51`, which is the old S `5659a4db4a4` rebased onto `590a784bd04` (2026-11-27, gx_workhorse-3).
 
