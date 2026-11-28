@@ -9,7 +9,7 @@ parent_branch: tool_patches_static_findings
 
 ## Status
 
-IN PROGRESS: plan written (`plan.md`). Phase 1 (server and admin UI) done and pushed at `3ed62410396` on branch 4 `152b652559c` (`phase1_debrief.md`, `subagents/review_phase1.md`); to be rebased onto branch 4 with the admin-only patch states. Phase 2 (CLI and developer tooling) done and pushed at `5214e985d5d`, not rebased (`phase2_debrief.md`, `subagents/review_phase2.md`).
+IN PROGRESS: both phases implemented and reviewed (`phase1_debrief.md`, `phase2_debrief.md`, `subagents/`). Rebased onto branch 4 `2a259301e17` (admin-only patch states) on 2026-11-28: head `a12f78072a2`, force-pushed (was `5214e985d5d`). Two conflicts: phase 1's baseline checked that regular users see patches, and duplicated a branch 4 test; branch 4's versions kept, the baseline commit is now "Baseline tests: stored static review payloads". After the rebase: 1563 related unit tests pass, and the three integration files (admin API, tool patches, static findings refusal) pass 46 of 46. Not yet hardened; open questions for John are in the debriefs.
 
 ## Decisions
 
