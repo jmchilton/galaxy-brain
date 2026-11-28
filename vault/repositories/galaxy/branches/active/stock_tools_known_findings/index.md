@@ -12,7 +12,7 @@ related_records:
 
 ## Status
 
-Head `bb67a7136b0`, 13 commits on `590a784bd04`, pushed to `jmchilton`; not reviewed by John. See `stock_tools_review_clean/implementation_debrief.md`, "Known failures for test tools".
+Head `8bd40daccda`, 15 commits on `590a784bd04`, pushed to `jmchilton`; not reviewed by John. `20895ef700d` and `8bd40daccda` (2026-11-28, John's request) give the text params of `discover_long_name` and `legacy_home_probe` a sanitizer of letters, digits, `_`, `-` and `.`, so neither can name a file outside the job directory or `$HOME`. Their path-traversal entries and the `file_named_by_test` reason are gone from the list (68 entries, 89 findings). The review of each is clean; `test_long_output_name_fails_gracefully` passes with the sample tool conf; the Singularity home test was not run (no Singularity on this host). Review: `subagents/review_test_tool_sanitizers.md`. See `stock_tools_review_clean/implementation_debrief.md`, "Known failures for test tools".
 
 ## Decisions
 

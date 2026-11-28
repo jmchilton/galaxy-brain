@@ -11,3 +11,5 @@ Since 2026-11-28 it also carries the 4 commits that switch element identifiers i
 Merging this alt into release_26.2 or dev conflicts in the three identifier tools, as the parent does, and is resolved the same way (`implementation_debrief.md`). It also conflicts in `tools/extract/extract_genomic_dna.py`. That conflict predates the test-tool commits, because this alt carries its own stderr fix rather than the parent's cherry-pick of upstream #23411.
 
 Since the acceptance pass (2026-11-28) it also carries the sample sheet baseline test and fix and the select quoting commit, the same 3 commits as on the parent. Its head is now `a5565d6c7f9`, a fast-forward over `d7fce338706`.
+
+Since 2026-11-28 it also carries `861d02eea4a`, which sanitizes `discover_long_name`'s output name to one path segment. The tool exists from 26.0, so it is not on the 25.1 parent; the same change is on `stock_tools_known_findings` as `20895ef700d`. Its head is now `861d02eea4a`, a fast-forward over `a5565d6c7f9`.
