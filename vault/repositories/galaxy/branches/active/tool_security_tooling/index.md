@@ -9,7 +9,7 @@ parent_branch: tool_patches_static_findings
 
 ## Status
 
-IN PROGRESS: plan written (`plan.md`); phase 1 (server and UI) next, then phase 2 (CLI and developer tooling).
+IN PROGRESS: plan written (`plan.md`). Phase 1 (server and admin UI) done and pushed at `3ed62410396` on branch 4 `152b652559c` (`phase1_debrief.md`, `subagents/review_phase1.md`); to be rebased onto branch 4 with the admin-only patch states. Phase 2 (CLI and developer tooling) next.
 
 ## Decisions
 
