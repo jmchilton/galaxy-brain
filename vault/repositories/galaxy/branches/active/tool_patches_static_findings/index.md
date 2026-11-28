@@ -13,7 +13,7 @@ related_records:
 
 ## Status
 
-BLOCKED on the scope decision (the capability-findings switch), unchanged. The 2026-11-28 revision is done: interactive and CWL tools are excluded, and the red case is moved. Head `152b652559c`, pushed (was `73910eec35c`).
+BLOCKED on the scope decision (the capability-findings switch), unchanged. The 2026-11-28 revision is done: interactive and CWL tools are excluded, and the red case is moved. Head `2a259301e17`, pushed (was `152b652559c`). `2a259301e17` is `tool_patches`' `92edd802ddb` cherry-picked with `-x`: it shows `patches` to admins only, and `test_tool_static_findings_refusal.py` reads patch states as an admin. It sits on top of `152b652559c`, so `tool_security_tooling` (built on `152b652559c`) can take it as a new commit. On `2a259301e17` the related unit suites pass (1411 passed, 2 xpassed), and `test_tool_patches.py` plus `test_tool_static_findings_refusal.py` pass (22 of 22). Review: `../tool_patches/subagents/review_admin_only_patches.md`.
 - It is built on shared commit S'' `5a893ddceb2` ("Share the tool security refusal"; it was `e04753dca51`), which sits on branch 1 `590a784bd04`. `tool_security_runtime` carries S'' unchanged, so S'' is the merge base of the two branches.
 - **Exclusion rule.** `galaxy.tools.security_refusal.review_exclusion(path, built_tool_type(tool_source), patched=...)` leaves out:
   - Galaxy's own tools, unless patched: upload1, set metadata, data fetch, history import/export;
@@ -47,3 +47,4 @@ See `implementation_debrief.md`.
 - The judge test scaffolding (`_RecordingJudge`, the `--judge` CLI tests, the `replace(before)` copy in `patch_review.py`) goes with branch 1's judge removal (John, 2026-11-27).
 - Shared base commit S'' is `5a893ddceb2` (2026-11-28; it was `e04753dca51`, before that `5659a4db4a4`); it adds `review_exclusion`, `built_tool_type` and `galaxy.tools.tool_class_for_source`. Rebase S first when branch 1 moves, then `git rebase --onto <new S> <old S>` both children. `galaxy.tools.security_review` here is now `galaxy.tools.static_findings`, and `codes.py` is gone (one `STATIC_FINDINGS` constant in `tool_util/security/refusal.py`).
 - The writer is gx_workhorse-3 on chickenstraws (agreed with t7t, 2026-11-26). Coordinate before moving the branch.
+- `patches` in tool panel entries and /api/tools is admin-only (John, 2026-11-28).
