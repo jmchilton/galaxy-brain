@@ -9,7 +9,22 @@ parent_branch: tool_patches_static_findings
 
 ## Status
 
-IN PROGRESS: both phases implemented and reviewed (`phase1_debrief.md`, `phase2_debrief.md`, `subagents/`). Rebased onto branch 4 `2a259301e17` (admin-only patch states) on 2026-11-28: head `a12f78072a2`, force-pushed (was `5214e985d5d`). Two conflicts: phase 1's baseline checked that regular users see patches, and duplicated a branch 4 test; branch 4's versions kept, the baseline commit is now "Baseline tests: stored static review payloads". After the rebase: 1563 related unit tests pass, and the three integration files (admin API, tool patches, static findings refusal) pass 46 of 46. Not yet hardened; open questions for John are in the debriefs.
+IN PROGRESS: both phases implemented and reviewed (`phase1_debrief.md`, `phase2_debrief.md`, `subagents/`).
+
+On 2026-11-29 it was rebased onto branch 4 `89bb6634c7e` (`review_finding` patch files). The head is `dbf35e634ba`, force-pushed with lease (was `a12f78072a2`, kept locally as `tool_security_tooling_pre_rebase_a12f78072a2`). The rebase had no conflicts. Three commits were added on top:
+- `924e4dd998f`: baseline tests for the admin patch file view.
+- `362ebc01f14`: `review_finding` in `ToolPatchFileView`, the client schema and the admin page.
+- `dbf35e634ba`: `fixed_in: none` is shown as "no fixed version known", and the chain summary skips it.
+
+Test results after this work:
+- related unit suites: 1874 passed, 2 xpassed;
+- ToolSecurity vitest: 24 passed;
+- `vue-tsc`: clean;
+- `test_tool_security_admin_api.py`: 24 of 24.
+
+Review: `../tool_patches/subagents/review_review_finding_advisories.md`. Open from it: `outstanding_advisories` ignores a vulnerable advisory on an applied unit. This predates the change and also affects `partial_fix`.
+
+Earlier, rebased onto branch 4 `2a259301e17` (admin-only patch states) on 2026-11-28: head `a12f78072a2`, force-pushed (was `5214e985d5d`). Two conflicts: phase 1's baseline checked that regular users see patches, and duplicated a branch 4 test; branch 4's versions kept, the baseline commit is now "Baseline tests: stored static review payloads". After the rebase: 1563 related unit tests pass, and the three integration files (admin API, tool patches, static findings refusal) pass 46 of 46. Not yet hardened; open questions for John are in the debriefs.
 
 ## Decisions
 
