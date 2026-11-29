@@ -13,7 +13,7 @@ related_records:
 
 ## Status
 
-READY with decisions (`implementation_debrief.md`). Head `08ce32c304e`, 41 commits on `release_25.1`: the 26 stock-tool commits, 13 test-tool commits, and the sample sheet baseline test and fix; the 26.1 alt `_alt_release_26_1` is at `a5565d6c7f9` with the same commits, and both are pushed to `jmchilton`. The accepted findings of the framework test tools are listed and checked on the child-of-branch-1 branch `stock_tools_known_findings`.
+READY with decisions (`implementation_debrief.md`). Head `4d129e82ea3`, 42 commits on `release_25.1`: the 26 stock-tool commits, 14 test-tool commits, and the sample sheet baseline test and fix; the 26.1 alt `_alt_release_26_1` is at `6f3605415a7`, and both are pushed to `jmchilton`. `4d129e82ea3` (2026-11-29, t28, John's request) fixes `exit_code_from_file`: Cheetah's `\$` let the outer shell write the dataset's content into `sh -c`'s program text, a true high `nested-interpreter` under the spec analyser. The program is now single-quoted and reads the path from `$1`. A numeric file exits with its number; anything else makes `exit` fail. The spec analyser reports nothing for it, `test_filter_failed_list{,_paired}` and `test_filter_failed_mapping` pass, and the XML validates. It is cherry-picked as `6f3605415a7` on the 26.1 alt and `30d0162cee4` on `stock_tools_known_findings`. The accepted findings of the framework test tools are listed and checked on the child-of-branch-1 branch `stock_tools_known_findings`.
 
 Merging forward into 26.2 and dev conflicts in `identifier_{single,collection,all_collection_types}.xml`; take the dev-form versions from `22feb23fb4b` as whole files (`implementation_debrief.md` in `earlier_drafts/6/`).
 
