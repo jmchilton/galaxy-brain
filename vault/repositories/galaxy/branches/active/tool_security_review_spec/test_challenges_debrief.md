@@ -1,127 +1,130 @@
+Run via Claude Opus 5.5.
+
 # Test challenges debrief
 
-Scope: the tests that `1452f233609..4c7840f8806` added or changed, for the sweep fixes: `absent:`, job-parameter reads, FN-3, FN-4, `$self.getVar`, FN-5, FN-6, FN-7, FP-2, FP-4, FP-16, FP-3, the `#echo` lines, FP-14, FP-10, FP-11, the job-check marks and FN-1. That covers:
+Scope: the tests that phase 2 of the sweep fixes (t28, `f8955682e6d..f46640ba3b3`, 10 commits) added or changed. The causes are FP-7 (the `$__user__` object), FP-6 (`map(int)`), the namespace strings and `.unsanitized`, FP-18 (`word(` after an argument), FP-22 (echo and printf), FP-21 (literal `#if`), FP-20 (server calls that return None, and server file sinks), and FP-19a, b and c (dict values, `.value` narrowing, and `or`/`and` narrowing). That covers:
 
-- `test/unit/tool_util/security/test_review.py`, `test_spec.py` and `test_sources.py`;
-- `test/unit/app/tools/test_security_review.py`, and the new `test_security_review_datasets.py`;
+- `test/unit/tool_util/security/test_review.py`, `test_sources.py` and `test_spec.py`;
+- `test/unit/app/tools/test_security_review.py` and `test_security_review_datasets.py`;
 - the spec cases in `spec/cases.yml`, which `test_spec.py` and `test_security_review_spec.py` run.
 
-The earlier challenges are in `earlier_drafts/1/` and `earlier_drafts/2/`, and I didn't redo them.
+Phase 1's challenge is in `earlier_drafts/3/`, and I didn't redo it.
 
 ## Verdict
 
-The tests are at the right layer. Every unit row is a black-box row through `review_tool_source`. There are no mocks, and the spec cases run real tool XML through real jobs with harm checks. I ran 119 mutations of the new code paths, 2 to 12 per cause. Against the tests as they stood, 88 turned a test red at its own assertion and 31 survived. 17 of the survivors were real gaps, and I added a test for each. Each new test fails under its mutation, at exactly one assertion, and passes at the head. The other 14 survivors are masked by another reading, can't be observed, or would only over-report (details below).
+The tests are at the right layer. Every new unit row is a black-box row through `review_tool_source`. There are no mocks. The spec cases run real tool XML through real jobs with harm checks.
 
-I dropped 27 unit rows that repeat a spec case: the same template shape, the same param reading, and the same rule and severity. 24 of them went in a commit of their own, and the 3 FN-1 rows went in FN-1's fixup. One parametrized test became a plain test.
+I ran 132 mutations of the new code paths, 4 to 29 per cause:
+
+- Against the tests as they stood (after the drops below), 76 turned a test red at an assertion and 56 survived.
+- 26 of the survivors were real gaps. I added a row or a test for each. Each new row fails under its mutation and passes at the head.
+- The other 30 survivors are masked by another reading, can't be observed, are unreachable, or would only over-report (details below).
+
+I dropped 7 unit rows that repeat a spec case: the same template shape, the same param reading, and the same rule and severity.
+
+No mutation showed a bug in the new code. While probing one survivor I found an older under-read that phase 1 had too, so it isn't from phase 2. It is reported to John separately.
 
 ## Commits
 
-The final order of the last commits:
+On top of `f46640ba3b3`, not pushed:
 
 | commit | what |
 |---|---|
-| `366093311e2` | Drop the unit rows a spec case pins from the tests of the sweep fixes (24 rows; one parametrized test becomes a plain test) |
-| `f8955682e6d` | Pin what mutations of the sweep fixes left untested in their tests (14 rows and 2 tests, for 15 gaps) |
-| `28bb64893ed` | Job check, held. Its content is unchanged: `git range-diff` shows `=` against `501c8fefa56`. |
-| `a758723250d` | FN-1, held. It now includes a fixup that drops 3 rows and adds 2 tests. Only `test_review.py` changed. |
+| `ca745b53866` | Drop the unit rows a spec case pins from the tests of the phase 2 sweep fixes (7 rows) |
+| `f21d695968b` | Pin what mutations of the phase 2 sweep fixes left untested in their tests (25 rows, 5 of them in a new test, and 1 plain test, for 26 gaps) |
 
-`a4329243423` and the commits before it are untouched. Nothing is pushed. All the test changes are in `test/unit/tool_util/security/test_review.py`. No analyser code changed, so the regression corpus run wasn't needed.
+Only `test_review.py` and `test_sources.py` changed. No analyser code changed, so no regression corpus run was needed. The held refs are untouched.
 
 ## Rows dropped as duplicates of a spec case
 
-| cause | dropped row (shape) | spec case that pins it |
+| cause | dropped row | spec case that pins it |
 |---|---|---|
-| FN-6 | `tool ${repr(str($text))}` contained | `repr_unquoted_is_one_word` |
-| FN-6 | `tool '${repr(str($text))}'` medium | `repr_closes_shell_single_quotes` |
-| FN-3 | `os.system('tool $text')` medium | `python_os_system_is_shell` |
-| FN-3 | `os.system('tool $expr_no_quote')` high | `python_os_system_raw_value` |
-| FN-3 | `print('tool $text')` none | `python_print_is_not_shell` |
-| FN-4 | `x = f${json.dumps(...)}` high, `x = ${json.dumps(...)}` none | `json_inside_fstring`, `json_python_literal_clean` |
-| FN-5 | `tool $(cat '$input')` split | `dataset_content_command_substitution` |
-| FN-5 | `--name "$(cat '$input')"` none | `dataset_content_substitution_quoted` |
-| `$self.getVar` | `tool '${self.getVar('free')}'` high | `getvar_self` |
-| FN-7 | `tool $letters` medium, `'$letters.unsanitized'` high | `check_values_false_ignores_param_sanitizer`, `check_values_false_unsanitized` |
-| FP-2 | `"$col" "$col.value"` validated, none | `color_param_validated`, `color_value_validated` |
-| FP-16 | `$mode['kind'] == 'y'` / `== 'x'` | `conditional_selector_by_subscript_narrows`, `..._keeps_its_case` |
-| FP-3 | `tool $p` low, `tool $p 'a;b'` medium | `unquoted_quotes_only_regroup_words`, `unquoted_quotes_before_quoted_operators` |
-| FP-14 | `tool $p`, `"\\" + str($p)`, `"\\".strip()` + value, `` `echo $p` `` | `backslash_mapping_escapes_redirect`, `..._after_template_backslash`, `..._after_computed_backslash`, `..._in_backticks` |
-| FP-10 | `'\''` written by replace() in single and in double quotes, `replace('x', "'")` | `replace_writes_single_quote_escape`, `replace_single_quote_escape_in_double_quotes`, `replace_that_adds_a_quote_breaks_escape` |
-| FN-1 (fixup) | `ruleplot -conf '$script'`, the staged copy for `ruleplot`, `python3 tracks.py --out x '$script'` | `config_rule_expression_is_code`, `config_rule_file_staged_is_code`, `config_track_list_is_paths` |
+| FP-22 | `echo '$text'`: no option | `echo_and_printf_arguments_are_not_options` |
+| FP-22 | `printf '%s' '$text'`: no option | `echo_and_printf_arguments_are_not_options` |
+| FP-22 | `printf '$text'`: low option-injection | `printf_format_option` |
+| FP-21 | `#if '$text' == 'x'`: the body never renders | `literal_comparison_branch_is_dead` |
+| FP-21 | `#if '$text' != 'x'`: the body always renders | `literal_inequality_branch_always_renders` |
+| FP-20 | `#silent os.makedirs('d_' + str($text), ...)`: high server-injection | `server_file_call_silent` |
+| FP-19b | `#if str($text) in ['fast', 'slow']` then `${text.value}`: none | `plain_literal_narrows_raw_value` |
 
-Rows that pin a limit or a variant the spec doesn't have stay. Examples are the option spellings for FN-1, the `colors_validated=False` row, the nested-section selector rows and the backtick form in double quotes. Every mutation in the sample ran against the tests after the drops, so the counts below already reflect them. Batch 1 also ran before the drops, and its results match exactly.
+The rows that pin a variant or a limit the spec doesn't have stay, for example `/bin/echo`, `command echo`, `printf -v`, echo in backticks or `<(...)`, `tool "$(echo ...)"`, and the `X` and `__` literals. The mutations ran against the tests after the drops. V10 (FP-19b) is red only through `plain_literal_narrows_raw_value`'s review check, which confirms that the drop loses nothing.
 
 ## Mutation results
 
-The counts are against the tests after the drops. The static mutations ran with the whole unit suite (`test/unit/tool_util/security` and the two `test/unit/app/tools` files). The mutations of the job check, FN-1, FN-3's escape mark and FP-14's path rule also ran the matching spec jobs. I also ran the spec jobs for each survivor before judging it.
+The static mutations ran with the unit suite: `test/unit/tool_util/security` and the two `test/unit/app/tools` files. These include `test_spec.py`'s review check of every case. For each survivor, I also ran the spec jobs of that cause's cases before judging it. The FP-7 job-check mutations (UJ1 to UJ5) are red only in those jobs.
 
-| cause | red / run | survivors that were real gaps, now pinned | survivors left (why) |
+| cause | red / run | survivors that were real gaps, now pinned | survivors left |
 |---|---|---|---|
-| `absent:` | 3/3 | | |
-| job-parameter reads | 7/9 | | JP3, JP8: masked (below) |
-| FN-3 | 6/7 | `subprocess.Popen` dropped from the sinks | |
-| FN-4 | 1/1 | | |
-| `$self.getVar` | 2/4 | | SG2, SG3: masked |
-| FN-5 | 5/10 | output of the first command of a list (`;`), `grep --`, `$input.path`, `1>`, the strict check's read of content in a quoted substitution | |
-| FN-6 | 6/7 | repr() inside `$'...'` | |
-| FN-7 | 4/6 | color and directory_uri params of a tool without wrappers | F7c: masked |
-| FP-2 | 4/5 (rgb is red in its spec job) | a colour in a repeat, `colors_validated=False` | |
-| FP-4 | 4/6 | `_element_identifier` read as the identifier, so the job check can check it | P4e: unobservable |
-| FP-16 | 2/3 | | P16c: unobservable |
-| FP-3 | 6/8 | a value of plain words written elsewhere in words that can name a file; a backslash inside single quotes | |
-| `#echo` lines | 5/6 | an `#echo` closed by `#` at the start of its line | |
-| FP-14 | 7/10 | `strip()` of a value whose spaces the sanitizer escapes | B6, B9: masked |
-| FP-10 | 6/7 | replace() with a count writing `'\''` | |
-| FP-11 | 3/6 | | R2, R3, R6: masked |
-| job-check marks | 9/9 | | |
-| FN-1 | 8/12 | a newline in a string of a rule file; a track-list value outside the strings, which can add markup | C10, C12: over-report only |
+| FP-7 (user object) | 13/29 | U2, U3, U5, U6, U11, U13, UI2, UI4 | U4, U10, U15, U17: masked. U19, U20: unreachable. UI1: no effect. U14: still sound |
+| FP-6 (`map(int)`) | 4/4 | | |
+| namespace strings, `.unsanitized` | 5/8 | N1, N2 | N4: unobservable |
+| FP-18 (`word(`) | 5/16 | S3, S7, S10, S12, S15 | S4, S5: conservative fallbacks. S6: over-report. S13, S14, S16: masked |
+| FP-22 (echo, printf) | 6/9 | E5 | E4, E7: masked |
+| FP-21 (literal `#if`) | 8/12 | L2, L5, L9, L10 | |
+| FP-20 (None calls, file sinks) | 11/14 | F11 | F6: over-report. F13: message text only |
+| FP-19a (dict values) | 12/17 | | D2, D3, D8: masked. D13: over-report. D17: masked by an older gap |
+| FP-19b (`.value` narrowing) | 6/13 | V5 | V4, V6, V13: masked. V9: unobservable. V7, V12: over-report |
+| FP-19c (`or`/`and`) | 6/10 | O4, O6, O7, O8 | |
 
 What each pinned gap was:
 
-- **FN-3**: a string that `subprocess.Popen(..., shell=True)` runs was not tested as a sink. Without it, the value written there gets no finding.
-- **FN-5**:
-  - Dropping what an earlier command of a list writes (`$(cat x; echo ok)`) lost the content.
-  - Treating `2>` like `>` passed every test, and treating only a bare `>` as a file write did too. Both are now pinned.
-  - `grep --` and `.path` weren't tested.
-  - Without the `_written` entry, content in a quoted substitution is missing from `report.reads`. Then the strict check never reads it.
-- **FN-6**: repr() inside `$'...'` was untested. The mutation reads it as quoted: no finding instead of medium.
-- **FN-7**: dropping `and wrapped` from the color, directory_uri and ftpfile branch reads those params of a tool without wrappers as raw: high instead of low.
-- **FP-2**: `colors_validated` wasn't passed through repeats. An older Galaxy's colour in a repeat then reads as validated.
-- **FP-4**: without the `_element_identifier` reading, the wrapper's own identifier reads as an opaque value. The findings stay the same, but they are no longer checkable, so every job is refused.
-- **FP-3**: without the `_splits` check, a medium finding that shares its key with a plain-words finding is lowered to low. A backslash in single quotes, read as an escape, hid a quoted `;`. The older row `'a\$b'` doesn't pin this, because Cheetah turns `\$` into `$`, so the template text has no backslash.
-- **`#echo` lines**: `#echo expr#` at the start of a line, with text after it, was placed one line too far down.
-- **FP-14**: `strip()` that leaves an escaped space's backslash at the end kept the escape credit. The mutation reported no high finding.
-- **FP-10**: replace() with a count escapes only the first quote, but was read as a full `'\''` escape.
-- **FN-1**:
-  - A value that can hold a newline but not the string's quote ends the string with the line. Read inside the string, it was low instead of high.
-  - A value outside the quotes of a track list can open markup. That `<` branch was untested.
+- **FP-7**:
+  - U2: `.unsanitized` of what the sanitized user object reaches (`$__user__.addresses[0].unsanitized.desc`) was untested. The mutation reads it as sanitized, so there was no high finding.
+  - U5, UI4: what a method of the user object gives (`all_roles()[0].unsanitized.name`). Dropping `SanitizedObject.called()`, or the use of `called()` in a call of an opaque object, loses the object and its `.unsanitized`.
+  - U3, U6: a list of the user object that the template adds to in place (`$a.append($free)`, then `$a[-1]`) reads back what was added. The mutations kept reading it as sanitized.
+  - U11, U13: a preference read through `items()` or `.copy()[name]` is traced and checkable. The mutations made it untraced, so every job would be refused.
+  - UI2: `#del $l[0]` reorders a local list. Without `_unorder`, the old position of each item is kept, and `l[0]` reads as `'safe'`.
+- **Namespace strings**: N1, N2: `.unsanitized` of a job parameter (`${unknown.unsanitized}`). The spec case's tool also writes `${__galaxy_url__.unsanitized}`, which masked the job-parameter path.
+- **FP-18**: the exceptions of `after_argument` that bash's grammar gives were untested, except `@(`, `coproc` and `case`. Now each one is pinned:
+  - S3: `declare -a a=(...)`;
+  - S7: `function int(...)` followed by a call of `int`;
+  - S10: a `[[ =~ ]]` regex;
+  - S15: the extglob characters other than `@` (`!(`).
+  - S12: a newline is a separator. It is pinned by a param whose value can hold a newline but none of `;&|`.
+- **FP-22**: E5: nothing tested the reset of `formatted` at a new command. Without it, `printf '%s' a; printf '$text'` reads the second format as text.
+- **FP-21**:
+  - L2: `not` of an always-false comparison;
+  - L5, L9: `not in` and `!=` that are always false (`'$text' != '$text'`);
+  - L10: a chain whose second comparison fails (`'a' < 'b' < 'a'`).
+
+  Without these rows, unfolding the test only added findings, so it passed.
+- **FP-20**: F11: a local set to what a None function returns (`#set $r = os.makedirs($text)`, then `tool $r`). The mutation drops the CLEAN result, so `$r` carries `$text` into the command.
+- **FP-19b**: V5: `all` rather than `any` over the nodes of the compared value. With `$x = $text if $count else $letters`, the letters side can't narrow `.value`.
+- **FP-19c**:
+  - O6: a side tested through `str()`;
+  - O7: a side whose narrowing is a pattern (`re.match`), as the first side or the last;
+  - O4, O8: a side whose narrowings apply in turn (`(re.match(...) and $free == 'a') or ...`).
 
 The survivors I left:
 
-- **JP3** (`dir({})` removed from `answered_before_namespace`) and **JP8** (getVar literal names not added to the fallback). Both are masked: the analysis reads these names as job parameters itself. I couldn't find a template where only the fallback read changes. A related point that is older than this branch: the analysis reads `$items` as a job parameter, but Cheetah finds `items` on the frame's locals dict first. That is an over-read, not a gap.
-- **SG2 and SG3** (the getVar receiver and name checks). Masked: `$text.getVar(...)` and `$self.<other>(...)` get the same findings either way.
-- **F7c** (`Value.raw` without wrappers). No template path I found reaches `raw()` of an unwrapped value: string methods bind to `as_text`.
-- **P4e** (serialize of a multiple input as one dict). The element and dict readings give the same findings.
-- **P16c** (`key.isidentifier()`). A non-identifier key never names a selector.
-- **B6** (a removal undoing a backslash escape). A narrowing that drops the backslash also drops what it escapes.
-- **B9** (the join check of literal text). Masked by the quote check that runs before it.
-- **R2, R3 and R6** (the local, single-literal and plain-name checks for a re.sub pattern). Masked: the interpreter's own `_literal` resolution gives the same answer for `#def` frames, computed locals and attribute patterns.
-- **C10** (either parenthesis instead of both) and **C12** (a quoted whole value counted as an expression). These would only over-report.
+- **U4, U15** (`element()` of the sanitized object and of the preferences through `super()`): masked, because the fallback carries the same characters and source. **U10** (the early `changed` return): masked, because `preference()` and `_any()` check `changed` themselves. **U17** (`get()` of a computed name through `stringify(receiver)`): masked, because the receiver's text is the same sanitized preference.
+- **U19, U20** (the `changed` branch of `_any()`, and `changed` passed to a copy): unreachable. Once `changed` is set, `attr()` returns before `get`, `items` or `copy` can reach them. `element()` checks `changed` first.
+- **UI1** (`attribute(..., "__delitem__")` on `#del`): no node reacts to `__delitem__`, so it has no effect.
+- **U14** (other dict methods of the preferences, such as `pop`, read as any preference instead of untraced): the job check reads every preference for that ref, so the reading stays sound.
+- **N4** (`.unsanitized` of an account string with the sanitizer off read as untraced): with `sanitize="false"` the value is a plain string, and `.unsanitized` fails the template.
+- **S4, S5** (a dynamic word, or one past the word limit, before `(`): the lexer doesn't know how such a word ends, so it doesn't lower the finding. The branch only lowers it for values without a separator, which can't run a command there either way. **S6** (an assignment word before `(` read as a command): over-report only. **S13** (`&` and `|` out of `SEPARATORS`): masked, because a value with them starts a command on its own. **S14, S16** (frame kind, `first_arg`): masked.
+- **E4** (any option ends printf's options): masked, because bash's printf has only `-v` and `--`. **E7** (option reading after the format): masked, because the written position already rules out an option.
+- **F6** (`os.write` counted as changing the server): over-report only. **F13**: changes only the finding's wording.
+- **D2** (`not base.nodes`): masked, because a join with nodes has no known values. **D3, D8** (`{**d}` and `dict(**e)` read as known values): masked, because the merged dict carries its own content into the values. **D13** (a clean scalar side giving no known values): over-report only. **D17** (the `tainted` check of `_subscripted`): masked by the older under-read reported separately.
+- **V4** (`not found.tainted`) and **V13** (`exact=True`): masked. **V6** (any ptype): besides text and hidden, only file params and unknown types reach this line, and I found no template where it changes a finding. **V9** (`wrapped`): unobservable, because a value without a wrapper has no `.value`. **V7** (tool-level `sanitize="false"`) and **V12** (hidden params): over-report only.
 
 ### The "red before its fix" claim
 
-I spot-checked it with the mutations that revert a fix's main condition, about 3 per cause: A1, JP1, JP2, F3a, F3c, F4a, SG1, SG4, F5a, F5d, F6d, F7a, F7b, P2a, P2c, P4c, P16a, P3a, P3c, E1, E3, B1, B7, T1, T3, R1, R4, J2, J5, C1, C3 and C4. Each one turned that cause's new rows red at an assertion, not at an import or a fixture. The claim holds. I found no new row that passes without its fix, apart from the regression-guard rows, which pin limits and are meant to pass either way.
+I spot-checked it with the mutations that revert a fix's main condition, 1 to 3 per cause: M1, M2, U1, U8, UJ2, UJ3, N3, N5, S1, S11, E1, E6, L1, L8, F1, F10, D1, D9, V1, V11, O1 and O2. Each one turned that cause's new rows red at an assertion, not at an import or a fixture (UJ2 and UJ3 in the spec jobs). The claim holds. The rows I added are regression guards for phase 2's readings. They fail under their mutation, which is what they are meant to do.
 
 ## Other challenges
 
-- **Implementation tests.** `test_security_review_datasets.py` calls `Data(...).attr(...)` directly. It's a sync test between the analyser's member table and Galaxy's model and wrappers, so it has to enumerate them, and a spec case can't do that. I kept it. The job-check tests call `_file_text` and `_Content`. The scanner is the unit under test there, and the chunk-boundary rows need 1 MB files. `test_a_line_of_content_that_starts_with_a_dash_is_refused` covers the same behaviour through `check_job`. I kept them.
-- **`test_absent_findings`** tests the spec harness's matcher, with 5 small rows. All 3 mutations of it were red. I kept it.
-- **SimpleNamespace job stubs.** The new job-check test copies the stub that about 15 older tests in `test_security_review.py` use. Replacing it with a shared dataclass stub would be a cleanup of those older tests, outside this scope. It's recommended as a follow-up.
+- **Changed older rows.** Phase 2 changed several older rows from `echo` to `tool`: in `test_sources.py`, `MAYBE_UNSET`, and a lambda row. It also moved `test_absent_findings` to a tool whose only finding is still a low option-injection. FP-22 reads echo's arguments as text, so these rows needed a command that reads options. The change keeps what they test. I kept them.
+- **The `USER_PREFERENCE` app test** now turns the sanitizer off. That is where a preference is still a checkable raw value. I kept it.
 - **E2E or API tests.** There is no UI, and the spec jobs already run the real evaluators, so none are needed.
+- **Lint.** ruff and black are clean on both changed files. isort reports the `RAW` import order in `test_sources.py`, which is the same at `f46640ba3b3`.
 
 ## Checks
 
-- At the head (`a758723250d`):
-  - `test/unit/tool_util/security`, `test_security_review.py` and `test_security_review_datasets.py`: 1147 and 161 passed.
-  - `test_security_review_spec.py -n 3`, run alone: 4136 passed in 7 minutes.
-- At each new commit before the held pair (`366093311e2`, `f8955682e6d`) and at `28bb64893ed`, the unit suites pass: 1234, 1250 and 1280 tests.
-- ruff, black and isort are clean on `test_review.py`.
+At the head (`f21d695968b`):
+
+- `test/unit/tool_util/security`: 1303 passed.
+- `test_security_review.py` and `test_security_review_datasets.py`: 133 passed.
+- `test_security_review_spec.py -n 3`, run alone: 5296 passed in 10 minutes.
+
+At `ca745b53866`, the unit suite passes: 1410 tests across the three paths.
