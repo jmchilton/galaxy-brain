@@ -11,7 +11,9 @@ parent_branch: tool_patches_static_findings
 
 IN PROGRESS: both phases implemented and reviewed (`phase1_debrief.md`, `phase2_debrief.md`, `subagents/`).
 
-On 2026-11-29 it was rebased onto branch 4 `89bb6634c7e` (`review_finding` patch files). The head is `dbf35e634ba`, force-pushed with lease (was `a12f78072a2`, kept locally as `tool_security_tooling_pre_rebase_a12f78072a2`). The rebase had no conflicts. Three commits were added on top:
+On 2026-11-29 (t28) it was rebased onto branch 4 `b51d8216b4f` (`script_sha256` guards, applied advisories). `29368bd4c45` was added on top: `outstanding_advisories` counts a vulnerable advisory on an applied unit, the admin list shows the advisory code, and the tool page says it is still open after the patch. The chain engine's review cache key now includes guard outcomes under each revision's tree. Head `29368bd4c45`, force-pushed with lease (was `dbf35e634ba`, kept locally as `tool_security_tooling_pre_rebase_dbf35e634ba`). 1967 related unit tests pass (2 xpassed), ToolSecurity vitest passes 28, `vue-tsc` is clean, and the admin API plus tool patch integration tests pass 42 of 42. This closes the open `outstanding_advisories` item below. Review: `../tool_patches/subagents/review_script_sha256_applied_advisories.md`.
+
+Before that, on 2026-11-29 it was rebased onto branch 4 `89bb6634c7e` (`review_finding` patch files). The head is `dbf35e634ba`, force-pushed with lease (was `a12f78072a2`, kept locally as `tool_security_tooling_pre_rebase_a12f78072a2`). The rebase had no conflicts. Three commits were added on top:
 - `924e4dd998f`: baseline tests for the admin patch file view.
 - `362ebc01f14`: `review_finding` in `ToolPatchFileView`, the client schema and the admin page.
 - `dbf35e634ba`: `fixed_in: none` is shown as "no fixed version known", and the chain summary skips it.
