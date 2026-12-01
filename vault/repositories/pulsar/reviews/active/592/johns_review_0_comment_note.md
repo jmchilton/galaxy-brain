@@ -1,1 +1,1 @@
-<!-- John's words for the comment; must not be empty to post -->
+This seems maybe okay - Claude couldn't really come up with a less cross cutting mechanism. I am obviously anxious you're baking a lot very specific Galaxy behaviors into this but I don't have a good alternative. -John
