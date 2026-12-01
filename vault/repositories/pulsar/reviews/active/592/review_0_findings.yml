@@ -40,7 +40,7 @@ branches:
         subject: Fix _RecordingExecutor docstring
         detail: says the executor opts into backoff retries, which are off by default.
         findings: [P3 4]
-actions: {approve: true, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
 findings:
   - id: P2 1
     include: true

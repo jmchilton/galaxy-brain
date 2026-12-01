@@ -4,6 +4,6 @@
 
 ## Status
 
-Round 0 review of `4f8cfa0c5f001683deaccf9ed5577b2a93f19c6f` trimmed by John to 1 P2, 1 P3, not delivered; review branch `pr_592_round_0_rev_1` (`04fadaab`) pushed to John's fork.
+Round 0 review of `4f8cfa0c5f001683deaccf9ed5577b2a93f19c6f` delivered 2026-12-01: approved, requesting P2 1 and P3 4; fixes on `pr_592_round_0_rev_1` (`04fadaab`), not pushed onto PR.
 
 PR open, not draft, targeting `master`, by mvdbeek (checked 2026-12-01).

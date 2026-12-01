@@ -1,6 +1,6 @@
 ## PRs to review (`to_review`)
 
-- [#592](https://github.com/galaxyproject/pulsar/pull/592) — Round 0 done (1 P2, 4 P3); review branch pushed to fork; ready for John. [notes](active/592/index.md)
+- [#592](https://github.com/galaxyproject/pulsar/pull/592) — Round 0 delivered: approved, 2 small changes requested (review branch on fork); awaiting author. [notes](active/592/index.md)
 - [#588](https://github.com/galaxyproject/pulsar/pull/588) — Round 0 delivered: approved, review branch pushed onto PR; awaiting merge. [notes](active/588/index.md)
 - [#571](https://github.com/galaxyproject/pulsar/pull/571) — Round 0 done (1 P1, 7 P2, 11 P3) + design review (recommends split); review branch pushed; ready for John. [notes](active/571/index.md)
 - [#553](https://github.com/galaxyproject/pulsar/pull/553) — Initial review done (1 P2 coverage gap); response and test-only review branch ready for John. [notes](active/553/index.md)
