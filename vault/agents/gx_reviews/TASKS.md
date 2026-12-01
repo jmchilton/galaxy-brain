@@ -81,16 +81,6 @@
   status: recommended
   priority: high
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
-- prompt: Follow up on galaxyproject/galaxy#25002 (vault/repositories/galaxy/reviews/active/25002/).
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25002
-  record: galaxy/reviews/25002
-  kind: human
-  description: |
-    👀 dannon (12-01) asks which way you lean on the gxformat2 question: `type: step` decoration vs gxwf collecting $(inputs.X) from renames.
-  status: recommended
-  priority: high
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
 - prompt: Launch a review of galaxyproject/galaxy#25011
   agent_dir: gx_reviews
   link: https://github.com/galaxyproject/galaxy/pull/25011
@@ -136,7 +126,7 @@
   link: https://github.com/galaxyproject/galaxy/pull/25143
   description: |
     🔎 mvdbeek [26.2]: register Pulsar staging failure runner states; ready, jobs/Pulsar, +258/-12 (dannon, nuwang already commenting).
-  status: idea
+  status: recommended
   priority: low
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
 ```

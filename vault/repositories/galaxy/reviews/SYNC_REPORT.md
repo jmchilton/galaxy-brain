@@ -11,7 +11,7 @@ None; all tracked PRs still open.
 - #25002: `8dd9549cab9` -> `b47068585bb`
 - #23986: `ae37e517ebc` -> `16f3b1d9f45` (draft, conflicting)
 - #24818: `d3adaeb1fc7` -> `fd3d2d55ea7`
-- #24484: -> `721e3799c83`
+- #24484: `baeca0d7dc6` -> `721e3799c83`
 - #24290: -> `fe484b35016`
 - #24288: -> `b0fc15085c5` (conflicting)
 - #24407: -> `4c49b5d9c78`
@@ -19,7 +19,7 @@ None; all tracked PRs still open.
 
 ## Status changes
 
-- #25002: dannon asked John a design question 2026-12-01.
+- #25002: dannon pressed author 2026-12-01 to settle John's gxformat2 question.
 - #25081: mvdbeek posted own review + fix branch 2026-12-01.
 - #23986: sveinugu review point 2026-11-26; davelopez will address.
 - #24818: dannon follow-up questions 2026-12-01.
