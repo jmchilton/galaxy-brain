@@ -11,7 +11,9 @@ parent_branch: tool_patches_static_findings
 
 IN PROGRESS: both phases implemented and reviewed (`phase1_debrief.md`, `phase2_debrief.md`, `subagents/`).
 
-Head `85e6c9afde8`, force-pushed with lease (2026-11-29, t28), after rebasing onto branch 4 `9570e90137c` with no conflicts (old head `ed6fa77d6a7` kept as `tool_security_tooling_pre_rebase_ed6fa77d6a7`, also pushed). The admin patch file view, API schema and page no longer carry `collection_fix` or `review_finding` (fields removed; unreleased); a file with no upstream entry shows no PR list. 1495 related unit tests pass, vitest 28 of 28, `vue-tsc` is clean, and the admin API plus tool patch integration tests pass 42.
+Head `f454bc86dec`, force-pushed with lease (2026-12-01, t28; was `85e6c9afde8`). It carries branch 4's reworded commit `a92d1ff221f` (same trees), and `f454bc86dec` uses made-up tool ids in the key segment test. 294 tool patch unit tests pass. The remote `tool_security_tooling_pre_rebase_ed6fa77d6a7` branch was deleted; the local one stays.
+
+Before that, head `85e6c9afde8`, force-pushed with lease (2026-11-29, t28), after rebasing onto branch 4 `9570e90137c` with no conflicts (old head `ed6fa77d6a7` kept as `tool_security_tooling_pre_rebase_ed6fa77d6a7`, also pushed). The admin patch file view, API schema and page no longer carry `collection_fix` or `review_finding` (fields removed; unreleased); a file with no upstream entry shows no PR list. 1495 related unit tests pass, vitest 28 of 28, `vue-tsc` is clean, and the admin API plus tool patch integration tests pass 42.
 
 Before that, head `ed6fa77d6a7` (2026-11-29, t28): rebased onto branch 4 `e940c023b6e` for the `_lost_and_found` skip, with no conflicts (was `29368bd4c45`, kept locally as `tool_security_tooling_pre_rebase_29368bd4c45`). The admin patch file view serves only loaded paths, so it never reaches the area. 1490 related unit tests pass.
 
