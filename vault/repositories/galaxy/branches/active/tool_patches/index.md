@@ -11,7 +11,9 @@ related_records:
 
 ## Status
 
-Head `de243189e41`, pushed (2026-12-01, t28). Two changes, each with a "Baseline tests" commit first, both reviewed:
+Head `9a0fda4beba`, pushed (2026-12-01, t28). `ccf9de8ae8f` puts "does this collection have a file for this tool" behind a single predicate. `9a0fda4beba` refuses the removed `authoring` field as an unknown key: the patch database dropped it, and its generator now only drafts. 309 tool patch unit tests and 1229 related tests pass. Both reviews approved.
+
+Before that, head `de243189e41`, pushed (2026-12-01, t28). Two changes, each with a "Baseline tests" commit first, both reviewed:
 - **Job cache:** `35593cc4f7b` stops the job cache from reusing jobs of patched tools that don't consume dataset names. That includes the second search at the job handler.
 - **First collection wins:** `de243189e41` makes the first `tool_patch_paths` collection with a file for a tool supply its patch. Later collections are listed as `shadowed` in the patch state, there is one log line per shadowed key, and the digest follows the collection order. A warning covers collections that share a name.
 
