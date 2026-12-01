@@ -11,7 +11,13 @@ related_records:
 
 ## Status
 
-Head `4e6d3663fcd`, force-pushed with lease (2026-12-01, t28; was `de180fee4e0`). Eight commit messages were reworded, with the same trees, and `4e6d3663fcd` ("Use neutral example names and wording in tool patch tests") was added on top: example keys, upstream repo and advisory texts in the fixtures, plus one test tool comment. 503 related unit tests and the 18 `test_tool_patches.py` integration tests pass.
+Head `de243189e41`, pushed (2026-12-01, t28). Two changes, each with a "Baseline tests" commit first, both reviewed:
+- **Job cache:** `35593cc4f7b` stops the job cache from reusing jobs of patched tools that don't consume dataset names. That includes the second search at the job handler.
+- **First collection wins:** `de243189e41` makes the first `tool_patch_paths` collection with a file for a tool supply its patch. Later collections are listed as `shadowed` in the patch state, there is one log line per shadowed key, and the digest follows the collection order. A warning covers collections that share a name.
+
+Two test fixes come with them: `e0d5cc7db7b` fixes a flaky tool cache watcher test, and `24db1ace588` covers mock tools in the tool cache tests. 1539 related unit tests and the 24 `test_tool_patches.py` integration tests pass. Open: what counts as "a file for a tool". Today any file for the key counts, including an override for another changeset.
+
+Before that, head `4e6d3663fcd`, force-pushed with lease (2026-12-01, t28; was `de180fee4e0`). Eight commit messages were reworded, with the same trees, and `4e6d3663fcd` ("Use neutral example names and wording in tool patch tests") was added on top: example keys, upstream repo and advisory texts in the fixtures, plus one test tool comment. 503 related unit tests and the 18 `test_tool_patches.py` integration tests pass.
 
 Before that, head `de180fee4e0`, pushed (2026-11-29, t28, John's decision relayed by t29): security ops and advisories need no upstream entry; `upstream` is an optional list of PR links. `collection_fix` and `review_finding` are deprecated: dropped before validation whatever their value, to be refused as unknown keys once collections stop writing them. Every other check is unchanged. No digest, index schema hash or `ENGINE_VERSION` change (unreleased; the collection's lint already refused the newly accepted files). 291 patch unit tests pass, and `test_tool_patches.py` passes 18 of 18. Review: `subagents/review_upstream_optional.md`. Re-picked on `tool_patches_static_findings` as `9570e90137c`.
 
