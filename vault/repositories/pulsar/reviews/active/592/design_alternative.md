@@ -10,7 +10,7 @@ Coordinator analysis (Claude Opus 5.5, medium) of `4f8cfa0c` against `origin/mas
 - `from_work_dir` outputs: since #594, a name missing from `working_directory_contents` is skipped (`continue`).
 - Metadata, job-dir and other work-dir files are listing-driven.
 
-So on current master an output the tool never wrote never reaches the backoff executor. The one remaining backoff case is *listed then gone* (`test_missing_regular_output_still_fails_collection`, 10 retries on master). The production incidents (0.16.3) predate #594.
+So on current master an output the tool never wrote never reaches the backoff executor through `ResultsCollector`. The one remaining production backoff case is *listed then gone*. `test_missing_regular_output_still_fails_collection` calls `collect_output` directly, bypassing the listing gate. The production incidents (0.16.3) predate #594.
 
 ## What the PR adds on top
 
@@ -20,17 +20,19 @@ So on current master an output the tool never wrote never reaches the backoff ex
 
 Sibling inconsistency: an unlisted exact `from_work_dir` name gets the NFS wait, but an unlisted regular output doesn't (still gated by `has_output_file`, as the PR body says). Both come from the same NFS-lagged listing.
 
-## Alternative: revalidate the listing, not each output
+## Alternative: re-list for missing exact `from_work_dir` names, not a per-output precheck
 
 In `post.__collect_outputs`, before building `PulsarOutputs`:
 
-- Compute expected names (`client_outputs.output_files` basenames, `work_dir_outputs` exact names) missing from the listing.
-- If any are missing and the tool didn't record a non-zero exit, sleep, `listdir`, and re-list, up to `output_collection_retries` times, stopping once nothing expected is missing.
+- Compute exact (non-glob) `work_dir_outputs` names missing from `working_directory_contents`.
+- If any are missing and the tool didn't record a non-zero exit, sleep, `listdir`, and re-list, up to `output_collection_retries` times, stopping once none are missing.
 - Make `FileNotFoundError` non-retryable in the postprocess `should_retry` for the listed-then-gone race.
+
+Regular outputs are left out deliberately. Including them would make a successful tool that legitimately leaves a regular output unwritten pay retries × 2 s, which master and the PR both avoid. That would also break the #329 review ask (b): no extra runtime for successful jobs. That keeps today's split, where only `from_work_dir` names get NFS tolerance.
 
 Gains:
 
-- One place for NFS tolerance. Regular and `from_work_dir` outputs are treated alike.
+- One place for NFS tolerance, at the seam that already decides what gets attempted.
 - No per-directory memo: re-listing is already per directory.
 - No per-output stat.
 - `ResultsCollector` and Galaxy-side collection stay as #594 left them, so `d3a0f9be` goes away, and with it P2 1, P3 1 and the review branch's `missing_sources` fix.
@@ -44,4 +46,4 @@ Losses:
 
 ## Verdict
 
-The PR's layer (server collector, before the executor) is defensible. On current master, though, the listing is the cleaner seam: the per-output precheck mostly re-checks what the listing already decided, and `d3a0f9be` exists only to give it work. Worth raising as a design question, not a blocker.
+The PR's layer (server collector, before the executor) is defensible. mvdbeek added `d3a0f9be` after merging #594, so un-skipping unlisted exact names was deliberate. Still, a listing-level re-list for exact `from_work_dir` names looks smaller and avoids P2 1 and P3 1. Raise it as a question ("was this considered?"), not a blocker. If the author adopts it, the review branch's `40fee8bd` becomes moot.
