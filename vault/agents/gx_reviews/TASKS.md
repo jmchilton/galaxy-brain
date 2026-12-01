@@ -81,4 +81,62 @@
   status: recommended
   priority: high
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
+- prompt: Follow up on galaxyproject/galaxy#25002 (vault/repositories/galaxy/reviews/active/25002/).
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25002
+  record: galaxy/reviews/25002
+  kind: human
+  description: |
+    👀 dannon (12-01) asks which way you lean on the gxformat2 question: `type: step` decoration vs gxwf collecting $(inputs.X) from renames.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
+- prompt: Launch a review of galaxyproject/galaxy#25011
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25011
+  description: |
+    🔎 Direct ask: IViol (11-25) did what you asked (bioblend#554 merged, rebased, CI green, ready). Purge not-yet-deleted users in one request; +121/-9.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25173
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25173
+  description: |
+    🔎 mvdbeek [25.1]: job parameters display coerces integers, numeric strings and booleans to floats; ready, tool state, +60/-3.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25168
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25168
+  description: |
+    🔎 bernt-matthias: honor <infer_from> suffixes on upload; ready, datatypes, +175/-2.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25132
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25132
+  description: |
+    🔎 bernt-matthias: a missing data table conf source no longer aborts the whole reload; ready, tool framework, +56/-3.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25131
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25131
+  description: |
+    🔎 bernt-matthias: clear error for unresolvable column specs in dynamic options; ready, tool framework, +183/-25.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25143
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25143
+  description: |
+    🔎 mvdbeek [26.2]: register Pulsar staging failure runner states; ready, jobs/Pulsar, +258/-12 (dannon, nuwang already commenting).
+  status: idea
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
 ```

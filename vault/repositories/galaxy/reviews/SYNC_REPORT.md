@@ -1,23 +1,32 @@
 # Galaxy review-state sync
 
-Sync date: 2026-11-25. Agent directory: `vault/agents/gx_reviews`.
+Sync date: 2026-12-01. Agent directory: `vault/agents/gx_reviews`.
 
-## Archived (merged)
+## Archived
 
-#24738, #25042 moved to `archived/`; queue entries removed; worktrees removed.
+None; all tracked PRs still open.
 
 ## Re-review needed (new head)
 
-- #25002: `8dd9549cab9` -> `502a9fa67ca`
+- #25002: `8dd9549cab9` -> `b47068585bb`
 - #23986: `ae37e517ebc` -> `16f3b1d9f45` (draft, conflicting)
-- #24818: `d3adaeb1fc7` -> `1d54a3586f8`
-- #24484: `380309990e5` -> `6294a325143`
+- #24818: `d3adaeb1fc7` -> `fd3d2d55ea7`
+- #24484: -> `721e3799c83`
+- #24290: -> `fe484b35016`
+- #24288: -> `b0fc15085c5` (conflicting)
+- #24407: -> `4c49b5d9c78`
+- #24409: -> `9a08fe4a2db`
 
 ## Status changes
 
-- #23986: John commented by hand 2026-11-22; davelopez replied 2026-11-24.
-- #24598: author check-in 2026-11-10; four failing checks.
-- #24190: queue line now matches the record's 2026-10-20 supersession.
+- #25002: dannon asked John a design question 2026-12-01.
+- #25081: mvdbeek posted own review + fix branch 2026-12-01.
+- #23986: sveinugu review point 2026-11-26; davelopez will address.
+- #24818: dannon follow-up questions 2026-12-01.
+- #24484: mvdbeek review 2026-11-30; nuwang replied 2026-12-01.
+- #23522, #24288: conflicting.
+- #24873: approved, `get_code_and_test` failing. #24598: approved, four failing checks.
+- #23560: author plans to split into smaller PRs.
 
 ## Mismatches
 
@@ -25,6 +34,4 @@ Sync date: 2026-11-25. Agent directory: `vault/agents/gx_reviews`.
 
 ## Worktrees
 
-- `ghwt rm` for 24738 and 25042 removed the worktrees but failed to archive their ghwt notes (copyfile error -11 from the iCloud Obsidian folder).
-- Kept, awaiting John: 23869, 24101 (earlier force-pushed-over heads).
-- 24829: merged PR, no record; not removed.
+- Merged, clean, kept awaiting John (earlier force-pushed-over heads): 23869, 24101.
