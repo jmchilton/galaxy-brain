@@ -1,0 +1,130 @@
+round: 0
+reviewed_commit: 9f8b46e0478bb2015cec6c85023b3e7dab4d7205
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25131_round_0_rev_0
+    revision: 0
+    head: d2d51fadd57
+    pr_title: Skip deferred data table filters once, and test late resolution and shed validation
+    description: |
+      `pr_25131_round_0_rev_0` builds on `9f8b46e0478`. It strengthens the table-configured-later test so each filter must match the same filter on an already-configured table and must change the unfiltered rows. It replaces the nine per-filter `None` guards with one skip in a shared `DynamicOptions._apply_filters`, used by both `get_options` and `get_fields`. It rewords the missing-table warning, which said options "stay empty" although `add_value` rows still show. It also adds a tool shed validation test for a named-column filter on a missing data table.
+    commits:
+      - sha: 003f7caa14c
+        subject: Assert late-configured table filters match configured-table results
+        detail: compares each late-resolved filter with the same filter on the configured `refs` table and with the unfiltered rows, and tweaks the sort_by, multiple_splitter and data_table cases so each changes the 4-row fixture.
+        findings: [P2 3]
+      - sha: 1720c187ed0
+        subject: Skip filters on unconfigured data table columns once in DynamicOptions
+        detail: flags deferred columns on the filter at parse time and skips flagged filters in one `_apply_filters` while the table is missing, dropping `_column_indices` and the nine guards.
+        findings: [P2 2]
+      - sha: 0cd352d8d4d
+        subject: Say data table options are unavailable, not empty, in missing-table warning
+        detail: rewords the load-time warning and its test.
+        findings: [P3 1]
+      - sha: d2d51fadd57
+        subject: Test tool shed validation of named-column filter on missing data table
+        detail: loads a tool through `ToolValidator` and asserts it is valid and listed in `params_with_missing_data_table_entry`; on `origin/dev` it fails with `invalid literal for int()`.
+        findings: [P3 4]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P2 1
+    include: true
+    title: PR description doesn't match the code
+    summary: Description claims a 3-case error; code raises 2 messages and silently changes load behavior for missing tables.
+    implementation_verified: true
+    issue: |
+      The description says `column_spec_to_index` "distinguishes the three cases: data table not configured, table configured but column unknown ..., and a non-table option source with an undefined column name". `_invalid_column_spec_message` has two branches: the column isn't in the table, or it is neither a `<column>` name nor an integer. The not-configured case never reaches `column_spec_to_index`.
+
+      The bigger change is undescribed. `86565b816f5` and `9f8b46e0478` defer named-column resolution in every column filter, so a tool whose data table is missing now loads, and its column filters do nothing until the table is configured. Before, these tools failed to load. A tool shed validation test on the review branch confirms this: on `origin/dev` the same tool is invalid with `invalid literal for int() with base 10: 'version'`. The paragraph saying numeric column indices let tools "opt into robust loading" is out of date, because named columns now load too.
+    issue_details: |
+      Other changes the description doesn't mention:
+
+      - `DynamicOptions.__init__` now parses declared `<column>` elements when the table is missing.
+      - The per-access warning in `missing_tool_data_table_name` is replaced by one warning at load time.
+      - When a table is configured after the tool loads but lacks the named column, the `ValueError` now comes when options are requested, not at tool load.
+    fix: |
+      Rewrite the description to cover the load-behavior change. Suggested text:
+
+      > Tools whose `from_data_table` select filters on a named column no longer fail to load when the data table isn't configured on the server. Column filters (static_value, regexp, param_value, unique_value, multiple_splitter, attribute_value_splitter, sort_by, data_table and data_meta) defer resolving named columns until the table exists, extending the data_meta-only deferral from #24798. Until then they leave the options unchanged, so only `add_value` rows show, and a single warning is logged at load. An unknown column now raises one of two messages: "is not a column of data table ..." when columns come from the table, or "is neither a defined `<column>` name ... nor a valid integer index" otherwise. If a table is configured later without the named column, the error is raised when options are requested.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P2 2
+    include: true
+    title: Deferral guard copied into nine filters instead of handled once
+    summary: Nine copies of the None guard plus _column_indices; replaced with one skip in a shared _apply_filters.
+    implementation_verified: true
+    issue: |
+      Each column filter's `filter_options` starts with the same three lines (`column = self._column_index(...)`, `if column is None: return list(options)`), and `Filter` carries `_column_indices` with a `cast` to support them. New filter types have to remember the guard. Filters run in two loops, in `get_options` (the branch taken when no source is available, including a missing table) and in `get_fields`. `get_fields` reaches its missing-table `else` branch through `get_fields_by_value`, which `SelectToolParameterWrapper.fields` calls. So the skip belongs in one place used by both loops, not in each filter.
+    issue_details: |
+      Skipping a deferred filter is equivalent to the guard: every early return before the guard in `data_meta` and `param_value` already passes options through unchanged. The one visible difference is that a skipped `data_meta` filter no longer logs "could not filter by metadata" while the table is missing. Numeric specs such as `sort_by column="2"` are also kept as strings and deferred on a missing table, as in the PR.
+    fix: |
+      Added `Filter.defers_columns`, which `_parse_column` sets when it keeps a spec as a string. `DynamicOptions._apply_filters`, now used by both `get_options` and `get_fields`, skips flagged filters while the table is missing. `_column_index` always returns an `int`, `_column_indices` and the nine guards are gone, and the strengthened late-configured test (P2 3) still passes.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P2 3
+    include: true
+    title: Table-configured-later test passes when filters never resolve
+    summary: Late-install test only asserted non-empty; a never-resolve mutant passed all 48 tests.
+    implementation_verified: true
+    issue: |
+      `test_filter_on_a_table_installed_after_loading` asserts only that `get_options` returns something. If `Filter._column_index` returns `None` for every string column, so deferred filters never resolve, all 48 tests in the file still pass. Several cases couldn't tell the difference anyway: `sort_by` ascending on version keeps file order, `multiple_splitter` with the default `,` separator splits nothing, and `data_table` with `keep="True"` against `refs` keeps every row.
+    fix: |
+      Added a comparison of each case with the same filter built on the already-configured `refs` table, plus a check that the result differs from the unfiltered rows. Also added `reverse_sort_order="True"` to the sort_by cases, `separator="."` to multiple_splitter and `keep="False"` to data_table, so every case changes the 4-row fixture. All 9 parametrized cases now fail under the never-resolve mutant.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 1
+    include: true
+    title: Load-time warning says options "stay empty"
+    summary: Warning says options stay empty, but add_value rows show.
+    issue: |
+      The warning reads "its options stay empty until the table is configured". With an `add_value` filter, the case `9f8b46e0478` handles, they aren't empty.
+    fix: |
+      Changed the text to "its data table options are unavailable until the table is configured" and updated the test that pins it.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 2
+    include: true
+    title: Missing-table load test duplicates the add_value test
+    summary: Optional cleanup; not-installed-still-loads test is subsumed by the add_value test.
+    issue: |
+      Optional. `test_filter_on_a_table_that_is_not_installed_still_loads` uses the same parametrization as `test_filter_after_added_value_on_a_table_that_is_not_installed`, which also proves the tool loads and checks the pass-through. Its `== []` holds for any filter behavior once loading succeeds. The same goes for `test_data_meta_filter_on_a_table_that_is_not_installed_with_a_dataset`, whose `== []` would also hold if the filter did nothing.
+    fix: |
+      Drop the duplicate test. Add data_meta, with a `reads` dataset, to the add_value parametrization so it checks the pass-through, and then the older `..._data_meta_..._still_loads` test can go too.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 3
+    include: true
+    title: Declared columns on a missing table filter add_value rows; table columns don't
+    summary: Consistency question for the author; with declared <column>, filters drop add_value rows; without, they pass through.
+    implementation_verified: true
+    issue: |
+      When `<column>` elements are declared, columns resolve at load even though the table is missing, so filters run on `add_value` rows. When columns come from the table, filters are deferred and `add_value` rows pass through. With `add_value value="none"` and `static_value column="version" value="5.0"` on a missing table, declared columns give `[]` while table columns give `[("none", "none")]`. Both behaviors are new in this PR: on `origin/dev`, either tool failed to load. Only the unknown-declared-column error is tested.
+    fix: |
+      Decide which behavior is intended and pin it with a test, for example by running the `MISSING_TABLE_FILTERS` add_value cases with declared columns too.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 4
+    include: true
+    title: No tool-level test for loading a tool with a missing data table
+    summary: Optional; added ToolValidator test for named-column filter on missing table.
+    implementation_verified: true
+    issue: |
+      Optional. All new tests build a bare `SelectToolParameter` on a `Bunch` tool. The reported failure is a tool failing to load, in the toolbox or in tool shed validation, which nothing covers end to end.
+    fix: |
+      Added `test_validate_named_column_filter_on_missing_data_table` to `test/unit/tool_shed/test_tool_validation.py`. It loads a tool with a `static_value` filter on a named column of a missing table through `ToolValidator`, then asserts the tool is valid and its param is listed in `params_with_missing_data_table_entry`. On `origin/dev` it fails with `invalid literal for int() with base 10: 'version'`.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F1
+    include: false
+    title: Load-time warning raises AttributeError when the parameter has no tool
+    summary: tool=None with from_data_table crashes on both trees; the PR only moves where.
+    filtered:
+      category: pre_existing
+      reason: "SelectToolParameter(None, ...) with from_data_table raises AttributeError on origin/dev too, at parse_xml_validators(tool.app); the PR's warning only raises it earlier."
+    discovered_by:
+      - {profile: gx_risk_assessment, model: Claude Opus 5.5, effort: low}
