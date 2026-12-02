@@ -1,0 +1,106 @@
+round: 0
+reviewed_commit: 915d7ef6265e40a8a0d21d2eba16093f519b6e0c
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25177_round_0_rev_0
+    revision: 0
+    head: d2bd9adacee
+    pr_title: Hide URL userinfo in the no-handler error, and test fetch error messages through the API
+    description: |
+      `pr_25177_round_0_rev_0` builds on `915d7ef6265`. It applies `url_without_userinfo` to the "Could not find handler for URI" error in `ConfiguredFileSources.get_file_source_path`, which data fetch raises before its `Failed to fetch url` handling (for example for `ftps://` URLs), with a `test_data_fetch.py` case. It replaces the two new mocked unit test files with API tests in `test_tools_upload.py`: a real 404 with `user:secret@` uploaded through upload1, and a fetch request with an unknown-scheme URL. It also drops the `url_without_userinfo` doctest that repeats its parametrized test.
+    commits:
+      - sha: e218bf74239
+        subject: Leave URL userinfo out of 'Could not find handler for URI' errors
+        detail: applies `url_without_userinfo` to the message in `get_file_source_path` and adds an `ftps://user:secret@...` case to `test_data_fetch.py` that fails on the reviewed commit.
+        findings: [P2 1]
+      - sha: 61afff02524
+        subject: Test legacy upload userinfo hiding through the API
+        detail: adds `test_upload_from_404_url_hides_userinfo` next to `test_upload_from_404_url` and removes `test/unit/app/tools/test_legacy_upload_tool.py`.
+        findings: [P2 2]
+      - sha: 956c4badd6d
+        subject: Test fetch 'Invalid URL' userinfo hiding through the API
+        detail: adds `test_fetch_invalid_url_hides_userinfo` and removes `test/unit/webapps/galaxy/services/test_fetch_util.py`.
+        findings: [P3 1]
+      - sha: d2bd9adacee
+        subject: Drop url_without_userinfo doctest covered by its parametrized test
+        detail: leaves a one-line docstring; `test_url_without_userinfo` covers both doctest cases.
+        findings: [P3 2]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P2 1
+    include: true
+    title: '"Could not find handler for URI" still writes the URL with userinfo into the fetch error'
+    summary: get_file_source_path runs before data_fetch's try block and its error keeps userinfo; reproduced with ftps://, fixed at the source.
+    implementation_verified: true
+    issue: |
+      In `_has_src_to_path` (`lib/galaxy/tools/data_fetch.py`), `file_sources.get_file_source_path(url)` runs before the new `try`/`except` that formats `Failed to fetch url: ...`. When no file source matches, `ConfiguredFileSources.get_file_source_path` (`lib/galaxy/files/__init__.py`) raises `Could not find handler for URI [{uri}]` with the raw URI, and data fetch writes that text as the element's `error_message`, which ends up in the dataset info.
+
+      The fetch API reaches this: `validate_and_normalize_targets` accepts any `ftps://` URL, but no stock file source handles `ftps://` (the stock `http` source matches `^https?://|^ftp://`). On the reviewed commit, `{"src": "url", "url": "ftps://user:secret@example.org/a.bed"}` gives `Could not find handler for URI [ftps://user:secret@example.org/a.bed]`.
+    fix: |
+      Added `url_without_userinfo` to the message in `get_file_source_path`, so every caller gets the clean message, plus a `test_data_fetch.py` case next to `test_hdas_url_error_shows_url_without_userinfo` that requests an `ftps://user:secret@...` URL. The test fails on the reviewed commit and passes on the branch.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P2 2
+    include: true
+    title: Legacy upload tool test fakes the requests error; test it through the API
+    summary: test_legacy_upload_tool.py importlib-loads upload.py, monkeypatches, and hand-writes the error text; replaced by an upload1 API test with a real 404.
+    implementation_verified: true
+    issue: |
+      `test/unit/app/tools/test_legacy_upload_tool.py` loads `tools/data_source/upload.py` through `importlib`, monkeypatches `sniff.stream_url_to_file` and `get_file_sources`, builds `Bunch` datasets, and raises a hand-written `OSError("404 Client Error: Not Found for url: {path}")`. So it only shows that `fetch_problem` replaces a string the test put there itself, not that the real requests `HTTPError` text gets cleaned. Its `pytest.skip` for a missing tool file can't trigger in a Galaxy checkout but could hide the test. `test_tools_upload.py` already has `test_upload_from_404_url`, which uses `test_http_server` and upload1.
+    fix: |
+      Added `test_upload_from_404_url_hides_userinfo` to `lib/galaxy_test/api/test_tools_upload.py`. It uploads a `user:secret@` URL that returns a real 404 through upload1 and checks the dataset is in `error` state, that `misc_info` starts with `Unable to fetch <url without userinfo>` and quotes it in the requests text, and that `secret` is absent. Removed the unit test file. The test passes on the branch and fails with `tools/data_source/upload.py` restored from `origin/dev`. The composite call site uses the same `fetch_problem` helper and has no separate test.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 1
+    include: true
+    title: Replace the MagicMock fetch validation unit test with an API test
+    summary: New test_fetch_util.py mocks trans and config for a one-line message change the fetch API returns directly; replaced by an API test.
+    implementation_verified: true
+    issue: |
+      `test/unit/webapps/galaxy/services/test_fetch_util.py` is a new file holding one test that builds a `MagicMock` trans, setting `external_chown_script` and `looks_like_uri` by hand, to check the `Invalid URL [...]` message. The fetch API returns this message directly as a 400.
+    fix: |
+      Added `test_fetch_invalid_url_hides_userinfo` to `test_tools_upload.py`. It posts `{"src": "url", "url": "unknown://user:secret@example.org/a.bed"}` to the fetch API and asserts a 400 with `err_msg` equal to `Invalid URL [unknown://example.org/a.bed] found in src definition.` Removed the unit test file. The test passes on the branch and fails with `_fetch_util.py` restored from `origin/dev`.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 2
+    include: true
+    title: url_without_userinfo doctest repeats the parametrized test
+    summary: Optional; the two doctest cases are already in test_url_without_userinfo, dropped on the branch.
+    issue: |
+      Optional. The `url_without_userinfo` docstring has two doctest examples that are also cases in the parametrized `test_url_without_userinfo` in `test/unit/util/test_utils.py`.
+    fix: |
+      Dropped the doctest and kept the one-line docstring.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F1
+    include: false
+    title: Deferred-dataset materialization writes requests' error text, userinfo included, into HDA info
+    summary: deferred.py puts the raw materialization exception in info; outside the PR's listed message sites.
+    filtered:
+      category: relitigates_pr
+      reason: "The PR lists the Galaxy-formatted messages it changes and rules out general exception-text scanning and stored source_uri, which deferred datasets keep and show; P2 1 already cleans the no-handler message there."
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: F2
+    include: false
+    title: Share one helper for cleaning the reason and shown URL
+    summary: Two sites repeat shown_url + replace; a helper would save about a line each.
+    filtered:
+      category: not_actionable
+      reason: With F1 filtered only two sites remain, one of them the standalone upload tool script, and a shared helper would save about one line at each.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: F3
+    include: false
+    title: Relate url_without_userinfo to mask_password_from_url
+    summary: mask_password_from_url keeps the username and ignores token-only userinfo, so it can't replace the new helper.
+    filtered:
+      category: not_actionable
+      reason: "mask_password_from_url masks only the password for connection-string logging, keeping the username and leaving token-only userinfo alone; the helpers do different jobs, and a docstring contrasting them adds nothing actionable."
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
