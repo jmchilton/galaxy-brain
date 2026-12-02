@@ -88,7 +88,7 @@ findings:
     discovered_by:
       - {profile: default, model: Claude Opus 5.5, effort: medium}
   - id: P3 2
-    include: true
+    include: false
     title: Missing-table load test duplicates the add_value test
     summary: Optional cleanup; not-installed-still-loads test is subsumed by the add_value test.
     issue: |
@@ -98,7 +98,7 @@ findings:
     discovered_by:
       - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
   - id: P3 3
-    include: true
+    include: false
     title: Declared columns on a missing table filter add_value rows; table columns don't
     summary: Consistency question for the author; with declared <column>, filters drop add_value rows; without, they pass through.
     implementation_verified: true

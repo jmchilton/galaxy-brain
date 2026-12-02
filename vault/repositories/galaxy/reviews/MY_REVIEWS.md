@@ -1,13 +1,11 @@
 ## PRs to review (`to_review`)
 
-- [#25131](https://github.com/galaxyproject/galaxy/pull/25131) — round 0 review on `9f8b46e0478` ready, unposted (three P2s + four P3s; four fixed on `pr_25131_round_0_rev_0`, fork only). Real change: tools w/ named-column filters on missing data tables now load instead of failing; PR desc doesn't say so. [notes](active/25131/index.md)
 - [#25002](https://github.com/galaxyproject/galaxy/pull/25002) — round 0 review on `8dd9549cab9` ready, unposted (three P2s + five P3s; seven fixed on `pr_25002_round_0_rev_0`, fork only). John commented 2026-11-24 (prefers keeping gxwf unknown-key validation). New head `b47068585bb` since review — re-check. dannon pressed author 2026-12-01 to settle John's gxformat2 question. [notes](active/25002/index.md)
 - [#25081](https://github.com/galaxyproject/galaxy/pull/25081) — initial review on `975fd1a7ad0` ready, unposted (four P2s + eight P3s; ten fixed on `pr_25081_round_0_rev_0`, not pushed into PR). mvdbeek posted own review + fix branch 2026-12-01. [notes](active/25081/index.md)
-- [#23986](https://github.com/galaxyproject/galaxy/pull/23986) — initial review on `ae37e517ebc`; John posted comments by hand 2026-11-22, davelopez will address (2026-11-24); further review point from sveinugu, to be addressed before undrafting (2026-12-01). New head `16f3b1d9f45` — re-review; conflicting (11 P2s + 21 P3s; 20 fixed on `pr_23986_round_0_rev_0`, not pushed into PR); draft. [notes](active/23986/index.md)
+- [#23986](https://github.com/galaxyproject/galaxy/pull/23986) — initial review on `ae37e517ebc`; John posted comments by hand 2026-11-22, davelopez will address (2026-11-24); further review point from sveinugu, to be addressed before undrafting (2026-12-01). New head `72e9ea72537` (was `16f3b1d9f45`) — re-review; conflicting (11 P2s + 21 P3s; 20 fixed on `pr_23986_round_0_rev_0`, not pushed into PR); draft. [notes](active/23986/index.md)
 - [#24873](https://github.com/galaxyproject/galaxy/pull/24873) — approved; review branch (3 P3 fixes) pushed onto PR head `e2a2bc112fa`; awaiting merge; `get_code_and_test` failing. [notes](active/24873/index.md)
 - [#24818](https://github.com/galaxyproject/galaxy/pull/24818) — initial review on `efa3e7bbdaf` ready, unposted (three P2s + seven P3s; nine fixed on `pr_24818_round_0_rev_0`, not pushed into PR). P2 1 + P3 1 posted as comments 2026-11-12, no reply; `d3adaeb1fc7` was rebase only. New head `fd3d2d55ea7` — re-review. dannon follow-up questions 2026-12-01. [notes](active/24818/index.md)
 - [#24745](https://github.com/galaxyproject/galaxy/pull/24745) — shelved until #24787 closes; initial review ready on `5fad7684e37`, unposted (one P1 + three P2s + six P3s; all but one P3 fixed on `pr_24745_review_0`). [notes](active/24745/index.md)
-- [#24598](https://github.com/galaxyproject/galaxy/pull/24598) — approved + review branch `e278e8edcea` pushed into PR; awaiting merge. Author checked in 2026-11-10; four failing checks. [notes](active/24598/index.md)
 - [#24534](https://github.com/galaxyproject/galaxy/pull/24534) — review comment posted + review branch pushed into PR (head 04dad6322cf) 2026-10-28; awaiting author (four P2s + three P3s; fixed on `pr_24534_review_0`). [notes](active/24534/index.md)
 - [#24484](https://github.com/galaxyproject/galaxy/pull/24484) — initial review ready, unposted (six P2s + four P3s; nine fixed on `pr_24484_review_0`); John posted two FYI research comments + follow-up #24551 2026-10-28. New head 23696757 since review — re-check. New head 380309990e5 (nuwang, 2026-11-03) since review — re-check. New head `721e3799c83` since review — re-check. mvdbeek reviewed 2026-11-30, nuwang replied 2026-12-01. [notes](active/24484/index.md)
 - [#23522](https://github.com/galaxyproject/galaxy/pull/23522) — initial review posted as comment 2026-10-28 (three P2s + one P3; two fixed on `pr_23522_review_0`). Now conflicting. [notes](active/23522/index.md)
@@ -26,4 +24,4 @@ PRs to Skip For 7 Days:
 PRs Blocked:
 None yet.
 
-GitHub state last refreshed: 2026-12-01 (nothing merged or closed).
+GitHub state last refreshed: 2026-12-02 (#25131, #24598 merged; archived).

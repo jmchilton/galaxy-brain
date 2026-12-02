@@ -81,14 +81,6 @@
   status: recommended
   priority: high
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
-- prompt: Launch a review of galaxyproject/galaxy#25011
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25011
-  description: |
-    🔎 Direct ask: IViol (11-25) did what you asked (bioblend#554 merged, rebased, CI green, ready). Purge not-yet-deleted users in one request; +121/-9.
-  status: recommended
-  priority: high
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
 - prompt: Launch a review of galaxyproject/galaxy#25173
   agent_dir: gx_reviews
   link: https://github.com/galaxyproject/galaxy/pull/25173
@@ -113,20 +105,52 @@
   status: recommended
   priority: low
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25131
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25131
-  description: |
-    🔎 bernt-matthias: clear error for unresolvable column specs in dynamic options; ready, tool framework, +183/-25.
-  status: recommended
-  priority: low
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
 - prompt: Launch a review of galaxyproject/galaxy#25143
   agent_dir: gx_reviews
   link: https://github.com/galaxyproject/galaxy/pull/25143
   description: |
     🔎 mvdbeek [26.2]: register Pulsar staging failure runner states; ready, jobs/Pulsar, +258/-12 (dannon, nuwang already commenting).
   status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25088
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25088
+  description: |
+    🔎 mvdbeek: serialize tool shed repository operations with a database lock; ready, toolshed bug, +497/-1.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25102
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25102
+  description: |
+    🔎 davelopez [26.2]: fix empty #{input} names when renaming mapped-over workflow outputs; ready, workflows bug, +165/-1.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25165
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25165
+  description: |
+    🔎 mvdbeek [26.2]: allow cross-origin reads of public dataset bytes; ready, API, +310/-38.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25156
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25156
+  description: |
+    🔎 dannon: finish moving zip detection onto the leading-signature check; ready, tool framework/util, +101/-15.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25085
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25085
+  description: |
+    🔎 davelopez: Outputs section on tool form to preview, rename, tag, hide outputs; ready, UI/API/workflows, large (+3730/-322).
+  status: idea
   priority: low
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
 ```
