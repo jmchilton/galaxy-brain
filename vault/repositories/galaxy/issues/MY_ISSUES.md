@@ -11,6 +11,7 @@ GitHub state last refreshed: 2026-10-27. Every open issue below is assigned to j
 - [#22739](https://github.com/galaxyproject/galaxy/issues/22739) — extract `Tool.to_json` into `ToolFormBuilder`; plan published; decide: agree on the plan before code moves. [notes](needs_decision/22739/index.md)
 - [#24303](https://github.com/galaxyproject/galaxy/issues/24303) — no way to declare output collection type as input type plus a list level (Nest, #24190); decide: attribute name and scope of shared `type_source` rule. [notes](needs_decision/24303/index.md)
 - [#24308](https://github.com/galaxyproject/galaxy/issues/24308) — `type_source` output type disagrees with bound input (direct match vs map-over); decide: concrete type for mapped outputs vs #24227. [notes](needs_decision/24308/index.md)
+- [#25195](https://github.com/galaxyproject/galaxy/issues/25195) — user-facing links/hostnames built from `galaxy_infrastructure_url`; decide: request-first vs `instance_access_url`-first (#18576), milestone. [notes](needs_decision/25195/index.md)
 
 ## In motion (`wip`)
 
