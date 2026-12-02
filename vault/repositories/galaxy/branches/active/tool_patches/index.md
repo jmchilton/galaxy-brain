@@ -11,7 +11,14 @@ related_records:
 
 ## Status
 
-Head `9a0fda4beba`, pushed (2026-12-01, t28). `ccf9de8ae8f` puts "does this collection have a file for this tool" behind a single predicate. `9a0fda4beba` refuses the removed `authoring` field as an unknown key: the patch database dropped it, and its generator now only drafts. 309 tool patch unit tests and 1229 related tests pass. Both reviews approved.
+Head `16752cbb9bb`, pushed (2026-12-02, t28; was `9a0fda4beba`). John's decisions, as three commits on top:
+- `f3ae4862e37` removes the tool patch job-cache rule. A job-cache hit for a patched tool reuses the old outputs, as for any tool.
+- `79513fef9b6` stops the tool cache watching guarded scripts (`patch_watched_files`). The `script_sha256` guard itself stays, pending John's call on it.
+- `16752cbb9bb` makes `tool_patch_requirement_changes` default to true.
+
+Dropping the four job-cache and watcher commits from history conflicted, so they stay in history. 2323 related unit tests pass (32 skipped, 2 xpassed), along with 16 `test_tool_patches.py` integration tests and 29 upstream job-cache API tests. Review approved.
+
+Before that, head `9a0fda4beba`, pushed (2026-12-01, t28). `ccf9de8ae8f` puts "does this collection have a file for this tool" behind a single predicate. `9a0fda4beba` refuses the removed `authoring` field as an unknown key: the patch database dropped it, and its generator now only drafts. 309 tool patch unit tests and 1229 related tests pass. Both reviews approved.
 
 Before that, head `de243189e41`, pushed (2026-12-01, t28). Two changes, each with a "Baseline tests" commit first, both reviewed:
 - **Job cache:** `35593cc4f7b` stops the job cache from reusing jobs of patched tools that don't consume dataset names. That includes the second search at the job handler.
@@ -34,7 +41,8 @@ Before that: implemented, re-scoped and re-hardened; revised for `collection_fix
 ## Decisions
 
 - Patches keyed by tool guid (or `_local/<id>`) and version, applied to the macro-expanded tree right after expansion, before storage: populator `process_tool` and eager `get_expanded_tool_source` call the same pure `galaxy.tool_util.patches` engine (John, 2026-11-25).
-- Site policy `tool_patch_reproducibility` defaults to `ordinary_inputs`, `tool_patch_requirement_changes` to false, `tool_patch_paths` to `[]` (John, 2026-11-25).
+- Site policy `tool_patch_reproducibility` defaults to `ordinary_inputs`, `tool_patch_requirement_changes` to false, `tool_patch_paths` to `[]` (John, 2026-11-25). `tool_patch_requirement_changes` now defaults to true (John, 2026-12-02).
+- No job-cache rule for patched tools: a cache hit reuses the old execution's outputs (John, 2026-12-02). No tool cache watching of guarded scripts either; the `script_sha256` guard stays for now (John, 2026-12-02).
 - Per-changeset override files are looked up by the changeset checked out on disk (`.hg/dirstate`), never `installed_changeset_revision` (John, 2026-11-25).
 - Out of scope: admin endpoint, tool-form badge, `Job` column, live reload, authoring CLI, shipped patches.
 - Fixtures are synthetic test tools only (`identifier_single`).

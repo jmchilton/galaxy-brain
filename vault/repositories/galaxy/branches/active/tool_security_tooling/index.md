@@ -11,7 +11,9 @@ parent_branch: tool_patches_static_findings
 
 IN PROGRESS: both phases implemented and reviewed (`phase1_debrief.md`, `phase2_debrief.md`, `subagents/`).
 
-Head `f454bc86dec`, force-pushed with lease (2026-12-01, t28; was `85e6c9afde8`). It carries branch 4's reworded commit `a92d1ff221f` (same trees), and `f454bc86dec` uses made-up tool ids in the key segment test. 294 tool patch unit tests pass. The remote `tool_security_tooling_pre_rebase_ed6fa77d6a7` branch was deleted; the local one stays.
+Head `a0a44d87bb6`, pushed (2026-12-02, t28; was `f454bc86dec`): branch 4's `69b94dc31a6`, `a341182aa15` and `d7ff5b5020c` cherry-picked cleanly as `5cd7bb8b47f`, `ebaa9fde21e` and `a0a44d87bb6`. They remove the job-cache rule and the guarded-script watcher, and make `tool_patch_requirement_changes` default to true. It is not rebased onto branch 4, which would rewrite 25 pushed commits. 3717 related unit tests pass, along with integration 44 and API 29.
+
+Before that, head `f454bc86dec`, force-pushed with lease (2026-12-01, t28; was `85e6c9afde8`). It carries branch 4's reworded commit `a92d1ff221f` (same trees), and `f454bc86dec` uses made-up tool ids in the key segment test. 294 tool patch unit tests pass. The remote `tool_security_tooling_pre_rebase_ed6fa77d6a7` branch was deleted; the local one stays.
 
 Before that, head `85e6c9afde8`, force-pushed with lease (2026-11-29, t28), after rebasing onto branch 4 `9570e90137c` with no conflicts (old head `ed6fa77d6a7` kept as `tool_security_tooling_pre_rebase_ed6fa77d6a7`, also pushed). The admin patch file view, API schema and page no longer carry `collection_fix` or `review_finding` (fields removed; unreleased); a file with no upstream entry shows no PR list. 1495 related unit tests pass, vitest 28 of 28, `vue-tsc` is clean, and the admin API plus tool patch integration tests pass 42.
 
