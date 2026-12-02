@@ -11,4 +11,6 @@ Researched on `origin/dev` `c6eaa04af24` and #25178's head while reviewing #2517
 
 Deviations from John's raw idea, argued in the proposal's alternatives: request URL first rather than `instance_access_url` first; no `infrastructure_facing_hostname` (no consumer); no `getfqdn` fallback for internal URLs (they need a full URL and already have a default).
 
+John: `galaxy_infrastructure_url` stays as the last user-facing fallback, after request URL and `instance_access_url` are exhausted (first draft dropped it entirely).
+
 Not yet done: PREPARE_TO_FILE's subagent review round, pending John's call on request-vs-access precedence.
