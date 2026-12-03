@@ -11,7 +11,13 @@ parent_branch: tool_patches_static_findings
 
 IN PROGRESS: both phases implemented and reviewed (`phase1_debrief.md`, `phase2_debrief.md`, `subagents/`).
 
-Head `a0a44d87bb6`, pushed (2026-12-02, t28; was `f454bc86dec`): branch 4's `69b94dc31a6`, `a341182aa15` and `d7ff5b5020c` cherry-picked cleanly as `5cd7bb8b47f`, `ebaa9fde21e` and `a0a44d87bb6`. They remove the job-cache rule and the guarded-script watcher, and make `tool_patch_requirement_changes` default to true. It is not rebased onto branch 4, which would rewrite 25 pushed commits. 3717 related unit tests pass, along with integration 44 and API 29.
+Head `52624569d75`, pushed (2026-12-03, t28; was `6bdf90861d0`). It carries branch 4's re-sync with `tool_patches` (`14f5103eb9c..52624569d75`, picks of `f8203a0eeff..c0c935927ea`): first collection wins, the holders predicate, and the `authoring` refusal. The tooling's own changes are folded into the picks they belong to, so each commit passes on its own:
+- `PatchState.shadowed` in the admin API and the client schema, with no UI;
+- the scan, report, assessment and chain format digests re-pinned, with format versions kept at 1.
+
+Unit tests pass at every commit (418 in the six affected files at the head). `test_tool_security_admin_api.py` plus `test_tool_patches.py` pass 40 at the head, ToolSecurity vitest passes 28, and `vue-tsc` is clean (it needs `NODE_OPTIONS=--max-old-space-size=8192`). Review approved after one fix. Before that, `6bdf90861d0` (2026-12-02) refused the `collection_fix` and `review_finding` keys.
+
+Before that, head `a0a44d87bb6`, pushed (2026-12-02, t28; was `f454bc86dec`): branch 4's `69b94dc31a6`, `a341182aa15` and `d7ff5b5020c` cherry-picked cleanly as `5cd7bb8b47f`, `ebaa9fde21e` and `a0a44d87bb6`. They remove the job-cache rule and the guarded-script watcher, and make `tool_patch_requirement_changes` default to true. It is not rebased onto branch 4, which would rewrite 25 pushed commits. 3717 related unit tests pass, along with integration 44 and API 29.
 
 Before that, head `f454bc86dec`, force-pushed with lease (2026-12-01, t28; was `85e6c9afde8`). It carries branch 4's reworded commit `a92d1ff221f` (same trees), and `f454bc86dec` uses made-up tool ids in the key segment test. 294 tool patch unit tests pass. The remote `tool_security_tooling_pre_rebase_ed6fa77d6a7` branch was deleted; the local one stays.
 
