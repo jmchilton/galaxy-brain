@@ -1,0 +1,66 @@
+round: 0
+reviewed_commit: a4de347fb43a3a0465bcdb7936ce81096799f3ad
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25230_round_0_rev_0
+    revision: 0
+    head: 1ac60ee73b6
+    pr_title: Drop <none>-tagged images and move the cached image load check off --format json
+    description: |
+      `pr_25230_round_0_rev_0` builds on `a4de347fb43`. It makes `parse_docker_images_output` drop any line whose repository or tag is `<none>`, with a `CachedMulledDockerContainerResolver.resolve` test in `test_container_resolution.py` that resolved `quay.io/biocontainers/samtools:<none>` on the reviewed commit. It moves the sibling `docker images` caller in `DockerContainer.__cache_from_file_command` to a new `DOCKER_IMAGES_ID_LIST_FORMAT` Go template next to `DOCKER_IMAGES_LIST_FORMAT`, with a test that runs the generated load-check script against Podman-style output. It also rewrites the resolution-cache test to call the listing twice instead of seeding the private cache key.
+    commits:
+      - sha: d37847aaf6b
+        subject: Drop docker images entries with <none> repository or tag
+        detail: changes the filter to `"<none>" not in line`, adds a `samtools:<none>` line to the listing test data, and adds `test_cached_docker_container_resolve_from_images_listing`, which fails on the reviewed commit.
+        findings: [P3 1, P3 3]
+      - sha: f36e6a7ae1f
+        subject: Use Go template for docker images in cached image load check
+        detail: adds `DOCKER_IMAGES_ID_LIST_FORMAT` (`{{.Repository}} {{.Tag}} {{.ID}}`), compares whitespace-split lines in `LOAD_CACHED_IMAGE_COMMAND_TEMPLATE`, and adds a `test_container_classes.py` test that fails on the reviewed commit with the Podman `AttributeError`.
+        findings: [P3 2]
+      - sha: 1ac60ee73b6
+        subject: Test resolution cache by behavior, not private cache key
+        detail: calls `list_docker_cached_mulled_images` twice with one `ResolutionCache` and asserts `docker images` ran once.
+        findings: [P3 3]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P3 1
+    include: true
+    title: '`repo:<none>` images survive the dangling filter and resolve for unversioned requirements'
+    summary: parse_docker_images_output only drops lines starting with <none>; resolver returned samtools:<none> on the reviewed commit. Fixed.
+    implementation_verified: true
+    issue: |
+      `parse_docker_images_output` drops only lines that start with `<none>`. An image that keeps its repository but loses its tag (a re-pulled tag moved to a newer image, or a Podman digest-only pull) lists as `quay.io/biocontainers/samtools:<none>`. That passes `get_filter`, becomes a `CachedMulledImageSingleTarget` with version `<none>`, and `find_best_matching_cached_image` matches it for an unversioned requirement. On the reviewed commit, `CachedMulledDockerContainerResolver.resolve` for an unversioned `samtools` requirement returns `quay.io/biocontainers/samtools:<none>`, which isn't runnable. The old JSON path had the same hole, but the new helper's docstring says dangling images are dropped.
+    fix: |
+      Changed the filter to drop any line containing `<none>` (angle brackets can't appear in a real repository or tag) and updated the docstring. Added a `samtools:<none>` line to the listing test data and a `resolve` test in `test_container_resolution.py`; it fails on the reviewed commit and passes on the branch.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 2
+    include: true
+    title: The other `docker images --format json` caller, the cached image load check, crashes under Podman
+    summary: LOAD_CACHED_IMAGE_COMMAND_TEMPLATE json.loads each line; Podman's array gives a bare string line and an uncaught AttributeError, so the tarball is never loaded. Fixed; optional for this PR.
+    implementation_verified: true
+    issue: |
+      Optional, since the PR doesn't touch this code, but it is the only other `docker images` caller and was switched to `format="json"` in the same change as the mulled resolver; the PR's new comment on `DOCKER_IMAGES_LIST_FORMAT` warns against `"json"`. `DockerContainer.__cache_from_file_command` (`lib/galaxy/tool_util/deps/container_classes.py`) still passes `format="json"`, and `LOAD_CACHED_IMAGE_COMMAND_TEMPLATE` runs `json.loads` on each output line and reads `Repository`/`Tag`/`ID`. Podman prints a pretty-printed array, where the last element of a list such as `Names` or `RepoDigests` is a bare `"quay.io/...:tag"` line. That parses as a string, `img.get` raises an uncaught `AttributeError`, and the script exits before `docker load`, so a configured cached tarball is never loaded under Podman.
+    fix: |
+      Added `DOCKER_IMAGES_ID_LIST_FORMAT = "{{.Repository}} {{.Tag}} {{.ID}}"` next to `DOCKER_IMAGES_LIST_FORMAT`, used it in `__cache_from_file_command`, and made the heredoc compare whitespace-split lines with the same repository, tag and ID check. Added a `test_container_classes.py` test that runs the generated script with a fake `docker_cmd` that prints template lines only for the exact `--format` template and Podman's JSON array otherwise; it fails on the reviewed commit with the `AttributeError` and passes on the branch.
+    fix_details: |
+      Not checked: whether the ID in the tarball's `repositories` file ever equals the `--no-trunc` image ID on current Docker or Podman. If it doesn't, the image is reloaded on every job, as before.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 3
+    include: true
+    title: Test through the resolver's public path and test the cache by behavior
+    summary: New tests call list_docker_cached_mulled_images directly; the cache test seeds a private key and, like the failure test, passes on origin/dev. Added a resolve test and rewrote the cache test.
+    implementation_verified: true
+    issue: |
+      `test_container_resolution.py` already tests `CachedMulledDockerContainerResolver` with `mocker`, but the new file calls `list_docker_cached_mulled_images` directly, so nothing checks the fix through `resolve`. `test_list_docker_cached_mulled_images_uses_resolution_cache` seeds the cache with the private key `galaxy.tool_util.deps.container_resolvers.mulled:cached_images`, so it is tied to that string rather than to caching behavior. It and `test_list_docker_cached_mulled_images_returns_empty_when_command_fails` both pass on `origin/dev`'s resolver; they cover existing behavior, not the Podman fix. The parametrized `test_parse_docker_images_output` and the template-format test are the useful red/green tests.
+    fix: |
+      Added `test_cached_docker_container_resolve_from_images_listing` to `test_container_resolution.py`, which feeds template output with a dangling line and a duplicate through `resolve`. Rewrote the cache test to call the listing twice with one `ResolutionCache` and assert `docker images` ran once. Left the failure test in place; dropping it is the author's call.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
