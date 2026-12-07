@@ -4,6 +4,6 @@
 
 ## Status
 
-Round 0 review on `399a4617d866fc1c0ceb8b70ddb69c8d08c6407f` ready, unposted (2026-12-07): three P2s + eight P3s, nine fixed on `pr_25260_round_0_rev_0` @ `ab1c8500be0` (fork only, not pushed into PR); one filtered.
+Round 0 review on `399a4617d866fc1c0ceb8b70ddb69c8d08c6407f` ready, unposted (2026-12-07): three P2s + eight P3s, nine fixed on `pr_25260_round_0_rev_0` @ `7388b2bbe13` (fork only, not pushed into PR); one filtered.
 
 Open, not draft.

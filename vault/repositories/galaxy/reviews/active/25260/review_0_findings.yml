@@ -10,7 +10,7 @@ verification: {model: Claude Opus 5.5, effort: medium}
 branches:
   - name: pr_25260_round_0_rev_0
     revision: 0
-    head: ab1c8500be0
+    head: 7388b2bbe13
     pr_title: Fix placeholder edge cases and extend tests for filtered mapped-over outputs
     description: |
       `pr_25260_round_0_rev_0` builds on `399a4617d86`. It fixes dropped `paired_or_unpaired` outputs, labels that only render for kept elements, missing tags, and extra commits on object stores that store by id. It creates placeholder collections through `OutputCollections`, and adds tests for workflows, the job cache, and collection outputs.
@@ -43,11 +43,11 @@ branches:
         subject: Flush before writing skipped outputs
         detail: gives datasets their ids so the object store doesn't commit the session.
         findings: [P3 4]
-      - sha: 8a7cf46e6b3
+      - sha: ab30dda25b8
         subject: Create placeholder collections and datasets on the existing paths
         detail: shares the mapped branch of `OutputCollections.create_collection` and one `ObjectStorePopulator`.
         findings: [P3 3]
-      - sha: ab1c8500be0
+      - sha: 7388b2bbe13
         subject: Test the job cache with a per-element output filter
         detail: covers the cache search at job creation and the one in the job handler.
         findings: [P3 6]
