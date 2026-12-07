@@ -11,7 +11,12 @@ related_records:
 
 ## Status
 
-Head `949fcf7a524`, pushed (2026-12-04, t28; was `e976a44172b`): the admin page says only compat changes are tied to a release, and security changes in a mixed file still apply on an older Galaxy. This fixes the second review's open item.
+Head `2beedaaf309`, pushed (2026-12-07, t28; was `949fcf7a524`): Marius's review of galaxyproject/galaxy#25233, carried from `tool_patches_25.1` (`d251bc07546`, #25233's head) with `cherry-pick -x`.
+- His fixes: a lost shadowed patch logs at WARNING and the per-key shadow line at DEBUG; the library defaults `requirement_changes` to true; a toolbox reload expires a tool whose patch digest changed (keyed by the load-time patch key, so versionless tools match; the per-config database cache stays); relative `tool_patch_paths` resolve against `config_dir`; clearer reserved-id message; MANIFEST ships all builtin YAML; the field-order test is gone.
+- Lenient metadata, strict ops (John): unknown or wrongly typed metadata is ignored or left out with one warning per file, so it no longer skips a file that then shadows later collections. Ops, script guards, file kind and the fields that decide whether ops apply stay strict. Unknown metadata enum values fall back to values that never loosen enforcement. Seven authoring-only validators moved to the collection's lint.
+- `INDEX_SCHEMA_HASH` re-pinned to `7cf3fced…`. Engine 380 unit tests, `test/unit/app/tools` 1171, config 157, integration 16. Reviews approved (P3 only left). Open: dev's store re-parses local tools without a version attribute on every populate (speed only).
+
+Before that, head `949fcf7a524`, pushed (2026-12-04, t28; was `e976a44172b`): the admin page says only compat changes are tied to a release, and security changes in a mixed file still apply on an older Galaxy. This fixes the second review's open item.
 
 Before that, head `e976a44172b`, pushed (2026-12-04, t28; was `855b7ca671c`). Patch files may carry the patch collections' own metadata as real fields, which Galaxy accepts and ignores: `UpstreamRef` gains optional `merge_state` (`applied` or `mismatch`), `dropped` and `variant` (not required with `subset`), and `PatchFile` gains `provenance`, any mapping, as its last field (`0dd85530c56`). Patch digests and `format_version` are unchanged. The index schema hash is re-pinned, because patch state reuses `UpstreamRef`. `9fec6f1c280` and `0fdff1b570e` carry the 25.1 docs: links from the tool patch options to https://galaxyproject.github.io/tool-patches/ and a new admin page, `doc/source/admin/tool_patches.md`. `f1754901e34` and `e976a44172b` are review fixes. 318 tool patch unit tests, 1165 app/tools unit tests and 16 integration tests pass. Two reviews approved, with P3 findings only.
 
