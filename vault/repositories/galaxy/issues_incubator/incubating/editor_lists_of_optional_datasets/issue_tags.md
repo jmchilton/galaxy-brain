@@ -1,0 +1,3 @@
+- `kind/enhancement` — extends the editor's collection types; #24435 covers the outright bug
+- `area/workflows` — the editor's connection rules (there is no editor-specific label)
+- `area/dataset-collections` — adds null elements to the collection type semantics
