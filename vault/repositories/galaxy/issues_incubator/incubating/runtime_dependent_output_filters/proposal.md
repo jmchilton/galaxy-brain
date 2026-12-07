@@ -2,7 +2,7 @@
 
 Galaxy decides whether some outputs exist before it can know: the workflow editor guesses for connected values, and map-over lets the first job decide for every job.
 
-In this workflow, `out_1` has the filter `produce_out_1 is True`, and each list element supplies its own `produce_out_1`:
+In this workflow, `out_1` has the filter `produce_out_1 is True`, and each list element supplies its own `produce_out_1`, from a text file containing `true` or `false`:
 
 ```yaml
 class: GalaxyWorkflow
@@ -27,7 +27,7 @@ steps:
       input1: producer/out_1
 ```
 
-**You can't build it in the editor.** `out_1` isn't offered once `produce_out_1` is connected, because the editor evaluates the filter against a placeholder for the connected value.
+**You can't build it in the editor.** `out_1` isn't offered once `produce_out_1` is connected, because the editor evaluates the filter against a placeholder for the connected value. Opening this workflow there leaves `use` connected to an output that isn't listed.
 
 **Run from YAML, it depends on list order** (with #25260):
 
@@ -45,8 +45,6 @@ Whether an output is offered depends on how its filter happens to treat that pla
 | `flag`, `sel != "no"`, `input.ext == "txt"` | yes |
 | `flag is True`, `flag == True`, `not flag`, `sel == "yes"` | no |
 
-The editor also has no way to describe a list with nulls in it. A mapped `when` step can produce one, but the editor won't connect it to Filter null, the tool for removing them.
-
 ### When mapping
 
 It isn't only connected parameters. `output_filter_by_element` from #25260 has a `txt_only` output with the filter `input_1.ext == "txt"`. Run over a list as a tool:
@@ -54,7 +52,7 @@ It isn't only connected parameters. `output_filter_by_element` from #25260 has a
 | List | `txt_only` collection |
 |---|---|
 | `[txt, tabular]` | `[txt, null]` |
-| `[tabular, txt]` | none, the txt result is left loose in the history |
+| `[tabular, txt]` | none, the txt result is hidden and in no collection |
 
 In workflows the first element decides too, since #25201.
 
@@ -64,48 +62,31 @@ A follow-up to 🔀 #25260, which fills a mapped output's dropped elements with 
 
 ## Proposed Approach
 
-Separate filters that can be decided now from those that depend on a runtime value. A filter decided now says whether the step has the output at all. A filter that depends on runtime means the step has the output, but it may be null, like a step skipped by `when`.
+Separate filters that can be decided now from those that depend on a runtime value: an input being mapped over or, in a workflow, anything connected or set at runtime. A filter decided now says whether the step has the output at all. A filter that depends on runtime means the step has the output, but it may be null, like a step skipped by `when`.
 
-- [ ] **Mapping:** if a filter reads something being mapped over, always create the collection, with nulls for dropped elements. Otherwise check one job, since every job agrees.
-- [ ] **Workflow editor:** show an output if its filter depends on a runtime value. On a mapped step, treat it as a list of optional datasets (`list<dataset?>`) instead of a list of datasets. Keep hiding it if a filter already rules it out.
+- [ ] **Mapping:** if a filter depends on a runtime value, always create the collection and fill in what jobs drop, as #25260 does. Otherwise one job decides, since they all agree.
+- [ ] **Workflow editor:** show an output if its filter depends on a runtime value. Keep hiding it if a filter already rules it out.
 
-Mapping should go first, so the lists the editor newly offers always exist.
+Mapping should go first, so that mapped outputs the editor newly offers always exist.
+
+**The main trade-off is with #25201.** It made a step connected to the wrong `fastq_to_fasta` output fail early with `output_not_found`. Here that step would run on nulls instead, so #24838 becomes more important. In exchange, whether a mapped output exists no longer depends on list order.
 
 <details><summary>Deciding which filters depend on runtime</summary>
 
-Both could share one check that evaluates a filter to keep, drop or "depends on runtime". `ToolModule.get_all_outputs` (editor) and `ExecutionTracker.plan_implicit_outputs` (mapping) would call it in place of `filter_output`, differing only in which values count as unknown: runtime and connected values in the editor, mapped-over inputs when mapping.
+Both could share one check that evaluates a filter to keep, drop or "depends on runtime". `ToolModule.get_all_outputs` (editor) and `ExecutionTracker.plan_implicit_outputs` (mapping) would call it in place of `filter_output`. They need to agree on what's unknown, so in a workflow, mapping has to treat connected values as unknown even though it knows them by then. Otherwise the editor would offer an output that a single connected `false` removes.
 
-It can evaluate the filter against parameters that raise an error when an unknown value is read. Unlike parsing the expression, this handles nested parameters and short-circuiting: `export and flag` is still dropped when `export` is false.
+It can evaluate the filter against parameters that raise an error when an unknown value is read. Unlike parsing the expression, this handles nested parameters. It also follows short-circuiting: with `export` set to false, `export and flag` is dropped, though `flag and export` counts as runtime.
 
-A connected dataset is known to be present, so `not minimizer_name` (vg giraffe's way of asking "no file connected?") is decidable. Reading anything else about it, such as `.ext` or `len()`, isn't. `isinstance(input, list)`, as suggested in #10006, can't be intercepted this way.
-
-</details>
-
-<details><summary>Lists of optional datasets in the editor</summary>
-
-An output has a single `optional` flag today, so the editor can't tell `list<dataset>?` (the list may be missing) from `list<dataset?>` (its elements may be null). If a step is mapped and its output is optional, the elements are optional. That covers `when` steps too:
-
-| Connecting a mapped `when` step's output to | Today | As `list<dataset?>` |
-|---|---|---|
-| required single input | no | no |
-| optional single input, Pick value | yes | yes |
-| Filter null | no | yes, gives `list<dataset>` |
-| optional list input | yes | no |
-| multi-file input | yes | yes for now |
-
-- **Defining it:** `collection_semantics.yml` doesn't cover null elements, so it should be specified there first.
-- **Inputs:** Filter null looks like any other required list input, so inputs need a way to say they accept null elements.
-- **Collection tools:** flattening or relabeling a `list<dataset?>` should give a `list<dataset?>`.
-- **Multi-file inputs:** strictly these should refuse too, but IWC's RNA-seq workflows connect `when` steps to MultiQC this way.
+Connected datasets have to count as unknown, since they can come from an optional input or a `when` step. Unconnected ones should count as absent, but the editor can use a placeholder for those too, so the check needs the step's connections.
 
 </details>
 
-### Consequences
+### Other consequences
 
-- **Collections with no results.** Running ImageMagick convert as a tool over a list of PNGs would also create a `splitted_pdf` collection of empty lists. Today it doesn't, which is also what #21251 expected. Workflow steps would get back the collections #25201 removed, now filled with nulls: a step connected to the wrong `fastq_to_fasta` output would run on nulls instead of failing with `output_not_found`.
-- **Unmapped steps can still fail.** If an unmapped step drops a newly offered output, a required input connected to it fails with `output_not_found`. #7466 hides such outputs today. Optional inputs are fine since #24155.
-- **Some working connections would be flagged.** A mapped step's `.ext`-filtered output could no longer go straight to a required single input, even when every element keeps it. For `fastq_to_fasta`, that means Pick value or Filter null.
-- **More nulls reach tools.** The editor would keep them from required single inputs, but not multi-file inputs or workflows that skip the editor, so #24838 becomes more important.
+- **Collections with no results.** Running ImageMagick convert as a tool over a list of PNGs would also create a `splitted_pdf` collection of empty lists. Today it doesn't, which is also what #21251 expected.
+- **Optional inputs of later steps change.** If a mapped step's output is dropped today, an optional input connected to it counts as unconnected (#24155). It would be mapped over nulls instead.
+- **Unmapped steps can still fail.** If an unmapped step drops a newly offered output, a required input connected to it fails with `output_not_found`. #7466 hides such outputs today.
+- **The editor would show some outputs that are never produced.** vg giraffe uses `not indexes['minimizer_name']` to mean "no file connected", but a connected file counts as unknown.
 
 ## Alternative Approaches
 
@@ -127,17 +108,17 @@ The output preview expands only the first job, so it would be wrong when only a 
 
 </details>
 
-### Alternative: use the editor's existing `optional` flag
+### Alternative: also mark these outputs optional in the editor
 
 <details><summary>Description</summary>
 
 #### Details
 
-Mark these outputs optional, on mapped and unmapped steps, with no new type. The editor would then refuse to connect them to required single inputs, preventing the unmapped failure too.
+The editor would then refuse to connect them to required single inputs, preventing the unmapped failure and keeping nulls from those inputs.
 
 #### Why the proposed approach is preferred
 
-For lists, it would block Filter null, as it does for `when` steps. For unmapped steps, it would flag connections that work today: in IWC's `dada2_paired`, `removeBimeraDenovo` picks its output with `unqs.ext == "dada2_sequencetable"`, and a required input uses that output. A warning may be a better fit there.
+On mapped steps, it would also block Filter null, because the editor can't tell a list that may be missing from a list with null elements. On unmapped steps, it would flag connections that work today: in IWC's `dada2_paired`, `removeBimeraDenovo` picks its output with `unqs.ext == "dada2_sequencetable"`, and a required input uses that output. A warning may be a better fit there.
 
 </details>
 

@@ -1,5 +1,7 @@
 ---
-related_records: galaxy/issues_incubator/runtime_dependent_output_filters
+related_records:
+  - galaxy/issues_incubator/runtime_dependent_output_filters
+  - galaxy/issues_incubator/editor_lists_of_optional_datasets
 ---
 # galaxy#25260 — Fill mapped-over outputs that a filter drops with skipped placeholders
 
@@ -11,4 +13,4 @@ Round 0 review on `399a4617d866fc1c0ceb8b70ddb69c8d08c6407f` ready, unposted (20
 
 Open, not draft.
 
-Follow-up issue queued 2026-12-07: [runtime-dependent output filters](../../../issues_incubator/incubating/runtime_dependent_output_filters/index.md). It replaces the planning comment draft, which should not be posted.
+Follow-up issues queued 2026-12-07: [runtime-dependent output filters](../../../issues_incubator/incubating/runtime_dependent_output_filters/index.md) and [lists of optional datasets in the editor](../../../issues_incubator/incubating/editor_lists_of_optional_datasets/index.md). The first replaces the planning comment draft, which should not be posted.

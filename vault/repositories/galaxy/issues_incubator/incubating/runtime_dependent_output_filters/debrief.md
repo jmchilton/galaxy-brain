@@ -18,12 +18,17 @@ Post, after #25260 merges and #25201 reaches dev, and once John accepts the trad
 
 ## Changed afterwards
 
-2026-12-07, at John's request, in gx_reviews: the editor task now types mapped outputs as `list<dataset?>`. Added its details and the cost of flagged connections, and replaced the "mark optional" alternative. Not re-reviewed.
+2026-12-07, at John's request, in gx_reviews, after a subagent review: split in two. `list<dataset?>` in the editor is now [its own record](../editor_lists_of_optional_datasets/index.md). Here:
 
-The "Today" column was run against the editor's `terminals.ts` in vitest (#25260 head), using a fixture with the same inputs as Filter null. The proposed column isn't built.
+- Both tasks now use one definition of "depends on runtime". Before, the editor could offer an output that mapping wouldn't create.
+- Connected datasets count as unknown; the draft said they were known to be present.
+- The #25201 trade-off moved into Proposed Approach.
+
+The reviewer ported #25201 onto #25260 by hand (they conflict in `execute.py` and `actions/__init__.py`; left out `set_job_params`) and reproduced the editor, `bools` and tool-run tables.
 
 ## Not verified
 
-- #25201 and #25260 together. Before filing, rerun the example in both orders, and `output_filter_by_element` in a workflow.
+- #25201 and #25260 together as merged, rather than ported by hand. Before filing, rerun the example in both orders, and `output_filter_by_element` in a workflow.
+- The proposed approach: not built, beyond filling the list with planning filters bypassed. Planning getting a step's connections is from reading.
 - The editor in a browser (API only).
 - ImageMagick, vg giraffe, and `dada2_paired` (from reading; `assignTaxonomyAddspecies`'s `seqs` is required).

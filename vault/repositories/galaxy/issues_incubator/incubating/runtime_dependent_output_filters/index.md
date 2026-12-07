@@ -1,5 +1,7 @@
 ---
-related_records: galaxy/reviews/25260
+related_records:
+  - galaxy/reviews/25260
+  - galaxy/issues_incubator/editor_lists_of_optional_datasets
 ---
 # Runtime-dependent output filters are decided too early
 
