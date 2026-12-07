@@ -7,3 +7,5 @@
 Round 0 review on `a4de347fb43a3a0465bcdb7936ce81096799f3ad` ready, unposted (2026-12-04): three P3s, all fixed on `pr_25230_round_0_rev_0` @ `1ac60ee73b6` (fork only, not pushed into PR); none filtered.
 
 Open, not draft. Author pushed same change straight to dev then reverted (`d65ed7ddc33`, `61f37ef5820`, 2026-12-04); net zero on dev.
+
+**Archived 2026-12-07:** PR merged 2026-12-07 by mvdbeek. Tracking ended on merge.

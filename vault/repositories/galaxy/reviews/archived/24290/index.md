@@ -9,3 +9,5 @@ Review posted as PR comment 2026-10-27 ([link](https://github.com/galaxyproject/
 See [initial_response_action.md](initial_response_action.md), [verified_findings_checklist.md](verified_findings_checklist.md), [filtered_findings.md](filtered_findings.md), [branch details](review_0_branch_details.md).
 
 PR open by arash77, targeting `dev`. Worktree: `~/projects/worktrees/galaxy/pr/24290`.
+
+**Archived 2026-12-07:** PR merged 2026-12-02 by jmchilton. Tracking ended on merge.

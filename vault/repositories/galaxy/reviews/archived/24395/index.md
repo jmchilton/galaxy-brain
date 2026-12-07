@@ -12,3 +12,5 @@ Open, ready for review, against `release_26.1`. Author @bernt-matthias. One-line
 
 - Missing `break` is not a regression: introduced 2013 (`48b7a50eb20`, `lib/galaxy/tools/test.py`), copied verbatim into `verify/parse.py` by `90c6dcc590d` (2024, first in v24.2.0).
 - The `for…else` already is the nothing-selected → first-option fallback; before the fix it always ran.
+
+**Archived 2026-12-07:** PR merged 2026-12-07 by mvdbeek. Tracking ended on merge.
