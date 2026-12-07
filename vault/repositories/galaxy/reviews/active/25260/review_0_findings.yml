@@ -1,0 +1,191 @@
+round: 0
+reviewed_commit: 399a4617d866fc1c0ceb8b70ddb69c8d08c6407f
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+  - {profile: gx_performance_challenger, path: _shared/reviewers/gx_performance_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: learning_galaxy, path: gx_reviews/reviewers/learning_galaxy.md, model: Claude Opus 5.5, effort: medium}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25260_round_0_rev_0
+    revision: 0
+    head: ab1c8500be0
+    pr_title: Fix placeholder edge cases and extend tests for filtered mapped-over outputs
+    description: |
+      `pr_25260_round_0_rev_0` builds on `399a4617d86`. It fixes dropped `paired_or_unpaired` outputs, labels that only render for kept elements, missing tags, and extra commits on object stores that store by id. It creates placeholder collections through `OutputCollections`, and adds tests for workflows, the job cache, and collection outputs.
+    commits:
+      - sha: e50e305e3d9
+        subject: Test workflows mapping over a per-element output filter
+        detail: "covers a list whose first element is dropped, and the all-dropped list of #21251."
+        findings: [P2 2]
+      - sha: bfe2b290372
+        subject: Consume a mapped collection output that a filter drops in the extended metadata test
+        detail: also runs the consumer on `txt_only_list`.
+        findings: [P2 3]
+      - sha: f3379026709
+        subject: Check the kept collections in the per-element output filter test
+        detail: asserts the contents of the kept pair and list.
+        findings: [P3 7]
+      - sha: 23099100de7
+        subject: Fill dropped paired_or_unpaired and record outputs with an empty collection
+        detail: no longer builds these collections from zero elements.
+        findings: [P2 1]
+      - sha: a9651124921
+        subject: Name placeholders after the tool if the output's label doesn't render
+        detail: keeps a label error on a dropped output from failing the job.
+        findings: [P3 1]
+      - sha: 3d6ac32ff0b
+        subject: Propagate input tags to placeholders
+        detail: copies the tags other outputs get.
+        findings: [P3 2]
+      - sha: b1f63db94d6
+        subject: Flush before writing skipped outputs
+        detail: gives datasets their ids so the object store doesn't commit the session.
+        findings: [P3 4]
+      - sha: 8a7cf46e6b3
+        subject: Create placeholder collections and datasets on the existing paths
+        detail: shares the mapped branch of `OutputCollections.create_collection` and one `ObjectStorePopulator`.
+        findings: [P3 3]
+      - sha: ab1c8500be0
+        subject: Test the job cache with a per-element output filter
+        detail: covers the cache search at job creation and the one in the job handler.
+        findings: [P3 6]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P2 1
+    include: true
+    title: "A dropped `paired_or_unpaired` or `record` output fails the map-over"
+    summary: Placeholder for a dynamic paired_or_unpaired output raises at job creation; reproduced, fixed.
+    implementation_verified: true
+    issue: |
+      For an output collection discovered at runtime, the placeholder is built with `element_identifiers=[]`. `paired_or_unpaired` and `record` reject zero elements, so job creation raises and the map-over fails.
+    evidence: |
+      With a discovered `paired_or_unpaired` output added to `output_filter_by_element`, the request returns "Incorrect number of datasets - 1 or 2 datasets is required to create a paired_or_unpaired collection". `record` wasn't run.
+    fix: |
+      Created the placeholder with `ELEMENTS_UNINITIALIZED`, as kept dynamic outputs are, and set `element_count` to 0. The test tool now has such an output.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P2 2
+    include: true
+    title: No workflow test, and workflows plan these outputs differently
+    summary: "#21251's all-dropped workflow works only because the planning-time filter raises; nothing tested it. Tests added."
+    implementation_verified: true
+    issue: |
+      #21251 is a workflow whose elements are all dropped, but both new tests map over the tool API with the kept element first. Workflows take a different path from the one the description gives: the planning filter gets a `DatasetCollectionElement`, `input_1.ext` raises, and `filter_output` treats that as "keep". The collection is therefore always created, and that is what makes the reported case work.
+    evidence: |
+      As an experiment, we evaluated the planning filters against the elements' datasets and dropped an output only if every job drops it. The all-dropped workflow then failed with `output_not_found`.
+    fix: |
+      Added a workflow test that passes `output_filter_by_element` into Filter null, with the dropped element first and with every element dropped. Both cases pass, and both fail without the placeholders.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P2 3
+    include: true
+    title: The extended metadata test doesn't consume a dropped collection output
+    summary: "#21251 fails on a dropped discovered list; the test only consumed a flat output. Test extended."
+    implementation_verified: true
+    issue: |
+      `test_consume_mapped_output_with_per_element_filter` consumes only `txt_only`, so no downstream job serializes a placeholder collection.
+    fix: |
+      The test now also consumes `txt_only_list`. It fails if collection outputs don't get placeholders.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 1
+    include: true
+    title: The label of a dropped output can fail the job
+    summary: Placeholder naming renders the output label without a fallback; reproduced, fixed.
+    implementation_verified: true
+    issue: |
+      `skipped_placeholder` renders the output's label, which until now the filter also guarded. A label that only renders for kept elements now stops the job from being created.
+    fix: |
+      Added a fallback to the tool name, similar to the one in `ExecutionTracker.output_name`.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 2
+    include: true
+    title: Placeholders don't get propagated tags
+    summary: name tags are lost on placeholders, unlike when-skipped outputs; fixed.
+    implementation_verified: true
+    issue: |
+      Outputs of `when`-skipped steps keep the `name:` tags of their inputs; placeholders don't.
+    fix: |
+      Added the `copy_tags_to` call that `handle_output` makes, and a check in the API test.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 3
+    include: true
+    title: Placeholder creation repeats existing code (optional)
+    summary: Duplicates OutputCollections' mapped branch and the set_skipped loop; refactored.
+    issue: |
+      The collection half of the placeholder loop repeats the mapped branch of `OutputCollections.create_collection`, and there are now two `set_skipped` loops, each with its own `ObjectStorePopulator`.
+    fix: |
+      Extracted the branch as `OutputCollections.create_mapped_element`, which both now call, and merged the loops. A skipped job's outputs and placeholders now go to the same object store.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 4
+    include: true
+    title: "Placeholders commit the half-built map-over on `store_by: id` object stores"
+    summary: One session commit per job with a dropped output on id stores; reproduced, fixed with a flush.
+    implementation_verified: true
+    issue: |
+      With `store_by: id`, `set_skipped` makes the object store commit the session to get the dataset's id. Each job with a dropped output now does this, although `_execute` is written to commit a map-over once. `when`-skipped jobs already did.
+    evidence: |
+      In a SQLite model of the placeholder loop, 3000 dropped elements took 31 s and 3001 commits, against 9 s and 1 commit with a flush first.
+    fix: |
+      Added a flush before both kinds of skipped outputs are written. On `uuid` stores this costs about 4 extra statements per placeholder.
+    discovered_by:
+      - {profile: gx_performance_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 5
+    include: true
+    title: Jobs consuming placeholders miss the job cache
+    summary: Cached reruns make new placeholder datasets, so consumers rerun; reproduced, not fixed (design choices).
+    implementation_verified: true
+    issue: |
+      On a cache hit, normal outputs reuse the cached job's `Dataset`, but placeholders get a new one. The job search compares dataset ids, so a job that consumes the collection runs again. Outputs of `when`-skipped steps reuse theirs.
+    evidence: |
+      After rerunning `output_filter_by_element` with the job cache, `cat_list` on `always` is copied from the first run and `cat_list` on `txt_only` isn't.
+    fix: |
+      Reuse the dataset of the cached job's placeholder. It isn't a job output, so it has to be found through the cached implicit collection, and it may have been purged. This could also be listed under "Not covered". It isn't on the review branch.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 6
+    include: true
+    title: Job cache reuse is untested
+    summary: The completed_job branch and io_dicts change had no cached rerun test; added, passes.
+    implementation_verified: true
+    issue: |
+      Placeholders have a `completed_job` branch, and `copy_from_job` reads the changed `io_dicts`, but no test reruns a filtered map-over with the job cache.
+    fix: |
+      Added an API test that reruns it with the same inputs and again with renamed inputs, which only the job handler's search matches. Both hit the cache.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 7
+    include: true
+    title: The API test doesn't check the kept collection outputs
+    summary: A job getting a sibling's elements could pass; assertions added.
+    issue: |
+      `test_map_over_with_output_filter_per_element` ignores the kept pair and checks only the kept list's count, so a job getting a sibling's elements could pass.
+    fix: |
+      Added assertions on the contents of both.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 8
+    include: true
+    title: "`test_io_dicts_skips_map_over_implicit_collections` repeats the API test (optional)"
+    summary: Reverting only the io_dicts change already fails the API test; left as a suggestion.
+    implementation_verified: true
+    issue: |
+      With only the `io_dicts` change reverted, `test_map_over_with_output_filter_per_element` already fails in job preparation. The unit test checks the same thing against hand-built models.
+    fix: |
+      Consider dropping the unit test.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F1
+    include: false
+    title: Outputs are lost if the first job's filter drops them and a later one keeps them
+    summary: "Tool API with [tabular, txt] order: the txt outputs end up as loose hidden datasets."
+    filtered:
+      category: relitigates_pr
+      reason: The PR lists it under "Not covered here".
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}

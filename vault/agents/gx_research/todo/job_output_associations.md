@@ -9,3 +9,4 @@ How a Job's outputs are linked to it and who reads those links. Cover the four a
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/issue_25004_mapped_job_outputs_26_1/brain_research.md: needs the writers/readers map to confirm that skipping the implicit HDCA in `summarize_job_outputs` is safe and to decide whether `/outputs` needs the same change.
+- vault/repositories/galaxy/reviews/active/25260: #25260 makes `Job.io_dicts` skip implicit HDCAs by `implicit_output_name`, as `Job.output_hdas` does; needs both listed as readers, and whether that test and the `implicit_collection_jobs_id` one are equivalent.
