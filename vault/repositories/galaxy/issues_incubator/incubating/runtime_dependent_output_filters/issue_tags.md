@@ -1,0 +1,4 @@
+- `kind/bug` — whether an output exists depends on list order, and results are left out of their collection
+- `area/tool-framework` — output filters and map-over planning are evaluated here
+- `area/workflows/editor` — the editor hides outputs that can exist at runtime
+- `area/dataset-collections` — decides which implicit collections a map-over creates

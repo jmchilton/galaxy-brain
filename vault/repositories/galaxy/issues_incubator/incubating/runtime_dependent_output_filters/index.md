@@ -3,4 +3,4 @@ related_records: galaxy/reviews/25260
 ---
 # Runtime-dependent output filters are decided too early
 
-The workflow editor hides outputs whose filters read connected values, and map-over lets the first job decide whether an output collection exists. Two follow-ups to galaxyproject/galaxy#25260. [raw](raw.md)
+The workflow editor and map-over decide too early whether filtered outputs exist. Recommend posting after #25260 merges and #25201 reaches dev, if John accepts the [trade-off with #25201](debrief.md). [proposal](proposal.md) · [tags](issue_tags.md) · [debrief](debrief.md) · [raw](raw.md)
