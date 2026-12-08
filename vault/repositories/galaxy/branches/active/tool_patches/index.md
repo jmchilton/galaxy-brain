@@ -11,7 +11,9 @@ related_records:
 
 ## Status
 
-Head `b768eb2aff5`, pushed (2026-12-08, t28; was `2beedaaf309`): patch-file checks, carried from `tool_patches_25.1` (`6346d2327bb`, #25233's head) with `cherry-pick -x`.
+Head `30b61eae266`, pushed (2026-12-08, t28; was `b768eb2aff5`): patch selectors (op paths, the add_element parent and position child, check paths and `within`) are refused at load when a tag name is one lxml rejects or the ElementPath tokenizer can't read them, the same rule as the patch collections' lint (John: keep them in sync). Such a file is logged and skipped, instead of stopping the tool's load. Picks of `tool_patches_25.1` `683984535ec` and `f0160e7df96` (#25233). Engine 592 unit tests, app/tools 1174, integration 21. Review approved after one fix. 0 selectors flagged in the private collection.
+
+Before that, head `b768eb2aff5`, pushed (2026-12-08, t28; was `2beedaaf309`): patch-file checks, carried from `tool_patches_25.1` (`6346d2327bb`, #25233's head) with `cherry-pick -x`.
 - Patch files may carry `checks` (format owned by the patch collections): `absent` (`path`, optional `pattern`, `reason`) and `present` (optional `within`, `path`, optional `pattern`, `reason`). They're strict models.
 - Ops stay first-collection-wins. Checks come from every collection's file for the tool, including shadowed and unusable ones, and run on the tool as finally loaded.
 - A failing check gives the state `exposed` (report only; the tool loads), with the reasons, and one WARNING per tool per process. A tool whose only usable file is shadowed gets a `shadowed` state, so it shows in the admin API.
