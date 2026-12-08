@@ -11,7 +11,17 @@ related_records:
 
 ## Status
 
-Head `2beedaaf309`, pushed (2026-12-07, t28; was `949fcf7a524`): Marius's review of galaxyproject/galaxy#25233, carried from `tool_patches_25.1` (`d251bc07546`, #25233's head) with `cherry-pick -x`.
+Head `b768eb2aff5`, pushed (2026-12-08, t28; was `2beedaaf309`): patch-file checks, carried from `tool_patches_25.1` (`6346d2327bb`, #25233's head) with `cherry-pick -x`.
+- Patch files may carry `checks` (format owned by the patch collections): `absent` (`path`, optional `pattern`, `reason`) and `present` (optional `within`, `path`, optional `pattern`, `reason`). They're strict models.
+- Ops stay first-collection-wins. Checks come from every collection's file for the tool, including shadowed and unusable ones, and run on the tool as finally loaded.
+- A failing check gives the state `exposed` (report only; the tool loads), with the reasons, and one WARNING per tool per process. A tool whose only usable file is shadowed gets a `shadowed` state, so it shows in the admin API.
+- A `present` check doesn't count an element whose `negate` reads true (John).
+- The patch digest folds in every collection's files for the tool, so reloads and the store re-check when a check changes. `INDEX_SCHEMA_HASH` re-pinned to `38e61e69…`.
+- Engine 556 unit tests, app/tools and scripts 1239, integration 21. Two reviews approved, P3 only.
+- Measured: about +0.09 ms per tool to evaluate checks; YAML parsing dominates.
+- Open: a security `mismatch` whose checks pass still counts as outstanding in tooling; a faster YAML loader; an op selector such as `inputs/{` passes validation and raises at apply (predates checks).
+
+Before that, head `2beedaaf309`, pushed (2026-12-07, t28; was `949fcf7a524`): Marius's review of galaxyproject/galaxy#25233, carried from `tool_patches_25.1` (`d251bc07546`, #25233's head) with `cherry-pick -x`.
 - His fixes: a lost shadowed patch logs at WARNING and the per-key shadow line at DEBUG; the library defaults `requirement_changes` to true; a toolbox reload expires a tool whose patch digest changed (keyed by the load-time patch key, so versionless tools match; the per-config database cache stays); relative `tool_patch_paths` resolve against `config_dir`; clearer reserved-id message; MANIFEST ships all builtin YAML; the field-order test is gone.
 - Lenient metadata, strict ops (John): unknown or wrongly typed metadata is ignored or left out with one warning per file, so it no longer skips a file that then shadows later collections. Ops, script guards, file kind and the fields that decide whether ops apply stay strict. Unknown metadata enum values fall back to values that never loosen enforcement. Seven authoring-only validators moved to the collection's lint.
 - `INDEX_SCHEMA_HASH` re-pinned to `7cf3fced…`. Engine 380 unit tests, `test/unit/app/tools` 1171, config 157, integration 16. Reviews approved (P3 only left). Open: dev's store re-parses local tools without a version attribute on every populate (speed only).
