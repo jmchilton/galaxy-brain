@@ -1,0 +1,97 @@
+round: 0
+reviewed_commit: 46187b7220c2f4e33546753ebe91ff45fd7c4e65
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25288_round_0_rev_0
+    revision: 0
+    head: 8b5dca0432e
+    pr_title: Test and tidy keeping a linked invocation output in view
+    description: |
+      `pr_25288_round_0_rev_0` builds on `46187b7220c`. It adds browser tests that fail without the fix, stops the re-alignment on a key press anywhere or when the output is no longer the URL target, and moves the alignment code into a composable built on VueUse.
+    commits:
+      - sha: cd188342693
+        subject: Test output URLs with sibling outputs loading late
+        detail: adds a Playwright test that holds the sibling outputs' requests until the linked output renders, and makes the existing test wait for the siblings.
+        findings: [P2 2]
+      - sha: 908346c4a62
+        subject: Stop aligning an output on input anywhere in the window
+        detail: listens on `window` instead of the scroller, with a Playwright test for a key press and a wheel scroll.
+        findings: [P2 1]
+      - sha: 5f7072abb06
+        subject: Stop aligning an output that's no longer the URL target
+        detail: stops the re-alignment when `expanded` is no longer true.
+        findings: [P3 1]
+      - sha: 73344ab112e
+        subject: Move output alignment into a VueUse-based composable
+        detail: adds `useKeepAligned` and rewrites the specs to check whether a resize re-aligns the item.
+        findings: [P3 2, P2 3]
+      - sha: 8b5dca0432e
+        subject: Drop the scroll alignment spec the browser tests cover
+        detail: removes the resize-until-scroll spec, which the new Playwright tests cover.
+        findings: [P2 3]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P2 1
+    include: true
+    title: Keys pressed outside the scroller don't stop the re-alignment
+    summary: After opening a URL, focus is on body, so key presses never stop the scrolling as the PR says they do.
+    implementation_verified: true
+    issue: |
+      `keepAligned` listens for user input on the scrolling ancestor. After opening a URL, focus is on `<body>`, so `keydown` never reaches that element and the next resize within 3 seconds pulls the view back. The PR description says a key action stops it.
+    evidence: |
+      A Playwright test that opens an output URL, presses a key and then lets the sibling outputs load fails on the PR: the list still scrolls to the output.
+    fix: |
+      Moved the listeners to `window`, in the capture phase. The new Playwright test `test_user_input_stops_output_url_alignment` checks a key press and a wheel scroll.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P2 2
+    include: true
+    title: The E2E test can pass without the fix
+    summary: The existing E2E test only catches the bug with unlucky timing; the new one is red without the PR and green with it.
+    implementation_verified: true
+    issue: |
+      `test_output_urls_expand_outputs` doesn't wait for the sibling outputs, and `assert_in_window` stops at its first success. The linked output is in view before the siblings push it down, so a check made then passes on unfixed code.
+    fix: |
+      Added the Playwright test `test_output_url_stays_in_view_while_siblings_load`, which holds the siblings' requests until the linked output has rendered. `test_output_urls_expand_outputs` now waits for all the outputs before checking the position.
+    fix_details: |
+      With `GenericItem.vue` from the merge base, the new test fails: the bottom of the linked output's details is at 1235 px in a 1000 px window. It passes with the PR's version.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P2 3
+    include: true
+    title: The new Vitest specs check internals instead of behavior
+    summary: Dropped the one spec E2E now covers; kept the rest, rewritten, since E2E doesn't cover the timeout, unmount or re-expand.
+    implementation_verified: true
+    issue: |
+      The four new specs stub `ResizeObserver` and mostly count `disconnect` calls, so they break when the implementation changes and the behavior doesn't. jsdom has no layout, so they can't show that the output stays in view.
+    fix: |
+      Dropped the resize-until-scroll spec, which the new Playwright tests cover. Kept the specs for the timeout, unmounting and re-expanding, which those tests don't cover, but rewrote them to check whether a resize still re-aligns the item.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 1
+    include: true
+    title: Alignment continues after the item stops being the target
+    summary: If the URL target changes within 3 seconds, the old item keeps scrolling itself into view.
+    implementation_verified: true
+    issue: |
+      The `props.expanded` watcher resets `scrollPending` but doesn't stop the alignment. If the URL target changes within 3 seconds without input in the scroller (browser Back, for example), the old item keeps scrolling itself into view. If another output became the target, both do.
+    fix: |
+      The watcher now stops the alignment when `expanded` isn't true. Added a spec for it, which fails without the change.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 2
+    include: true
+    title: Move the alignment into a composable built on VueUse
+    summary: About 30 lines of hand-managed observer, timer and listeners in GenericItem become a small reusable composable.
+    implementation_verified: true
+    issue: |
+      `keepAligned` adds about 30 lines of scroll handling to a general item component and manages its own observer, timer and listeners. `useResizeObserver`, `useEventListener` and `useTimeoutFn` from VueUse, which the file already imports, clean up by themselves.
+    fix: |
+      Added `useKeepAligned` in `client/src/composables/keepAligned.ts`, built on those three helpers, and used it in `GenericItem.vue`.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}

@@ -1,7 +1,7 @@
 ## PRs to review (`to_review`)
 
 - [#25258](https://github.com/galaxyproject/galaxy/pull/25258) — round 0 review on `c44f6e8617d` in progress. [notes](active/25258/index.md)
-- [#25288](https://github.com/galaxyproject/galaxy/pull/25288) — round 0 review on `46187b7220c` in progress. [notes](active/25288/index.md)
+- [#25288](https://github.com/galaxyproject/galaxy/pull/25288) — round 0 review on `46187b7220c` ready, unposted (three P2s + two P3s; all addressed on `pr_25288_round_0_rev_0`, fork only). #25270 fixes same bug. [notes](active/25288/index.md)
 - [#25260](https://github.com/galaxyproject/galaxy/pull/25260) — round 0 review on `399a4617d86` ready, unposted (three P2s + eight P3s; nine fixed on `pr_25260_round_0_rev_0`, fork only). [notes](active/25260/index.md)
 - [#25177](https://github.com/galaxyproject/galaxy/pull/25177) — round 0 review on `915d7ef6265` ready, unposted (two P2s + two P3s; all fixed on `pr_25177_round_0_rev_0`, fork only). [notes](active/25177/index.md)
 - [#25002](https://github.com/galaxyproject/galaxy/pull/25002) — round 0 review on `8dd9549cab9` ready, unposted (three P2s + five P3s; seven fixed on `pr_25002_round_0_rev_0`, fork only). John commented 2026-11-24 (prefers keeping gxwf unknown-key validation). New head `b47068585bb` since review — re-check. dannon pressed author 2026-12-01 to settle John's gxformat2 question. Now `52b9875fc31`; checks failing. [notes](active/25002/index.md)
