@@ -1,0 +1,121 @@
+round: 0
+reviewed_commit: c44f6e8617d396251937d5656636d24ba48cec43
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: low}
+  - {profile: gx_performance_challenger, path: _shared/reviewers/gx_performance_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+  - {profile: learning_galaxy, path: gx_reviews/reviewers/learning_galaxy.md, model: Claude Opus 5.5, effort: medium}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25258_round_0_rev_0
+    revision: 0
+    head: be141bfbe1d
+    pr_title: "Handle failed sample sheet imports on the workflow run form"
+    description: |
+      `pr_25258_round_0_rev_0` builds on `c44f6e8617d`. It makes the wizard notice imports whose URLs can't be fetched, leaves a required input empty after a failed import, and stops polling the import job once the run form is gone. It also adds a Selenium test for a failed import and tidies the new tests.
+    commits:
+      - sha: 9cc8f75b100
+        subject: Treat a failed sample sheet collection as a failed import
+        detail: checks the collection's populated state when the fetch job ends, with a Selenium test for a 404.
+        findings: [P2 1]
+      - sha: 0fc9d130fc0
+        subject: Stop polling a fetch job once its form is gone
+        detail: disposes the job watcher with its component.
+        findings: [P2 2]
+      - sha: ec261a16c32
+        subject: Leave a required input empty after its import fails
+        detail: waits for a new choice instead of falling back to the first option.
+        findings: [P2 3]
+      - sha: 34cb343b82b
+        subject: Keep the sample sheet wizard when a history refresh fails
+        detail: no longer replaces the sample sheet creator with the history items error.
+        findings: [P3 1]
+      - sha: c2a9848d96f
+        subject: Don't wait on the history in still-importing checks
+        detail: passes `wait=False` in the new API and Selenium tests.
+        findings: [P3 2]
+      - sha: be141bfbe1d
+        subject: Drop sample sheet wizard tests covered elsewhere
+        detail: removes two Vitests.
+        findings: [P3 3]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P2 1
+    include: true
+    title: A URL that can't be fetched is reported as a successful import
+    summary: Reproduced with a 404. Reviewer said P1; made P2, since the base also reported success here.
+    implementation_verified: true
+    issue: |
+      The wizard emits `failed-collection` only when the fetch job errors. When a URL can't be fetched, the job ends `ok` and only the collection is marked failed. The wizard then says "successfully created" and the input keeps a collection that will never populate. The Vitests mock a failed job, so they miss this.
+    evidence: |
+      Importing two URLs on the run form, one returning 404: the job ended `ok`, the collection's `populated_state` was `failed`, the success message showed and the collection stayed selected.
+    fix: |
+      `useFetchJobMonitor` now checks the collection's `populated_state` once the job is `ok`, and reports `populated_state_message` if it failed. This also covers `FetchLanding`. Added a Selenium test that imports a 404.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
+  - id: P2 2
+    include: true
+    title: The import job is polled forever after leaving the run form
+    summary: Old leak in useJobWatcher, but submitting mid-import now makes it the normal path.
+    implementation_verified: true
+    issue: |
+      `useJobWatcher` never disposes its `useResourceWatcher`. Submitting unmounts the wizard and the `watch(job)` that would stop polling, so the tab requests the full job every 3 seconds until it is reloaded, even after the job ends. The leak predates this PR, but leaving mid-import is now the intended path.
+    evidence: |
+      A test that unmounts the wizard mid-import saw 10 more job requests in 30 seconds.
+    fix: |
+      `useJobWatcher` now disposes the watcher with its scope. Added that test.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_performance_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P2 3
+    include: true
+    title: After a failed import, a required input shows another collection as selected
+    summary: The fallback to the first option could run the workflow on the wrong sheet; now left empty.
+    implementation_verified: true
+    issue: |
+      `handleFailedData` emits `null`, but a required single input falls back to displaying its first option. With another sample sheet in the history, the field shows that sheet while the form value is `null`. The next options update (search, load more) then emits that sheet, so the workflow could run on the wrong one.
+    fix: |
+      A required input now stays visibly empty after a failed import until the user picks something. The existing `FormData` test now also covers a required input.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 1
+    include: true
+    title: A failed history refresh discards the import monitor
+    summary: Optional; one failed refetch unmounts the wizard mid-import.
+    implementation_verified: true
+    issue: |
+      Optional: `CollectionCreatorIndex` replaces the wizard with an alert when refetching the history's datasets fails. If that happens during an import, the wizard is destroyed and a later failure never emits `failed-collection`.
+    fix: |
+      The alert no longer replaces the sample sheet creator, which doesn't use those datasets. Added a test.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 2
+    include: true
+    title: '"Still importing" checks wait on the history first'
+    summary: Works today only because a history without datasets counts as ok.
+    issue: |
+      The new API and Selenium tests call `get_history_collection_details`, which waits for the history by default, then assert `populated_state == "new"`. It returns early only because a history without datasets counts as `ok`.
+    fix: |
+      Both calls now pass `wait=False`.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
+  - id: P3 3
+    include: true
+    title: Two wizard Vitests duplicate other tests
+    summary: Dropped both; Selenium and the retry Vitests cover them.
+    issue: |
+      "emits the fetched collection while its import job is still running" is covered by the new Selenium test, and "reports the collection as failed when its import job fails" by the retry Vitests.
+    fix: |
+      Dropped both.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
+  - id: F1
+    include: false
+    title: Drop the new FormData Vitest
+    summary: Part of the duplicate-test finding.
+    filtered:
+      category: disproved
+      reason: Not redundant; it alone checks the remaining options, and now the required input case.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
