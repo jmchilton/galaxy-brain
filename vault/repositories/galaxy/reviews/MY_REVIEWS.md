@@ -1,5 +1,6 @@
 ## PRs to review (`to_review`)
 
+- [#25109](https://github.com/galaxyproject/galaxy/pull/25109) — Dependabot vega 6 bump; round 0 review on `4a36c006ddd` (local `dev` merge, unpushed to PR) ready, unposted (one P1; fixed on `pr_25109_round_0_rev_0` via combined vega/vega-lite/vega-embed bump, fork only). Upgrade viable. [notes](active/25109/index.md)
 - [#25258](https://github.com/galaxyproject/galaxy/pull/25258) — round 0 review on `c44f6e8617d` ready, unposted (three P2s + three P3s; all fixed on `pr_25258_round_0_rev_0`, fork only). [notes](active/25258/index.md)
 - [#25288](https://github.com/galaxyproject/galaxy/pull/25288) — round 0 review on `46187b7220c` ready, unposted (three P2s + two P3s; all addressed on `pr_25288_round_0_rev_0`, fork only). #25270 fixes same bug. [notes](active/25288/index.md)
 - [#25260](https://github.com/galaxyproject/galaxy/pull/25260) — round 0 review on `399a4617d86` ready, unposted (three P2s + eight P3s; nine fixed on `pr_25260_round_0_rev_0`, fork only). [notes](active/25260/index.md)

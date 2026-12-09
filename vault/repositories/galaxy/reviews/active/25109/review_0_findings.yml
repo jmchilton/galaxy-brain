@@ -1,0 +1,53 @@
+round: 0
+reviewed_commit: 4a36c006ddd8e30ea6c72ca776f9714c4be0b65a
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25109_round_0_rev_0
+    revision: 0
+    head: 4ab1443ea8e
+    pr_title: Bump vega, vega-lite and vega-embed together to the vega 6 line
+    description: |
+      `pr_25109_round_0_rev_0` builds on `4a36c006ddd`, the PR merged with current `dev`. It bumps `vega` to `^6.4.0`, `vega-lite` to `^6.5.0` and `vega-embed` to `^7.4.1` together, regenerating `pnpm-lock.yaml` with pnpm 10.33 so the lockfile delta is the vega family only, and adds a tsconfig `paths` entry for `vega-embed` because its types are declared only under `exports`. It then moves our own vega-lite specs to the v6 `$schema` and drops the `any` cast on `expressionFunction`, which vega's typings now declare.
+    commits:
+      - sha: 21d0461a362
+        subject: Bump vega-lite to 6.5 and vega-embed to 7.4 with vega 6.4
+        detail: sets the three versions in `client/package.json`, regenerates the lockfile, and adds a `vega-embed` entry pointing at `build/module` to `client/tsconfig.json` `paths`.
+        findings: [P1 1]
+      - sha: 24e086b6fc4
+        subject: Use vega-lite v6 $schema in built-in charts and Markdown templates
+        detail: updates the `$schema` URL in `BarChart.vue`, both specs in `WorkflowInvocationMetrics.vue` and both Vega templates in `templates.yml`, so vega-embed stops warning about a major mismatch.
+        findings: [P1 1]
+      - sha: 4ab1443ea8e
+        subject: Drop any cast on vega expressionFunction
+        detail: imports `expressionFunction` from `vega` by name in `formatters.ts` instead of calling it through `(vega as any)`.
+        findings: [P1 1]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P1 1
+    include: true
+    title: Bumping vega alone to 6 breaks vega-lite 5 and vega-embed 6
+    summary: vega 6 needs vega-lite 6 and vega-embed 7 bumped with it; unit tests fail and the storage chart Playwright test times out; fixed on the review branch.
+    implementation_verified: true
+    issue: |
+      `vega-lite@5.21.0` (peer `vega ^5.24.0`) and `vega-embed@6.26.0` (peer `vega ^5.21.0`) stay on the vega 5 line while `vega` moves to 6. vega 6 is ESM-only with top-level await, and vega-lite 5's CommonJS build does `require("vega")`, so under vitest/Node importing anything that reaches `VegaWrapper.vue` throws `ERR_REQUIRE_ASYNC_MODULE`. CI `client-unit-test` fails `src/entry/analysis/published-routes.test.ts` and `src/components/User/DiskUsage/Visualizations/HistoryStorageOverview.test.ts` this way. Every chart goes through `VegaWrapper.vue` → `vega-embed` → `vega-lite` (`BarChart.vue`, `WorkflowInvocationMetrics.vue`, `MarkdownVega.vue`), and the lockfile keeps vega-lite 5's older `vega-util`, `vega-expression` and `vega-event-selector` next to vega 6's.
+    evidence: |
+      ```
+      Error: require() cannot be used on an ESM graph with top-level await.
+        From .../vega-lite@5.21.0_vega@6.2.0/.../vega-lite/build/vega-lite.js
+        Requiring .../vega@6.2.0/.../vega/build/vega.module.js
+       ❯ vega-embed/build/vega-embed.module.js:12:31
+       ❯ src/components/Common/VegaWrapper.vue:13:1
+      ```
+
+      Playwright `test_history_storage.py::TestHistoryStorage::test_delete_dataset_from_storage_view` also times out on this PR waiting for the Storage Dashboard's vega-rendered bars (`[data-description='chart history top datasets by size'] [aria-roledescription='bar'][aria-label*='big']`). Among the roughly 150 Playwright runs on any branch from 2026-11-20 to 2026-11-30, it failed only on this PR. The browser build takes vega-lite's ESM `module` entry, so the cause there isn't confirmed, and the Playwright test wasn't run against the review branch.
+    fix: |
+      Bumped `vega` to `^6.4.0`, `vega-lite` to `^6.5.0` (peer `vega ^6.4.0`) and `vega-embed` to `^7.4.1` together, and added a tsconfig `paths` entry for `vega-embed`: version 7 declares its types only under `exports`, which `"resolvePackageJsonExports": false` ignores, so `vue-tsc` failed with TS2307 without it. Also moved our own vega-lite specs to the v6 `$schema` and dropped the `any` cast in `formatters.ts`. `vue-tsc` passes, and the two failing test files plus the `VegaWrapper`, `BarChart`, DiskUsage and Markdown editor tests pass. Alternatively, close this Dependabot PR in favor of a combined one.
+    fix_details: |
+      - The storage chart Playwright test should be confirmed in CI on the combined bump.
+      - One visible change: vega-lite 6 changed the default continuous chart size from 200×200 to 400×300. `MarkdownVega.vue` forces `width: "container"`, so a Page vega block without an explicit `height` renders 300px tall instead of 200px. Stored v5-schema specs still render; vega-embed only logs a version-mismatch warning. This is worth a line in the release notes.
+      - `BarChart.vue` relies on vega-lite's compiled internal names (`data_0`, `barSelection_store`, `barSelection`). They still work on 6.5, but they aren't public API.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
