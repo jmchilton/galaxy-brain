@@ -1,6 +1,6 @@
 # Open PR and branch queue
 
-Snapshot: 2026-11-23 (reclassified from GitHub: #24555 merged, removed; #22996 rebased, to `ci_wait`). Previous 2026-11-07.
+Snapshot: 2026-12-14 (#25112, #25113, #25114 closed unmerged, to `branches_need_decision`). Previous 2026-11-23.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
@@ -21,9 +21,6 @@ Snapshot: 2026-11-23 (reclassified from GitHub: #24555 merged, removed; #22996 r
 - [`job_cache_own_metadata_files_25_1`](active/job_cache_own_metadata_files_25_1/index.md) — Job cache and copied outputs own their metadata files, so pgcleanup purging the source keeps them. Base `release_25.1`. [#24902](https://github.com/galaxyproject/galaxy/pull/24902).
 - [`issue_25040_collection_paths_rewrite_26_2`](active/issue_25040_collection_paths_rewrite_26_2/index.md) — Collection and metadata file accessors give tools compute-side paths; nested export layout fix (#25040). [#25049](https://github.com/galaxyproject/galaxy/pull/25049).
 - [`issue_25004_mapped_job_outputs_26_1`](active/issue_25004_mapped_job_outputs_26_1/index.md) — Job Outputs on Dataset Details no longer lists the map-over HDCA as each mapped job's output. [#25067](https://github.com/galaxyproject/galaxy/pull/25067).
-- [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. [#25112](https://github.com/galaxyproject/galaxy/pull/25112).
-- [`harden_url_abstractions_26.0`](active/harden_url_abstractions_26.0/index.md) — 26.0 port of `harden_url_abstractions_25.1`, DRS lookups included. [#25113](https://github.com/galaxyproject/galaxy/pull/25113).
-- [`harden_url_abstractions_26.1`](active/harden_url_abstractions_26.1/index.md) — 26.1 port of `harden_url_abstractions_25.1`, DRS lookups included. [#25114](https://github.com/galaxyproject/galaxy/pull/25114).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
@@ -132,6 +129,12 @@ None yet.
 None yet.
 ## Galaxy branches — still deciding on (`branches_need_decision`)
 
+
+- [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. Closed [#25112](https://github.com/galaxyproject/galaxy/pull/25112). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:harden_url_abstractions_25.1?expand=1).
+
+- [`harden_url_abstractions_26.0`](active/harden_url_abstractions_26.0/index.md) — 26.0 port of `harden_url_abstractions_25.1`. Closed [#25113](https://github.com/galaxyproject/galaxy/pull/25113). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:harden_url_abstractions_26.0?expand=1).
+
+- [`harden_url_abstractions_26.1`](active/harden_url_abstractions_26.1/index.md) — 26.1 port of `harden_url_abstractions_25.1`. Closed [#25114](https://github.com/galaxyproject/galaxy/pull/25114). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.1...jmchilton:galaxy:harden_url_abstractions_26.1?expand=1).
 
 - [`tool_security_runtime`](active/tool_security_runtime/index.md) — Branch 3: static review + the runtime enforcement from `tool_security_review_spec` `d5f7cb05e91` (job-prep review, `ToolEvaluator` checks, `RefusalCode` refusals, `tool_security_review`/`_when_unsure` config, spec red/green jobs), adapted to the parent's `classify()`/`Rule` catalog; refusal outcomes identical to the pin (hardened, BLOCKED). Child of `tool_security_static_findings` (`76a196cdabf`); head `9e7e9cf38a0` (upload1 exempted; on `76a196cdabf`, data source tools pass). Decide: default `enforce_code`+`strict` still refuses `model_attributes`, `config_vars`, `command_reads_configfile` — options A–D in debrief; converging `security_review.py`/`codes.py` with branch 4; Pulsar `fail_job` vs direct fail. [Compare to parent](https://github.com/jmchilton/galaxy/compare/tool_security_static_findings...tool_security_runtime).
 
