@@ -1,0 +1,137 @@
+round: 0
+reviewed_commit: 74f698a401d878f078301cb05db8545d2374d501
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: low}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25347_round_0_rev_0
+    revision: 0
+    head: b71ce017faa
+    pr_title: Use login's client authentication for token refresh in every OIDC backend
+    description: |
+      `pr_25347_round_0_rev_0` builds on `74f698a401d`. It moves the refresh overrides into a mixin and applies it to the ten providers that loaded social-core classes directly, including `lifescience` and `cesid`, and to Tapis, whose refresh also needed its token object unwrapped. The unit tests now check the HTTP request that is sent, for every provider except `azure`, and a new Keycloak integration test covers a stored token being refreshed.
+    commits:
+      - sha: 055c5c43b80
+        subject: Use login's client authentication for token refresh in all OIDC backends
+        detail: moves the two overrides into `RefreshTokenClientAuthMixin`, adds thin Galaxy subclasses for ten social-core backends and tests every OIDC provider.
+        findings: [P1 1]
+      - sha: be3a201208c
+        subject: Fix Tapis token refresh
+        detail: applies the mixin to `TapisOAuth2`, sends the token string and unwraps the nested response.
+        findings: [P2 1]
+      - sha: 19ec2192693
+        subject: Check the real refresh request in client authentication tests
+        detail: replaces the patched `request` method with a `responses` endpoint.
+        findings: [P3 2]
+      - sha: a4f6e332702
+        subject: Drop refresh tests that only vary social-core's use_basic_auth()
+        detail: removes two of the four tests this PR added.
+        findings: [P3 1]
+      - sha: b71ce017faa
+        subject: Test that Galaxy refreshes an expiring Keycloak token
+        detail: adds an integration test that logs in through Keycloak and checks that the stored access token is replaced.
+        findings: [P2 3]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P1 1
+    include: true
+    title: Life Science, CESiD and eight other providers still refresh with the old method
+    summary: "BACKENDS maps ten providers straight to social-core classes, so they never get the override. Reproduced for all ten; fixed with a mixin and thin subclasses."
+    implementation_verified: true
+    issue: |
+      The override is on `GalaxyOpenIdConnect`, but `BACKENDS` maps `lifescience`, `cesid`, `elixir`, `einfracz`, `nfdi`, `egi_checkin`, `helmholtz`, `globus`, `google` and `okta` directly to social-core classes that don't inherit from it. They still log in with Basic and refresh with the credentials in the body. That includes the dedicated providers for both examples in the PR description: LifeScienceLogin (`lifescience`) and a CAS server (`cesid`).
+    evidence: |
+      With discovery metadata listing `client_secret_basic` and `client_secret_post`, a refresh through each of the ten backends sent `client_id` and `client_secret` in the body and no `Authorization` header. `oidc`, `keycloak`, `cilogon` and `auth0` sent Basic.
+
+      The live discovery documents of Life Science, CESiD and Globus all list `client_secret_basic`; Globus lists nothing else.
+    fix: |
+      Moved the two methods into `RefreshTokenClientAuthMixin` (`lib/galaxy/authnz/oauth.py`). `GalaxyOpenIdConnect` uses it, and so do thin subclasses of the ten social-core backends in `lib/galaxy/authnz/social_core_backends.py`. A new test runs a refresh through every `BACKENDS` entry except `azure` (which uses msal) and `tapis` (tested separately). It fails for exactly these ten providers without the change.
+    fix_details: |
+      The subclasses keep social-core's `name`, so stored associations still match, and keep `OpenIdConnect` in the class name, which `PSAAuthnz._is_oidc_backend` looks for. They don't extend `GalaxyOpenIdConnect`, because that would also turn on `pkce_support` for these providers and import the conditional `pkce` dependency.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
+  - id: P2 1
+    include: true
+    title: Tapis is affected too, and needs more than the mixin
+    summary: "Answers martenson's PR comment. Refresh sent body credentials and the token object's keys, and would have dropped the new tokens. Fixed, unit-tested only, not run against live Tapis."
+    implementation_verified: true
+    issue: |
+      To answer the question in the PR comments: yes, `TapisOAuth2` logs in with Basic and refreshes with the credentials in the body. The Tapis authenticator reads body credentials from `client_id` and `client_key`, so it ignores `client_secret` and the client lookup fails.
+
+      Two older problems would still break the refresh with Basic:
+
+      - Tapis returns the refresh token as an object, and Galaxy stores it whole. The refresh then sends the object's keys (`refresh_token=refresh_token&refresh_token=expires_in`) instead of the token.
+      - The refresh response is nested under `result`, and only the login path unwraps it. A successful refresh would have replaced the stored access token with `None`.
+    evidence: |
+      The request body was captured from a refresh through the `tapis` backend. The server side is from `_handle_tokens_request` in `service/controllers.py` of `tapis-project/authenticator`.
+    fix: |
+      Applied the mixin to `TapisOAuth2`, sent the inner token string and unwrapped the refresh response. A unit test with a Tapis-shaped response checks the request and the tokens that end up stored. This has not been run against a live Tapis server.
+    fix_details: |
+      Galaxy still times the Tapis refresh from the refresh token's lifetime, because the access token's `expires_in` isn't stored. The access token can therefore expire long before Galaxy refreshes it. That is older behavior and unchanged here.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P2 2
+    include: true
+    title: By default, Galaxy never refreshes tokens for `oidc`, `keycloak` and `cilogon`
+    summary: "These three store no token lifetime, so refresh() returns early and the PR's change isn't reached. Confirmed on a running Galaxy. Small fix, but it turns refresh on for existing deployments; left for the author to decide."
+    implementation_verified: true
+    issue: |
+      `PSAAuthnz.refresh()` returns early unless the stored `extra_data` has `expires` or `expires_in`. `oidc`, `keycloak` and `cilogon` inherit social-core's default `EXTRA_DATA`, which has neither. After a normal login with one of them, the code in this PR is never reached. Among the backends that had the override in this PR, only `auth0` stores `expires_in`. Associations migrated from Custos can also have a lifetime.
+
+      The gap is older than this PR, but it means the fix has no effect for anyone using the generic `oidc` provider.
+    evidence: |
+      On a running Galaxy with a stand-in identity provider, a `keycloak` association with a refresh token and no lifetime triggered no token request. After adding `expires` to the same association, the next page load refreshed it with Basic.
+    fix: |
+      Adding `expires_in` to `EXTRA_DATA` on `GalaxyOpenIdConnect` would fix it. This is not on the review branch, because it turns on token refresh for existing deployments. Is that wanted in 26.2? If not, the PR description should say that these providers don't refresh yet.
+    fix_details: |
+      What would change for users who log in after the upgrade:
+
+      - Legacy (non-FastAPI) requests, job preparation and the job token API would call the identity provider once a token is past half its lifetime.
+      - An HTTP error from the token endpoint, such as an expired refresh token, is only logged. The call would be repeated on each of those requests until the user logs in again.
+      - With `require_session_refresh` set, a refreshed ID token that fails validation would send the user back to log in.
+      - File sources would start to see an expiry for these access tokens (`oidc_access_token_expirations`).
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
+  - id: P2 3
+    include: true
+    title: No integration test refreshes a token
+    summary: "Added a Keycloak test; it was NOT run because Docker wasn't available. The same steps passed against a stand-in identity provider."
+    issue: |
+      `test/integration/oidc/test_auth_oidc.py` checks that a refresh token is stored, but never that Galaxy uses it. The unit tests call the backend directly, so nothing covers the path from a web request to the stored token being replaced.
+    fix: |
+      Added `test_oidc_refreshes_expiring_token`, which logs in through Keycloak, marks the stored token as expired, loads a page and checks that the access token was replaced. It sets the lifetime by hand because of P2 2.
+
+      The test has not been run, because Docker wasn't available; CI needs to confirm it. A temporary test doing the same against a stand-in identity provider passed, but that provider returned no ID token, so validating a refreshed ID token is untested.
+    fix_details: |
+      The test loads `login/start`, because only legacy requests refresh tokens. `api/users/current` is a FastAPI route and doesn't.
+
+      It isn't expected to fail without this PR, since Keycloak most likely accepts both authentication methods. The unit tests cover which one is sent.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
+  - id: P3 1
+    include: true
+    title: Two of the four unit tests only vary social-core's `use_basic_auth()`
+    summary: "Breaking each line of the override showed the other two tests catch everything these catch. Both dropped."
+    implementation_verified: true
+    issue: |
+      `test_basic_auth_when_provider_lists_no_methods` and `test_explicit_auth_method_setting_wins` change only the inputs to social-core's `use_basic_auth()`. Galaxy's code has two branches, and the other two tests cover both.
+    evidence: |
+      Forcing the `use_basic_auth()` check on or off, or keeping either credential in the body, always failed at least one of the two remaining tests.
+    fix: |
+      Removed the two tests.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
+  - id: P3 2
+    include: true
+    title: The unit tests check mocked arguments instead of the HTTP request
+    summary: "Without the fix they failed with AttributeError on None.username. Rewritten with responses."
+    implementation_verified: true
+    issue: |
+      The tests patch the backend's `request` method and inspect its arguments. Without the fix they fail with an `AttributeError` on `None.username` instead of an assertion about the credentials.
+    fix: |
+      Registered the token endpoint with `responses`, which other unit tests already use, and asserted on the `Authorization` header and form body. Without the override, the Basic test now fails on the missing header.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: low}
