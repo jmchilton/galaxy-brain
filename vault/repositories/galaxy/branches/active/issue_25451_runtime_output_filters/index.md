@@ -11,7 +11,7 @@ related_records:
 
 ## Status
 
-Implementation starting 2026-12-17, stacked on #25260's head `2920c747ec5` (which includes #25201).
+Implemented 2026-12-17 at `80305c4ec41`, stacked on #25260's head `2920c747ec5` (which includes #25201); review and hardening in progress.
 
 No PR.
 

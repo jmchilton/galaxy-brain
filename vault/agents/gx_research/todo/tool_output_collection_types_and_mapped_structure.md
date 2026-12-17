@@ -9,3 +9,4 @@ The #24481 fix changes what mapping a `list` or `list:paired` output over a `sam
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/issue_24481_sample_sheet_mapped_output_type_26_0/brain_research.md: needs the output-type composition and validation map before changing `multiply` / precreation for sample sheets.
+- vault/repositories/galaxy/branches/active/issue_25451_runtime_output_filters/brain_research.md: `plan_implicit_outputs` / `ImplicitOutputPlan` decide which implicit collections exist; needs the planner and the placeholder-filling path (#25260) covered.
