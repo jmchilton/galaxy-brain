@@ -1,10 +1,10 @@
-Follow-up to 🔀 #22860 - fixes the bugs in notebook-to-workflow extraction before it first ships in 26.2.0, and aligns its new API names with the histories route.
+Follow-up to 🔀 #22860 - fixes the bugs in notebook-to-workflow extraction before it first ships in 26.2.0.
 
 | Notebook referencing a copied-in output: one pre-checked input wired to its consumer | The extracted workflow's report runs on fresh data, and notes what it dropped |
 | --- | --- |
-| ![Extract form seeded from a notebook: the copied-in cat1 output is one input card, its consumer is checked with a locked star](screenshots/notebook_extract_copied_input_form.png) | ![Workflow preview after extraction with a persistent "Notebook report notes" toast listing a dropped inline reference](screenshots/notebook_extract_report_warnings_toast.png) |
+| ![Extract form seeded from a notebook: the copied-in cat1 output is one input card, its consumer is checked with a locked star](screenshots/notebook_extract_copied_input_form.png) | ![Workflow after extraction with a persistent "Notebook report notes" toast listing a dropped inline reference](screenshots/notebook_extract_report_warnings_toast.png) |
 
-***Without this, 26.2.0 ships a regression from 26.1 and a pages API name Galaxy would have to keep.*** ***These are fixes, not new features: bugs in the code #22860 added, plus two older extraction and export bugs it brought into view.***
+***Without this, 26.2.0 ships a regression from 26.1.*** ***These are fixes, not new features: bugs in the code #22860 added, plus two older extraction and export bugs it brought into view.***
 
 **The regression.** #22860 added a check that rejects labels its report directives can't quote. The plain history form names each input after its dataset by default, so on `release_26.2` checking a dataset named `my "reads"` makes Create Workflow return a 400 until you rename the input. API callers passing such names hit it on the legacy hid path too. 26.1 has no such check. This PR accepts those names again. Only a notebook report directive that would need the bad label is dropped, with a warning.
 
@@ -26,9 +26,7 @@ Each fix below was reproduced as a failing API or unit test first.
 | The default invocation report's `invocation_inputs()` / `invocation_outputs()` sections export to PDF as raw directives, for every workflow | They render the invocation's datasets |
 | Hid-path extraction (`/api/histories/{id}/extract_workflow`, bioblend's `extract_workflow_from_history`) wires a tool input only to whichever copy of a dataset Galaxy summarized last; sending another copy's hid leaves the input unconnected | Copies of one original are one input, wired whichever hid is sent |
 
-***No stored workflow changes behavior; this changes what extraction builds and how reports export.*** ***The bugs came from reviewing #22860 after merge, not from user reports: 26.2 hasn't shipped, so nobody has hit them yet.*** ***Most of the diff is tests: the non-test change is +929/−711.***
-
-***API change, safe only before 26.2.0:*** `GET /api/pages/{id}/workflow_extraction_summary` becomes `GET /api/pages/{id}/extraction_summary`, matching `/api/histories/{id}/extraction_summary` from 26.1. The unused `report_title` payload field is dropped; the report title is the workflow name. Both are new in 26.2, so ***this needs to merge before 26.2.0 or it becomes a breaking change.***
+***No stored workflow changes behavior; this changes what extraction builds and how reports export.*** ***The bugs came from reviewing #22860 after merge, not from user reports: 26.2 hasn't shipped, so nobody has hit them yet.*** ***Most of the diff is tests: the non-test change is +959/−737.***
 
 <details><summary>Report lock and seeding screenshots</summary>
 
@@ -57,11 +55,10 @@ Each fix below was reproduced as a failing API or unit test first.
 
 ## Risks
 
-The pages route rename and the dropped `report_title` are API changes. They're free only because neither has shipped, so this has to merge before 26.2.0.
+Hid-path extraction, which bioblend uses, now makes copies of one dataset a single input, and two new 400s replace a 500 and a silent mis-wiring.
 
 <details><summary>Risk Details</summary>
 
-- `/api/pages/{id}/workflow_extraction_summary` → `/api/pages/{id}/extraction_summary`; `report_title` removed from the by-ids extraction payload. Both are new in 26.2.
 - New 400s: name lists not parallel to their ids or hids, and copies of one original sent with different names.
 - Legacy hid extraction (also on 26.1): copies sent together now become one input instead of several, and wiring no longer depends on which copy `summarize` saw last.
 - PDF export of `invocation_inputs()` / `invocation_outputs()`: a viewer who can open the invocation but not one of its datasets now sees an error block for that section instead of a raw directive. Custom reports with label directives already behave this way.
@@ -78,7 +75,7 @@ The seeding boundary rule in `workflow_extraction_summary.py` decides which fore
 
 ## Context
 
-Builds on 🔀 #22860 and 🔀 #24368 (baseline tests and behavior-neutral refactors, merged first).
+Builds on 🔀 #22860 and 🔀 #24368 (baseline tests and behavior-neutral refactors, merged first). The API renames landed separately in 🔀 #24595. Complements 🔀 #25344 (Extract in preview, open the editor after Create, readable default report labels).
 
 ## Agentic Checks
 
@@ -87,7 +84,7 @@ Builds on 🔀 #22860 and 🔀 #24368 (baseline tests and behavior-neutral refac
 <details><summary>Expand modestly: finish the PDF section ids, the hid copies rule and local copies in boundary rows, all in code the branch already touches.</summary>
 
 - E6 (ids in expanded invocation sections), E7 (legacy hid copies are one input) and E8 (synthesized boundary rows list the local copy) were added; each sits in a function the branch wrote or already edits.
-- Retarget to `release_26.2` and the pages API rename were decided before 26.2.0 closes the window.
+- Retarget to `release_26.2` was decided before 26.2.0 closes the window; the pages API rename was split out as #24595.
 - Zero-input producers from another history stay boundaries: without a "copied from" signal on histories, making them steps would pull foreign jobs into single-dataset copies.
 - Five decompositions are written up if reviewers want it split; the cheapest is two PRs via the alt branch.
 - Out: label-rewriting inline embeds (client resolves only image embeds), visualization label cells, user-tool deactivation, HTML notebooks.

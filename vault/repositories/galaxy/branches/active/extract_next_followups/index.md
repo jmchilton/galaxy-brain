@@ -12,11 +12,11 @@ Fixes notebook-to-workflow extraction, report references and editor behavior aft
 
 ## Status
 
-`attention`: opened as draft [WIP] 2026-10-17 at head `891572be9e0` at John's request, to get it up quickly while he reviews it in detail.
+`ci_wait`: draft [WIP] at John's request, rebased 2026-12-17 onto `release_26.2` `83352de1b38`; head `f65c07955a2`, mergeable.
 
-Draft PR [#24225](https://github.com/galaxyproject/galaxy/pull/24225); screenshots hosted on `pr-assets-extract_next_followups`. E5 renames a 26.2 API route, so this must merge before 26.2.0.
+Rebase conflicts were all against #25344 (mvdbeek: readable report labels, editor after create, Extract in preview) and pyupgrade/tool-version helpers. `reconcile_report_labels` now takes a `step_name` callable so #25344's tool display-name labels fit the branch's callable design. #25344 doesn't cover any of this PR's fixes. Unit (128), vitest (264) and `TestNotebookWorkflowExtractionReport` API (20) pass. Pre-rebase head kept locally as `backup/extract_next_followups_pre_rebase_20261217`.
 
-Rebased 2026-11-02 onto `release_26.2` `5b1a037ee0f`; head `5316486f068`. Conflicts were from upstream label-hint `kind`→`src` rename (`be1f46b9688`) and `title: str` tightening (`9425d5e862b`); resolved to upstream names, two test hint dicts fixed up in place; route-rename commit dropped as already upstream. Unit tests 106 passed. Revision snapshot taken. PR CI re-running.
+PR CI running on `f65c07955a2`.
 
 ## Decisions and references
 
@@ -28,7 +28,5 @@ Rebased 2026-11-02 onto `release_26.2` `5b1a037ee0f`; head `5316486f068`. Confli
 - [Plan](plan.md) · [Tracking history](tracking_history.md) · [Scope evaluation](scope_evaluation.md) · [Re-scope debrief](implementation_rescope_debrief.md) · [Screenshots](screenshot_debrief.md) · earlier debriefs in `earlier_drafts/`.
 
 - [#24525](https://github.com/galaxyproject/galaxy/pull/24525) (guerler, sharing page → pages API) is independent: different `router.js` hunk, no shared files.
-
-## CI Diagnosis (`5316486f068`, 2026-11-06)
-
-Unrelated, not confirmed on base: `BioBlend Tests` `test_invoke_workflow_parameters_normalized`; PR is client-side.
+- [#24705](https://github.com/galaxyproject/galaxy/pull/24705) (mvdbeek, open on `dev`) fixes a flaky test and `_row_with_output_id` HDA/HDCA id collision in `test_pages_history_attached.py`; expect a small merge-forward conflict there.
+- Live PR body still has the pre-#24595 API-rename text and a toast screenshot captioned as the published-workflow preview; `pr_description.md` is updated (screenshot not retaken).
