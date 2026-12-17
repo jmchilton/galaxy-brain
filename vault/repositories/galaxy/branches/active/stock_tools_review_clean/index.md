@@ -6,6 +6,7 @@ related_records:
   - galaxy/branches/tool_patches_static_findings
   - galaxy/branches/stock_tools_known_findings
   - galaxy/branches/stock_tools_review_clean_26_0
+  - galaxy/branches/stock_tools_review_clean_26_2
 ---
 # Stock tools that pass the static security review (upload1 without getVar)
 

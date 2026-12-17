@@ -3,6 +3,7 @@ upstream_base_branch: release_26.0
 related_records:
   - galaxy/branches/stock_tools_review_clean
   - galaxy/branches/stock_tools_review_clean_26_1
+  - galaxy/branches/stock_tools_review_clean_26_2
 ---
 # Tidy up the discover_long_name test tool
 

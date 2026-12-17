@@ -4,6 +4,7 @@ parent_branch: tool_security_static_findings
 related_records:
   - galaxy/branches/stock_tools_review_clean
   - galaxy/branches/tool_security_review_spec
+  - galaxy/branches/stock_tools_review_clean_26_2
 ---
 # Accepted security review findings for the framework test tools
 

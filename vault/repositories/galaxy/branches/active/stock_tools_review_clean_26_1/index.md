@@ -2,6 +2,7 @@
 upstream_base_branch: release_26.1
 related_records:
   - galaxy/branches/stock_tools_review_clean_26_0
+  - galaxy/branches/stock_tools_review_clean_26_2
 ---
 # Tidy up output file names in the new collection_type_source test tools
 
