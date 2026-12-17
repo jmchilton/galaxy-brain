@@ -32,7 +32,7 @@ Collection views, which back every client list, add no queries. Element views re
 
 <details><summary>How the branch is organised</summary>
 
-Fourteen commits:
+Fifteen commits:
 
 1. Refactor: `serialize_workflow_invocations` holds the serialization loop and `serialize_workflow_invocation` delegates to it. No behavior change on `dev`.
 2. Model, migration, invoke payload, source validation, run-config propagation, the element-view lineage fields, API, migration and model-store tests.
@@ -46,6 +46,7 @@ Fourteen commits:
 12. An E2E test that both run forms record the source.
 13. Review follow-up: the SQL access rule moves to `WorkflowsManager.accessible_invocation_ids`, next to `check_security`; `latest_rerun_invocation_id` and its query are dropped; the access test covers the share and admin branches.
 14. Review follow-up: sources are compared by `stored_workflow_id`, so a subworkflow invocation is rejected, and the payload field is a `DecodedDatabaseIdField`.
+15. Test fix: the lineage test replays the exported request against its own workflow instance id.
 
 </details>
 

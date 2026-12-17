@@ -10,11 +10,11 @@ pr: 24786
 
 ## Status
 
-Backend-only at `2362eab2486` (`ready`): rebased onto dev 2026-12-17 and mvdbeek's 2026-11-23 review addressed ([replies](review_2_responses.md), [PR description](pr_description.md)).
+Backend-only at `57be5b4f594` (`ready`): rebased onto dev 2026-12-17 and mvdbeek's 2026-11-23 review addressed ([replies](review_2_responses.md), [PR description](pr_description.md)).
 
 PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) is open, out of draft; replies to mvdbeek and the updated description were posted 2026-12-17, awaiting re-review.
 
-CI pending on `2362eab2486` (first run of `test_workflow_rerun_records_source`); the 5 rerun API tests, model-store and migration unit tests pass locally.
+CI pending on `57be5b4f594`; on `2362eab2486` everything was green (including `test_workflow_rerun_records_source`) except `test_workflow_invocation_rerun_lineage`, a branch test bug fixed in `57be5b4f594`.
 
 ## Decisions
 
@@ -48,3 +48,4 @@ CI pending on `2362eab2486` (first run of `test_workflow_rerun_records_source`);
 - 2026-11-04 revision: at John's request, the invocations grid's "Run type" text column became a header-less icon column before the workflow name (muted rerun icon with tooltip and screen-reader text, reruns only), via a new generic `icon` grid cell type (`cfe3e41cbd2`, E2E fix `a6e2ed29d04`). GridList vitest, vue-tsc and the lineage E2E pass; grid screenshot recaptured.
 - 2026-11-06 revision: dropped those two commits and replaced the "Run type" column with a compact lineage line in the expanded row, via a `compact` prop on `WorkflowInvocationLineage` (`d66dcdb412b`). Grid and invocation state vitest (71), vue-tsc and the lineage E2E pass; grid screenshot retaken. Force-pushed. The worktree was on pre-rebase history, so it moved to the pushed line and the old commits stay on local branch `issue_24174_pre_rebase_backup_fd978a7980b`.
 - 2026-12-17: rebased onto dev `c6adbd1fde1` (backup `issue_24174_pre_review2_backup_d0cfbada671`); kept both sides in the model, `run_request.py`, run-form and test-constant conflicts; migration re-parented to `ee1d1a3bdc65` (single head). Review fixes `ebaedb43867` (manager move, latest link dropped, share/admin access test, red without share clause) and `2362eab2486` (stored-workflow-id check with subworkflow test, which was already green since API-built subworkflows get a hidden `StoredWorkflow`; `DecodedDatabaseIdField`). Force-pushed.
+- 2026-12-17: CI on `2362eab2486` caught `test_workflow_invocation_rerun_lineage` replaying an `instance=True` exported request against the stored workflow id; passed locally only because the ids coincided. Fixed in `57be5b4f594` with a workflow-id assertion (red without the fix after `test_workflow_invocation_rerun_same_workflow` shifts ids).
