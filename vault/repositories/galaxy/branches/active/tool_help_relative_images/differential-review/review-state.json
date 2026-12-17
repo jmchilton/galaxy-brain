@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "differential-review-state",
-  "updatedAt": "2026-11-23T21:05:12.846Z",
+  "updatedAt": "2026-11-23T22:55:37.718Z",
   "hunks": {
     "h1:523a7a2c36e7417b": {
       "snapshotId": "20261115T014228Z-revision-349c6fd7abcc",
@@ -149,9 +149,9 @@
       "reviewedAt": "2026-11-23T21:04:59.966Z"
     },
     "h1:8d94e44b23ebe98e": {
-      "snapshotId": "20261123T203851Z-revision-d355bf5a0702",
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
       "path": "lib/galaxy/webapps/galaxy/api/tools.py",
-      "reviewedAt": "2026-11-23T21:05:01.106Z"
+      "reviewedAt": "2026-11-23T22:55:25.465Z"
     },
     "h1:4e817255f1eeff9a": {
       "snapshotId": "20261123T203851Z-revision-d355bf5a0702",
@@ -159,9 +159,9 @@
       "reviewedAt": "2026-11-23T21:05:01.106Z"
     },
     "h1:0f6e22ca0aa50a68": {
-      "snapshotId": "20261123T203851Z-revision-d355bf5a0702",
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
       "path": "lib/galaxy/webapps/galaxy/api/tools.py",
-      "reviewedAt": "2026-11-23T21:05:01.106Z"
+      "reviewedAt": "2026-11-23T22:55:25.465Z"
     },
     "h1:cb8fcf46e647f62c": {
       "snapshotId": "20261123T203851Z-revision-d355bf5a0702",
@@ -169,9 +169,9 @@
       "reviewedAt": "2026-11-23T21:05:01.106Z"
     },
     "h1:33f926c9f7c43ab7": {
-      "snapshotId": "20261123T203851Z-revision-d355bf5a0702",
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
       "path": "lib/galaxy/webapps/galaxy/api/tools.py",
-      "reviewedAt": "2026-11-23T21:05:01.106Z"
+      "reviewedAt": "2026-11-23T22:55:25.465Z"
     },
     "h1:d8ed55fca8918f44": {
       "snapshotId": "20261123T203851Z-revision-d355bf5a0702",
@@ -287,6 +287,41 @@
       "snapshotId": "20261123T203851Z-revision-d355bf5a0702",
       "path": "test/unit/tool_shed/test_shed_util_common.py",
       "reviewedAt": "2026-11-23T21:05:12.846Z"
+    },
+    "h1:03d5b1dd37ec1111": {
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
+      "path": "lib/galaxy/tools/help_images.py",
+      "reviewedAt": "2026-11-23T22:55:15.930Z"
+    },
+    "h1:19dd59dd5db6ee53": {
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
+      "path": "lib/galaxy/webapps/galaxy/api/tools.py",
+      "reviewedAt": "2026-11-23T22:55:25.465Z"
+    },
+    "h1:e89d334b384f5000": {
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
+      "path": "lib/galaxy/webapps/galaxy/api/tools.py",
+      "reviewedAt": "2026-11-23T22:55:25.465Z"
+    },
+    "h1:d84a35989252e460": {
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
+      "path": "lib/galaxy/webapps/galaxy/controllers/shed_tool_static.py",
+      "reviewedAt": "2026-11-23T22:55:32.968Z"
+    },
+    "h1:1bbff172c7d26873": {
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
+      "path": "lib/galaxy/webapps/galaxy/controllers/shed_tool_static.py",
+      "reviewedAt": "2026-11-23T22:55:32.968Z"
+    },
+    "h1:6e5d0b0907511a57": {
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
+      "path": "lib/galaxy/webapps/galaxy/controllers/shed_tool_static.py",
+      "reviewedAt": "2026-11-23T22:55:32.968Z"
+    },
+    "h1:61e50b557d2e9400": {
+      "snapshotId": "20261123T212400Z-revision-2388de412948",
+      "path": "test/unit/webapps/test_shed_tool_static.py",
+      "reviewedAt": "2026-11-23T22:55:37.718Z"
     }
   },
   "commits": {}
