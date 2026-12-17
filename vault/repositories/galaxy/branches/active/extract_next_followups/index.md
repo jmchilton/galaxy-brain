@@ -29,4 +29,4 @@ PR CI running on `f65c07955a2`.
 
 - [#24525](https://github.com/galaxyproject/galaxy/pull/24525) (guerler, sharing page → pages API) is independent: different `router.js` hunk, no shared files.
 - [#24705](https://github.com/galaxyproject/galaxy/pull/24705) (mvdbeek, open on `dev`) fixes a flaky test and `_row_with_output_id` HDA/HDCA id collision in `test_pages_history_attached.py`; expect a small merge-forward conflict there.
-- Live PR body still has the pre-#24595 API-rename text and a toast screenshot captioned as the published-workflow preview; `pr_description.md` is updated (screenshot not retaken).
+- 2026-12-17: PR body synced from `pr_description.md` (pre-#24595 API-rename text removed). Toast screenshot predates #25344's editor redirect; not retaken.
