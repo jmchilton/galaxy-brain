@@ -1,7 +1,7 @@
 ---
 related_records:
   - galaxy/reviews/25260
-  - galaxy/issues_incubator/runtime_dependent_output_filters
+  - galaxy/issues/25451
 ---
 # Workflow editor can't describe a list with null elements
 

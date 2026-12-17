@@ -1,6 +1,6 @@
 ---
 related_records:
-  - galaxy/issues_incubator/runtime_dependent_output_filters
+  - galaxy/issues/25451
   - galaxy/issues_incubator/editor_lists_of_optional_datasets
 ---
 # galaxy#25260 — Fill mapped-over outputs that a filter drops with skipped placeholders
