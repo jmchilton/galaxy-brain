@@ -11,7 +11,7 @@ related_records:
 
 ## Status
 
-Implemented 2026-12-17 at `0dbf41feebb` on the parent's pre-rewrite head `df8c93e6472` (same tree as `8005a78deef`); [debrief](initial_implementation_debrief.md). Reviewed; review fixes at `7c48f449c26` ([review](subagents/normal_review_1.md)). Needs a rebase onto the parent once its re-scope lands.
+Implemented 2026-12-17 at `0dbf41feebb` on the parent's pre-rewrite head `df8c93e6472` (same tree as `8005a78deef`); [debrief](initial_implementation_debrief.md). Reviewed; review fixes at `7c48f449c26` ([review](subagents/normal_review_1.md)). Rebased 2026-12-17 onto the re-scoped parent at `a54ca1db46b`; head `75696b0eb2a` (see the debrief's rebase section).
 
 No PR.
 

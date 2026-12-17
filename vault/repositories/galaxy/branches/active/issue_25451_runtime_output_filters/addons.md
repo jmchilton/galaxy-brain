@@ -5,7 +5,7 @@ John asked for one base implementation plus two optional add-ons, each on its ow
 | Branch | Stacks on | Head | Record |
 |---|---|---|---|
 | Base: `issue_25451_runtime_output_filters` | #25260 (`2920c747ec5`) | see [index](index.md) | [index](index.md) |
-| A, declared ext: `issue_25451_declared_ext_filters` | base | `7c48f449c26` | [record](../issue_25451_declared_ext_filters/index.md) |
+| A, declared ext: `issue_25451_declared_ext_filters` | base | `75696b0eb2a` | [record](../issue_25451_declared_ext_filters/index.md) |
 | B, asserted outputs: `issue_25451_asserted_outputs` | base | `d178e401a56` | [record](../issue_25451_asserted_outputs/index.md) |
 
 A and B were built on the base before its re-scope (`df8c93e6472`). Each still needs a rebase onto the re-scoped base; see "Rebasing" below.
@@ -61,7 +61,7 @@ Any other read of that input still makes the filter RUNTIME. In dada2 the editor
 **Cost.**
 
 - About 120 lines of library code. It adds a stand-in dataset class, `fixed_output_format` next to `determine_output_format` (which it must mirror), a lookup of upstream tools, and one parameter threaded through the execution tracker.
-- To stay consistent while editing, A needs more client work on top of the base's re-scope. Each output in the editor would report its fixed datatype, and the client would send it with each connection. Otherwise a form edit or connection refresh falls back to the base's behaviour, which offers a superset.
+- To stay consistent while editing, A needs more client work on top of the base's re-scope. Each output in the editor would report its fixed datatype, and the client would send it with each connection. Otherwise a form edit or connection refresh falls back to the base's behaviour, which offers a superset. Since the base now refreshes a step whenever its connections change, the editor switches between A's decision and the superset often; without that client work this is visible.
 
 **What happens when the declared format is wrong.** The editor and the mapping plan decide from the declared format; each job's filter sees the real dataset. They differ only when something changes the ext before the downstream job is created:
 

@@ -129,3 +129,37 @@ Caveats:
 - It scanned tool main branches, not the versions IWC pins.
 - `yguitton/metams_runGC` couldn't be found.
 - Its scripts and hit lists are in the session scratchpad, not kept.
+
+## Rebased onto the re-scoped parent
+
+On 2026-12-17 the branch was rebased with `git rebase --onto issue_25451_runtime_output_filters df8c93e6472`. The parent was at `a54ca1db46b`. The branch was not pushed. The commits keep their order:
+
+- `741942e955b` Baseline tests for output filters on the datatype of an upstream output (applied cleanly)
+- `1b3df476f28` Decide output filters on a connected dataset's datatype from the upstream's declared format
+- `75696b0eb2a` Tighten declared-ext output filters after review
+
+Conflicts and how they were resolved:
+
+- `modules.py`: the parent had turned `ToolModule.output_filter_state` into a module-level `output_filter_state(tool_inputs, state_inputs, given_at_runtime, parameter_defaults)`. A's declared formats now go into that function too, through two new arguments, `declared_formats` and `datatypes_registry` (the registry was `self.trans.app.datatypes_registry` on the method). It returns `OutputFilterState(state, unknown_inputs, declared_extensions)`.
+  - Parameter step defaults are checked first. A declared format applies only to dataset inputs, and `step_input_declared_formats` already skips inputs with a step default, so the two don't overlap.
+  - `get_all_outputs` and `execute` pass both `step_parameter_defaults(...)` and `input_declared_formats()`.
+  - `ToolModule.__init__` and `from_workflow_step` keep both `unconnected_step_defaults` and `_workflow_step`.
+- `input_declared_formats` reuses the parent's `outputs_depend_on_connections()` instead of its own `has_filters` check, which tested the same thing.
+- `fixed_output_format` now calls the parent's `_actions_change_format(output)`, which does the same as A's `output.actions and _actions_can_change_format(output.actions)`.
+- `execute.py`: the parent's `decision = decide_output(...)`, used for `elements_may_be_null`, now also gets `self.declared_extensions`.
+- `execution_helpers.py`: the parent's `Iterator` import and typed `case_inputs` are kept alongside A's `declared_extensions` threading.
+- `test_output_filter_decisions.py`:
+  - A's tests use the parent's `_decide(*filters, unknown_inputs=...)` helper, which now also takes `declared_extensions`.
+  - The parent's step helpers read the result as an `OutputFilterState`.
+  - The parent had removed the old `filter_output` test, and it stays removed.
+
+Refresh path: `_refresh_tool_step_outputs` and form edits build the module with `from_dict`, which never sets `_workflow_step`. `input_declared_formats()` therefore returns `{}`, dataset inputs stay unknown, and the refresh offers a superset of the outputs without crashing. This is read from the code. No test pins it for an upstream with a fixed format. `outputs_depend_on_connections` is still correct.
+
+Since the parent now refreshes a step whenever its connections change, the editor switches more often between what A decides on load and the superset that M2 gives.
+
+Tests after the rebase:
+
+- Unit: `test_output_filter_decisions.py`, `test/unit/workflows/` and `test_tool_action_outputs.py` gave 494 passed, 1 skipped.
+- API: `test_workflows.py -k "upstream_ext or filter or default or editor"` plus `test_workflow_build_module.py` gave 82 passed. The 3 baseline API tests (`-k upstream_ext`) also pass at `741942e955b` on the parent.
+- Lint: ruff, black and isort are clean.
+- mypy (from `lib/`, on the changed files): the only error is an existing one in `managers/notification.py`.
