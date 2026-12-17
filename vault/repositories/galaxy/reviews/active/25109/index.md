@@ -4,10 +4,12 @@
 
 ## Status
 
-Round 0 review of `4a36c006ddd` (local merge of `dev` into PR head `a0ca9518280`) ready, unposted (one P1; fixed on `pr_25109_round_0_rev_0` via combined vega 6.4 / vega-lite 6.5 / vega-embed 7.4 bump, fork only).
+Round 0 review of `4a36c006ddd` (P1 1, combined vega 6.4 / vega-lite 6.5 / vega-embed 7.4 bump); fixes from `pr_25109_round_0_rev_0` plus a fresh `dev` merge pushed onto the PR head (`6de34c13087`) 2026-12-17; comment unposted.
 
-PR open against `dev` (Dependabot), conflicting on GitHub; CI unit tests + Playwright storage test failing. Merge commit `4a36c006ddd` not pushed to the PR branch (push blocked; John to push).
+PR open against `dev` (Dependabot), mergeable; CI pending on `6de34c13087` (Playwright storage test to confirm).
 
 ## Decisions
 
 John asked for a `dev` merge pushed to the PR and an upgrade-viability study ([upgrade_viability.md](upgrade_viability.md)): viable, needs vega + vega-lite + vega-embed bumped together.
+
+2026-12-17: John said no release note for this change and authorized pushing fixes to the PR to get it mergeable.
