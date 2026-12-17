@@ -15,6 +15,7 @@ GitHub state last refreshed: 2026-10-27. Every open issue below is assigned to j
 
 ## In motion (`wip`)
 
+- [#25451](https://github.com/galaxyproject/galaxy/issues/25451) — editor and map-over decide runtime-dependent output filters too early; branch `issue_25451_runtime_output_filters`, stacked on #25260. [notes](wip/25451/index.md)
 - [#24601](https://github.com/galaxyproject/galaxy/issues/24601) — list wizard open cleared history selection, lost on leave; folded into PR #24487 (`issue_24469_collection_build_reset_selection_25.1`). [notes](wip/24601/index.md)
 - [#24457](https://github.com/galaxyproject/galaxy/issues/24457) — after password reset, client keeps stale CSRF token; login fails "Wrong session token"; fix on `galaxy_ui_driver` (76c58d2fb7f). [notes](wip/24457/index.md)
 - [#19325](https://github.com/galaxyproject/galaxy/issues/19325) — `value_json="null"` for optional selects undocumented; branch `issue_19325_optional_select_test_docs`. [notes](wip/19325/index.md)
@@ -41,7 +42,6 @@ GitHub state last refreshed: 2026-10-27. Every open issue below is assigned to j
 
 ## Queued (`queued`)
 
-- [#25451](https://github.com/galaxyproject/galaxy/issues/25451) — editor and map-over decide runtime-dependent output filters too early; next: after #25260 merges, rerun examples on dev. [notes](queued/25451/index.md)
 - [#25450](https://github.com/galaxyproject/galaxy/issues/25450) — jobs don't record which tool patch applied, so patched and unpatched runs look identical; next: wait for #25233, then migration + handler record. [notes](queued/25450/index.md)
 - [#24722](https://github.com/galaxyproject/galaxy/issues/24722) — API invoke rejects installed shed tools whose step `tool_id` is unversioned; pre-flight passes exact-version as exact-id; next: red API test. [notes](queued/24722/index.md)
 - [#24550](https://github.com/galaxyproject/galaxy/issues/24550) — direct-download URLs live 24 h on aws_s3/generic_s3/cloud, docs say ~1 h; next: `direct_download_expires_in` setting + per-backend red tests. [notes](queued/24550/index.md)

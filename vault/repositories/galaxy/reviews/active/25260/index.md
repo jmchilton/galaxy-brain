@@ -1,4 +1,5 @@
 ---
+blocking: galaxy/branches/issue_25451_runtime_output_filters
 related_records:
   - galaxy/issues/25451
   - galaxy/issues_incubator/editor_lists_of_optional_datasets
