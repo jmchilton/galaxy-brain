@@ -1,1 +1,1 @@
-<!-- John's words for the comment; must not be empty to post -->
+The agent seems to have wanted to expand the scope a bit - is this okay with you? -John
