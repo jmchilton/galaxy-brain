@@ -204,3 +204,37 @@ Still open:
 
 - Undoing or redoing a "Require output" toggle doesn't rebuild the step, so the offered outputs and the step error can go stale until the next form edit. Form-driven rebuilds had the same gap before the rebase.
 - The parent's stale-refresh check in `Index.vue` compares only `tool_state` and connections, not post job actions. A toggle during an in-flight refresh still queues its own rebuild, so this looks harmless.
+
+### Rebased again onto the parent's baseline refactor (`cb06441fb44`)
+
+On 2026-12-17 the branch was rebased with `git rebase --onto cb06441fb44 a54ca1db46b`, after the parent's thermo-nuclear review renames and baseline refactor. It was not pushed. New head `0c34a603d13`:
+
+- `cbfa0269a63` Baseline tests for the outputs of a skipped tool job (still first)
+- `082d3b20078` Let workflow authors assert a step output is present
+- `0c34a603d13` Toggle requiring a step output in the workflow editor (applied cleanly)
+
+How the conflicts were resolved:
+
+- **Baseline tests (`test_tool_action_outputs.py`)**: the parent now has a `_disk_object_store()` context manager for jobs that write files when they are created. B's `_FileWritingObjectStore` and its mock patch were dropped. `_execute_writing_files` now wraps `_execute` in `_disk_object_store()`, and sits next to it in `TestToolActionOutputs`. The baseline test passes on the parent.
+- **`workflow/modules.py`**
+  - B's `_output_filter_decisions` is gone. `get_all_outputs` takes `self._outputs_filters_drop() - self.asserted_outputs`. `get_errors` reports `self.asserted_outputs & self._outputs_filters_drop()`. Both now go through `decide_outputs(tool, *self._output_filter_state(...))` and skip tools without filters.
+  - The tool `execute` call passes the parent's `_step_unknown_inputs(...)` and B's `asserted_outputs`.
+- **`tools/execution_helpers.py`**: the parent's `_decide` now wraps `_decide_and_dropping_filter(tool, output, namespace)`, which also returns the text of the filter that drops the output. `dropping_filter` calls it directly. B's `_decide_output` is gone.
+- **`tools/execute.py`**: implicit output planning reads the parent's `decide_outputs`.
+  - `elements_may_be_null` is still false for an asserted output.
+  - `_mapped_output_structure` gets `may_be_dropped=decision is not KEEP`. Jobs can still drop an asserted output and then fail, so its structure falls back like any droppable output's. This is the same as the parent for outputs that aren't asserted.
+- **`tools/actions/__init__.py`**: `unbuilt_collection_type` comes from `galaxy.tools.output_planning`. The unused `ToolOutputCollection` type import was dropped. B's other helpers stay.
+- **`test_workflow_build_module.py`**: the parent's `_refresh_outputs` goes through `populators.build_module`. It now takes `**extra`, so B's test can pass `post_job_actions`.
+- **`test_output_filter_decisions.py`**: B's `dropping_filter` test stays. `test_numeric_text_step_default_is_read_as_jobs_get_it` was dropped, because the parent removed it in `28b77ab77f5`.
+- **Client**: `Index.test.ts` and `buildModule.ts` applied cleanly. The refresh payload test still goes through `Index`, which now calls `useStepModuleBuilds`. The stale-refresh check noted under "Still open" is now in `composables/useStepModuleBuilds.ts`, `refreshOutputs`.
+
+Tests at `0c34a603d13`:
+
+- Unit (`test/unit/app/tools/`, `test/unit/workflows/`, `test/unit/job_execution/`): 1752 passed, 4 skipped, 2 xpassed.
+- API:
+  - `test_workflows.py -k "asserted or asserting or filter or when or default"`: 77 passed, including all 7 asserted tests;
+  - `test_workflow_build_module.py`: 17 passed (the parent merged two of its tests into one);
+  - `test_tools.py -k "filter or rerun"`: 15 passed.
+- vitest, `src/components/Workflow/Editor/` (FormOutput, FormSection, FormTool included) and `workflowStepStore.test.ts`: 483 passed.
+- eslint shows only the existing warnings in `FormTool.vue`. prettier is clean. `vue-tsc --noEmit` is clean, and the api-client dist didn't need a rebuild.
+- ruff, black and isort are clean. mypy from `lib/` shows only the existing `managers/notification.py` error.

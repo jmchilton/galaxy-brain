@@ -12,7 +12,7 @@ related_records:
 
 ## Status
 
-Implemented 2026-12-17 at `75c241e3888` on the parent's pre-rewrite head `df8c93e6472` (same tree as `8005a78deef`); [debrief](initial_implementation_debrief.md). Reviewed; review fixes through `d178e401a56` ([review](subagents/normal_review_1.md)). Rebased 2026-12-17 onto the re-scoped parent at `a54ca1db46b`, review fixes squashed; head `d2920ab2061` (see the debrief's rebase section).
+Implemented 2026-12-17 at `75c241e3888` on the parent's pre-rewrite head `df8c93e6472` (same tree as `8005a78deef`); [debrief](initial_implementation_debrief.md). Reviewed; review fixes through `d178e401a56` ([review](subagents/normal_review_1.md)). Rebased 2026-12-17 onto the parent's re-hardened head `cb06441fb44`, review fixes squashed; head `0c34a603d13` (see the debrief's rebase sections). Not hardened. The parent's [addons](../issue_25451_runtime_output_filters/addons.md) recommends taking it if per-output guarantees are wanted; John decides. Open questions: gxformat2 key name, model-operation steps.
 
 No PR.
 

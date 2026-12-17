@@ -14,7 +14,7 @@ related_records:
 
 ## Status
 
-Implemented and reviewed 2026-12-17, stacked on #25260's head `2920c747ec5` (which includes #25201). The first hardening pass recommended expanding the scope, so the branch was [re-scoped](implementation_rescope_debrief.md); the original scope is kept as an [alt](alts/original_scope.md), and the first pass's debriefs are in `earlier_drafts/1/`. Head is `eac21d7a874`, plus a placeholder-naming fix in progress. Re-hardening comes next.
+Implemented and reviewed 2026-12-17, stacked on #25260's head `2920c747ec5` (which includes #25201). The first hardening pass recommended expanding the scope, so the branch was [re-scoped](implementation_rescope_debrief.md); the original scope is kept as an [alt](alts/original_scope.md), and the first pass's debriefs are in `earlier_drafts/1/`. Re-hardened 2026-12-17; head `cb06441fb44`. **BLOCKED** on a decision: the second [scope evaluation](scope_evaluation.md) recommends one more small expansion (count run-form and API `parameters` overrides as unknown in mapped steps). See the [implementation debrief](implementation_debrief.md) for the decisions, and [addons](addons.md) for the two child branches. Screenshots and a Selenium run remain.
 
 No PR.
 

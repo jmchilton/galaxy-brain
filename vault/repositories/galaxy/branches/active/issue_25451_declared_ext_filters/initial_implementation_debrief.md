@@ -163,3 +163,28 @@ Tests after the rebase:
 - API: `test_workflows.py -k "upstream_ext or filter or default or editor"` plus `test_workflow_build_module.py` gave 82 passed. The 3 baseline API tests (`-k upstream_ext`) also pass at `741942e955b` on the parent.
 - Lint: ruff, black and isort are clean.
 - mypy (from `lib/`, on the changed files): the only error is an existing one in `managers/notification.py`.
+
+### Rebased again onto the parent's baseline refactor (`cb06441fb44`)
+
+On 2026-12-17 the branch was rebased with `git rebase --onto cb06441fb44 a54ca1db46b`, after the parent's thermo-nuclear review renames and baseline refactor. It was not pushed. New head `7b97a4d5ed2`:
+
+- `c3419d7e069` Baseline tests for output filters on the datatype of an upstream output (applied cleanly)
+- `a6f1744fd8f` Decide output filters on a connected dataset's datatype from the upstream's declared format
+- `7b97a4d5ed2` Tighten declared-ext output filters after review
+
+How the conflicts were resolved:
+
+- **`modules.py`**
+  - The declared formats now go through the parent's `ToolModule._output_filter_state`, as the thermo review suggested. It passes `self.input_declared_formats()` and the datatypes registry to `output_filter_state` and returns the whole `OutputFilterState`. The signature of `output_filter_state` keeps A's two extra arguments.
+  - `get_all_outputs` uses the parent's `_outputs_filters_drop()` unchanged. `decide_outputs(tool, *self._output_filter_state(...))` now spreads three fields.
+  - `_step_unknown_inputs(trans, step)` now returns the unknown inputs and the declared extensions. `execute` takes both before calling the tool's `execute`, inside the same `try` as before, and only when mapping over, like the parent.
+  - A's own stored-state block in `execute`, and `step_inputs_given_at_runtime`, are gone. `from_workflow_step` keeps the parent's `connected_input_names` and `step_input_defaults` and sets `_workflow_step`.
+- **`execution_helpers.py`**: `_filter_namespace`, `decide_output` and `decide_outputs` take `declared_extensions`. `_UnknownValue` keeps the parent's unreadable `__repr__` and `__format__`, plus A's `__hash__ = _unknown`.
+- **`execute.py`**: the parent's `decide_outputs(...)` call gets `self.declared_extensions`.
+- **`test_output_filter_decisions.py`**: A's tests stay in `TestOutputFilterDecisions`, ahead of the parent's `TestDecideOutputs`. `test_numeric_text_step_default_is_read_as_jobs_get_it` was dropped, because the parent removed it in `28b77ab77f5` (the API tests cover it).
+
+Tests at `7b97a4d5ed2`:
+
+- Unit: `test_output_filter_decisions.py`, `test/unit/workflows/` and `test_tool_action_outputs.py` gave 501 passed, 1 skipped.
+- API: `test_workflows.py -k "upstream_ext or filter or default or editor"` gave 79 passed. The whole of `test_workflow_build_module.py` gave 16 passed.
+- ruff, black and isort are clean. mypy from `lib/` shows only the existing `managers/notification.py` error.
