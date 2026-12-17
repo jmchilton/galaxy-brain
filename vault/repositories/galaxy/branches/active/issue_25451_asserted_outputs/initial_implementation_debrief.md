@@ -92,3 +92,61 @@ Branch `issue_25451_asserted_outputs`, on the parent `issue_25451_runtime_output
 - **Rerunning a failed element job.** Rerunning a failed asserted job from the tool form is a plain tool run, so the assertion no longer applies. With the same parameters the filter drops the output again. The rerun-remap code then looks up an output the new job lacks. It is wrapped in `try/except` and logged, so the dependent jobs stay paused or failed. Should rerun keep the assertion (e.g. from `workflow_invocation_step.workflow_step`)?
 - **Stale assertions.** Should `get_errors` also flag asserting an output the tool doesn't have (e.g. after a tool upgrade)? Today that assertion is silently ignored at runtime, like other stale PJAs.
 - **Model operation steps.** Is failing the invocation acceptable, or should `get_errors` reject asserting their outputs on steps with `when`?
+
+## Addressed after review
+
+New commits on top of `75c241e3888`; history not rewritten, not pushed:
+
+| Commit | What |
+| --- | --- |
+| `6356d3f548c` | Create dropped asserted outputs without building them; the rerun and enqueue fixes; the cache reset |
+| `c7a73c57e8e` | Check skipped model operations before creating jobs; editor errors; runtime PJAs; dict reading |
+| `7150e020b56` | Offer the toggle only on tool steps |
+| `6223bf8eca6` | Type dropped asserted collections through `output_collection_type` when mapping over too |
+| `d178e401a56` | Fix the model operation test's tool id; it had been skipped |
+
+1. **(High) Dropped asserted outputs went through normal output building.**
+   - `OutputPlanner.included_outputs` / `excluded_outputs` are back to plain filter behavior. A dropped asserted output is neither included nor excluded.
+   - `DefaultToolAction.execute` creates each one after the normal loop, without label, `format_source`, `<actions>`, `structured_like`, `known_element_identifiers` or metadata source:
+     - a dataset output becomes an errored HDA with the output's own `format` ("data" if the format follows inputs) and the default name `"<tool name> on <inputs>"`;
+     - a collection output becomes an empty collection, marked failed by `fail_job_at_creation`. Its type comes from `output_collection_type`, as for other outputs, mapped or not. When that type can't be computed (e.g. `structured_like` an unset input), it falls back to the structure's type or "list". `create_collection` takes an optional `hdca_name` so the label isn't rendered.
+   - Both probe tools are now unit tests in `test_tool_action_outputs.py`, as inline tool XML rather than functional test tools: `test_asserted_collection_structured_like_the_input_its_filter_checks_for` and `test_asserted_output_labelled_from_the_case_its_filter_checks_for`.
+   - **Possible pre-existing issue in #25260, not changed here.** Its skipped-placeholder loop for dropped outputs of a mapped job calls `planner.name(output, data)`, which renders the output label. A label that reads a parameter of the conditional case the filter excludes would raise `NotFound` there too, without any assertion involved.
+2. **(Medium) Model operation + `when` + assertion.**
+   - The `MessageException` in `model_operations.py` is gone.
+   - `ToolModule.execute` checks after `param_combinations` and before `completed_jobs` or any job creation. If any combination has `__when_value__ is False` and the step asserts outputs of a `DatabaseOperationTool`, it raises `FailWorkflowEvaluation` with `workflow_parameter_invalid`. Its details name the step and tool.
+   - `get_errors` reports the combination. Modules get `has_when` from `step.when_expression` or the dict's `when`.
+   - Test: `test_asserted_output_of_a_skipped_model_operation` uses `__FILTER_FAILED_DATASETS__`. It checks the editor error, the failed invocation message, and that the step has no jobs.
+3. **(Medium) Rerun remap.**
+   - `__remap_parameters` skips old outputs the new job lacks, so those dependents stay paused on the old output, cleanly. The `remapped_hdas` mapping is guarded likewise.
+   - The assertion is carried into reruns: when the rerun's `rerun_remap_job_id` names a job with an `effective_workflow_invocation_step` (mapped jobs included) and no assertions were passed, `rerun_asserted_outputs` reads them from that step's PJAs. A rerun with the same dropping parameters then fails loudly.
+   - Tests: `test_rerun_without_an_output_remaps_the_dependents_of_the_others`, which fails without the guard, and `test_rerun_of_a_workflow_job_keeps_the_assertions_of_its_step`.
+4. **(Medium) Non-tool steps and runtime PJAs.**
+   - `FormOutput.vue` shows the toggle only when `step.type === 'tool'`, with a new vitest case for a pick_value step.
+   - `_effective_post_job_actions` filters `AssertOutputPresentAction` after merging runtime PJAs, so one sent through `runtime_post_job_actions` is dropped.
+   - Non-tool modules' `get_errors` was not changed. Their PJAs can only come from an edited description.
+5. **(Low) Enqueue.** `execute.py` builds `jobs_to_run` from the successful jobs without SKIPPED and ERROR, and uses it in both the enqueue-before-commit and the queue loops.
+   - Skipped jobs flowed through `job_manager.enqueue` before. With the database queue they were ignored, since the handler selects `NEW` jobs and unassigned-job recovery queries `state == NEW`. With the in-memory queue, `__verify_in_memory_job_inputs` treats an errored job as admin-deleted.
+   - Skipped jobs now get no handler assigned; nothing I found reads the handler of a skipped job.
+   - Covered by the API regression set's skip and when tests, below.
+6. **(Nit) Cache + LDDA.** The library-input conversion is `convert_library_inputs`. When the assertion fails and a cached job was found, `completed_job` is reset and the inputs are converted then.
+7. **Minor.**
+   - `AssertOutputPresentAction.asserted_outputs` reads models or dicts. `from_dict` passes the dicts.
+   - `ToolModule.execute` passes `self.asserted_outputs`, its single source.
+   - `get_errors` flags assertions on outputs the tool lacks. That case is added to the existing export-editor API test.
+   - Removed `test_assert_output_present_does_nothing_to_a_job`. Kept `test_asserted_outputs_of_a_step`, now covering the dict form.
+   - Not done: a per-step context object replacing the `asserted_outputs` keyword. It would still need threading through the same signatures alongside `skip`, which stays a separate parameter, so it didn't look cleaner.
+
+Documented, no code:
+
+- **Toggle race.** Two quick toggles of "Require output" each post a build_module request. Responses can arrive out of order and the older one wins. This is pre-existing in `postChanges` for any rebuild.
+- **Un-asserting a DROP output** makes build_module drop that output from the step, which invalidates connections from it. That is the parent branch's DROP behavior. The assertion is what kept the output there.
+
+Tests rerun after review:
+
+- Unit tests (`test/unit/app/tools/`, `test/unit/workflows/`, `test/unit/job_execution/`): 1724 passed, 4 skipped, 2 xpassed.
+- vitest (FormOutput, FormSection, FormTool): 11 passed.
+- ruff, black, isort and prettier clean; eslint warnings only.
+- mypy on the changed library files: no new errors versus `75c241e3888`.
+- API regression set, the same keyword selection as before plus `rerun`, run at `c7a73c57e8e`: 139 passed, 1 skipped. The skip was the new model operation test, which first named `__FILTER_FAILED__`, a tool the test server doesn't load. With the tool id fixed, it passes.
+- All `asserted`/`asserting` API tests on the final code: 6 passed before the tool id fix, then the model operation test passed alone after it.

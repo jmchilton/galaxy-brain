@@ -14,4 +14,6 @@ Round 0 review on `399a4617d866fc1c0ceb8b70ddb69c8d08c6407f` ready, unposted (20
 
 Open, not draft.
 
+Found 2026-12-17 while working on [issue_25451_runtime_output_filters](../../../branches/active/issue_25451_runtime_output_filters/index.md), not yet in the review: the placeholder loop over `planner.excluded_outputs()` in `actions/__init__.py` (at `2920c747ec5`) names each null placeholder with `planner.name`, which renders the output's label through Cheetah with no guard. It also builds dropped collection outputs with `known_element_identifiers`. Both read state that the output's filter guards. Take a `label="${cond.txt}"` on an output filtered to `cond['sel'] == 'b'`, and an element where the job runs `a`: `NameMapper.NotFound`. A `structured_like` an unset optional collection gives `AttributeError`. Either way the mapped run fails to create jobs. The issue_25451 branches hit this more often, since they plan collections when the first element drops the output.
+
 Follow-up issues queued 2026-12-07: [runtime-dependent output filters](../../../issues_incubator/incubating/runtime_dependent_output_filters/index.md) and [lists of optional datasets in the editor](../../../issues_incubator/incubating/editor_lists_of_optional_datasets/index.md). The first replaces the planning comment draft, which should not be posted.
