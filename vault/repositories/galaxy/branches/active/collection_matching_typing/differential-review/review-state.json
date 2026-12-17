@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-11-24T18:48:28.015Z",
+  "hunks": {
+    "h1:30e1c599f07a1705": {
+      "snapshotId": "20261124T174643Z-polishing-7fc6c4d3317e",
+      "path": "lib/galaxy/model/dataset_collections/matching.py",
+      "reviewedAt": "2026-11-24T18:48:28.015Z"
+    },
+    "h1:fa8d72310a33804f": {
+      "snapshotId": "20261124T174643Z-polishing-7fc6c4d3317e",
+      "path": "lib/galaxy/model/dataset_collections/matching.py",
+      "reviewedAt": "2026-11-24T18:48:28.015Z"
+    },
+    "h1:3e8448990bc3b053": {
+      "snapshotId": "20261124T174643Z-polishing-7fc6c4d3317e",
+      "path": "lib/galaxy/model/dataset_collections/matching.py",
+      "reviewedAt": "2026-11-24T18:48:28.015Z"
+    }
+  },
+  "commits": {}
+}
