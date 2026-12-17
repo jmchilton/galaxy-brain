@@ -1,4 +1,4 @@
-# Responses to mvdbeek's review of 2026-11-23 (draft, not posted)
+# Responses to mvdbeek's review of 2026-11-23 (posted 2026-12-17)
 
 Fixes are at `2362eab2486`: rebase onto dev `c6adbd1fde1`, then `ebaedb43867` and `2362eab2486` on top.
 

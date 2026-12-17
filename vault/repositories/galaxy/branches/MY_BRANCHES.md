@@ -5,6 +5,7 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 ## Open Galaxy PRs — ready from our side (`ready`)
 
 - [`gform_input_swap_e2e_tests`](active/gform_input_swap_e2e_tests/index.md) — #24801 follow-up: Selenium tests for three swapped inputs; trims GFormInput Vitest assertions. [#25051](https://github.com/galaxyproject/galaxy/pull/25051).
+- [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786).
 - [`issue_24438_select_comma_split_25.1`](active/issue_24438_select_comma_split_25.1/index.md) — Preserve commas in single-select tool tests; lint and document multiple-select comma values (#24438). [#24491](https://github.com/galaxyproject/galaxy/pull/24491).
 - [`issue_24220_drop_collection_matching_26.0`](active/issue_24220_drop_collection_matching_26.0/index.md) — Tool form drag and drop matches dropped collections like the server; shared literal split-type helper (#24220). Base `release_26.0`. [#24453](https://github.com/galaxyproject/galaxy/pull/24453).
 - [`upgrade_advice_structured_like`](active/upgrade_advice_structured_like/index.md) — Tool upgrade advisor: `structured_like` advice moved to 26.0 (#23884), plus 26.1/26.2 advice and advisor fixes. [#24524](https://github.com/galaxyproject/galaxy/pull/24524).
@@ -23,7 +24,6 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
-- [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786). Review fixes pushed; replies unposted.
 - [`selenium_stories_core`](active/selenium_stories_core/index.md) — Writes Selenium and Playwright screenshots as Markdown, HTML and PDF stories; narrates tours. [#24137](https://github.com/galaxyproject/galaxy/pull/24137).
 
 - [`issue_24221_paged_map_over_options_26.1`](active/issue_24221_paged_map_over_options_26.1/index.md) — Paged collection options keep a collection's map-over entry, and it's selectable with a "(one job per …)" label (#24221). Base `release_26.1`. [#24228](https://github.com/galaxyproject/galaxy/pull/24228). CI reds undiagnosed (stale 2026-10-23 run).

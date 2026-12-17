@@ -10,9 +10,9 @@ pr: 24786
 
 ## Status
 
-Backend-only at `2362eab2486` (`attention`): rebased onto dev 2026-12-17 and mvdbeek's 2026-11-23 review addressed; [draft replies](review_2_responses.md) and the updated [PR description](pr_description.md) await John's OK to post.
+Backend-only at `2362eab2486` (`ready`): rebased onto dev 2026-12-17 and mvdbeek's 2026-11-23 review addressed ([replies](review_2_responses.md), [PR description](pr_description.md)).
 
-PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) is open, out of draft; mvdbeek's review is unanswered on GitHub and the live description still lists `latest_rerun_invocation_id`.
+PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) is open, out of draft; replies to mvdbeek and the updated description were posted 2026-12-17, awaiting re-review.
 
 CI pending on `2362eab2486` (first run of `test_workflow_rerun_records_source`); the 5 rerun API tests, model-store and migration unit tests pass locally.
 
