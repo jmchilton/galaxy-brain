@@ -150,3 +150,57 @@ Tests rerun after review:
 - mypy on the changed library files: no new errors versus `75c241e3888`.
 - API regression set, the same keyword selection as before plus `rerun`, run at `c7a73c57e8e`: 139 passed, 1 skipped. The skip was the new model operation test, which first named `__FILTER_FAILED__`, a tool the test server doesn't load. With the tool id fixed, it passes.
 - All `asserted`/`asserting` API tests on the final code: 6 passed before the tool id fix, then the model operation test passed alone after it.
+
+## Rebased onto the re-scoped parent
+
+On 2026-12-17 the branch was rebased from the parent's pre-rewrite head `df8c93e6472` onto `issue_25451_runtime_output_filters` at `a54ca1db46b`. Not pushed. The old head was `d178e401a56`.
+
+First, on the old base, the review-fix commits were squashed into the commits they fix: the backend fixes (`6356d3f548c`, `c7a73c57e8e`, `6223bf8eca6`, `d178e401a56`) into the backend commit, and `7150e020b56` into the client commit. The tree was unchanged.
+
+| Commit | What |
+|---|---|
+| `e9ed71eda27` | Baseline tests for the outputs of a skipped tool job |
+| `2c1baf845c4` | Let workflow authors assert a step output is present (backend, with its review fixes) |
+| `d2920ab2061` | Toggle requiring a step output in the workflow editor (client, with its review fix) |
+
+Conflicts, all in the backend commit, and how they were resolved:
+
+- **`tools/actions/__init__.py`**
+  - B's duplicate `unbuilt_collection_type` was dropped. B now uses the parent's.
+  - The dropped asserted outputs and the parent's null placeholders now share one default name, `unbuilt_name`, computed once.
+  - The errored dataset variable was renamed to `failed_data`. Reusing `data` gave two new mypy `assignment` errors against later loops over `out_data`.
+- **`tools/output_planning.py`**: `excluded_outputs` uses the parent's `creates()` and still leaves out asserted outputs.
+- **`tools/execution_helpers.py`**: `_decide_output` reads `(filter.text or "").strip()`, as the parent does.
+- **`tools/execute.py`**: implicit output planning keeps asserted outputs, as before. `elements_may_be_null` is false for an asserted output, because a job that drops it fails; its element is an error, not a null.
+- **`workflow/modules.py`**
+  - B's copy of the old `ToolModule.output_filter_state` method was dropped.
+  - `_output_filter_decisions` now calls the parent's module-level `output_filter_state` with `step_parameter_defaults(... self.unconnected_step_defaults ...)`. So `get_all_outputs` and the `get_errors` DROP check read step defaults as known values.
+- **`test_output_filter_decisions.py`**: the parent rewrote this file around an inline tool. B's `dropping_filter` test was rewritten on `self._tool(...)`.
+
+Additions made during the rebase:
+
+- **Refreshing keeps asserted outputs.**
+  - The parent's `_refresh_tool_step_outputs` builds the module with `from_dict`, which already reads `post_job_actions` into `asserted_outputs`. So a refresh offers asserted outputs once the request carries the step's post job actions. No server change was needed.
+  - `buildModule.ts` `refreshOutputsPayload` now sends `post_job_actions: step.post_job_actions ?? {}`.
+  - Form edits already carry FormTool's `post_job_actions`, which `formDataPayload` passes through with the connections and `in`.
+  - New API test: `test_build_module_refresh_keeps_asserted_outputs`.
+  - Updated tests: `buildModule.test.ts`, and the parent's refresh payload expectation in `Index.test.ts`.
+- **`outputs_depend_on_connections`** is unchanged. An asserted output can only be hidden by its filters, and any output with filters already sets the flag.
+
+Tests at `d2920ab2061`:
+
+- Unit tests (`test/unit/app/tools/`, `test/unit/workflows/`, `test/unit/job_execution/`): 1739 passed, 4 skipped, 2 xpassed.
+- API tests:
+  - `test_workflows.py -k "asserted or asserting or filter or when or default"`: 78 passed. That includes all 7 asserted tests.
+  - `test_workflow_build_module.py`: 18 passed.
+  - `test_tools.py -k "filter or rerun"`: 14 passed.
+- vitest (FormOutput, FormSection, FormTool, Index, buildModule): 60 passed.
+- prettier clean. eslint: warnings only, in patterns the files already have.
+- `vue-tsc --noEmit` clean. It first needed the gitignored `packages/api-client/dist` rebuilt, because the stale build lacked the parent's `elements_may_be_null`.
+- ruff, black and isort clean.
+- mypy from `lib/` on the changed library files: only the existing `managers/notification.py` `render` error remains.
+
+Still open:
+
+- Undoing or redoing a "Require output" toggle doesn't rebuild the step, so the offered outputs and the step error can go stale until the next form edit. Form-driven rebuilds had the same gap before the rebase.
+- The parent's stale-refresh check in `Index.vue` compares only `tool_state` and connections, not post job actions. A toggle during an in-flight refresh still queues its own rebuild, so this looks harmless.

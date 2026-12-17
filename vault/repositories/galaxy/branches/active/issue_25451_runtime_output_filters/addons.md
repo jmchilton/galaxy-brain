@@ -6,9 +6,9 @@ John asked for one base implementation plus two optional add-ons, each on its ow
 |---|---|---|---|
 | Base: `issue_25451_runtime_output_filters` | #25260 (`2920c747ec5`) | see [index](index.md) | [index](index.md) |
 | A, declared ext: `issue_25451_declared_ext_filters` | base | `75696b0eb2a` | [record](../issue_25451_declared_ext_filters/index.md) |
-| B, asserted outputs: `issue_25451_asserted_outputs` | base | `d178e401a56` | [record](../issue_25451_asserted_outputs/index.md) |
+| B, asserted outputs: `issue_25451_asserted_outputs` | base | `d2920ab2061` | [record](../issue_25451_asserted_outputs/index.md) |
 
-A and B were built on the base before its re-scope (`df8c93e6472`). Each still needs a rebase onto the re-scoped base; see "Rebasing" below.
+A and B were built on the base before its re-scope, then rebased onto it at `a54ca1db46b`. The base's later commits are tests and hardening, so a further rebase should be mechanical.
 
 ## The reference case: dada2 `removeBimeraDenovo`
 
@@ -111,10 +111,14 @@ A and B are independent; each touches `get_all_outputs` and the editor's decisio
 
 ## Rebasing
 
-Both add-ons sit on the base's pre-rewrite head `df8c93e6472`; its tree matches `8005a78deef`. The base has since added the re-scope.
+Both add-ons were rebased onto the re-scoped base at `a54ca1db46b`.
 
-- **A** overlaps the base's step-default and `output_filter_state` changes in `modules.py`: `parameter_defaults`, `unconnected_step_defaults`, `apply_step_defaults`. A's `OutputFilterState` return type must absorb them.
-- **B** overlaps the editor client: FormTool sends `post_job_actions` to `build_module`, and the base now builds that payload in `buildModule.ts` with connections. B's dropped-output builder should share a helper with the base's fix for placeholder naming.
+- **A:** `output_filter_state`, now a module-level function, carries both the base's parameter step defaults and A's declared formats. Forms and refreshes build modules from `from_dict` with no step, so they fall back to treating dataset inputs as unknown.
+- **B:**
+  - It shares the base's `unbuilt_collection_type` and default naming for outputs that weren't built.
+  - Its refresh requests send `post_job_actions`, so asserted outputs stay offered after a refresh.
+  - An asserted output isn't marked `elements_may_be_null`, because a job that drops it fails instead.
+  - Open gap: undo or redo of a "Require output" toggle doesn't rebuild the step.
 
 ## Recommendation
 
