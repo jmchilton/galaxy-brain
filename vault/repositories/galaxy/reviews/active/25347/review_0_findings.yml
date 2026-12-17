@@ -74,7 +74,7 @@ findings:
     discovered_by:
       - {profile: default, model: Claude Opus 5.5, effort: medium}
   - id: P2 2
-    include: true
+    include: false
     title: By default, Galaxy never refreshes tokens for `oidc`, `keycloak` and `cilogon`
     summary: "These three store no token lifetime, so refresh() returns early and the PR's change isn't reached. Confirmed on a running Galaxy. Small fix, but it turns refresh on for existing deployments; left for the author to decide."
     implementation_verified: true
@@ -98,13 +98,12 @@ findings:
   - id: P2 3
     include: true
     title: No integration test refreshes a token
-    summary: "Added a Keycloak test; it was NOT run because Docker wasn't available. The same steps passed against a stand-in identity provider."
+    summary: "Added a Keycloak test; it passed in CI on the review branch."
+    implementation_verified: true
     issue: |
       `test/integration/oidc/test_auth_oidc.py` checks that a refresh token is stored, but never that Galaxy uses it. The unit tests call the backend directly, so nothing covers the path from a web request to the stored token being replaced.
     fix: |
-      Added `test_oidc_refreshes_expiring_token`, which logs in through Keycloak, marks the stored token as expired, loads a page and checks that the access token was replaced. It sets the lifetime by hand because of P2 2.
-
-      The test has not been run, because Docker wasn't available; CI needs to confirm it. A temporary test doing the same against a stand-in identity provider passed, but that provider returned no ID token, so validating a refreshed ID token is untested.
+      Added `test_oidc_refreshes_expiring_token`, which logs in through Keycloak, marks the stored token as expired, loads a page and checks that the access token was replaced. It sets the lifetime by hand, because the `keycloak` backend doesn't store one. The test passes in the review branch's CI.
     fix_details: |
       The test loads `login/start`, because only legacy requests refresh tokens. `api/users/current` is a FastAPI route and doesn't.
 

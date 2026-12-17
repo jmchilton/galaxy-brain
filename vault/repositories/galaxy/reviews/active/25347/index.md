@@ -4,6 +4,6 @@
 
 ## Status
 
-Round 0 review of `74f698a401d` ready, unposted (one P1, three P2s, two P3s; all but P2 2 addressed on `pr_25347_round_0_rev_0`, fork only; its new Keycloak integration test has not been run).
+Round 0 review of `74f698a401d` ready, unposted (one P1, two P2s, two P3s after John's trim; all fixed on `pr_25347_round_0_rev_0`, fork only).
 
-PR open against `release_26.2`; no failing CI checks.
+PR open against `release_26.2`; no failing CI checks. Review branch CI green, including the new Keycloak test, apart from fork-only failures (release script on stale fork `master`; macOS startup cancelled).
