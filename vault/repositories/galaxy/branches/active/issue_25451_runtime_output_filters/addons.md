@@ -17,12 +17,12 @@ In IWC `dada2_paired`, step 16 is `dada2_removeBimeraDenovo` 1.38.0+galaxy1. It 
 | | Editor offers | Run (unmapped) |
 |---|---|---|
 | dev today | all three, with nothing marking them: the editor has no dataset, so reading `.ext` raises, and a filter that raises keeps its output | the job decides; only `stable_sequencetable` is created |
-| Base | all three, as may-be-null | the job decides; only `stable_sequencetable` is created |
+| Base | all three, unmarked (only the tool form's outputs preview says elements may be null) | the job decides; only `stable_sequencetable` is created |
 | Base + A | `stable_sequencetable` only | same |
 | Base + B | all three; the author can mark `stable_sequencetable` required | same, but a job that dropped it would fail |
 | Base + A + B | `stable_sequencetable` only; marking it required is redundant but harmless | same |
 
-On the base alone, `stable_uniques` and `stable_mergepairs` are false flags: offered as may-be-null although no run produces them. Nothing in IWC connects to them, so nothing breaks; the cost is a noisier editor. A subagent scanned the tool repos IWC uses. Step 16 is the only IWC step whose output filter reads an input's `.ext`, and no IWC filter reads `.metadata`, `.name` or `.datatype`. The scan covered tool main branches, not the pinned versions.
+On the base alone, `stable_uniques` and `stable_mergepairs` are false flags: offered although no run produces them. Nothing in IWC connects to them, so nothing breaks; the cost is a noisier editor. A subagent scanned the tool repos IWC uses. Step 16 is the only IWC step whose output filter reads an input's `.ext`, and no IWC filter reads `.metadata`, `.name` or `.datatype`. The scan covered tool main branches, not the pinned versions.
 
 ## Base
 
@@ -36,11 +36,11 @@ On the base alone, `stable_uniques` and `stable_mergepairs` are false flags: off
   - the editor sends a step's connections and refreshes outputs when they change;
   - a parameter's step default counts as a known value.
 
-**False flags it leaves.** A RUNTIME output is offered as may-be-null even when every run would produce it, or none would. That happens in three cases:
+**False flags it leaves.** A RUNTIME output is offered, and in the preview marked as possibly null, even when every run would produce it, or none would. That happens in three cases:
 
 - **The filter reads a connected dataset's `ext` and the upstream format is fixed.** This is dada2, and it is what A fixes.
 - **The filter reads a connected parameter whose value is in practice constant.** Neither add-on fixes this.
-- **A mapped step has an output that every element keeps.** The collection is created as usual, but the preview and the editor still say "may be null". Only B lets the author state otherwise.
+- **A mapped step has an output that every element keeps.** The collection is created as usual, but the tool form's preview still says elements may be null. Only B lets the author state otherwise.
 
 The false flags cost a noisier editor and, in the follow-up typing work, `list<dataset?>` where `list<dataset>` would be right. They never break a run: an offered output either exists or is a null element.
 
@@ -99,7 +99,7 @@ Then:
 - The widest change threads `asserted_outputs` through seven tool action `execute` signatures, next to `skip`.
 - The `out:` shorthand (`out: {x: {assert_present: true}}`) needs three changes in gxformat2. Until then planemo and other gxformat2 tools strip it. The step-level `post_job_actions:` form is lossless.
 
-**Value.** B turns a may-be-null output into a guaranteed one, chosen by the author. A run then fails loudly at the element that broke the promise, rather than passing nulls downstream. It is the runtime half of the `list<dataset?>` typing in the [incubator record](../../../issues_incubator/incubating/editor_lists_of_optional_datasets/index.md): an asserted RUNTIME output is the one that would type as `list<dataset>`. It doesn't remove the base's false flags by itself; the author has to mark each output.
+**Value.** B turns a possibly null output into a guaranteed one, chosen by the author. A run then fails loudly at the element that broke the promise, rather than passing nulls downstream. It is the runtime half of the `list<dataset?>` typing in the [incubator record](../../../issues_incubator/incubating/editor_lists_of_optional_datasets/index.md): an asserted RUNTIME output is the one that would type as `list<dataset>`. It doesn't remove the base's false flags by itself; the author has to mark each output.
 
 ## A + B together
 
