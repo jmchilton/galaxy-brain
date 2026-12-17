@@ -1,6 +1,8 @@
 ---
 related_records:
   - galaxy/branches/issue_25451_runtime_output_filters
+  - galaxy/branches/issue_25451_declared_ext_filters
+  - galaxy/branches/issue_25451_asserted_outputs
   - galaxy/reviews/25260
   - galaxy/issues_incubator/editor_lists_of_optional_datasets
 ---

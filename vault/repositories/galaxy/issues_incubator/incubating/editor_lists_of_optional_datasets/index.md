@@ -1,5 +1,6 @@
 ---
 related_records:
+  - galaxy/branches/issue_25451_asserted_outputs
   - galaxy/reviews/25260
   - galaxy/issues/25451
 ---

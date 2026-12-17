@@ -1,6 +1,9 @@
 ---
 upstream_base_branch: dev
 blockers: galaxy/reviews/25260
+child_branches:
+  - issue_25451_declared_ext_filters
+  - issue_25451_asserted_outputs
 related_records:
   - galaxy/issues/25451
 ---
@@ -11,7 +14,7 @@ related_records:
 
 ## Status
 
-Implemented 2026-12-17 at `80305c4ec41`, stacked on #25260's head `2920c747ec5` (which includes #25201); review and hardening in progress.
+Implemented and reviewed 2026-12-17 at `df8c93e6472`, stacked on #25260's head `2920c747ec5` (which includes #25201); hardening in progress.
 
 No PR.
 
@@ -21,3 +24,4 @@ No CI yet.
 
 - Targets `dev`: builds on #25260 (open, base `dev`), and changes which outputs workflow steps and mapped tools create.
 - Stacked on mvdbeek's #25260 (`pr_25260_head`); rebase onto `dev` once it merges. Its five commits aren't ours.
+- Requested 2026-12-17 (John, via the gx-issues-af session): present this as a base plus two optional add-ons, each a child branch. Add-on A, [`issue_25451_declared_ext_filters`](../issue_25451_declared_ext_filters/index.md), decides `ext` filters from fixed declared formats. Add-on B, [`issue_25451_asserted_outputs`](../issue_25451_asserted_outputs/index.md), lets authors assert an output is present. The write-up, with the comparison, goes in [addons](addons.md). Don't edit the posted issue.
