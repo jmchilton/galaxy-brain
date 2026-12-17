@@ -10,11 +10,11 @@ pr: 24786
 
 ## Status
 
-Backend-only at `d0cfbada671` (`ready`): UI display stripped 2026-11-21 after reviewer feedback, history rewritten, description and title updated ([PR description](pr_description.md), [titles](pr_titles.md), [tags](pr_tags.md), [checklist](pr_checklist.md), [polish debrief](polish_debrief.md)).
+Backend-only at `2362eab2486` (`attention`): rebased onto dev 2026-12-17 and mvdbeek's 2026-11-23 review addressed; [draft replies](review_2_responses.md) and the updated [PR description](pr_description.md) await John's OK to post.
 
-PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) is open, out of draft, retitled "Persist workflow rerun lineage".
+PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) is open, out of draft; mvdbeek's review is unanswered on GitHub and the live description still lists `latest_rerun_invocation_id`.
 
-CI pending on `d0cfbada671`; `683e2f05365` was green apart from unrelated `test_purge_all_histories`.
+CI pending on `2362eab2486` (first run of `test_workflow_rerun_records_source`); the 5 rerun API tests, model-store and migration unit tests pass locally.
 
 ## Decisions
 
@@ -25,6 +25,7 @@ CI pending on `d0cfbada671`; `683e2f05365` was green apart from unrelated `test_
 - 2026-11-06: John decided the grid has no rerun hint on collapsed rows; lineage moves to a compact line in the expanded row, and full-page views keep their banners (`d66dcdb412b`).
 - 2026-11-07: John dropped `test_invocations_lineage.py` and `test_invocation_rerun_migration.py` in differential review (`683e2f05365`).
 - 2026-11-21: after mvdbeek and ahmedhamidawan found the display too prominent, John had all client display (banners, card badge, grid line, their vitests, lineage E2E and selectors) stripped; run forms still submit `rerun_of_invocation_id`, and `schema.ts` stays. History rewritten via filter-branch (backend byte-identical to `683e2f05365`; backup `issue_24174_pre_ui_strip_backup_683e2f05365`); new E2E `test_workflow_rerun_records_source` checks run-form submission via the API (red with the simple-form submit removed). Display left for a follow-up with the #22590 list rework.
+- 2026-12-17: per mvdbeek's review, dropped `latest_rerun_invocation_id` (reverse link and its deleted-history semantics go to the display PR), moved the SQL access rule to `WorkflowsManager.accessible_invocation_ids`, compared sources by `stored_workflow_id`, and typed the payload field `DecodedDatabaseIdField`.
 - Worktree: `~/projects/worktrees/galaxy/branch/issue_24174_invocation_rerun_lineage`.
 
 ## Notes
@@ -46,3 +47,4 @@ CI pending on `d0cfbada671`; `683e2f05365` was green apart from unrelated `test_
 - 2026-11-04 revision: same-workflow rule for rerun sources, with `test_workflow_invocation_rerun_same_workflow` (copy rejected, newer version accepted); access test now reruns the published original workflow. Description de-hedged.
 - 2026-11-04 revision: at John's request, the invocations grid's "Run type" text column became a header-less icon column before the workflow name (muted rerun icon with tooltip and screen-reader text, reruns only), via a new generic `icon` grid cell type (`cfe3e41cbd2`, E2E fix `a6e2ed29d04`). GridList vitest, vue-tsc and the lineage E2E pass; grid screenshot recaptured.
 - 2026-11-06 revision: dropped those two commits and replaced the "Run type" column with a compact lineage line in the expanded row, via a `compact` prop on `WorkflowInvocationLineage` (`d66dcdb412b`). Grid and invocation state vitest (71), vue-tsc and the lineage E2E pass; grid screenshot retaken. Force-pushed. The worktree was on pre-rebase history, so it moved to the pushed line and the old commits stay on local branch `issue_24174_pre_rebase_backup_fd978a7980b`.
+- 2026-12-17: rebased onto dev `c6adbd1fde1` (backup `issue_24174_pre_review2_backup_d0cfbada671`); kept both sides in the model, `run_request.py`, run-form and test-constant conflicts; migration re-parented to `ee1d1a3bdc65` (single head). Review fixes `ebaedb43867` (manager move, latest link dropped, share/admin access test, red without share clause) and `2362eab2486` (stored-workflow-id check with subworkflow test, which was already green since API-built subworkflows get a hidden `StoredWorkflow`; `DecodedDatabaseIdField`). Force-pushed.

@@ -1,14 +1,14 @@
 Implement 🎯 #24174 - Galaxy records which invocation a workflow rerun came from, and returns that lineage from the invocation API.
 
-Since 🔀 #20032, users iterate on an analysis by clicking **Rerun** on an invocation, changing something and submitting. After a few rounds, nothing records which run came from which. The rerun page knows its source (`/workflows/rerun?invocation_id=I`), but that link was dropped before submission. With this PR, both run forms send the source and the server stores it. The invoke payload takes `rerun_of_invocation_id`, so a parameter-sweep script can record lineage too, and invocation responses return `is_rerun`, `rerun_of_invocation_id` and `latest_rerun_invocation_id`.
+Since 🔀 #20032, users iterate on an analysis by clicking **Rerun** on an invocation, changing something and submitting. After a few rounds, nothing records which run came from which. The rerun page knows its source (`/workflows/rerun?invocation_id=I`), but that link was dropped before submission. With this PR, both run forms send the source and the server stores it. The invoke payload takes `rerun_of_invocation_id`, so a parameter-sweep script can record lineage too, and invocation responses return `is_rerun` and `rerun_of_invocation_id`.
 
 ***This PR adds no display.*** The UI records lineage silently. How to show it is left to a follow-up, alongside the invocation list rework (#22590).
 
-***This uses the issue's listed alternative, a nullable, indexed `workflow_invocation.rerun_of_invocation_id` foreign key with a migration, rather than its migration-free meta-parameter proposal. With a meta parameter, finding the newest rerun would mean filtering unindexed text across every invocation's request parameters, and an `is_rerun` flag in lists would mean loading each row's request parameters. The column serves both from the invocation row and an index.***
+***This uses the issue's listed alternative, a nullable, indexed `workflow_invocation.rerun_of_invocation_id` foreign key with a migration, rather than its migration-free meta-parameter proposal. With a meta parameter, finding a run's reruns would mean filtering unindexed text across every invocation's request parameters, and an `is_rerun` flag in lists would mean loading each row's request parameters. The column serves both from the invocation row and an index.***
 
-***Lineage here is direct links only: J records its source I, and I reports its newest rerun. Galaxy doesn't group a whole lineage together, link I straight to K, or record which step was edited.***
+***Lineage here is direct links only: J records its source I. Galaxy doesn't yet report a run's reruns, group a whole lineage together, link I straight to K, or record which step was edited. Reverse links ("newest rerun of I") are left to the display PR, which has to decide how they treat deleted histories and indirect reruns.***
 
-***Each lineage id is returned only when the viewer could already open that invocation. A newer private rerun by someone else is skipped, not revealed. List views add no queries; a single invocation view adds at most two.***
+***A source id is returned only when the viewer could already open that invocation. List views add no queries; an element view adds one per batch.***
 
 ***A rerun must run the same workflow as its source, in any version, so rerunning after editing the workflow keeps the link. The server rejects a source from a different workflow, including an identical copy, with a 400. Reruns from the UI always run the source's own workflow.***
 
@@ -16,10 +16,9 @@ Since 🔀 #20032, users iterate on an analysis by clicking **Rerun** on an invo
 
 <details><summary>What a viewer gets from the API, and what they don't</summary>
 
-- **Access.** Each lineage id is returned only when the viewer can access that invocation, using the usual invocation rule (the invocation's history is owned by the viewer, importable, or shared with them, or the viewer is an admin). A rerun can target a different history from its source, so each side is checked separately.
-- **`latest_rerun_invocation_id`.** This is the newest direct rerun the viewer can access. When the newest is private to someone else, it falls back to the next accessible one.
+- **Access.** A source id is returned only when the viewer can access that invocation, using the usual invocation rule (the invocation's history is owned by the viewer, importable, or shared with them, or the viewer is an admin). A rerun can target a different history from its source, so the source is checked on its own.
 - **`is_rerun`.** It is on every invocation view, collection views included. It stays `true` when the source has become inaccessible to the viewer, while `rerun_of_invocation_id` is then `null`.
-- **Element views only.** `rerun_of_invocation_id` and `latest_rerun_invocation_id` are on element views, since resolving them needs the access queries.
+- **Element views only.** `rerun_of_invocation_id` is on element views, since resolving it needs the access query.
 - **Deleted sources.** The foreign key is `ON DELETE SET NULL`: deleting a source's row clears its reruns' links.
 - **Submitting.** On invoke, the server loads the source with the normal invocation access check before building any run config. A malformed id fails the whole request with 400, a missing invocation with 404, an inaccessible one with 403, and a source from a different workflow with 400. Both run forms show these errors in their existing "Workflow submission failed" alert. A batch invoke gives every invocation it creates the same source.
 
@@ -27,13 +26,13 @@ Since 🔀 #20032, users iterate on an analysis by clicking **Rerun** on an invo
 
 <details><summary>Cost</summary>
 
-Collection views, which back every client list, add no queries. Element views resolve lineage for the whole batch in at most two queries, one for accessible sources and one ranked query for the newest accessible rerun of each invocation. The history access rule is applied in SQL rather than loaded per related invocation. A first, per-invocation version cost 611 statements to show a published invocation that 200 other users had rerun; this one costs 10, against 8 without lineage. On PostgreSQL 16 with 3M invocations the lineage queries take 0.1–0.3 ms, and the migration's DDL took about 1.4 s.
+Collection views, which back every client list, add no queries. Element views resolve accessible sources for the whole batch in one query, with the history access rule applied in SQL rather than loaded per related invocation. On PostgreSQL 16 with 3M invocations the migration's DDL took about 1.4 s.
 
 </details>
 
 <details><summary>How the branch is organised</summary>
 
-Twelve commits:
+Fourteen commits:
 
 1. Refactor: `serialize_workflow_invocations` holds the serialization loop and `serialize_workflow_invocation` delegates to it. No behavior change on `dev`.
 2. Model, migration, invoke payload, source validation, run-config propagation, the element-view lineage fields, API, migration and model-store tests.
@@ -45,18 +44,19 @@ Twelve commits:
 10. The same-workflow rule for rerun sources, with its API test.
 11. Drops the migration test from 2 and the lineage unit tests from 7 and 9.
 12. An E2E test that both run forms record the source.
+13. Review follow-up: the SQL access rule moves to `WorkflowsManager.accessible_invocation_ids`, next to `check_security`; `latest_rerun_invocation_id` and its query are dropped; the access test covers the share and admin branches.
+14. Review follow-up: sources are compared by `stored_workflow_id`, so a subworkflow invocation is rejected, and the payload field is a `DecodedDatabaseIdField`.
 
 </details>
 
 ## Risks
 
-The one-way doors are the new `workflow_invocation.rerun_of_invocation_id` column and four API fields: `rerun_of_invocation_id` on the invoke payload, and `is_rerun`, `rerun_of_invocation_id` and `latest_rerun_invocation_id` on invocation responses. Once scripts and stored invocations rely on them, their names and meaning have to be kept.
+The one-way doors are the new `workflow_invocation.rerun_of_invocation_id` column and three API fields: `rerun_of_invocation_id` on the invoke payload, and `is_rerun` and `rerun_of_invocation_id` on invocation responses. Once scripts and stored invocations rely on them, their names and meaning have to be kept.
 
 <details><summary>Risk Details</summary>
 
 - The migration adds a nullable column, a self foreign key (`ON DELETE SET NULL`) and an index to `workflow_invocation`, with no backfill. Removing it later drops recorded lineage. The index is built without `CONCURRENTLY`, as is usual for Galaxy migrations, so very large servers get a short write pause (about 0.8 s per 3M rows measured locally).
-- `latest_rerun_invocation_id` means "newest direct rerun this viewer can access". Widening it later to transitive lineage or grouping would change what the field means.
-- The SQL access clause (`_accessible_invocation_clause` in `services/invocations.py`) is a second copy of the history access rule in `security_check`, and no test compares the two, so a change to one has to be made in the other by hand. `test_workflow_invocation_rerun_access` covers inaccessible links through the API. The one deliberate gap is an anonymous viewer and an ownerless history, which `security_check` allows. Workflows can't be run anonymously, so no invocation lives in such a history.
+- `WorkflowsManager.accessible_invocation_ids` is the SQL form of the history access rule in `security_check`, so a change to one has to be made in the other by hand; `check_security`'s docstring points at it. `test_workflow_invocation_rerun_access` covers the owner, importable, share and admin branches through the API. The one deliberate gap is an anonymous viewer and an ownerless history, which `security_check` allows. Workflows can't be run anonymously, so no invocation lives in such a history.
 - A rerun whose source becomes inaccessible between opening the rerun page and submitting is refused, rather than run without lineage.
 - Lineage doesn't survive history or invocation export and import.
 
@@ -64,9 +64,9 @@ The one-way doors are the new `workflow_invocation.rerun_of_invocation_id` colum
 
 <details><summary>Risk Review Advice</summary>
 
-Review the data and API contract first: the migration and model column, the three response fields and the payload field in `schema/invocation.py` and `schema/workflows.py`, and whether a direct self-reference is the shape Galaxy wants to keep. `test_workflow_invocation_rerun_lineage`, `test_workflow_invocation_rerun_access`, `test_workflow_invocation_rerun_same_workflow` and `test_workflow_invocation_rerun_invalid_source` in `test_workflows.py` pin the API behavior.
+Review the data and API contract first: the migration and model column, the two response fields and the payload field in `schema/invocation.py` and `schema/workflows.py`, and whether a direct self-reference is the shape Galaxy wants to keep. `test_workflow_invocation_rerun_lineage`, `test_workflow_invocation_rerun_access`, `test_workflow_invocation_rerun_same_workflow`, `test_workflow_invocation_rerun_rejects_subworkflow_source` and `test_workflow_invocation_rerun_invalid_source` in `test_workflows.py` pin the API behavior.
 
-Then read `_accessible_invocation_clause` against `managers/base.py::security_check`, which it mirrors, and the ranked query in `_invocation_lineage`.
+Then read `WorkflowsManager.accessible_invocation_ids` against `managers/base.py::security_check`, which it mirrors.
 
 </details>
 
@@ -103,7 +103,7 @@ Follow-up to 🔀 #20032 (fixing 🎯 #11340), which rebuilds a rerun's request 
 
 ### ✅ [Scope Evaluation](https://github.com/jmchilton/galaxy-brain/blob/main/vault/agents/_shared/GX_PROCESS_SCOPE_EVALUATION.md)
 
-<details><summary>Keep the direct-lineage scope: persistent source links, accessible newest-rerun ids, <code>is_rerun</code> and both run forms.</summary>
+<details><summary>Keep the direct-lineage scope: persistent source links, <code>is_rerun</code> and both run forms.</summary>
 
 The indexed self foreign key is one of the issue's named alternatives and suits the reverse lookups. Transitive grouping, edited-step metadata and import remapping were weighed and left out. For I → J → K, K links to J and J links to I; following the links exposes the chain, but I doesn't link straight to K.
 
@@ -135,7 +135,7 @@ The element-view lineage fields depend on the viewer, and the serializers had ac
 
 ### ✅ [N.O.T. M.A.R.I.U.S. Performance Challenges](https://github.com/jmchilton/galaxy-brain/blob/main/vault/agents/_shared/GX_PROCESS_CHALLENGE_PERFORMANCE.md)
 
-<details><summary>Fixed an N+1: element-view lineage now takes at most two queries per batch (611 → 10 statements for a heavily rerun invocation).</summary>
+<details><summary>Fixed an N+1: element-view lineage is resolved per batch with the access rule in SQL (611 → 10 statements for a heavily rerun invocation, before the reverse link was dropped).</summary>
 
 The first version checked access on each related invocation in Python, loading its history, owner and shares. Lineage is now resolved per batch, with the history access rule in SQL. Collection views add no queries. On PostgreSQL 16 with 3M invocations the reverse lookup uses the new index, at 0.1–0.3 ms per show or 50-row page. A composite index and `CONCURRENTLY` were considered and not needed.
 
@@ -169,7 +169,7 @@ Codex reviewed the full diff, the invocation service and run request modules, an
 
 <details><summary>Tests</summary>
 
-- API (`lib/galaxy_test/api/test_workflows.py`): `test_workflow_invocation_rerun_lineage` covers persistence, list and element views, batch runs, latest-rerun ordering and request-export independence. `test_workflow_invocation_rerun_access` covers inaccessible sources and links. `test_workflow_invocation_rerun_same_workflow` checks that a copy of the workflow is rejected and a newer version accepted. `test_workflow_invocation_rerun_invalid_source` checks that a malformed source id gets a 400 and a missing invocation a 404, and that neither creates an invocation.
+- API (`lib/galaxy_test/api/test_workflows.py`): `test_workflow_invocation_rerun_lineage` covers persistence, list and element views, batch runs and request-export independence. `test_workflow_invocation_rerun_access` covers inaccessible sources and links, and the share and admin access branches. `test_workflow_invocation_rerun_same_workflow` checks that a copy of the workflow is rejected and a newer version accepted; `test_workflow_invocation_rerun_rejects_subworkflow_source` that a subworkflow invocation is rejected. `test_workflow_invocation_rerun_invalid_source` checks that a malformed source id gets a 400 and a missing invocation a 404, and that neither creates an invocation.
 - Unit: `test/unit/data/model/test_model_store.py` (imports drop lineage).
 - E2E: `lib/galaxy_test/selenium/test_workflow_rerun.py::TestWorkflowRun::test_workflow_rerun_records_source` reruns I → J through the simple run form and J → K through the expanded one, and checks each new invocation's `rerun_of_invocation_id` through the API.
 
