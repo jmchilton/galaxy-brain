@@ -1,0 +1,34 @@
+round: 0
+reviewed_commit: 30d2dcaa16a9ba2ac1c80fcd71de250b74284de3
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: low}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_24996_round_0_rev_0
+    revision: 0
+    head: 307bf4fd7bd
+    pr_title: Add framework test for merging split SAM outputs
+    description: |
+      `pr_24996_round_0_rev_0` builds on `30d2dcaa16a`. It adds a `parallelism_sam` framework tool that splits a SAM input into four tasks and merges a `sam` output, so the split, run and merge path that hit the bug is tested end to end alongside the PR's unit test.
+    commits:
+      - sha: 307bf4fd7bd
+        subject: Add framework test for merging split SAM outputs
+        detail: adds `test/functional/tools/parallelism_sam.xml`, modelled on `parallelism.xml`, and registers it in `sample_tool_conf.xml`.
+        findings: [P3 1]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P3 1
+    include: true
+    title: Test the real parallelism path with a framework tool test
+    summary: "Optional. Unit test catches the exception; only a tasked job shows the user-visible bug (job ok, reads from parts 2..n silently dropped). Added on review branch, red on base, green on PR."
+    implementation_verified: true
+    issue: |
+      Optional: the unit test already pins `Sam.merge`. It calls `Sam.merge` directly, where the old code raised `CalledProcessError` (`shell=True` with a list ran a bare `egrep`, which printed its usage and exited 2). But that's not what users saw. `do_merge` in `lib/galaxy/jobs/splitters/multi.py` catches merge exceptions and only writes them to the job's stdout/stderr, so a `<parallelism method="multi">` job with a `sam` output finished `ok` with just part 1's header and reads; the reads from every other part were silently dropped. Nothing tests that wiring for SAM.
+    evidence: |
+      Against `release_25.1`'s `tabular.py`, the new framework test fails on content, not job state: the output holds the header and the first 2 reads, and the other 10 reads of `sam_with_header.sam` are missing. The server log shows `Error merging files` with the `CalledProcessError`. With the PR's `tabular.py` it passes. The PR's unit test is also red on the base (`CalledProcessError`, exit status 2) and green on the PR.
+    fix: |
+      Added `test/functional/tools/parallelism_sam.xml`, modelled on `parallelism.xml`, and registered it in `sample_tool_conf.xml`. It splits the 14-line `sam_with_header.sam` into four parts of at most 4 lines, so only the first carries the header. Each task writes the same `@SQ` header and then the part's non-header lines to a `format="sam"` output, and the test expects the merged output to equal `sam_with_header.sam`: the header once, then all 12 reads in order. Ran it with `pytest test/functional/test_toolbox_pytest.py -k parallelism_sam -m tool`.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
