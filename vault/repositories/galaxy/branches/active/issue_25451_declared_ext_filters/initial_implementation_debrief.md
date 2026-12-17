@@ -6,28 +6,33 @@ Branch `issue_25451_declared_ext_filters`, on the parent `issue_25451_runtime_ou
 
 - `50b28e8407f` Baseline tests for output filters on the datatype of an upstream output
 - `0dbf41feebb` Decide output filters on a connected dataset's datatype from the upstream's declared format
+- `7c48f449c26` Tighten declared-ext output filters after review (see "Addressed after review")
 
 ## What was built
 
 A connected `data` input whose dataset datatype the workflow fixes is no longer fully unknown to output filters. Its `ext` (and `extension`) are known. Any other read still makes the filter RUNTIME.
 
-- `fixed_output_format(output)` (`lib/galaxy/tools/execution_helpers.py`) returns the format every dataset of a tool output is created with, or None. It returns None for:
-  - a non-`ToolOutput` output (collections, expression outputs);
-  - `format_source`, any `change_format`, or a format `<action>` (searched through action conditionals);
+- `fixed_output_format(output)` (`lib/galaxy/tools/output_planning.py`, next to `determine_output_format`, which it mirrors; the two cross-reference each other and the job-finish ext logic) returns the format every dataset of a tool output is created with, or None. It returns None for:
+  - a non-`ToolOutput` output (collections, parameter outputs);
+  - expression-tool data outputs (`from`): `ExpressionTool.exec_after_process` copies the input's ext into them;
+  - `format_source`, any `change_format`, or a format `<action>` (reuses `_actions_can_change_format`);
   - `<discover_datasets assign_primary_output="true">`;
-  - formats `input`, `data`, `auto` and `_sniff_`. `data`/`auto` are the formats a job can still set when it finishes.
+  - formats `input`, `data`, `auto` and `_sniff_`.
 
   The legacy default collector on every `<data>` doesn't count.
 - `step_input_declared_formats(trans, step)` (`lib/galaxy/workflow/modules.py`) maps each connected input to its upstream's fixed format. It applies only when the input:
   - has exactly one connection and no step default;
   - comes from a tool step with no `when`;
-  - comes from an output with no ChangeDatatypeAction on that step and no `<filter>`, so the output is never null.
+  - comes from a non-expression tool;
+  - comes from an output with no `<filter>`, so the output is never null;
+  - has no ChangeDatatypeAction on the upstream step for that output, or with no output name (which applies to all outputs). During invocation, ChangeDatatypeActions given in the run form (`runtime_post_job_actions` on the upstream module) count too. The editor can't see those, so the step then creates a superset of the collections, the safe direction.
 
-  It finds the upstream tool from the injected `step.module` during invocation. Otherwise it builds a view-only `ToolModule` with the same lookup arguments `from_workflow_step` uses.
+  It finds the upstream tool from the injected `step.module` during invocation. Otherwise it builds a view-only `ToolModule` with `ToolModule.tool_kwds_for_step`, which `from_workflow_step` also uses.
 - `ToolModule.output_filter_state` now also takes these formats and returns `OutputFilterState(state, unknown_inputs, declared_extensions)`. It keeps a format only for a non-multiple `data` param that accepts it directly (`datatype.matches_any(input.formats)`, the job's direct-match test). Otherwise the job would convert it, and the input stays unknown. Conversion targets are not resolved.
-- `decide_output(..., declared_extensions)` / `_partially_known_state` put a `_DeclaredExtensionDataset(ext)` stand-in in place of `UNKNOWN_VALUE`. It subclasses `_UnknownValue`, so any other attribute, comparison, `str` or `hasattr` raises `_UnknownValueRead`. `bool()` is True, like `is not None`: identity can't be intercepted, and the upstream is never null, so the input does exist.
-- Editor: `get_all_outputs` computes the formats lazily from the step the module was built from (`from_workflow_step` keeps it).
-- Invocation: `ToolModule.execute` → `execute(step_declared_extensions=...)` → `WorkflowStepExecutionTracker.declared_extensions` → `plan_implicit_outputs`. The base `ExecutionTracker` has none, so plain tool runs are unchanged.
+- `decide_output(..., declared_extensions)` / `_partially_known_state` put a `_DeclaredExtensionDataset(ext)` stand-in in place of `UNKNOWN_VALUE`. It subclasses `_UnknownValue`, so any other attribute, comparison, `hash` (and so `in {...}`), `str` or `hasattr` raises `_UnknownValueRead`. `bool()` is True, like `is not None`: identity can't be intercepted, and the upstream is never null, so the input does exist.
+- One entry point, `ToolModule.input_declared_formats()`, computes the formats lazily from the step the module was built from (`from_workflow_step` keeps it). It skips the work when no output of the tool has a filter.
+- Editor: `get_all_outputs` calls it.
+- Invocation: the injected module is built from the step it executes, so `ToolModule.execute` calls the same method → `execute(step_declared_extensions=...)` → `WorkflowStepExecutionTracker.declared_extensions` → `plan_implicit_outputs`. The base `ExecutionTracker` has none, so plain tool runs are unchanged.
 
 ## What it decides now that the base calls RUNTIME
 
@@ -44,12 +49,15 @@ Both were verified by the API test `test_map_over_output_filtered_on_upstream_ex
 
 How each "lie" plays out:
 
-- `auto`/`_sniff_`/`data`/`input`: excluded, so the input stays unknown. The finish-time ext override (`jobs/__init__.py`) only fires for `auto`/`data`.
+- `auto`/`_sniff_`/`data`/`input`: excluded, so the input stays unknown. `JobWrapper._finish_dataset` only replaces those.
+- Tool-provided metadata: a tool's `galaxy.json` can set `ext` on any output (`lib/galaxy/metadata/set_metadata.py:562-563`). This can't be detected statically. It matters only when the upstream job finished before the downstream job was created; then it diverges as above.
+- Expression tools: excluded, because they copy the ext of the dataset they select.
 - A tool that writes content different from its fixed format: no divergence. Galaxy doesn't re-sniff fixed-format outputs, so the ext stays as declared, though metadata may fail.
-- A stored ChangeDatatypeAction: excluded. A run-form ChangeDatatypeAction (`runtime_post_job_actions`) is invisible to the editor, so it diverges as above. It's an immediate action, so jobs see the new ext.
+- A stored ChangeDatatypeAction, named or unnamed: excluded. A run-form ChangeDatatypeAction (`runtime_post_job_actions`) is excluded when invoking. The editor can't see it, so for a mapped step it offers fewer outputs than the step creates; the extra collections fill with the job's decisions.
 - The user changes the datatype of an intermediate output before the downstream step is scheduled (pause, delay, long scheduling): diverges as above. Workflow inputs are excluded for this reason.
 - Job cache copying a changed ext: diverges (the tested case).
 - Null upstream elements (when-skipped, filtered): excluded by the no-`when` / no-filter rule. A null in the upstream's own input doesn't matter: the upstream job is still created with the declared ext.
+- A subworkflow skipped by its conditional `when`: upstream steps inside it have no `when` of their own, but their jobs are skipped, and their outputs become `expression.json` nulls. The downstream step decides from the declared format anyway. The effect is cosmetic: null placeholders, plus hidden skipped orphan datasets.
 
 Normally downstream jobs are created while the upstream jobs are still queued, so the HDA ext is the declared one. Divergence needs one of the cases above.
 
@@ -57,20 +65,37 @@ Normally downstream jobs are created while the upstream jobs are still queued, s
 
 - Following connections: one function looks up the upstream tool and checks the rules above (about 45 lines). The editor and invocation both call it on the stored `WorkflowStep` and its connections, never on datasets, so they agree.
 - The planner keeps these inputs in `unknown_inputs`, so `_replace_data_inputs_with_job_datasets` still skips them. The stand-in, not the real HDA, answers `ext`.
-- `build_module` and other `from_dict` callers (the client refreshing a step after a parameter change) have no connections. They fall back to the base behaviour, all dataset inputs unknown, so they offer a superset until reload. The base already behaves this way for data inputs.
+- `build_module` and other `from_dict` callers have no connections (M2 below). They fall back to the base behaviour, all dataset inputs unknown, so they offer a superset until reload.
+- The workflow refactor API (L3, read, not tested). `refactor/execute.py:_patch_step` runs for `upgrade_tool`, `upgrade_all_steps` and planemo autoupdate. It builds step modules through `_inject` → `module_factory.from_workflow_step`, so its `get_all_outputs()` uses the declared formats. On upgrade it therefore force-drops connections from (`connection_drop_forced`), and deletes workflow outputs on (`workflow_output_drop_forced`), outputs this rule decides DROP. Those outputs wouldn't be created anyway, unless the datatype diverges. The base already does this for its own statically-DROP outputs; A widens that set.
 
 ## Tests
 
-- Unit `test/unit/app/tools/test_output_filter_decisions.py`: 62 passed. New tests cover declared-ext decisions, reads that stay RUNTIME, existence, and `fixed_output_format` over 12 output shapes.
-- `test/unit/workflows` + `test/unit/app/tools/test_execution.py`: 458 passed, 1 skipped.
+- Unit `test/unit/app/tools/test_output_filter_decisions.py`: 64 passed after review. New tests cover declared-ext decisions, reads that stay RUNTIME (including `in {...}`), existence, and `fixed_output_format` over 13 output shapes (including an expression `from` output).
+- `test/unit/workflows`, `test_execution.py`, `test_actions.py` and the file above: 485 passed, 1 skipped after review.
 - API, new (`test_workflows.py`; tool `test/functional/tools/fixed_format_outputs.xml`):
-  - `test_export_editor_outputs_filtered_on_upstream_ext` covers 7 consumers. Two are decided now: tabular → `[out_tabular]`, txt → `[out_txt]`. Five stay RUNTIME: format_source, workflow input, needs conversion, filtered upstream, ChangeDatatype.
+  - `test_export_editor_outputs_filtered_on_upstream_ext` covers 8 consumers. Two are decided now: tabular → `[out_tabular]`, txt → `[out_txt]`. Six stay RUNTIME: format_source, workflow input, needs conversion, filtered upstream, named ChangeDatatype, unnamed ChangeDatatype. The unnamed case was added after review; it fails with the old `output_name ==` check.
   - `test_map_over_output_filtered_on_upstream_ext` checks that the editor outputs equal the invocation's collections.
-  - `..._that_differs`: the failure mode above.
+  - `..._that_differs`: the failure mode above. Its comment says it pins a known limitation, not desired behaviour.
 
   All 3 passed at baseline and after the change.
-- API, broader: `test_workflows.py -k "filter or cached_job or change_datatype or editor"`, all passed. In the same run, the `test_tools.py` part died of a sqlite "disk I/O error" (environment). Rerunning `test_tools.py -k output_filter` gave 6 passed.
-- ruff/black/isort clean. Compared with the parent, mypy reports no new errors in the changed files.
+- API, broader, after review: `test_workflows.py -k "filter or cached_job or change_datatype or editor or refactor"` gave 74 passed. The 3 new API tests also pass after review. Before review, the same run without `refactor` also passed. In that earlier run, the `test_tools.py` part died of a sqlite "disk I/O error" (environment). Rerunning `test_tools.py -k output_filter` gave 6 passed.
+- ruff/black/isort clean. Compared with the parent, mypy reports no new errors in the changed files, also after review.
+
+## Addressed after review
+
+In `7c48f449c26`:
+- M1: unnamed ChangeDatatypeAction (`output_name == ""`, all outputs) excluded. Added to the editor API test.
+- L1: expression-tool outputs excluded, both in `fixed_output_format` (`from`) and by `tool_type == "expression"`.
+- L2: hashing the stand-in raises `_UnknownValueRead` (RUNTIME), so `input in {...}` is no longer KEEP via a TypeError. This was done on `_UnknownValue`, so it applies to both stand-ins.
+- L4: declared formats are computed only when some tool output has a filter, for both the editor and execute (one entry point).
+- L5: run-form ChangeDatatypeActions on the upstream step count during invocation.
+- Abstraction:
+  - `fixed_output_format` moved to `output_planning.py`, next to `determine_output_format`. It reuses `_actions_can_change_format` and `RUNTIME_FORMATS`.
+  - It cross-references `determine_output_format` and `JobWrapper._finish_dataset`, in both directions.
+  - The tool lookup is shared with `from_workflow_step` through `ToolModule.tool_kwds_for_step`.
+  - `execute` uses `input_declared_formats()`.
+- Debrief corrected: tool-provided metadata (`galaxy.json`) can set `ext` on any output, not only `auto`/`data`.
+- Documented only: the subworkflow `when` case, L3 (refactor), M2 (build_module), and value vs complexity.
 
 ## Open questions
 
@@ -78,7 +103,13 @@ Normally downstream jobs are created while the upstream jobs are still queued, s
 - Resolving conversion targets (`find_conversion_destination_for_dataset_by_extensions`) would decide the converted ext the way the job does. Not done, to keep it simple.
 - `bool(stand-in)` is True, a small widening beyond "only ext". Revert it if reviewers want only `ext` known.
 - Should the orphan dataset (job keeps an output with no collection) be suppressed or turned into an error? That predates this branch (#25451 proposal table), but this add-on is a new way to reach it.
-- Does the client need connections in `build_module` so that refreshed steps agree with the saved workflow?
+- M2, the editor after a form edit: `build_module` (FormTool.vue) sends no connections. After any form edit `removeBimeraDenovo` shows all 3 outputs again; after save and reload, 1. The base branch is being changed to send `input_connections` in `build_module` and refresh outputs when connections change. That payload carries only `{id, output_name}` per connection, not upstream step or tool identity. On top of that, A needs one of:
+  - Have each output in `get_all_outputs` report its fixed datatype, computed server-side from the tool output plus the step's `when`, PJAs and filters. The client then sends it with each connection, and `from_dict` maps input name → datatype. This is the simplest option, and it keeps the rules on the server.
+  - Send the upstream step's tool id/version/uuid, `when` presence and ChangeDatatype PJAs per connection, and resolve server-side with `step_input_declared_formats`-like logic over dicts.
+  - Resolve upstream steps from the connection's step id against the stored workflow. This is wrong for unsaved edits.
+
+  With any of these, the client must also refresh downstream steps when an upstream step's tool version, PJAs or `when` change.
+- Value vs complexity: the reviewer judged the benefit marginal. Only one IWC step is affected; it is unmapped, so the effect is editor-only. Against that: about 120 lines of non-test code, a new stand-in class, a second path for looking up tools, failure modes that end in orphan datasets, and the M2 client work to be fully consistent. John decides.
 
 ## Affected IWC workflows and tools
 
