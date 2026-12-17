@@ -14,7 +14,7 @@ related_records:
 
 ## Status
 
-Implemented and reviewed 2026-12-17 at `df8c93e6472`, stacked on #25260's head `2920c747ec5` (which includes #25201); hardening in progress.
+Implemented and reviewed 2026-12-17, stacked on #25260's head `2920c747ec5` (which includes #25201). The first hardening pass recommended expanding the scope, so the branch was [re-scoped](implementation_rescope_debrief.md); the original scope is kept as an [alt](alts/original_scope.md), and the first pass's debriefs are in `earlier_drafts/1/`. Head is `eac21d7a874`, plus a placeholder-naming fix in progress. Re-hardening comes next.
 
 No PR.
 
