@@ -1,0 +1,1 @@
+Risks are minimal - this change doesn't lock Galaxy into particular difficult to change choices (a two-way door). It only affects `build_url()` calls that pass a non-default `scheme`, which previously always crashed; calls using the default scheme behave as before.

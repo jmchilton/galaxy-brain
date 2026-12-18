@@ -1,5 +1,6 @@
 ## PRs to review (`to_review`)
 
+- [#25469](https://github.com/galaxyproject/galaxy/pull/25469) — round 0 review on `97a262bf679` ready, unposted (one P2, fixed on `pr_25469_round_0_rev_0`, fork only). CI awaits maintainer approval. [notes](active/25469/index.md)
 - [#24996](https://github.com/galaxyproject/galaxy/pull/24996) — round 0 review on `30d2dcaa16a` ready, unposted (approve; one optional P3, fixed on `pr_24996_round_0_rev_0`, fork only). [notes](active/24996/index.md)
 - [#25347](https://github.com/galaxyproject/galaxy/pull/25347) — approved 2026-12-17; fixes offered as [martenson/galaxy#34](https://github.com/martenson/galaxy/pull/34); awaiting author/merge. [notes](active/25347/index.md)
 - [#25109](https://github.com/galaxyproject/galaxy/pull/25109) — Dependabot vega 6 bump; round 0 fixes (combined vega/vega-lite/vega-embed bump) + `dev` merge pushed onto PR head `6de34c13087` 2026-12-17; CI pending; comment unposted. [notes](active/25109/index.md)

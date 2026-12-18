@@ -1,0 +1,55 @@
+round: 0
+reviewed_commit: 97a262bf6792a41b0e7e9a2698364c6cdce85f34
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25469_round_0_rev_0
+    revision: 0
+    head: 1779a4d18a8
+    pr_title: Remove unused scheme parameter from build_url
+    description: |
+      `pr_25469_round_0_rev_0` builds on `97a262bf679`. It removes the `scheme` parameter from `build_url` instead of repairing it, since nothing in Galaxy passes it and no value other than the default ever worked. The tests now cover what callers rely on: an `https` base URL keeps its scheme, and a base URL with an unsupported scheme is rejected.
+    commits:
+      - sha: 1779a4d18a8
+        subject: Remove unused scheme parameter from build_url
+        detail: drops the parameter and its override block, and points the tests at the base URL's own scheme.
+        findings: [P2 1]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P2 1
+    include: true
+    title: Remove the unused `scheme` parameter instead of repairing it
+    summary: nothing passes scheme and it never worked; branch removes it. Cost is a positional shift in published galaxy-util.
+    implementation_verified: true
+    issue: |
+      The fix is correct, but nothing in Galaxy passes `scheme` to `build_url`, and every value other than the default `"http"` has raised since the function was added in 2016 (`06b9737e093`). The base URL already carries the scheme, so this repairs and tests an option no working code can depend on. If you have a use for it, keep the fix and tell us what it is.
+    issue_details: |
+      All six calls in `lib` and `scripts` pass only the base URL by position, and `pathspec` and `params` by keyword. None uses `**kwargs`.
+
+      `galaxy-util` is a published package, so removal has a small cost for outside callers. Passing `scheme="http"` would become a `TypeError`. `pathspec` moves from the fourth position to the third, so a call like `build_url(url, 80, "http")` would treat `"http"` as the path and return a wrong URL instead of raising. We don't know of any such callers.
+    fix: |
+      Removed the parameter and its `if` block. The tests now check that an `https` base URL keeps its scheme and that a base URL with an unsupported scheme is rejected. These and the `url_get` tests in `test_get_url.py` pass.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F1
+    include: false
+    title: An explicit `scheme="http"` is silently ignored
+    summary: only applies if scheme stays; https base URL with scheme="http" stays https.
+    filtered:
+      category: relitigates_pr
+      reason: The PR description deliberately keeps "http" as the sentinel; moot if P2 1 is taken.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: F2
+    include: false
+    title: Split the default-scheme case out of the parametrized test
+    summary: only applies if scheme stays; the branch replaces that test.
+    filtered:
+      category: not_actionable
+      reason: P2 1 removes the parametrized test, and its default-scheme case is already a separate test on the review branch.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
