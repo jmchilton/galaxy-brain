@@ -8,7 +8,7 @@ upstream_base_branch: dev
 
 ## Status
 
-Implemented and pushed at `a128f4eba89`; not polished.
+Implemented and pushed at `59111037a37`; not polished.
 
 No PR.
 
@@ -16,4 +16,5 @@ Fork CI not checked yet.
 
 ## Decisions
 
+- John asked for the license check to cover existing contributors too.
 - Not a [PROCEDURES] PR: none of the Procedure Documents in `organization.rst` change. Saying maintainers may close or must not merge PRs that fail the check would change that.

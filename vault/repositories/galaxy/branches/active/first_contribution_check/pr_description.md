@@ -1,22 +1,23 @@
-Ask first-time contributors how they use Galaxy, and check that their pull requests fill in the template.
+Ask first-time contributors how they use Galaxy, and check that pull requests include the license agreement.
 
-We're getting more first pull requests that look agent-generated, with no sign of who needs the change. Of the 62 outside contributors who opened their first pull request in 2026, 17 dropped the template entirely, including the license agreement.
+We're getting more first pull requests that look agent-generated, with no sign of who needs the change. Of the 62 outside contributors who opened their first pull request in 2026, 17 dropped the template entirely, including the license agreement. It isn't only newcomers: 170 of the 962 pull requests people opened since 2026-10-19 don't have the license line ticked.
 
 This adds one question to the template:
 
 > **First contribution to Galaxy?** Please tell us a bit about yourself: how you use or plan to use Galaxy (as a platform or a library), and what led you to this change. Using an LLM to translate or check grammar and tone is fine, but please write this in your own words.
 
-If a first contribution is missing that answer, a testing option or the license agreement, a check fails and leaves one comment:
+A new check fails if the license line is missing or unticked on any pull request. First contributions also need that answer and a testing option, and get one comment:
 
 > Welcome to Galaxy, and thanks for the pull request! For a first contribution we ask for a few things from the pull request template that are missing from the description: …
 
 Editing the description runs the check again.
 
-***This isn't a ban on LLMs, and nothing changes for anyone who already has a merged pull request, apart from a template section to delete.*** 40 of those 62 first pull requests were merged, so the wording aims to be welcoming.
+***This isn't a ban on LLMs. If you already have a merged pull request, all you need is the license line, and a template section to delete.*** 40 of those 62 first pull requests were merged, so the wording aims to be welcoming.
 
 <details><summary>How the check works</summary>
 
-- It runs for authors with no merged pull request here, and skips bots and drafts.
+- A first contribution means the author has no merged pull request here. Bots, `galaxybot` and drafts are skipped.
+- Existing contributors get no comment, only the failed check, whose error gives the line to add.
 - It uses `pull_request_target`, like the labeling and title workflows, so it can comment on pull requests from forks. It checks out no code and only reads the description as data.
 - It can't tell who wrote the answer. It gives reviewers something to ask about.
 - `dev` has no required checks, so a failure doesn't block merging. No Procedure Document changes.
@@ -38,7 +39,7 @@ Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilt
 ## How to test the changes?
 
 - [x] Instructions for manual testing are as follows:
-  1. After merging, the check runs on the next pull request from a first-time contributor. Until then, the script was run outside GitHub, with a mocked API, on made-up descriptions and the 62 real ones.
+  1. The check runs from `dev`, so it can't run before merging. The script was run outside GitHub, with a mocked API, on made-up descriptions and those 962 real ones.
 
 ## License
 
