@@ -2,8 +2,8 @@
 
 Two commits on `dev`, so the text can ship without the check:
 
-1. `637a7f511be`: template section and `CONTRIBUTING.md` guidance.
-2. `59111037a37`: `.github/workflows/pull_request_template.yaml` and the `CONTRIBUTING.md` sentence about it.
+1. `9027b7d5b68`: template section and `CONTRIBUTING.md` guidance.
+2. `82e2c8b3cca`: `.github/workflows/pull_request_template.yaml`.
 
 ## Choices
 
