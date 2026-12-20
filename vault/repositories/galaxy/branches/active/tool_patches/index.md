@@ -82,3 +82,6 @@ Before that: implemented, re-scoped and re-hardened; revised for `collection_fix
   - It exempts only the advisory. Security ops still need an upstream entry or `collection_fix`, so a collection fix that leaves findings sets both flags.
   - It isn't reported on patch state, like `collection_fix`.
   - Galaxy also accepts it next to an upstream entry, and without `authoring: hand`, though the database's lint refuses both. This is an open question for John.
+- A check Galaxy can't read (an unknown check type, or a known check with an unknown key) no longer fails the patch file: its ops apply, that check is skipped, and the patch state reports it as unreadable. Malformed known checks stay file errors. From Marius's #25233 review of 2026-12-16; goes on `tool_patches_25.1_followups` before that PR opens (John, 2026-12-20).
+- Upstream forward merges of `release_25.1` into 26.0/26.1/26.2/dev are left to the maintainers (John, 2026-12-20).
+- Requiring `checks` on security files that use `remove_element` is a tool-patches lint rule, handed to the patch agent, not a Galaxy rule (John, 2026-12-20).
