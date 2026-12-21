@@ -117,7 +117,7 @@ Related family, different shape:
 1. **Do not gate loops on #23676 landing.** The matching layer is not shared and #23676 has no date. Loops are off by default (`enable_beta_workflow_loop`).
 2. **Before loops merge** (cheap, independent of #23676):
    - Editor models `all_iterations` output type (and server `get_all_outputs` agrees), or ship `last_iteration` only first. This is the one place the PR knowingly adds an editor/runtime gap in the #23676 family.
-   - Decide and write down the execution-model question (per-sample rounds vs SM's "one invocation, jobs carry cardinality"). If per-sample rounds are accepted for loops, amend SM's semantics doc so it is not contradicted on arrival.
+   - SM's "one invocation, jobs carry cardinality" is the target shape (John, 2026-12-21). Write down the clean path for mapped loops onto it, and what loops may do in the interim, so SM's semantics doc is not contradicted on arrival.
    - Add a fixture for the multiplicative corner not yet pinned: ordinary mapped subworkflow inside a loop body with an extra local collection; loop step inside a mapped subworkflow with a local collection of its own.
    - Replace the `is` identity check (`loop_run.py:280`) with an explicit notion of "inherited only".
 3. **Land the client-only slice `editor_subworkflow_map_over_tests` first if convenient** - it pins the editor's subworkflow map-over expectations and conflicts with nothing here.
@@ -143,7 +143,7 @@ Related family, different shape:
 
 ## Unresolved questions
 
-- Per-sample rounds a deliberate second executor for mapped subworkflows, or should SM's "one invocation, jobs carry cardinality" hold for loops too?
+- SM's "one invocation, jobs carry cardinality" is the target; what is the clean path for mapped loops onto it, and must it land before loops ship?
 - `all_iterations`: ship now with editor typing, or defer to a follow-up?
 - Round axis innermost-of-map (`M:list:T`) the wanted order? Ragged inner lists acceptable to downstream zip/matching?
 - Loop outputs non-optional in editor while a never-run loop yields null - accept, or make optional when `when` can be false at round 0?
