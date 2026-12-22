@@ -5,6 +5,7 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 ## Open Galaxy PRs — ready from our side (`ready`)
 
 - [`gform_input_swap_e2e_tests`](active/gform_input_swap_e2e_tests/index.md) — #24801 follow-up: Selenium tests for three swapped inputs; trims GFormInput Vitest assertions. [#25051](https://github.com/galaxyproject/galaxy/pull/25051).
+- [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786).
 - [`issue_24438_select_comma_split_25.1`](active/issue_24438_select_comma_split_25.1/index.md) — Preserve commas in single-select tool tests; lint and document multiple-select comma values (#24438). [#24491](https://github.com/galaxyproject/galaxy/pull/24491).
 - [`issue_24220_drop_collection_matching_26.0`](active/issue_24220_drop_collection_matching_26.0/index.md) — Tool form drag and drop matches dropped collections like the server; shared literal split-type helper (#24220). Base `release_26.0`. [#24453](https://github.com/galaxyproject/galaxy/pull/24453).
 - [`upgrade_advice_structured_like`](active/upgrade_advice_structured_like/index.md) — Tool upgrade advisor: `structured_like` advice moved to 26.0 (#23884), plus 26.1/26.2 advice and advisor fixes. [#24524](https://github.com/galaxyproject/galaxy/pull/24524).
@@ -30,7 +31,6 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 - [`selenium_tool_form_helpers`](active/selenium_tool_form_helpers/index.md) — Public tool-form fill/describe helpers on `NavigatesGalaxy`; fixes nested repeats, sections, editor steps. [#24331](https://github.com/galaxyproject/galaxy/pull/24331).
 - [`issue_24173_invocation_selection_urls`](active/issue_24173_invocation_selection_urls/index.md) — Makes invocation step, job and output selections shareable through URLs (#24173). [#24307](https://github.com/galaxyproject/galaxy/pull/24307). Opened by accident; final read-through still pending.
 - [`issue_24722_unversioned_tool_preflight_26_2`](active/issue_24722_unversioned_tool_preflight_26_2/index.md) — Exact-version workflow tool lookups resolve unversioned/short ids at the named version only; safe updates run. [#24742](https://github.com/galaxyproject/galaxy/pull/24742). Took mvdbeek's #98; description stale.
-- [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786).
 
 ## Draft Galaxy PRs — ready to undraft (`draft_ready`)
 

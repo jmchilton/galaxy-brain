@@ -10,7 +10,7 @@ pr: 24786
 
 ## Status
 
-Backend-only (`attention`): `9b43d056a24` drops `is_rerun` and documents the payload field, pushed 2026-12-22; [PR description](pr_description.md) updated here, not yet on GitHub.
+Backend-only (`ready`): `9b43d056a24` drops `is_rerun` and documents the payload field, pushed 2026-12-22; [PR description](pr_description.md) updated here, not yet on GitHub.
 
 PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) approved by mvdbeek 2026-12-18 (approval still standing on `9b43d056a24`); John replied to his motivation question 2026-12-22; PR body updated and both schema nits answered 2026-12-22; nothing outstanding on our side.
 
