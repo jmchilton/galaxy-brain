@@ -11,3 +11,4 @@ Putting large embedded output nodes into the invocation graph needs a local, ord
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/invocation_graph_embedded_workflow_outputs/index.md: needed how node size/position are measured and stored, what `autoLayout` does and why it must not run, and how fit/minimap handle extra canvas content.
+- vault/repositories/galaxy/reviews/active/25498: `learning_galaxy` review of the phone layout needed how d3-zoom touch panning interacts with `Draggable`/`useDraggable` pointer drags (`touchstart` stopPropagation, `touch-action`, `pointercancel`), and the editor's compact-viewport behaviour (minimap hidden, `revealBesideStepForm` panning, select-then-edit with `StepActionBar`)
