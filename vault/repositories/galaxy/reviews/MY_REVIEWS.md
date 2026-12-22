@@ -1,5 +1,6 @@
 ## PRs to review (`to_review`)
 
+- [#25497](https://github.com/galaxyproject/galaxy/pull/25497) — mulled container platform selection (bernt-matthias); round 0 review on `bd433667f41` in progress. [notes](active/25497/index.md)
 - [#25498](https://github.com/galaxyproject/galaxy/pull/25498) — phone layout (mvdbeek); round 0 review on `0825f041a56` in progress. [notes](active/25498/index.md)
 - [#25469](https://github.com/galaxyproject/galaxy/pull/25469) — round 0 review on `97a262bf679` ready, unposted (one P2, fixed on `pr_25469_round_0_rev_0`, fork only). CI awaits maintainer approval. [notes](active/25469/index.md)
 - [#24996](https://github.com/galaxyproject/galaxy/pull/24996) — round 0 review on `30d2dcaa16a` ready, unposted (approve; one optional P3, fixed on `pr_24996_round_0_rev_0`, fork only). [notes](active/24996/index.md)
