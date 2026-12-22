@@ -1,0 +1,305 @@
+round: 0
+reviewed_commit: bd433667f41bc0a161c21643bf8d7c6a952b2f62
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.6, effort: medium}
+  - {profile: thermo_review, path: _shared/reviewers/thermo_review.md, model: Claude Opus 5.6, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.6, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.6, effort: low}
+  - {profile: learning_galaxy, path: gx_reviews/reviewers/learning_galaxy.md, model: Claude Opus 5.6, effort: medium}
+verification: {model: Claude Opus 5.6, effort: medium}
+branches:
+  - name: pr_25497_round_0_rev_0
+    revision: 0
+    head: 2b0e2b6db0f
+    pr_title: Mulled platform review fixes - fewer Quay requests, version tag preference, target_platform validation
+    description: |
+      `pr_25497_round_0_rev_0` builds on `bd433667f41`. It matches tags against the requested version before asking Quay about their platforms, prefers a version tag such as `0.2.7` over builds only when it is a multi-platform image, rejects unsupported `target_platform` values, checks platforms without a resolution cache too, and always includes the platform in the resolution cache key. It also fixes the mypy errors and runs the tests against a fake Quay session. It doesn't change which images arm64 hosts accept; that is left as a question in the review.
+    commits:
+      - sha: c36af8384fb
+        subject: Fix mypy errors in mulled platform filtering
+        detail: makes `namespace` and `image` required and fixes the types in the new tests.
+        findings: [P1 3]
+      - sha: 7980c79b1c5
+        subject: Test mulled platform selection against a fake Quay session
+        detail: serves Quay API responses through the `session` argument, merges overlapping tests, and covers `mulled-v2` images and the default platform.
+        findings: [P2 4]
+      - sha: 35e6b9135a5
+        subject: Only inspect manifests of tags that match the requested version
+        detail: replaces `filter_tags_for_platform` with a check the tag selectors call per candidate, and caches the answer for single images.
+        findings: [P1 1]
+      - sha: 0aeeb10f9e0
+        subject: Check image platforms without a resolution cache too
+        detail: removes the cache condition and makes the recommender ask for `linux/amd64` images.
+        findings: [P2 3]
+      - sha: 70cf0873002
+        subject: Prefer version tags over builds only if they are multi-platform
+        detail: replaces the extra loop in each selector with one check in `find_remote_mulled_name`.
+        findings: [P2 1]
+      - sha: c7a5399d64c
+        subject: Reject unsupported target_platform values
+        detail: raises an error when the resolver is created, and accepts `linux/arm64/v8`.
+        findings: [P2 2]
+      - sha: e267371cea0
+        subject: Always include the platform in the mulled resolution cache key
+        detail: adds the platform when it is the host default too.
+        findings: [P3 1]
+      - sha: 71c445f9358
+        subject: Filter cached images by platform once
+        detail: filters the list before the three matching loops instead of inside each.
+        findings: [P3 2]
+      - sha: e916cc81781
+        subject: Drop unused platform from PARSED_TAG
+        detail: removes the field that only a test read.
+        findings: [P3 3]
+      - sha: 2b0e2b6db0f
+        subject: Check platform selection against live Quay
+        detail: resolves `ngmlr 0.2.7` for amd64 and arm64 in the external dependency tests.
+        findings: [P3 4]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P1 1
+    include: true
+    title: Resolving one version requests the manifest of every tag in the repository
+    summary: Platform filtering runs before version matching, so samtools costs 144 Quay requests; fixed by matching first.
+    implementation_verified: true
+    issue: |
+      `find_remote_mulled_name` filters all of a repository's tags by platform before it looks for the requested version, and each unsuffixed tag costs one manifest request. `quay_manifest_platforms` also doesn't cache the answer for ordinary single images, which are most biocontainers, so the next lookup that isn't answered by the resolved-name cache repeats those requests.
+    evidence: |
+      Requests for one lookup against live quay.io with an empty cache:
+
+      | Lookup (amd64) | Before the PR | PR | Review branch |
+      | --- | --- | --- | --- |
+      | `ngmlr 0.2.7` | 1 | 27 (19 s) | 3 (0.2 s) |
+      | `samtools 1.2` | 1 | 144 (43 s) | 4 (0.6 s) |
+      | `python 3.8.0` | 1 | 48 (12 s) | 4 (0.5 s) |
+
+      Times vary with how fast Quay answers. The existing `test_container_registry` resolves `samtools 1.10` against live Quay; it took over a minute on the PR and about 1 s on the review branch.
+    fix: |
+      Replaced `filter_tags_for_platform` with a per-tag check that the selectors call only for tags matching the requested version, newest first, stopping at the first compatible one. The "single image" answer is now cached too. Tests check that other versions' manifests aren't requested and that a second lookup requests none.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.6, effort: medium}
+  - id: P1 2
+    include: true
+    title: Most biocontainers stop resolving on arm64 hosts
+    summary: arm64 hosts lose all single-image containers, unless the Quay metadata request fails; a design choice, not changed on the branch.
+    implementation_verified: true
+    issue: |
+      The target platform defaults to the Galaxy host's, and on anything but amd64 a tag whose platform can't be verified is dropped. Quay doesn't report a platform for single images, and most existing biocontainers are single amd64 images. An arm64 host, such as an Apple Silicon Mac that runs these images under emulation or an arm64 web host that sends jobs to amd64 nodes, therefore no longer gets a container that resolves today. The description mentions the host default, but not this effect.
+
+      The rule also depends on whether Quay answers. If the tag metadata request fails, the same unverified tags are accepted on arm64, although the docstring says they are acceptable on `linux/amd64` only.
+    evidence: |
+      Resolved with target `linux/arm64` against live quay.io. The review branch gives the same results as the PR here:
+
+      | Request | Before the PR | PR |
+      | --- | --- | --- |
+      | `samtools 1.24` | `1.24--h9dcdb79_1` | none |
+      | `bwa 0.7.19` | `0.7.19--h577a1d6_1` | none |
+      | `python 3.8.0` | `3.8.0--2` | none |
+
+      With a fake Quay session and only the single image `0.2.7--h9a82719_3`, `ngmlr 0.2.7` for `linux/arm64` resolves to nothing when the metadata request works, and to that image when it fails.
+    fix: |
+      What should an arm64 host get when there is no verified arm64 image? Two rules would be consistent:
+
+      1. Prefer images for the target platform, and otherwise fall back to the unverified or amd64 image, as before the PR. Strict filtering could then apply only when an admin sets `target_platform`.
+      2. Never use an unverified image on other platforms, including when Quay's metadata can't be fetched, and tell admins about the change.
+
+      The first keeps existing setups working. The review branch leaves the behavior as it is in the PR.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.6, effort: medium}
+  - id: P1 3
+    include: true
+    title: mypy errors fail CI
+    summary: All four failing 3.11 and 3.15 jobs fail on mypy errors from this PR; fixed.
+    implementation_verified: true
+    issue: |
+      The failing 3.11 and 3.15 jobs all stop on mypy errors from this PR; the package tests themselves pass. `filter_tags_for_platform` passes `namespace` and `image` as `str | None` to `quay_manifest_platforms`, `test_container_resolution.py` reads `version` from a `CachedTarget` that may not have one, and `test_mulled_util.py` passes a `FakeSession` that isn't a `Session`.
+    fix: |
+      Made `namespace` and `image` required, since both callers pass them, and fixed the types in the tests. mypy no longer reports errors in the changed files, and they pass black, isort and ruff.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.6, effort: medium}
+  - id: P2 1
+    include: true
+    title: Preferring version tags selects old images that later builds replaced
+    summary: The description says "verified version-level tags", but any bare tag wins, including superseded single images; now only multi-platform ones do.
+    implementation_verified: true
+    issue: |
+      The description says that verified version-level tags are preferred, but the selectors take any tag without a build. For the new multi-platform images that is the right tag. Older version tags are single images from the first build, and later builds replaced them, so tools pinned to such a version would go back to an older image.
+    evidence: |
+      For amd64 against live quay.io:
+
+      | Request | Before the PR | PR |
+      | --- | --- | --- |
+      | `python 3.8.0` | `3.8.0--2` (July 2025) | `3.8.0` (January 2021) |
+      | `samtools 1.2` | `1.2--1` (July 2025) | `1.2` (February 2020) |
+    fix: |
+      A version tag is now preferred only when its manifest list includes the target platform; otherwise the newest build wins as before. `ngmlr 0.2.7` still resolves to `0.2.7`, and both requests above resolve to the build again. This is one check in `find_remote_mulled_name`, so the extra loop in each selector is gone.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: P2 2
+    include: true
+    title: Unsupported `target_platform` values are accepted silently
+    summary: A typo or linux/arm64/v8 matches no image without any message; now an error, and the v8 spelling is accepted.
+    implementation_verified: true
+    issue: |
+      `resolve_target_platform` returns unknown values unchanged. A typo such as `linux-amd64`, or the valid Docker spelling `linux/arm64/v8`, then matches no platform, and the admin sees tools without containers but no reason. The option is new, so nothing depends on accepting such values.
+    fix: |
+      The resolver now raises an error that lists the supported platforms when it is created, and `linux/arm64/v8` is treated as `linux/arm64`.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: P2 3
+    include: true
+    title: Image platforms are only verified when a resolution cache is passed
+    summary: The recommender passes no cache, so it can return an arm64-only image on amd64; fixed, and it now always asks for amd64.
+    implementation_verified: true
+    issue: |
+      `filter_tags_for_platform` reads manifests only if it gets a `resolution_cache`, so the cache changes the answer and not just the cost. The container recommender passes none. For `ngmlr` without a version it can return `0.2.7--h84a7dbf_12` on amd64, which has no suffix but contains only an arm64 image. The recommender also follows the platform of the machine it runs on, although its result goes into tools that run elsewhere.
+    fix: |
+      Platforms are now checked with or without a cache, which costs few requests after the first fix. The recommender asks for `linux/amd64`, so its answer no longer depends on the host; without that, the check would make it find nothing for most packages on an arm64 machine. An explicit platform option for the recommender, as in your next steps, can still replace that default.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: P2 4
+    include: true
+    title: The new tests replace the Quay helpers they should exercise
+    summary: Tests patch out metadata and manifest lookup, missing the request count, mulled-v2 and the default platform; reworked on a fake session.
+    implementation_verified: true
+    issue: |
+      The `ngmlr` tests replace `quay_tag_metadata_cached` and `quay_manifest_platforms`, so the metadata lookup, manifest parsing and caching never run together, and the number of requests isn't visible. Two behaviors of the PR also have no test: platform selection for `mulled-v2` images, and the default to the host platform, which is what every resolver uses unless configured. Several other tests repeat each other or only check a forwarded argument.
+    evidence: |
+      Removing the platform check for cached `mulled-v2` images, or making `host_docker_platform` return a bogus value, left all tests passing.
+    fix: |
+      Added a small fake `Session` that serves Quay's repository and manifest responses from a `{tag: architectures}` mapping, and moved the tests onto it. They now cover `mulled-v2` images, remote and cached, and the host default. The resolver test checks the resulting container instead of a mocked call, and the overlapping tests and the repeated section header are gone.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+  - id: P3 1
+    include: true
+    title: The resolution cache key omits the default platform
+    summary: Hosts of different platforms sharing a cache read each other's names, and wrong names survive an upgrade until expiry; fixed.
+    implementation_verified: true
+    issue: |
+      `targets_to_mulled_name` adds the platform to its cache key only when `target_platform` is set. Hosts with different platforms that share a persistent cache can therefore read each other's image names. Wrong `-arm64` names cached before an upgrade also stay in use until they expire, after an hour by default.
+    fix: |
+      The key now always includes the platform. A test resolves the same package on an amd64 and an arm64 host through one cache.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.6, effort: medium}
+      - {profile: learning_galaxy, model: Claude Opus 5.6, effort: medium}
+  - id: P3 2
+    include: true
+    title: The platform check for cached images is repeated in three loops
+    summary: Same check added to the single, v2 and v1 loops; now filtered once up front.
+    implementation_verified: true
+    issue: |
+      `find_best_matching_cached_image` has the same `_cached_image_matches_platform` check in its single, v2 and v1 loops.
+    fix: |
+      Filtered the list once before the loops, which removes the helper and leaves the loops as they were before the PR.
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: P3 3
+    include: true
+    title: "`PARSED_TAG.platform` is never used"
+    summary: Only a test reads the new field; dropped.
+    implementation_verified: true
+    issue: |
+      `parse_tag` records the platform, but only a test reads it. The selection code calls `split_platform_suffix` on the tag instead.
+    fix: |
+      Dropped the field. `parse_tag` still removes the suffix, which is what fixes the build number.
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: P3 4
+    include: true
+    title: Nothing checks the manifest format against the real Quay API
+    summary: Optional live smoke test for ngmlr on both platforms; added.
+    implementation_verified: true
+    issue: |
+      Optional: the code depends on `is_manifest_list` and on `manifest_data` being a JSON string, and only a fake written by hand checks that. If Quay changed either, platforms would become unknown without an error.
+    fix: |
+      Added a test that reads the platforms of `ngmlr:0.2.7` from Quay and resolves it for amd64 and arm64. It is marked as an external dependency test and skipped when Quay is down, like the live recommender tests.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.6, effort: medium}
+  - id: F1
+    include: false
+    title: Platform tables duplicate those in mulled_build.py
+    summary: MACHINE_TO_DOCKER_PLATFORM is copied and the suffix table is the inverse of docker_platform_tag_suffix.
+    filtered:
+      category: relitigates_pr
+      reason: The PR lists consolidating the platform mappings with mulled_build.py as a next step.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: F2
+    include: false
+    title: The Quay tag document is fetched and cached twice
+    summary: mulled_tags_for and quay_tag_metadata_cached request the same URL; one extra request per lookup.
+    filtered:
+      category: relitigates_pr
+      reason: The PR lists sharing Quay metadata requests as a next step, and it costs one request once matching comes first.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: F3
+    include: false
+    title: The target_platform resolver option is undocumented
+    summary: Neither container_resolvers.rst nor the sample config mentions it.
+    filtered:
+      category: relitigates_pr
+      reason: The PR lists exposing and documenting target_platform as a next step.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+  - id: F4
+    include: false
+    title: Partially pinned recommendations are not filtered by platform
+    summary: _recommend_multi and _candidate_versions use mulled_tags_for directly.
+    filtered:
+      category: pre_existing
+      reason: The PR doesn't touch recommend.py, and these paths never considered platforms.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: F5
+    include: false
+    title: Remote and cached selection order version tags differently
+    summary: With both cached, the build tag wins locally while the version tag wins remotely.
+    filtered:
+      category: not_actionable
+      reason: Both images have the requested version, and a cached image's platforms can't be verified yet.
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
+  - id: F6
+    include: false
+    title: A version tag moves when a new build is published
+    summary: A recorded container id no longer identifies the build, and cached Singularity images aren't refreshed.
+    filtered:
+      category: relitigates_pr
+      reason: Preferring multi-platform version tags is a deliberate, separately labeled commit in the PR.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: learning_galaxy, model: Claude Opus 5.6, effort: medium}
+  - id: F7
+    include: false
+    title: test_container_registry reaches live Quay
+    summary: The test isn't marked as needing the network; the slowdown from this PR is covered by P1 1.
+    filtered:
+      category: pre_existing
+      reason: The test already queried Quay before the PR, and it is fast again once matching comes first.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.6, effort: medium}
+  - id: F8
+    include: false
+    title: Manifest platforms expire after 300 seconds although digests are immutable
+    summary: A longer expiry would save a few repeated requests.
+    filtered:
+      category: not_actionable
+      reason: With only the candidates inspected, a longer expiry would save very few requests.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.6, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.6, effort: medium}
