@@ -1,0 +1,23 @@
+---
+upstream_base_branch: release_25.1
+related_records: galaxy/branches/tool_patches
+---
+
+# Tool patches 25.1 follow-ups: unreadable checks, removal messages, shorter admin page
+
+- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1)
+- [View on GitHub](https://github.com/jmchilton/galaxy/tree/tool_patches_25.1_followups)
+
+## Status
+
+Polishing at `3c42d86f52c`.
+
+No PR yet.
+
+## Decisions
+
+- Follow-up to [#25233](https://github.com/galaxyproject/galaxy/pull/25233), from its review.
+- A check Galaxy can't read is set aside and the patch file's ops still apply (John, 2026-12-20). This replaces his position of 2026-12-17 that such a file should fail to load.
+- The admin page serves admins running a collection, not patch writers; don't grow it back (John, 2026-12-22). Patch-writer detail belongs in the tool-patches repository's `docs/format.md` ([tool-patches#2](https://github.com/galaxyproject/tool-patches/pull/2)).
+- Only the Codex review and the polish were run. The test challenges, thermo-nuclear review, baseline refactor and scope evaluation were skipped by John's decision (2026-12-23).
+- `tool_patches_api_25.1` merges from this branch: add commits on top; don't rebase, amend or force-push.
