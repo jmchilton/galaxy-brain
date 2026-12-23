@@ -9,7 +9,7 @@ SCRIPT = Path(__file__).with_name("launch_agent.sh")
 VAULT = SCRIPT.parents[3]
 
 
-def run_launch(tmp_path, prompt, *flags, kind="claude"):
+def run_launch(tmp_path, prompt, *flags, kind="claude", name="probe"):
     """The finished run and the stub's `hc run` arguments (None if it didn't run); `hc exec` runs here, git skipped."""
     log = tmp_path / "run.log"
     bin_dir = tmp_path / ".local" / "bin"
@@ -26,7 +26,7 @@ def run_launch(tmp_path, prompt, *flags, kind="claude"):
     hc.chmod(0o755)
     (bin_dir / "herdr-app").chmod(0o755)
     env = {**os.environ, "HOME": str(tmp_path), "GB_HERDR": "app"}
-    result = subprocess.run([SCRIPT, *flags, "factory", kind, "probe", prompt], env=env, capture_output=True, text=True)
+    result = subprocess.run([SCRIPT, *flags, "factory", kind, name, prompt], env=env, capture_output=True, text=True)
     return result, (log.read_text().splitlines() if log.exists() else None)
 
 
@@ -129,3 +129,20 @@ def test_agents_load_their_agent_env_file(tmp_path):
 
     assert "CLAUDE_CODE_OAUTH_TOKEN=tok" in agent_env("telegram").splitlines()
     assert "CLAUDE_CODE_OAUTH_TOKEN" not in agent_env("gx_branches")
+
+
+def launched_name(tmp_path, name):
+    result, args = run_launch(tmp_path, "x", name=name)
+    assert result.returncode == 0, result.stderr
+    return args[args.index("--name") + 1]
+
+
+def test_names_start_with_the_agent_dir(tmp_path):
+    assert launched_name(tmp_path / "a", "25131") == "factory-25131"
+    assert launched_name(tmp_path / "b", "morning") == "factory-morning"
+
+
+def test_names_already_prefixed_or_empty_keep_one_prefix(tmp_path):
+    assert launched_name(tmp_path / "a", "factory-morning") == "factory-morning"
+    assert launched_name(tmp_path / "b", "factory") == "factory"
+    assert launched_name(tmp_path / "c", "") == "factory"

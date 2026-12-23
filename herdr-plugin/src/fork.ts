@@ -1,6 +1,7 @@
 // Fork an agent's session (hc_session_label.sh's gb.session label) into a new tab of its space, on its machine.
 
 import { randomBytes } from "node:crypto";
+import { agentContext } from "../../herdr-app-mod/src/context";
 import { CLEAN_ENV } from "../../obsidian-plugin/src/environments";
 import type { AgentKind } from "../../obsidian-plugin/src/launchers";
 import { profileFlags } from "../../obsidian-plugin/src/profiles";
@@ -36,14 +37,16 @@ export interface ForkDeps {
 const HARNESSES: AgentKind[] = ["claude", "codex"];
 const RENAME_TRIES = 20;
 
-/** launch_agent.sh's unique_name: [a-z][a-z0-9_-], base cut to 28, then -2, -3… past taken names. */
-export function forkName(source: string | null, taken: string[]): string {
-	const base =
-		`${source ?? "agent"}-fork`
+/** launch_agent.sh's naming: <agent dir>-<subject>, [a-z][a-z0-9_-], cut to 28 keeping -fork, then -2, -3… past taken names. */
+export function forkName(source: string | null, agentDir: string | null, taken: string[]): string {
+	const subject = !agentDir ? source : !source || source === agentDir || source.startsWith(`${agentDir}-`) ? source || agentDir : `${agentDir}-${source}`;
+	const stem =
+		(subject ?? "")
 			.toLowerCase()
 			.replace(/[^a-z0-9_-]/g, "-")
 			.replace(/^[^a-z]+/, "")
-			.slice(0, 28) || "agent";
+			.slice(0, 23) || "agent";
+	const base = `${stem}-fork`;
 	let name = base;
 	for (let n = 2; taken.includes(name); n++) name = `${base}-${n}`;
 	return name;
@@ -62,7 +65,7 @@ export function forkPlan(source: HcTerminal, taken: string[], ids: { space: stri
 	if (!cwd) throw new Error(`${shown} has no working directory`);
 	const slash = source.address.lastIndexOf("/");
 	const machine = slash < 0 ? null : source.address.slice(0, slash);
-	const name = forkName(source.name ?? null, taken);
+	const name = forkName(source.name ?? null, agentContext(cwd)?.agentDir ?? null, taken);
 	const carried = profileFlags(harness, source.foreground?.argv ?? []);
 	const command = harness === "claude" ? ["claude", "--resume", session, "--fork-session", ...carried] : ["codex", "fork", "--no-daemon", ...carried, session];
 	const records = Object.entries(labels).filter(([key]) => key.startsWith("gb.record."));

@@ -1,7 +1,7 @@
 Launchers for notes in the skills agent dir; format in [LAUNCHERS.md](../_shared/LAUNCHERS.md#agent-launchers).
 
 ## ☀️ Good morning
-name: skills-morning
+name: morning
 profile: Sonnet (medium)
 routine: true
 icon: sun
@@ -9,7 +9,7 @@ icon: sun
 Run ./GOOD_MORNING.md
 
 ## ⏱️ Tick
-name: skills-tick
+name: tick
 profile: Sonnet (medium)
 routine: true
 icon: timer

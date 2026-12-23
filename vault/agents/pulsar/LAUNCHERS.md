@@ -1,7 +1,7 @@
 Launchers for notes in the pulsar agent dir; format in [LAUNCHERS.md](../_shared/LAUNCHERS.md#agent-launchers).
 
 ## ☀️ Good morning
-name: pulsar-morning
+name: morning
 profile: Sonnet (medium)
 routine: true
 icon: sun
@@ -9,7 +9,7 @@ icon: sun
 Run ./GOOD_MORNING.md
 
 ## ⏱️ Tick
-name: pulsar-tick
+name: tick
 profile: Sonnet (medium)
 routine: true
 icon: timer
@@ -17,7 +17,7 @@ icon: timer
 Run ./TICK.md, then finish per ../_shared/QUIET_FINISH.md.
 
 ## 🧹 Recover disk
-name: pulsar-disk
+name: disk
 profile: Sonnet (high)
 
 Run ../_shared/PROCESS_RECOVER_DISK.md

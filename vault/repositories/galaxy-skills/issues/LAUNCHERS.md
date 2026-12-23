@@ -2,21 +2,21 @@ Launchers for galaxy-skills issues records; format in [LAUNCHERS.md](../../../ag
 
 ## 💭 New session
 agent_dir: skills
-name: is-{name}
+name: {name}
 
 Let's talk about galaxyproject/galaxy-skills#{name}. The issue record is {record}.
 
 ## 🐴 Work on issue
 status: untracked, queued, wip, needs_decision
 agent_dir: skills
-name: wh-{name}
+name: {name}
 
 Run ./WORK_HORSE.md on galaxyproject/galaxy-skills#{name}
 
 ## ✅ Close issue
 status: needs_decision, queued, wip, delegated
 agent_dir: skills
-name: cl-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Close issue galaxyproject/galaxy-skills#{name} according to the processes described in AGENTS.md.
@@ -24,7 +24,7 @@ Close issue galaxyproject/galaxy-skills#{name} according to the processes descri
 ## 🗄️ Shelve
 status: needs_decision, queued, wip
 agent_dir: skills
-name: sh-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Shelve the issue {name} per ../_shared/PROCESS_SHELVE.md. The record is {record}. Blocked on: <user_input_here>

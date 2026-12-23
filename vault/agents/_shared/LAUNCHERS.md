@@ -6,7 +6,7 @@ One `## Label` per launcher. Leading `key: value` lines configure it; the rest i
 
 - `status:` optional comma list of record statuses (the `<status>` directory) to show it on. An entry may instead name a section key of the kind's queue file (e.g. `queued_research` in `MY_ISSUES.md`), matching only records listed in that section. A `label:<name>` entry (e.g. `label:work/ready-implement`) matches the item's live GitHub label where the repository view's GitHub tabs have fetched them; there, live labels replace queue sections. `untracked` targets GitHub PRs (in `reviews/LAUNCHERS.md`) and issues (in `issues/LAUNCHERS.md`) in the repository view's GitHub tabs that have no record yet; only launchers listing it show there.
 - `agent_dir:` directory under `vault/agents/` to start in.
-- `name:` Herdr agent name; sanitized and de-duplicated by the script.
+- `name:` the agent's subject, usually `{name}` (a record) or a routine word like `tick`; the agent runs as `<agent_dir>-<name>`, sanitized and de-duplicated by the script.
 - `profile:` profile preselected in the dialog, by name; the first profile when unset.
 - `command:` run a vault-relative executable instead of an agent, e.g. `agents/_shared/scripts/file_incubator_issue.py {record}`. Args split on whitespace before placeholders fill; no prompt, `agent_dir`, `name` or `profile`. Obsidian asks for confirmation, then shows the output; herdr, the Chrome extension and the 🚀 menu skip these.
 

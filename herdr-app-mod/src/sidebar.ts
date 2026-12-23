@@ -144,17 +144,20 @@ function telling(p: SidebarPane): string | null {
 	return lower === p.program.name.toLowerCase() || lower === p.program.key ? null : title;
 }
 
-/** A launch name that only repeats its group's header: the agent dir, maybe de-duplicated (`launch_agent.sh`). */
-function generic(p: SidebarPane): boolean {
+/** A launch name's subject past `<agent dir>-` (launch_agent.sh); "" for the bare dir, null for names outside that form. */
+function subject(p: SidebarPane): string | null {
 	const dir = agentDirOf(p);
-	if (!dir || !p.name) return false;
-	return p.name === dir || (p.name.startsWith(`${dir}-`) && /^\d+$/.test(p.name.slice(dir.length + 1)));
+	if (!dir || !p.name) return null;
+	if (p.name === dir) return "";
+	return p.name.startsWith(`${dir}-`) ? p.name.slice(dir.length + 1) : null;
 }
 
-/** Launch name plus the title, else the title (a generic name as its tooltip), else the program. */
+/** Launch name's subject plus the title (full name as tooltip); a bare or numeric subject gives way to the title; else the title, else the program. */
 export function rowText(p: SidebarPane): { name: string; detail: string | null; tooltip?: string } {
 	const detail = telling(p);
-	if (p.name && detail && generic(p)) return { name: detail, detail: null, tooltip: p.name };
+	const rest = subject(p);
+	if (p.name && rest !== null && /^[\d-]*$/.test(rest)) return detail ? { name: detail, detail: null, tooltip: p.name } : { name: p.name, detail: null };
+	if (p.name && rest) return { name: rest, detail, tooltip: p.name };
 	if (p.name) return { name: p.name, detail };
 	return { name: detail ?? p.program.name, detail: null };
 }

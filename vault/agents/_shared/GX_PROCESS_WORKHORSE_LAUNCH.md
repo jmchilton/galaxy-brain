@@ -1,7 +1,7 @@
 You'll be given a Galaxy issue number, a file with an issue or plan, or a prompt. Launch a workhorse to implement and polish it via [`PROCESS_HERDR_LAUNCH.md`](PROCESS_HERDR_LAUNCH.md) with:
 
 - `AGENT_DIR`: `gx_workhorse`
-- `NAME`: `wh-<issue number>` or `wh-<short-slug>`
+- `NAME`: `<issue number>` or `<short-slug>`
 - `PROMPT`:
   - issue number: `Implement galaxyproject/galaxy#<N>.`
   - issue or plan file: `Implement the plan in <absolute path to file>.`

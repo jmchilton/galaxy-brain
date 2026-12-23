@@ -104,7 +104,7 @@ describe("launch_agent.sh", () => {
 		writeFileSync(join(root, "agents/_shared/DISPATCH_CONFIG.yml"), `herdr: ${mode}\n`);
 		const log = join(root, "calls.jsonl");
 		const stubs: [string, string][] = [
-			["hc", `case $1 in run) echo '{"address":"t7"}' ;; ls) echo '{"terminals":[{"name":"br-note"},{}]}' ;; esac`],
+			["hc", `case $1 in run) echo '{"address":"t7"}' ;; ls) echo '{"terminals":[{"name":"gx_branches-note"},{}]}' ;; esac`],
 			["ssh", ""],
 		];
 		if (herdrApp) stubs.push(["herdr-app", ""]);
@@ -122,16 +122,16 @@ describe("launch_agent.sh", () => {
 	const label = (run: string[], key: string) => run.find((arg) => arg.startsWith(`herdr.${key}=`))!.slice(`herdr.${key}=`.length);
 
 	it("app: runs the agent with its prompt in a new space via hc, then names the space and tab", () => {
-		const { stdout, calls } = launch("app", ["gx_branches", "claude", "br-note", prompt, "--model", "opus"]);
+		const { stdout, calls } = launch("app", ["gx_branches", "claude", "note", prompt, "--model", "opus"]);
 		const run = hcRun(calls);
 		const space = label(run, "space");
 		const tab = label(run, "tab");
 		expect(space).toMatch(/^sp[0-9a-f]{32}$/);
 		expect(tab).toMatch(/^tb[0-9a-f]{32}$/);
-		expect(run).toEqual(["hc", "run", "--bg", "--json", "--no-parent", "--name", "br-note-2", "--label", `herdr.space=${space}`, "--label", `herdr.tab=${tab}`,
+		expect(run).toEqual(["hc", "run", "--bg", "--json", "--no-parent", "--name", "gx_branches-note-2", "--label", `herdr.space=${space}`, "--label", `herdr.tab=${tab}`,
 			"--cwd", "<root>/agents/gx_branches", "--", "sh", "-c", CLEAN_ENV, "sh", "claude", "--model", "opus", prompt]);
 		expect(calls).toContainEqual(["herdr-app", "do", "space.rename", "--id", space, "--name", "gx_branches"]);
-		expect(calls).toContainEqual(["herdr-app", "do", "tab.rename", "--id", tab, "--name", "br-note-2"]);
+		expect(calls).toContainEqual(["herdr-app", "do", "tab.rename", "--id", tab, "--name", "gx_branches-note-2"]);
 		expect(stdout).toContain("terminal t7");
 	});
 
@@ -141,14 +141,14 @@ describe("launch_agent.sh", () => {
 	});
 
 	it("app: still launches, unnamed, without herdr-app", () => {
-		const { stdout, calls } = launch("app", ["gx_branches", "claude", "br-note", prompt], { herdrApp: false });
+		const { stdout, calls } = launch("app", ["gx_branches", "claude", "note", prompt], { herdrApp: false });
 		expect(hcRun(calls)).toBeDefined();
 		expect(calls.some((call) => call[0] === "herdr-app")).toBe(false);
 		expect(stdout).toContain("terminal t7");
 	});
 
 	it("app: pulls the remote vault through hc, then runs on that machine with machine-prefixed renames", () => {
-		const { calls } = launch("app", ["--host", "box", "--vault", "/v", "gx_branches", "claude", "br-note", prompt]);
+		const { calls } = launch("app", ["--host", "box", "--vault", "/v", "gx_branches", "claude", "note", prompt]);
 		expect(calls).toContainEqual(["hc", "exec", "--on", "box", "git", "-C", "/v", "pull", "-q", "--no-rebase", "--no-edit"]);
 		const run = hcRun(calls);
 		expect(run.slice(run.indexOf("--cwd"), run.indexOf("--"))).toEqual(["--cwd", "/v/agents/gx_branches", "--on", "box"]);
@@ -157,7 +157,7 @@ describe("launch_agent.sh", () => {
 	});
 
 	it("tui: pulls then runs the remote vault's script over ssh in tui mode", () => {
-		const { calls } = launch("tui", ["--host", "box", "--vault", "/home/me/vault", "gx_branches", "claude", "br-note", prompt, "--model", "opus"]);
+		const { calls } = launch("tui", ["--host", "box", "--vault", "/home/me/vault", "gx_branches", "claude", "note", prompt, "--model", "opus"]);
 		const [ssh, ...rest] = calls.find((call) => call[0] === "ssh")!;
 		expect(ssh).toBe("ssh");
 		expect(rest.slice(0, -2)).toEqual(["-o", "BatchMode=yes", "-o", "ConnectTimeout=10"]);
@@ -168,7 +168,7 @@ describe("launch_agent.sh", () => {
 		const stub = `git() { :; }; launch() { printf '%s\\n' "$GB_HERDR" "$@"; }; `;
 		const run = command.replace(`'/home/me/vault/${SCRIPT}'`, "launch");
 		expect(execFileSync("sh", ["-c", stub + run], { encoding: "utf8" })).toBe(
-			["tui", "gx_branches", "claude", "br-note", prompt, "--model", "opus", ""].join("\n"),
+			["tui", "gx_branches", "claude", "gx_branches-note", prompt, "--model", "opus", ""].join("\n"),
 		);
 	});
 });

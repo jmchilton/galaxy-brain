@@ -3,14 +3,14 @@ Launchers for planemo reviews records; format in [LAUNCHERS.md](../../../agents/
 ## 🔎 Review
 status: untracked
 agent_dir: planemo
-name: rv-{name}
+name: {name}
 
 Run ./REVIEW.md on galaxyproject/planemo#{name}
 
 ## 🟣 Merge pull request
 status: active
 agent_dir: planemo
-name: mg-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Merge pull request galaxyproject/planemo#{name} according to the processes described in AGENTS.md. Clean up relevant worktrees.
@@ -18,7 +18,7 @@ Merge pull request galaxyproject/planemo#{name} according to the processes descr
 ## 💬 Respond to review
 status: active
 agent_dir: planemo
-name: rr-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Respond to galaxyproject/planemo#{name} following ../_shared/PROCESS_RESPOND_TO_INITIAL_REVIEW.md. REVIEW_DIRECTORY is {record}. This launch is my approval to run the actions checked in the latest round's findings YAML (or its initial_response_action.md, for a round on Markdown), which may include opening pull requests, creating issues, pushing commits to the target PR branch, and posting comments.
@@ -26,14 +26,14 @@ Respond to galaxyproject/planemo#{name} following ../_shared/PROCESS_RESPOND_TO_
 ## ✂️ Trim findings
 status: active
 agent_dir: planemo
-name: tf-{name}
+name: {name}
 
 Trim the findings for galaxyproject/planemo#{name} following ../_shared/PROCESS_TRIM_FINDINGS.md. The review record is {record}. Requests beyond the include toggles: <user_input_here>
 
 ## ⚡ Quick merge
 status: untracked, active
 agent_dir: planemo
-name: qm-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Quick merge pull request galaxyproject/planemo#{name} - skip the initial review process. Check it is still open, not a draft and mergeable; if not, stop and report without merging. Otherwise merge it according to the processes described in AGENTS.md. This launch is my approval to merge. Then clean up the review record and relevant worktree (if present).
@@ -41,7 +41,7 @@ Quick merge pull request galaxyproject/planemo#{name} - skip the initial review 
 ## 🗄️ Shelve
 status: active
 agent_dir: planemo
-name: sh-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Shelve the review of {name} per ../_shared/PROCESS_SHELVE.md. The record is {record}. Blocked on: <user_input_here>

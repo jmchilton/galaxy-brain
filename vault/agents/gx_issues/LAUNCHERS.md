@@ -1,5 +1,5 @@
 ## ☀️ Good morning
-name: gxissue-morning
+name: morning
 profile: Sonnet (medium)
 routine: true
 icon: sun
@@ -7,7 +7,7 @@ icon: sun
 Run ./GOOD_MORNING.md
 
 ## ⏱️ Tick
-name: gxissue-tick
+name: tick
 profile: Sonnet (medium)
 routine: true
 icon: timer

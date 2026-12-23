@@ -43,9 +43,9 @@ const labels = (argv: string[]) => argv.flatMap((arg, i) => (argv[i - 1] === "--
 describe("forkPlan", () => {
 	it("resumes a Claude session as a fork in a new tab of its space, carrying model, effort and records", () => {
 		const plan = forkPlan(claude, ["rv-24873"], IDS);
-		expect(plan.name).toBe("rv-24873-fork");
+		expect(plan.name).toBe("gx_reviews-rv-24873-fork");
 		expect(plan.machine).toBeNull();
-		expect(plan.argv.slice(0, 7)).toEqual(["hc", "run", "--bg", "--json", "--no-parent", "--name", "rv-24873-fork"]);
+		expect(plan.argv.slice(0, 7)).toEqual(["hc", "run", "--bg", "--json", "--no-parent", "--name", "gx_reviews-rv-24873-fork"]);
 		expect(labels(plan.argv)).toEqual([
 			"herdr.space=spOLD",
 			"herdr.tab=tbNEW",
@@ -83,13 +83,26 @@ describe("forkPlan", () => {
 });
 
 describe("forkName", () => {
-	it("follows launch_agent.sh's name rules", () => {
-		expect(forkName("rv-24873", [])).toBe("rv-24873-fork");
-		expect(forkName("rv-24873", ["rv-24873-fork", "rv-24873-fork-2"])).toBe("rv-24873-fork-3");
-		expect(forkName("Br_Issue 292.x", [])).toBe("br_issue-292-x-fork");
-		expect(forkName("9lives", [])).toBe("lives-fork");
-		expect(forkName(null, [])).toBe("agent-fork");
-		expect(forkName("ptf-select_wrapper_iter_skip", ["ptf-select_wrapper_iter_skip"])).toBe("ptf-select_wrapper_iter_skip-2");
+	it("is <agent dir>-<subject>-fork, de-duplicated", () => {
+		expect(forkName("gx_reviews-24873", "gx_reviews", [])).toBe("gx_reviews-24873-fork");
+		expect(forkName("gx_reviews-24873", "gx_reviews", ["gx_reviews-24873-fork", "gx_reviews-24873-fork-2"])).toBe("gx_reviews-24873-fork-3");
+		expect(forkName("factory", "factory", [])).toBe("factory-fork");
+		expect(forkName(null, "factory", [])).toBe("factory-fork");
+	});
+
+	it("adds the agent dir to a name launched before the convention", () => {
+		expect(forkName("rv-24873", "gx_reviews", [])).toBe("gx_reviews-rv-24873-fork");
+	});
+
+	it("follows launch_agent.sh's name rules outside an agent dir", () => {
+		expect(forkName("Br_Issue 292.x", null, [])).toBe("br_issue-292-x-fork");
+		expect(forkName("9lives", null, [])).toBe("lives-fork");
+		expect(forkName(null, null, [])).toBe("agent-fork");
+	});
+
+	it("keeps -fork when cutting a long name to size", () => {
+		expect(forkName("gx_issues-select_wrapper_iter_skip", "gx_issues", [])).toBe("gx_issues-select_wrappe-fork");
+		expect(forkName("gx_issues-select_wrapper_iter_skip", "gx_issues", ["gx_issues-select_wrappe-fork"])).toBe("gx_issues-select_wrappe-fork-2");
 	});
 });
 
@@ -131,9 +144,9 @@ describe("fork", () => {
 
 	it("starts the fork, then names its tab once the window shows it", () => {
 		const { d, runs } = deps(codex, 2);
-		expect(fork(d, "box/t1m")).toEqual({ message: "Forked hooktest as 'hooktest-fork' on box, terminal box/t9", terminal: "box/t9" });
+		expect(fork(d, "box/t1m")).toEqual({ message: "Forked hooktest as 'factory-hooktest-fork' on box, terminal box/t9", terminal: "box/t9" });
 		expect(runs[0]![0]).toBe("hc");
-		expect(runs.slice(1)).toEqual(Array(3).fill(["herdr-app", "do", "tab.rename", "--id", "box/tbNEW", "--name", "hooktest-fork"]));
+		expect(runs.slice(1)).toEqual(Array(3).fill(["herdr-app", "do", "tab.rename", "--id", "box/tbNEW", "--name", "factory-hooktest-fork"]));
 	});
 
 	it("reports hc run's failure", () => {

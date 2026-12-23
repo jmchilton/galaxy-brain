@@ -2,7 +2,7 @@ Launch a new Herdr workspace running Claude or Codex in an agent directory and h
 
 - `AGENT_DIR` - directory under `vault/agents/` to start in, e.g. `gx_branches`.
 - `PROMPT` - the initial prompt.
-- `NAME` - agent name hint, e.g. `po-<branch>`. The script sanitizes it to Herdr's `[a-z][a-z0-9_-]{0,31}` and de-duplicates it against live agents.
+- `NAME` - the subject, e.g. `<branch>` or `<PR number>`. The agent runs as `<AGENT_DIR>-<NAME>` (just `<AGENT_DIR>` when empty). The script sanitizes it to Herdr's `[a-z][a-z0-9_-]{0,31}` and de-duplicates it against live agents.
 
 Use whatever agent you are unless the user requests the other.
 

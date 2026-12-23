@@ -1,7 +1,7 @@
 #!/bin/sh
 # Launch Claude or Codex under vault/agents/<agent_dir> in a new Herdr space (app) or workspace (tui) and send it a prompt.
 # Usage: launch_agent.sh [--host <host> --vault <host's vault>] [--require <vault path>] <agent_dir> <claude|codex> <name> <prompt> [agent args...]
-# An empty prompt just starts the agent. Agent args go to claude/codex, e.g. --model opus --effort xhigh.
+# <name> is the subject (a record id, a routine); the agent runs as <agent_dir>-<name>. An empty prompt just starts the agent. Agent args go to claude/codex, e.g. --model opus --effort xhigh.
 # Flavor: GB_HERDR, else herdr: in ../DISPATCH_CONFIG.yml. app starts it with hc and names it in the window if open;
 # tui starts a headless server if needed. --host pulls that host's vault first; app runs the agent on hc machine <host>,
 # tui runs the host's own copy over ssh. --require starts nothing unless that vault-relative path is in the vault it runs in,
@@ -21,6 +21,9 @@ done
 [ $# -ge 4 ] || usage
 agent_dir=$1 kind=$2 name=$3 prompt=$4
 shift 4
+
+# Names are <agent_dir>-<subject>, or just <agent_dir> without a subject.
+case $name in "" | "$agent_dir") name=$agent_dir ;; "$agent_dir"-*) ;; *) name="$agent_dir-$name" ;; esac
 
 case $kind in claude|codex) ;; *) echo "kind must be claude or codex: $kind" >&2; exit 2 ;; esac
 

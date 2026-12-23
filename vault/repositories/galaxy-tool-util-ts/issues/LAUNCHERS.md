@@ -2,21 +2,21 @@ Launchers for galaxy-tool-util-ts issues records; format in [LAUNCHERS.md](../..
 
 ## 💭 New session
 agent_dir: workflow_libs
-name: is-{name}
+name: {name}
 
 Let's talk about jmchilton/galaxy-tool-util-ts#{name}. The issue record is {record}.
 
 ## 🐴 Work on issue
 status: untracked, queued, wip, needs_decision
 agent_dir: workflow_libs
-name: wh-{name}
+name: {name}
 
 Run ./WORK_HORSE.md on jmchilton/galaxy-tool-util-ts#{name}
 
 ## ✅ Close issue
 status: needs_decision, queued, wip, delegated
 agent_dir: workflow_libs
-name: cl-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Close issue jmchilton/galaxy-tool-util-ts#{name} according to the processes described in AGENTS.md.
@@ -24,7 +24,7 @@ Close issue jmchilton/galaxy-tool-util-ts#{name} according to the processes desc
 ## 🗄️ Shelve
 status: needs_decision, queued, wip
 agent_dir: workflow_libs
-name: sh-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Shelve the issue {name} per ../_shared/PROCESS_SHELVE.md. The record is {record}. Blocked on: <user_input_here>

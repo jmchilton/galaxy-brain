@@ -192,9 +192,20 @@ describe("rowText", () => {
 		expect(rowText(branches({ name: "gx_branches" }))).toEqual({ name: "Galaxy PR 24225", detail: null, tooltip: "gx_branches" });
 	});
 
-	it("keeps a launch name that says more than the agent dir, or has no title to replace it", () => {
+	it("drops a numeric subject (a record number, maybe de-duplicated) when there's a title", () => {
+		const reviews = (over: Partial<SidebarPane>) => pane({ cwd: "/v/agents/gx_reviews", title: "✳ Galaxy PR #25131 runtime", ...over });
+		expect(rowText(reviews({ name: "gx_reviews-25131" }))).toEqual({ name: "Galaxy PR #25131 runtime", detail: null, tooltip: "gx_reviews-25131" });
+		expect(rowText(reviews({ name: "gx_reviews-25131-2" }))).toEqual({ name: "Galaxy PR #25131 runtime", detail: null, tooltip: "gx_reviews-25131-2" });
+	});
+
+	it("shows the subject after the agent dir, the full name as the tooltip", () => {
+		expect(rowText(pane({ name: "factory-tick", title: "✳ Tick" }))).toEqual({ name: "tick", detail: "Tick", tooltip: "factory-tick" });
+		expect(rowText(pane({ name: "factory-tick-2" }))).toEqual({ name: "tick-2", detail: null, tooltip: "factory-tick-2" });
+		expect(rowText(pane({ name: "factory-resync-fork", title: "✳ Resync" }))).toEqual({ name: "resync-fork", detail: "Resync", tooltip: "factory-resync-fork" });
+	});
+
+	it("keeps a launch name from before the convention, or a generic one with no title to replace it", () => {
 		expect(rowText(pane({ name: "fac-resync-2", title: "✳ PROCESS_RESYNC_BRAIN.md" }))).toEqual({ name: "fac-resync-2", detail: "PROCESS_RESYNC_BRAIN.md" });
-		expect(rowText(pane({ name: "factory-tick", title: "✳ Tick" }))).toEqual({ name: "factory-tick", detail: "Tick" });
 		expect(rowText(pane({ name: "factory-5" }))).toEqual({ name: "factory-5", detail: null });
 		expect(rowText(pane({ name: "factory-5", cwd: "/v/agents/gx_branches", title: "✳ Tick" }))).toEqual({ name: "factory-5", detail: "Tick" });
 	});

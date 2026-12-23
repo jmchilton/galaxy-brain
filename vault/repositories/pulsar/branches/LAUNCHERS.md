@@ -3,7 +3,7 @@ Launchers for pulsar branches records; format in [LAUNCHERS.md](../../../agents/
 ## 🚀 Open pull request
 status: active
 agent_dir: pulsar
-name: pr-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Open a pull request for branch {name} according to the processes described in AGENTS.md.
@@ -11,7 +11,7 @@ Open a pull request for branch {name} according to the processes described in AG
 ## 🟣 Merge branch
 status: active
 agent_dir: pulsar
-name: mb-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Merge the pull request associated with branch {name} according to the processes described in AGENTS.md. Clean up relevant worktrees.
@@ -19,7 +19,7 @@ Merge the pull request associated with branch {name} according to the processes 
 ## 🗄️ Shelve
 status: active
 agent_dir: pulsar
-name: sh-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Shelve the branch {name} per ../_shared/PROCESS_SHELVE.md. The record is {record}. Blocked on: <user_input_here>

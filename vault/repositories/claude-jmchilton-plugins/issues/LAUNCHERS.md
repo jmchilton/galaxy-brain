@@ -2,21 +2,21 @@ Launchers for claude-jmchilton-plugins issues records; format in [LAUNCHERS.md](
 
 ## 💭 New session
 agent_dir: skills
-name: is-{name}
+name: {name}
 
 Let's talk about jmchilton/claude-jmchilton-plugins#{name}. The issue record is {record}.
 
 ## 🐴 Work on issue
 status: untracked, queued, wip, needs_decision
 agent_dir: skills
-name: wh-{name}
+name: {name}
 
 Run ./WORK_HORSE.md on jmchilton/claude-jmchilton-plugins#{name}
 
 ## ✅ Close issue
 status: needs_decision, queued, wip, delegated
 agent_dir: skills
-name: cl-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Close issue jmchilton/claude-jmchilton-plugins#{name} according to the processes described in AGENTS.md.
@@ -24,7 +24,7 @@ Close issue jmchilton/claude-jmchilton-plugins#{name} according to the processes
 ## 🗄️ Shelve
 status: needs_decision, queued, wip
 agent_dir: skills
-name: sh-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Shelve the issue {name} per ../_shared/PROCESS_SHELVE.md. The record is {record}. Blocked on: <user_input_here>

@@ -2,14 +2,14 @@ Launchers for gh-ci-artifacts branches records; format in [LAUNCHERS.md](../../.
 
 ## 💭 New session
 agent_dir: dev_tooling
-name: br-{name}
+name: {name}
 
 Let's talk about jmchilton/gh-ci-artifacts branch {name}. The branch record is {record}.
 
 ## 🚀 Open pull request
 status: active
 agent_dir: dev_tooling
-name: pr-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Open a pull request for branch {name} according to the processes described in AGENTS.md.
@@ -17,7 +17,7 @@ Open a pull request for branch {name} according to the processes described in AG
 ## 🟣 Merge branch
 status: active
 agent_dir: dev_tooling
-name: mb-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Merge the pull request associated with branch {name} according to the processes described in AGENTS.md. Clean up relevant worktrees.
@@ -25,7 +25,7 @@ Merge the pull request associated with branch {name} according to the processes 
 ## 🗄️ Shelve
 status: active
 agent_dir: dev_tooling
-name: sh-{name}
+name: {name}
 profile: Sonnet (medium)
 
 Shelve the branch {name} per ../_shared/PROCESS_SHELVE.md. The record is {record}. Blocked on: <user_input_here>
