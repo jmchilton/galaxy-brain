@@ -1,0 +1,4 @@
+- [25.1] Apply a tool patch's fix even when Galaxy can't read one of its checks
+- [25.1] Don't drop a whole tool patch file over a check this Galaxy can't read
+- [25.1] Tool patches: keep the fix when a check can't be read, explain removal mismatches
+- [25.1] Tool patch follow-ups: unreadable checks, clearer removal mismatches, shorter admin page

@@ -10,9 +10,11 @@ related_records: galaxy/branches/tool_patches
 
 ## Status
 
-Polishing at `3c42d86f52c`.
+Polished at `45fa8866f80`, awaiting final review.
 
-No PR yet.
+No PR yet; see [description](pr_description.md), [titles](pr_titles.md), [tags](pr_tags.md) and [polish debrief](polish_debrief.md).
+
+Fork CI running at `45fa8866f80`; the only red at `290f8b79d1c` was an unrelated Selenium timeout.
 
 ## Decisions
 
@@ -21,3 +23,7 @@ No PR yet.
 - The admin page serves admins running a collection, not patch writers; don't grow it back (John, 2026-12-22). Patch-writer detail belongs in the tool-patches repository's `docs/format.md` ([tool-patches#2](https://github.com/galaxyproject/tool-patches/pull/2)).
 - Only the Codex review and the polish were run. The test challenges, thermo-nuclear review, baseline refactor and scope evaluation were skipped by John's decision (2026-12-23).
 - `tool_patches_api_25.1` merges from this branch: add commits on top; don't rebase, amend or force-push.
+
+## Diagnosed CI reds
+
+- Selenium `test_workflow_editor.py::TestWorkflowEditor::test_conditional_subworkflow_step` (`.b-tooltip` timeout): unrelated, intermittent on other branches too.
