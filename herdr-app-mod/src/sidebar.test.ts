@@ -25,6 +25,20 @@ describe("groupPanes", () => {
 		]);
 	});
 
+	it("puts desk agents first in a group without a header; a desk dir's shells stay in Other", () => {
+		const groups = groupPanes([
+			pane({ pane: "a" }),
+			pane({ pane: "tg", cwd: "/v/agents/telegram" }),
+			pane({ pane: "bridge", cwd: "/v/agents/telegram", program: ZSH, status: null }),
+			pane({ pane: "duet", cwd: "/home/u/vault/agents/duet", machine: "box" }),
+		]);
+		expect(groups.map((g) => [g.label, g.header, g.rows.map((r) => r.pane)])).toEqual([
+			["Desks", false, ["tg", "duet"]],
+			["factory", true, ["a"]],
+			["Other", true, ["bridge"]],
+		]);
+	});
+
 	it("keeps rows in pane order whatever their status", () => {
 		const groups = groupPanes([
 			pane({ pane: "idle", status: "idle" }),
@@ -190,6 +204,12 @@ describe("rowText", () => {
 		const branches = (over: Partial<SidebarPane>) => pane({ cwd: "/v/agents/gx_branches", title: "✳ Galaxy PR 24225", ...over });
 		expect(rowText(branches({ name: "gx_branches-4" }))).toEqual({ name: "Galaxy PR 24225", detail: null, tooltip: "gx_branches-4" });
 		expect(rowText(branches({ name: "gx_branches" }))).toEqual({ name: "Galaxy PR 24225", detail: null, tooltip: "gx_branches" });
+	});
+
+	it("keeps a desk's launch name, with no group header to say which desk it is", () => {
+		const duet = (over: Partial<SidebarPane>) => pane({ cwd: "/v/agents/duet", title: "✳ AGENTS.md startup", ...over });
+		expect(rowText(duet({ name: "duet" }))).toEqual({ name: "duet", detail: "AGENTS.md startup" });
+		expect(rowText(duet({ name: "duet-2", title: "" }))).toEqual({ name: "duet-2", detail: null });
 	});
 
 	it("drops a numeric subject (a record number, maybe de-duplicated) when there's a title", () => {
