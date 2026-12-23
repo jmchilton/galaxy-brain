@@ -7,6 +7,10 @@
 
 herdr: app
 
+# Machines whose Claude agents join Remote Control under their launch name, so the Claude app and
+# Claude Duet list them as `<agent_dir>-<subject>`. GB_REMOTE_CONTROL_HOSTS overrides it.
+remote_control_hosts: [chickenstraws]
+
 # Launchers agents start on their own with scripts/auto_action.sh <action> <record>; the Herdr app's
 # 🤖 panel edits these.
 #

@@ -46,13 +46,13 @@ def test_no_launch_when_desk_claude_is_live(tmp_path):
 def test_launches_when_no_desk(tmp_path):
     result, args = run(tmp_path, [], {})
     assert result.returncode == 0, result.stderr
-    assert args == ["telegram", "claude", "telegram", "Start up per AGENTS.md.", "--permission-mode", "auto", "-n", "telegram"]
+    assert args == ["telegram", "claude", "telegram", "Start up per AGENTS.md.", "--permission-mode", "auto"]
 
 
 def test_launches_the_named_desk(tmp_path):
     result, args = run(tmp_path, [], {}, args=("duet",))
     assert result.returncode == 0, result.stderr
-    assert args == ["duet", "claude", "duet", "Start up per AGENTS.md.", "--permission-mode", "auto", "-n", "duet"]
+    assert args == ["duet", "claude", "duet", "Start up per AGENTS.md.", "--permission-mode", "auto"]
 
 
 def test_another_desk_live_does_not_block(tmp_path):

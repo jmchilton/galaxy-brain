@@ -31,6 +31,15 @@ shared=$(cd "$(dirname "$0")/.." && pwd)
 config="$shared/DISPATCH_CONFIG.yml"
 herdr=${GB_HERDR:-$(sed -n 's/^herdr:[[:space:]]*\([a-z]*\).*/\1/p' "$config" 2>/dev/null)}
 case ${herdr:=tui} in app|tui) ;; *) echo "herdr must be app or tui (GB_HERDR or $config): $herdr" >&2; exit 2 ;; esac
+rc_hosts=${GB_REMOTE_CONTROL_HOSTS-$(sed -n 's/#.*//; s/^remote_control_hosts:[[:space:]]*//p' "$config" 2>/dev/null | tr -d '[],')}
+
+# Claude on a remote_control_hosts machine (the host, else this one) joins Remote Control under its launch name.
+remote_control() {
+  [ "$kind" = claude ] || return 1
+  target=${host:-$(hostname -s 2>/dev/null || true)}
+  for h in $rc_hosts; do [ "$h" = "$target" ] && return 0; done
+  return 1
+}
 
 # Single-quotes each argument for a POSIX shell.
 quote() {
@@ -79,6 +88,7 @@ if [ "$herdr" = app ]; then
   space=sp$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n') tab=tb$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
   described="$kind${*:+ $*}"
   labels=$(record_labels)
+  if remote_control; then set -- --remote-control "$name" "$@"; fi
   [ -z "$prompt" ] || set -- "$@" "$prompt"
   # Codex's shared daemon would run its hooks with another terminal's HC_TERMINAL_ID.
   [ "$kind" = codex ] && set -- --no-daemon "$@"
@@ -114,6 +124,7 @@ if ! herdr workspace list >/dev/null 2>&1; then
 fi
 
 unique_name "$(herdr agent list 2>/dev/null | jq -r '.result.agents[]?.name // empty' 2>/dev/null || true)"
+if remote_control; then set -- --remote-control "$name" "$@"; fi
 
 pane=$(herdr workspace create --cwd "$cwd" --label "$agent_dir" --no-focus | jq -r '.result.root_pane.pane_id')
 [ -n "$pane" ] && [ "$pane" != null ] || { echo "workspace create returned no pane" >&2; exit 1; }
