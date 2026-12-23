@@ -8,13 +8,21 @@ upstream_base_branch: release_26.2
 
 ## Status
 
-In implementation. Worktree: `~/projects/worktrees/galaxy/branch/workbook_blank_rows_26_2`.
+Status: `branches_implemented_needs_ci`. READY; re-scoped once and hardened twice. Head `d19f6b3acf9`. Alt: `workbook_blank_rows_26_2_alt_original_scope`. Worktree: `~/projects/worktrees/galaxy/branch/workbook_blank_rows_26_2`.
 
-No PR yet. CI not yet seen.
+No PR yet, and none to be opened without John's say.
 
-Workbook import stops silently at the first blank row. Plan: [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md). No GitHub issue, by John's instruction.
+CI not yet seen.
+
+Workbook import no longer stops silently at the first blank row. Blank rows are skipped, and a row with an identifier but no link is rejected by row number, in both the fetch and sample sheet parsers. Plan: [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md). No GitHub issue, by John's instruction.
+
+[Implementation](implementation_debrief.md) · [Initial implementation](initial_implementation_debrief.md) · [Re-scope](implementation_rescope_debrief.md) · [Research](brain_research.md) · [Test challenges](test_challenges_debrief.md) · [Codex](codex_review.md) · [Code quality](thermo_nuclear_review.md) · [Baseline refactor](baseline_refactor.md) · [Scope evaluation](scope_evaluation.md) · Alt: [original scope](alts/original_scope.md) · Round 1 hardening: [earlier_drafts/1/](earlier_drafts/1/)
 
 ## Decisions
 
 - Base `release_26.2` at `fe84c387a65`, agreed with the sibling branch `workbook_numeric_cells_26_2`. The row loops were rewritten on 26.2 only, so an older base would conflict on merge-forward.
-- This branch owns the row loops in both `_load_row_data` functions. The sibling converts cell values after the loops return.
+- This branch owns the row loops in both `_load_row_data` functions. The sibling converts cell values after the loops return. The two heads merge cleanly in either order.
+- Open for John:
+  - The Excel reader uses openpyxl's private `Worksheet._cells`. The alt avoids it at the cost of a 1000-blank-row cutoff.
+  - Rows holding only added metadata are skipped without a message.
+  - Whether to backport to 25.1-26.1 as a separate branch.
