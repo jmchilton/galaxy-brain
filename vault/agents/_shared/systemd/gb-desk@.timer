@@ -1,5 +1,5 @@
 [Unit]
-Description=Keep the galaxy-brain telegram desk running
+Description=Keep the galaxy-brain %i desk running
 
 [Timer]
 OnBootSec=2min

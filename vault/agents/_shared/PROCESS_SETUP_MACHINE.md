@@ -60,6 +60,7 @@ Install from `jmchilton/ghwt` main, not npm, because the npm release lags main. 
 - Present: `claude update`
 - If `claude auth status` shows it isn't logged in, ask John to run `! ssh -t MACHINE claude` and `/login`.
 - So the Herdr app can resume and fork sessions, `~/.claude/settings.json` needs a `SessionStart` hook with no matcher running `sh '<clone>/vault/agents/_shared/scripts/hc_session_label.sh' claude` (timeout 5), and the same command as a `UserPromptSubmit` hook so a new prompt drops a [quiet finish](QUIET_FINISH.md). Add them if they're missing.
+- On chickenstraws, which is always on, set `"remoteControlAtStartup": true` in `~/.claude/settings.json`. Every Claude session there then shows in the Claude app and Claude Duet. Remote Control needs the `/login` account, so a session on a setup-token stays off it.
 
 ## Codex
 
@@ -68,13 +69,14 @@ Install from `jmchilton/ghwt` main, not npm, because the npm release lags main. 
 - The first codex launch in the galaxy-brain clone stops on a trust prompt. Accept it over ssh with `herdr pane send-keys <pane> Enter`.
 - `~/.codex/hooks.json` needs a `SessionStart` group and a `UserPromptSubmit` group, each running `sh '<clone>/vault/agents/_shared/scripts/hc_session_label.sh' codex` (timeout 5). Append each as the last group of its event, because the hook trust entries in `config.toml` are keyed by position. The next codex launch then asks you to review hooks. Choose "Trust all and continue" only if it lists exactly the hooks you added.
 
-## Telegram desk
+## Desks
 
-Only on the one machine that hosts the [telegram desk](../telegram/AGENTS.md) (chickenstraws), and only when John asks: two desks would fight over the bot.
+Only on chickenstraws, and only when John asks. The [telegram desk](../telegram/AGENTS.md) and the [Duet desk](../duet/AGENTS.md) share [DESK.md](DESK.md). Run each on one machine only: two telegram desks would fight over the bot.
 
-- `~/.config/galaxy-brain/telegram.env` (mode 600) holds `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALLOWED_USERS`. Ask John for them.
-- Optional, so the desk outlives the machine's `/login` without taking Remote Control from other agents: John runs `claude setup-token` there and puts `CLAUDE_CODE_OAUTH_TOKEN=<token>` in `~/.config/galaxy-brain/agent_env/telegram.env` (mode 600). `launch_agent.sh` (`herdr: app`) loads `agent_env/<agent_dir>.env` for that agent dir only.
-- Keep a desk running across reboots and crashes: `systemctl --user link <clone>/vault/agents/telegram/systemd/gb-telegram-desk.service` and `systemctl --user enable --now <clone>/vault/agents/telegram/systemd/gb-telegram-desk.timer`. Needs `loginctl enable-linger`.
+- Keep a desk running across reboots and crashes: `systemctl --user link <clone>/vault/agents/_shared/systemd/gb-desk@.service <clone>/vault/agents/_shared/systemd/gb-desk@.timer`, then `systemctl --user enable --now gb-desk@<agent_dir>.timer` (`telegram`, `duet`). Needs `loginctl enable-linger`.
+- Telegram: `~/.config/galaxy-brain/telegram.env` (mode 600) holds `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALLOWED_USERS`. Ask John for them.
+- Telegram, optional, so the desk outlives the machine's `/login`: John runs `claude setup-token` there and puts `CLAUDE_CODE_OAUTH_TOKEN=<token>` in `~/.config/galaxy-brain/agent_env/telegram.env` (mode 600). `launch_agent.sh` (`herdr: app`) loads `agent_env/<agent_dir>.env` for that agent dir only. That desk then has no Remote Control; the Duet desk has it.
+- Duet: needs `remoteControlAtStartup` (Claude Code, above) and no `agent_env/duet.env` token.
 
 ## Report
 
