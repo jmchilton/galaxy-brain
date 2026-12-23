@@ -13,11 +13,11 @@ related_records:
 
 ## Status
 
-Approved by John at `f5be6effea3` (2026-12-23).
+Approved by John at `f5be6effea3` (2026-12-23); `814b4f58bc2` adds only a type fix in a test.
 
 [#25512](https://github.com/galaxyproject/galaxy/pull/25512) is open against `release_25.1`, published without a Human Review section because there is no `human_review.md`.
 
-CI was queued when the PR opened.
+CI is running at `814b4f58bc2`; the lint and package failures at `f5be6effea3` were the type error it fixes.
 
 ## PR material
 
