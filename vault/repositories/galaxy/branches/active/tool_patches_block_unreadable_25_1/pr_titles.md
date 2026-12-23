@@ -1,0 +1,4 @@
+- [25.1] Don't load a tool whose security patch Galaxy can't read
+- [25.1] Tool patches: block the tool when its security patch can't be read
+- [25.1] Fail hard when Galaxy can't read a tool patch file or collection
+- [25.1] Never leave a tool usable without a security patch Galaxy couldn't read

@@ -12,11 +12,17 @@ related_records:
 
 ## Status
 
-Polishing at `e99a6ab5957`; John reviewed that diff on GitHub (2026-12-23). The [independent review](subagents/independent_review_2026-12-23.md) covered the first commit, not the two after it.
+Polished at `f5be6effea3`, waiting for John's final review; John's last review was of `e99a6ab5957`, three commits earlier.
 
 No PR yet.
 
-Fork CI started at `e99a6ab5957`.
+Fork CI is queued at `f5be6effea3`.
+
+## PR material
+
+- [Description](pr_description.md), [titles](pr_titles.md) and [tags](pr_tags.md)
+- [Polish debrief](polish_debrief.md), with open questions
+- [Checklist](pr_checklist.md), [Codex review](codex_review.md) and [independent review](subagents/independent_review_2026-12-23.md) (first commit only)
 
 ## Decisions
 
