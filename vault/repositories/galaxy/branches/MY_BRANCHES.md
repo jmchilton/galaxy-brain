@@ -132,6 +132,8 @@ None yet.
 None yet.
 ## Galaxy branches — still deciding on (`branches_need_decision`)
 
+- [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook cells holding numbers, dates and booleans are read as text in text columns of fetch and sample sheet workbooks; typed sample sheet columns match text files; templates format text columns as Text (re-scoped once, re-hardened, BLOCKED). Base `release_26.2`, head `09f871346b2`; alt `_alt_original_scope`. Decide: second scope evaluation suggests also reading an empty optional number or boolean cell of a text file as empty (one line); otherwise safe to review as is. Lands with sibling `workbook_blank_rows_26_2`. No issue. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workbook_numeric_cells_26_2?expand=1).
+
 
 - [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. Closed [#25112](https://github.com/galaxyproject/galaxy/pull/25112). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:harden_url_abstractions_25.1?expand=1).
 
