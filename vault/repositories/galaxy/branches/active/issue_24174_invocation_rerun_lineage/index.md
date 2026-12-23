@@ -14,7 +14,7 @@ Backend-only (`ready`): `9b43d056a24` drops `is_rerun` and documents the payload
 
 PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) approved by mvdbeek 2026-12-18 (approval still standing on `9b43d056a24`); John replied to his motivation question 2026-12-22; PR body updated and both schema nits answered 2026-12-22; nothing outstanding on our side.
 
-CI running on `9b43d056a24`; green on `57be5b4f594`.
+CI on `9b43d056a24`: two unrelated reds, failed jobs rerun 2026-12-23 (API `test_referenced_output_seeds_collection_producing_tool` metadata race, "Failed to find HDA with id"; packages `test_export_simple_invocation_to_ro_crate` validator network drop). Green otherwise; green on `57be5b4f594`.
 
 ## Decisions
 
