@@ -29,12 +29,15 @@ export interface SidebarGroup {
 export const OTHER = "Other";
 export const RANK: Record<string, number> = { blocked: 4, done: 3, working: 2, idle: 1 };
 
+/** The agent dir an agent pane is grouped under; null for shells and agents elsewhere. */
+const agentDirOf = (p: SidebarPane): string | null => (p.program.agent && agentContext(p.cwd)?.agentDir) || null;
+
 /** Terminals by agent dir, alphabetically; shells and agents elsewhere go in Other, last. Rows keep pane order, so they don't jump on status changes. */
 export function groupPanes(panes: SidebarPane[]): SidebarGroup[] {
 	const groups = new Map<string, SidebarPane[]>();
 	for (const p of panes) {
 		if (!p.terminal) continue;
-		const label = (p.program.agent && agentContext(p.cwd)?.agentDir) || OTHER;
+		const label = agentDirOf(p) ?? OTHER;
 		groups.set(label, [...(groups.get(label) ?? []), p]);
 	}
 	return [...groups]
@@ -110,9 +113,17 @@ function telling(p: SidebarPane): string | null {
 	return lower === p.program.name.toLowerCase() || lower === p.program.key ? null : title;
 }
 
-/** Launch name plus the title, else the title, else the program. */
-export function rowText(p: SidebarPane): { name: string; detail: string | null } {
+/** A launch name that only repeats its group's header: the agent dir, maybe de-duplicated (`launch_agent.sh`). */
+function generic(p: SidebarPane): boolean {
+	const dir = agentDirOf(p);
+	if (!dir || !p.name) return false;
+	return p.name === dir || (p.name.startsWith(`${dir}-`) && /^\d+$/.test(p.name.slice(dir.length + 1)));
+}
+
+/** Launch name plus the title, else the title (a generic name as its tooltip), else the program. */
+export function rowText(p: SidebarPane): { name: string; detail: string | null; tooltip?: string } {
 	const detail = telling(p);
+	if (p.name && detail && generic(p)) return { name: detail, detail: null, tooltip: p.name };
 	if (p.name) return { name: p.name, detail };
 	return { name: detail ?? p.program.name, detail: null };
 }

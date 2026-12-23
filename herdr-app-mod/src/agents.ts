@@ -315,7 +315,7 @@ export default class GbAgents extends View {
 	}
 
 	row(t: any, r: SidebarPane, shown: string | null | undefined): El {
-		const { name, detail } = rowText(r);
+		const { name, detail, tooltip } = rowText(r);
 		const pic = programIcon(r.program, 16, t.foreground);
 		const where = machineIcon(r.machine, this.environments);
 		const on = r.pane === shown;
@@ -331,6 +331,7 @@ export default class GbAgents extends View {
 			.when(on, (el: El) => el.bg(t.selected))
 			.cursor_pointer()
 			.hover((s: El) => s.bg(t.hover))
+			.when(Boolean(tooltip), (el: El) => el.tooltip(tooltip))
 			.on_click(() => run("pane.focus", { pane: r.pane }))
 			.when(Boolean(pic), (el: El) => el.child(pic))
 			.when(Boolean(where), (el: El) => el.child(div().flex_none().text_size(12).child(where)))

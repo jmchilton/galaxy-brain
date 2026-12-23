@@ -133,6 +133,19 @@ describe("rowText", () => {
 		expect(rowText(pane({ title: "Claude Code" }))).toEqual({ name: "Claude Code", detail: null });
 		expect(rowText(pane({ program: ZSH, title: "zsh" }))).toEqual({ name: "zsh", detail: null });
 	});
+
+	it("drops a launch name that is just its group's agent dir, keeping it as the tooltip", () => {
+		const branches = (over: Partial<SidebarPane>) => pane({ cwd: "/v/agents/gx_branches", title: "✳ Galaxy PR 24225", ...over });
+		expect(rowText(branches({ name: "gx_branches-4" }))).toEqual({ name: "Galaxy PR 24225", detail: null, tooltip: "gx_branches-4" });
+		expect(rowText(branches({ name: "gx_branches" }))).toEqual({ name: "Galaxy PR 24225", detail: null, tooltip: "gx_branches" });
+	});
+
+	it("keeps a launch name that says more than the agent dir, or has no title to replace it", () => {
+		expect(rowText(pane({ name: "fac-resync-2", title: "✳ PROCESS_RESYNC_BRAIN.md" }))).toEqual({ name: "fac-resync-2", detail: "PROCESS_RESYNC_BRAIN.md" });
+		expect(rowText(pane({ name: "factory-tick", title: "✳ Tick" }))).toEqual({ name: "factory-tick", detail: "Tick" });
+		expect(rowText(pane({ name: "factory-5" }))).toEqual({ name: "factory-5", detail: null });
+		expect(rowText(pane({ name: "factory-5", cwd: "/v/agents/gx_branches", title: "✳ Tick" }))).toEqual({ name: "factory-5", detail: "Tick" });
+	});
 });
 
 describe("machineIcon", () => {
