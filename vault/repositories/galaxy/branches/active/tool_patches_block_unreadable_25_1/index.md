@@ -32,7 +32,7 @@ CI is running at `5b4ca783360`.
 - Files that say they are `compat` or `python2to3` don't block, unless the broken file keeps a later collection's security patch off the tool (John, 2026-12-23).
 - No merge-forward branches for now: Marius's bot handles those, and the directions are in the PR body (John, 2026-12-23).
 - A `mismatch`, or a patch held back by a site limit, still leaves the tool loading unpatched.
-- The opposite behaviour (skip the unreadable check, apply the ops) is reverted on every tool patch branch (John, 2026-12-23), and tool-patches#2 is closed. `galaxyproject/tool-patches` `main` still has it in its docs, lint, tests and vendored engine; that needs its own PR there.
+- The opposite behaviour (skip the unreadable check, apply the ops) is reverted on every tool patch branch (John, 2026-12-23), and tool-patches#2 is closed. `galaxyproject/tool-patches` `main` still has it in its docs, lint, tests and vendored engine; [`block_unreadable_files`](https://github.com/galaxyproject/tool-patches/compare/main...jmchilton:tool-patches:block_unreadable_files) on John's fork (`9cddbec`, checkout at `~/projects/worktrees/tool-patches/branch/block_unreadable_files`) fixes that. No PR yet; its docs say #25512 is open, so update that line if #25512 merges first.
 
 ## Diagnosed CI reds
 
