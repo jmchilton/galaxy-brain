@@ -6,4 +6,4 @@ profile: Sonnet (high)
 routine: true
 icon: brain
 
-Run ../_shared/PROCESS_RESYNC_BRAIN.md
+Run ../_shared/PROCESS_RESYNC_BRAIN.md, then finish per ../_shared/QUIET_FINISH.md.

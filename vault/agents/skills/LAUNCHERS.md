@@ -14,4 +14,4 @@ profile: Sonnet (medium)
 routine: true
 icon: timer
 
-Run ./TICK.md
+Run ./TICK.md, then finish per ../_shared/QUIET_FINISH.md.

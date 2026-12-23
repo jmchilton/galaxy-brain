@@ -52,6 +52,22 @@ def test_codex_without_transcript_clears_it(tmp_path):
     assert args == ["label", "t7", "gb.harness=codex", "gb.session=019a-codex", "gb.transcript="]
 
 
+PROMPT = {"hook_event_name": "UserPromptSubmit", "session_id": START["session_id"], "prompt": "one more thing"}
+
+
+def test_prompt_clears_clean_finish(tmp_path):
+    for harness in ["claude", "codex"]:
+        result, args = run_hook(tmp_path / harness, harness, PROMPT)
+        assert result.returncode == 0, result.stderr
+        assert args == ["label", "t7", "gb.clean="]
+
+
+def test_subagent_prompt_does_nothing(tmp_path):
+    result, args = run_hook(tmp_path, "claude", {**PROMPT, "agent_id": "a1"})
+    assert result.returncode == 0
+    assert args is None
+
+
 def test_outside_hc_does_nothing(tmp_path):
     result, args = run_hook(tmp_path, "claude", START, terminal=None)
     assert result.returncode == 0
