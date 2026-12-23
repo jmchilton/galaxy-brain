@@ -18,7 +18,7 @@ import { isReviewableRecordKind } from "../../site/src/lib/records";
 import { FORK_OWNER, upstreamOwner } from "../../site/src/lib/repository-tabs";
 import { branchRecordsForUrl, type GithubRef, parseBranchUrl, parseGithubRef, recordsForRef } from "./github-ref";
 import { openLinks } from "./open-links";
-import { loadEnvironments, loadLaunchers, loadProfiles, loadRecords, readVault, vaultFiles } from "./vault";
+import { childNames, loadEnvironments, loadLaunchers, loadProfiles, loadRecords, readVault, recordFiles, vaultFiles } from "./vault";
 
 export type Request =
 	| { type: "lookup"; url?: string }
@@ -110,9 +110,6 @@ export interface AgentsOverview {
 	environments: Array<{ name: string; icon?: string }>;
 }
 
-const childNames = (dir: string, directories: boolean) =>
-	existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory() === directories).map((entry) => entry.name).sort() : [];
-
 const obsidianUrl = (vaultRoot: string, path: string) => `obsidian://open?path=${encodeURIComponent(`${vaultRoot}/${path}`)}`;
 
 const routinesFor = (vaultRoot: string, dir: string) => agentRoutines(readVault(vaultRoot, agentLaunchersPath(dir)), dir);
@@ -154,8 +151,9 @@ export function agentsOverview(vaultRoot: string, today = localDay()): AgentsOve
 	return { agents, profiles, environments: environmentChoices(vaultRoot) };
 }
 
-export function vaultRecords(vaultRoot: string) {
-	const files = vaultFiles(vaultRoot);
+/** Every record, or just those `refs` name, which skips reading the whole vault. */
+export function vaultRecords(vaultRoot: string, refs?: string[]) {
+	const files = refs ? recordFiles(vaultRoot, refs) : vaultFiles(vaultRoot);
 	const records = loadRecords(vaultRoot, files);
 	const body = (r: RecordRef) => (r.dir ? readVault(vaultRoot, `${r.dir}/index.md`) : "");
 	const titles = new Map(records.map((r) => [r.dir, r.title]));
@@ -201,7 +199,7 @@ function lookupRecord(vaultRoot: string, vault: Pick<VaultRecords, "body" | "tit
 
 /** `<repo>/<kind>/<name>` refs to their records in any status; null when not in this vault. */
 export function recordsByRef(vaultRoot: string, refs: string[]): Array<{ ref: string; record: LookupRecord | null }> {
-	const vault = vaultRecords(vaultRoot);
+	const vault = vaultRecords(vaultRoot, refs);
 	const launchers = loadLaunchers(vaultRoot, vault.files);
 	const profiles = loadProfiles(vaultRoot);
 	return refs.map((ref) => {
@@ -247,7 +245,7 @@ function relatedRecords(vaultRoot: string, body: string, repo: string): RelatedR
 
 /** Null when the record isn't in this vault. */
 export function recordPage(vaultRoot: string, ref: string): RecordPage | null {
-	const vault = vaultRecords(vaultRoot);
+	const vault = vaultRecords(vaultRoot, [ref]);
 	const record = vault.records.find((r) => `${r.repo}/${r.kind}/${r.name}` === ref);
 	if (!record) return null;
 	const profiles = loadProfiles(vaultRoot);

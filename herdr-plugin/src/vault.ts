@@ -7,7 +7,7 @@ import { type Launcher, launcherScope, parseLaunchers, withSections } from "../.
 import { type Environment, LOCAL_ENVIRONMENT, parseEnvironments } from "../../obsidian-plugin/src/environments";
 import { FALLBACK_PROFILES, type Profile, parseProfiles } from "../../obsidian-plugin/src/profiles";
 import { collectRecords, type RecordSummary, type VaultFile } from "../../obsidian-plugin/src/repository";
-import { isTerminalStatus } from "../../site/src/lib/records";
+import { DEFAULTS_REPO, isTerminalStatus, RECORD_KINDS } from "../../site/src/lib/records";
 
 const PROFILES_PATH = "agents/_shared/AGENT_PROFILES.yml";
 const ENVIRONMENTS_PATH = "agents/_shared/ENVIRONMENTS.yml";
@@ -20,21 +20,48 @@ export function writeAtomic(path: string, data: string) {
 	renameSync(tmp, path);
 }
 
-/** Markdown files under `repositories/`, with vault-relative paths. */
-export function vaultFiles(vaultRoot: string): VaultFile[] {
+/** Sorted names of a directory's subdirectories, or of its files; none when it doesn't exist. */
+export const childNames = (dir: string, directories: boolean) =>
+	existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory() === directories).map((entry) => entry.name).sort() : [];
+
+/** Markdown files under a vault-relative directory, with vault-relative paths. */
+function markdownFiles(vaultRoot: string, root: string): VaultFile[] {
 	const files: VaultFile[] = [];
 	const walk = (dir: string) => {
 		for (const entry of readdirSync(dir, { withFileTypes: true })) {
 			const path = join(dir, entry.name);
 			if (entry.isDirectory()) walk(path);
-			else if (entry.name.endsWith(".md")) {
-				const stat = statSync(path);
-				files.push({ path: relative(vaultRoot, path), mtime: stat.mtimeMs, ctime: stat.birthtimeMs });
-			}
+			else if (entry.name.endsWith(".md")) files.push(vaultFile(vaultRoot, path));
 		}
 	};
-	walk(join(vaultRoot, "repositories"));
+	walk(join(vaultRoot, root));
 	return files;
+}
+
+function vaultFile(vaultRoot: string, path: string): VaultFile {
+	const stat = statSync(path);
+	return { path: relative(vaultRoot, path), mtime: stat.mtimeMs, ctime: stat.birthtimeMs };
+}
+
+/** Markdown files under `repositories/`, with vault-relative paths. */
+export const vaultFiles = (vaultRoot: string): VaultFile[] => markdownFiles(vaultRoot, "repositories");
+
+/** The part of {@link vaultFiles} that `<repo>/<kind>/<name>` records need: their own files, in any status, and their kinds' launchers. */
+export function recordFiles(vaultRoot: string, refs: string[]): VaultFile[] {
+	const root = join(vaultRoot, "repositories");
+	const repos = childNames(root, true).filter((repo) => repo !== DEFAULTS_REPO);
+	const dirs = new Set<string>();
+	const launchers = new Set<string>();
+	for (const ref of refs) {
+		const [repo = "", kind = "", name = "", ...rest] = ref.split("/");
+		// Matched against listings, so a ref can't leave repositories/.
+		if (rest.length || !repos.includes(repo) || !(RECORD_KINDS as readonly string[]).includes(kind)) continue;
+		const statuses = childNames(join(root, repo, kind), true).filter((status) => childNames(join(root, repo, kind, status), true).includes(name));
+		if (!statuses.length) continue;
+		for (const status of statuses) dirs.add(`repositories/${repo}/${kind}/${status}/${name}`);
+		for (const owner of [repo, DEFAULTS_REPO]) launchers.add(join(root, owner, kind, "LAUNCHERS.md"));
+	}
+	return [...[...launchers].filter((path) => existsSync(path)).map((path) => vaultFile(vaultRoot, path)), ...[...dirs].flatMap((dir) => markdownFiles(vaultRoot, dir))];
 }
 
 export const readVault = (vaultRoot: string, path: string): string => {

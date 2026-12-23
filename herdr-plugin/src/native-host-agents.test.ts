@@ -183,3 +183,20 @@ describe("recordPage", () => {
 		expect(handle({ type: "recordPage", ref: "galaxy/reviews/7" }, deps)).toEqual(recordPage(root, "galaxy/reviews/7"));
 	});
 });
+
+describe("records", () => {
+	it("matches launchers by queue section, repo's before defaults', in the order launch resolves them", () => {
+		const root = vault({
+			"repositories/_defaults/issues/LAUNCHERS.md": "## Default\nagent_dir: a\n\nDefault {name}\n",
+			"repositories/galaxy/issues/LAUNCHERS.md": "## Queued only\nstatus: ready\nagent_dir: a\n\nQueued {name}\n\n## Any\nagent_dir: a\n\nAny {name}\n",
+			"repositories/galaxy/issues/MY_ISSUES.md": "## Ready (`ready`)\n\n- [One](queued/1/index.md)\n",
+			"repositories/galaxy/issues/queued/1/index.md": "# One\n",
+			"repositories/galaxy/issues/queued/2/index.md": "# Two\n",
+		});
+		const prompts: string[] = [];
+		const host: HostDeps = { vaultRoot: root, run: () => ({ status: 0, stdout: "", stderr: "" }) };
+		const found = handle({ type: "records", refs: ["galaxy/issues/1", "galaxy/issues/2", "../galaxy/1"] }, host) as Array<{ record: { launchers: { prompt: string }[] } | null }>;
+		for (const { record } of found) prompts.push(...(record?.launchers.map((one) => one.prompt) ?? ["none"]));
+		expect(prompts).toEqual(["Queued 1", "Any 1", "Default 1", "Any 2", "Default 2", "none"]);
+	});
+});

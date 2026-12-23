@@ -136,6 +136,10 @@ export default class GbPane extends View {
 	declare environment: string | null;
 	declare menu: string | null;
 	declare starting: boolean;
+	/** Records popup: null until loaded. */
+	declare records: PaneRecord[] | null;
+	declare recordsError: string | null;
+	declare choices: { profiles: Choice[]; environments: Choice[] };
 
 	init(_props: unknown, cx: Cx) {
 		const p = props() ?? {};
@@ -152,6 +156,13 @@ export default class GbPane extends View {
 			this.draft.on("submit", (_e: unknown, cx: Cx) => this.sendDraft(cx));
 			this.draft.focus();
 			cx.timer.after(300, () => this.draft.focus());
+		}
+		if (this.view === "records") {
+			this.records = null;
+			this.recordsError = null;
+			this.environment = null;
+			this.choices = { profiles: [], environments: [] };
+			cx.spawn(async (cx: Cx) => this.loadRecords(cx, p.refs, p.machine));
 		}
 	}
 
@@ -210,7 +221,7 @@ export default class GbPane extends View {
 			.when(Boolean(terminal && this.actions.length), (el: El) =>
 				el.child(button(t, `gb-a-${pane}`, "🚀", () => openOverlay({ mod: MOD, kind: "popup", width: 460, props: { view: "actions", terminal, pane, prompts: this.actions } }))),
 			)
-			.when(refs.length > 0, (el: El) => el.child(button(t, `gb-r-${pane}`, `📎 ${refs.length}`, (cx) => this.openRecords(cx, refs, machine))))
+			.when(refs.length > 0, (el: El) => el.child(button(t, `gb-r-${pane}`, `📎 ${refs.length}`, () => openOverlay({ mod: MOD, kind: "popup", width: 560, props: { view: "records", refs, machine } }))))
 			.child(button(t, `gb-x-${pane}`, svg("mods/pane/close.svg").size(14), () => run("pane.close", { pane })));
 	}
 
@@ -241,25 +252,27 @@ export default class GbPane extends View {
 	}
 
 	/** Launches default to the pane's machine. */
-	openRecords(cx: Cx, refs: string[], machine: string | null) {
-		cx.spawn(async () => {
-			try {
-				const [records, options]: [PaneRecord[], { profiles: { name: string }[]; environments: string[] }] = await Promise.all([host({ type: "records", refs }), host({ type: "lookup" })]);
-				const known = knownEnvironments();
-				const environments = options.environments.map((name) => ({ name, icon: known.find((one) => one.name === name)?.icon }));
-				const environment = known.find((one) => machine && one.host === machine)?.name ?? options.environments[0];
-				openOverlay({ mod: MOD, kind: "popup", width: 560, props: { view: "records", records, environment, choices: { profiles: options.profiles.map(({ name }) => ({ name })), environments } } });
-			} catch (error) {
-				notify({ title: "Records not loaded", body: String(error), level: "error" });
-			}
-		});
+	async loadRecords(cx: Cx, refs: string[], machine: string | null) {
+		try {
+			const [records, options]: [PaneRecord[], { profiles: { name: string }[]; environments: string[] }] = await Promise.all([host({ type: "records", refs }), host({ type: "lookup" })]);
+			const known = knownEnvironments();
+			this.choices = {
+				profiles: options.profiles.map(({ name }) => ({ name })),
+				environments: options.environments.map((name) => ({ name, icon: known.find((one) => one.name === name)?.icon })),
+			};
+			this.environment = known.find((one) => machine && one.host === machine)?.name ?? options.environments[0] ?? null;
+			this.records = records;
+		} catch (error) {
+			this.recordsError = error instanceof Error ? error.message : String(error);
+		}
+		cx.notify();
 	}
 
-	// Popup: each record with Obsidian and its launchers, which open in the draft dialog.
+	// Popup: each record with its page, Obsidian and its launchers, which open in the draft dialog.
+	// It opens before the records load, outlined from their refs.
 	renderRecords(): El {
 		const t = theme();
-		const p = props() ?? {};
-		const close = () => closeOverlay(p.overlay);
+		const refs: string[] = props()?.refs ?? [];
 		return v_flex()
 			.id("gb-records")
 			.w_full()
@@ -270,47 +283,53 @@ export default class GbPane extends View {
 			.bg(t.popover)
 			.text_size(12.5)
 			.text_color(t.foreground)
-			.children(
-				(p.records as PaneRecord[]).map(({ ref, record }, i) => {
-					if (!record) return v_flex().px(6).child(div().truncate().text_color(t.dim).child(ref)).child(div().text_size(11).text_color(t.dim).child("Not in this machine's vault yet; resync."));
-					const obsidian = record.obsidian;
-					return v_flex()
-						.id(`gb-rec-${i}`)
-						.px(6)
-						.gap(4)
-						.child(
-							h_flex()
-								.gap(6)
-								.items_center()
-								.child(div().flex_1().truncate().font_medium().child(record.title))
-								.child(div().flex_none().text_size(11).text_color(t.dim).child(`${record.kind} · ${record.status}`))
-								.child(textButton(t, `gb-rec-p-${i}`, "Page", false, () => {
-									close();
-									openRecordTab(ref);
-								}))
-								.when(Boolean(obsidian), (el: El) =>
-									el.child(textButton(t, `gb-rec-o-${i}`, "Obsidian", false, (cx) => {
-										close();
-										cx.spawn(async () => openUrl(obsidian!));
-									})),
-								),
-						)
-						.child(
-							h_flex()
-								.flex_wrap()
-								.gap(4)
-								.text_size(11.5)
-								.children(
-									record.launchers.map((one, n) =>
-										button(t, `gb-rec-l-${i}-${n}`, one.label, () => {
-											close();
-											const launch = { record: record.key, launcher: n, profile: one.profile, environment: p.environment };
-											openOverlay({ mod: MOD, kind: "dialog", width: 640, props: { view: "draft", label: `${one.label} · ${record.name}`, text: one.prompt, launch, choices: p.choices } });
-										}),
-									),
-								),
-						);
-				}),
+			.when(Boolean(this.recordsError), (el: El) => el.child(div().px(6).text_color(t.blocked).child(`Records not loaded: ${this.recordsError}`)))
+			.children(refs.map((ref, i) => this.renderRecord(t, ref, i)));
+	}
+
+	renderRecord(t: any, ref: string, i: number): El {
+		const close = () => closeOverlay(props()?.overlay);
+		const record = this.records?.[i]?.record;
+		if (this.records && !record) return v_flex().px(6).child(div().truncate().text_color(t.dim).child(ref)).child(div().text_size(11).text_color(t.dim).child("Not in this machine's vault yet; resync."));
+		const [, kind = "", name = ref] = ref.split("/");
+		const obsidian = record?.obsidian;
+		const placeholders = record || this.recordsError ? [] : [96, 72, 112, 84];
+		return v_flex()
+			.id(`gb-rec-${i}`)
+			.px(6)
+			.gap(4)
+			.child(
+				h_flex()
+					.gap(6)
+					.items_center()
+					.child(div().flex_1().truncate().font_medium().child(record?.title ?? name))
+					.child(div().flex_none().text_size(11).text_color(t.dim).child(record ? `${record.kind} · ${record.status}` : kind))
+					.child(textButton(t, `gb-rec-p-${i}`, "Page", false, () => {
+						close();
+						openRecordTab(ref);
+					}))
+					.when(Boolean(obsidian), (el: El) =>
+						el.child(textButton(t, `gb-rec-o-${i}`, "Obsidian", false, (cx) => {
+							close();
+							cx.spawn(async () => openUrl(obsidian!));
+						})),
+					),
+			)
+			.child(
+				h_flex()
+					.flex_wrap()
+					.gap(4)
+					.text_size(11.5)
+					.children(placeholders.map((width, n) => div().id(`gb-rec-w-${i}-${n}`).w(width).h(18).rounded(4).bg(t.hover).loop("opacity", { from: 0.4, to: 1, period: 1200 })))
+					.children(
+						(record?.launchers ?? []).map((one, n) =>
+							button(t, `gb-rec-l-${i}-${n}`, one.label, () => {
+								close();
+								const launch = { record: record!.key, launcher: n, profile: one.profile, environment: this.environment };
+								openOverlay({ mod: MOD, kind: "dialog", width: 640, props: { view: "draft", label: `${one.label} · ${record!.name}`, text: one.prompt, launch, choices: this.choices } });
+							}),
+						),
+					),
 			);
 	}
 
