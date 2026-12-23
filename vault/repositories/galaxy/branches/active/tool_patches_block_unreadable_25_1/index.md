@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: release_25.1
+pr: 25512
 related_records:
   - galaxy/branches/tool_patches
   - galaxy/branches/tool_patches_25.1_followups
@@ -7,16 +8,16 @@ related_records:
 
 # Tool patches: don't load a tool whose security patch file Galaxy can't read
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_block_unreadable_25_1?expand=1)
+- [PR #25512](https://github.com/galaxyproject/galaxy/pull/25512)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/tool_patches_block_unreadable_25_1)
 
 ## Status
 
-Polished at `f5be6effea3`, waiting for John's final review; John's last review was of `e99a6ab5957`, three commits earlier.
+Approved by John at `f5be6effea3` (2026-12-23).
 
-No PR yet.
+[#25512](https://github.com/galaxyproject/galaxy/pull/25512) is open against `release_25.1`, published without a Human Review section because there is no `human_review.md`.
 
-Fork CI is queued at `f5be6effea3`.
+CI was queued when the PR opened.
 
 ## PR material
 

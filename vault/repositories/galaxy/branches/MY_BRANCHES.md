@@ -4,6 +4,7 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
+- [`tool_patches_block_unreadable_25_1`](active/tool_patches_block_unreadable_25_1/index.md) — Refuse tools with unreadable security patches; don't start on an unreadable collection. [#25512](https://github.com/galaxyproject/galaxy/pull/25512).
 - [`gform_input_swap_e2e_tests`](active/gform_input_swap_e2e_tests/index.md) — #24801 follow-up: Selenium tests for three swapped inputs; trims GFormInput Vitest assertions. [#25051](https://github.com/galaxyproject/galaxy/pull/25051).
 - [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786).
 - [`issue_24438_select_comma_split_25.1`](active/issue_24438_select_comma_split_25.1/index.md) — Preserve commas in single-select tool tests; lint and document multiple-select comma values (#24438). [#24491](https://github.com/galaxyproject/galaxy/pull/24491).
@@ -99,7 +100,6 @@ None yet.
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
-- [`tool_patches_block_unreadable_25_1`](active/tool_patches_block_unreadable_25_1/index.md) — Refuse tools with unreadable security patches; don't start on an unreadable collection. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_block_unreadable_25_1?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types collection matching, structure, type description, registry modules; fixes two latent map-over bugs. Head `7fc6c4d3317`. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).
