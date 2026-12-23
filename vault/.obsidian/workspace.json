@@ -203,6 +203,7 @@
   },
   "active": "c1926bfde7f63465",
   "lastOpenFiles": [
+    "agents/_shared/QUIET_FINISH.md",
     "repositories/galaxy/reviews/active/25498/thermo_review.md",
     "repositories/galaxy/reviews/active/25498/test_challenges_review.md",
     "repositories/galaxy/reviews/active/25498/test_challenges_debrief.md",
@@ -233,7 +234,6 @@
     "repositories/galaxy/reviews/active/25487/index.md",
     "repositories/galaxy/reviews/active/25487/informal/q4_q6_mapping_conditionals_pickvalue.md",
     "repositories/galaxy/reviews/active/25487/informal/q3_when_syntax_tool_state.md",
-    "repositories/galaxy/reviews/active/25487/informal/q2_subworkflow_mapping.md",
     "repositories/galaxy/reviews/active/25487/informal",
     "repositories/galaxy/reviews/active/25487",
     "repositories/galaxy/branches/active/first_contribution_check",
