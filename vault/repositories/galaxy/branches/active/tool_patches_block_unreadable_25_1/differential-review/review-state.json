@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-23T16:37:08.825Z",
+  "hunks": {
+    "h1:50048174ee6b3328": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "doc/source/admin/galaxy_options.rst",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:8962675d8cd32c2c": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "doc/source/admin/tool_patches.md",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:f97c852a770994c4": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "doc/source/admin/tool_patches.md",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:9fc4ef3d18d2ff53": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/config/sample/galaxy.yml.sample",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:2bc0b8c88bf99a49": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/config/schemas/config_schema.yml",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:674d3d1a12699da3": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_shed/galaxy_install/metadata/installed_repository_metadata_manager.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:b4ed33fd8a621f90": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_shed/galaxy_install/metadata/installed_repository_metadata_manager.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:28d58753387de2c9": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/__init__.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:4aefab57ba912983": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/__init__.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:80b0989634f98259": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:0dd826f2e7ed75b2": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:10b7f9fc0c8e5471": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:d811a53a1b02cc76": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:0a6f72ebee791584": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:719a4e0094ab344a": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:c7a818054b434314": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:78bc46320b8af0c8": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:91624254da1b1ea6": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/collection.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:b5c2d1c30a291170": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:b935679ed0450033": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:c11aabb30e05e3c0": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:8f341f9bba660a2b": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:d57f4f002cafb5bd": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:56f4d0ad12444b57": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:81892ac1a66275d9": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:e254edeb58edb176": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:dba40b873c165865": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/patches/database.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:a54edbfccc4260be": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/toolbox/base.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:bfa9316c46e1e01a": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/toolbox/base.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:b07a383d781482b5": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/toolbox/base.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:a0931e2469ebe877": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/toolbox/base.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:86b66047ea2c6e52": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/toolbox/base.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:249eff7c7a3d1e2e": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tool_util/toolbox/base.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:469cd5cf72b77bfb": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "lib/galaxy/tools/__init__.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:6d7e353c6a61410f": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/functional/tool_patches/identifier_single_unsanitized_later_format/collection.yml",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:6bab48809e5ff59b": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/functional/tool_patches/identifier_single_unsanitized_later_format/patches/_local/identifier_single_unsanitized/1.0.0.yml",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:2802db6e312248d6": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/integration/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:feaae710ee99d8e2": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/app/tools/test_tool_patch_config.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:4308f486921d5e02": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/app/tools/test_tool_patch_config.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:37ad1f0716aa068a": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/app/tools/test_toolbox.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:5add3179f22f4fbc": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/app/tools/test_toolbox.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:4f6f46ecd6ec1798": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/app/tools/test_toolbox.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:ccd157993fd688a3": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_shed/test_tool_panel_manager.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:a09e67ca4124cb3c": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_shed/test_tool_panel_manager.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:514322041cbf2dda": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:7f3058205f3d296f": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:3134bb518bb628ce": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:705bb308f0bed48e": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:c167feaa8e84b286": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:0e6d211d0ba8fbbd": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:32cb8b4cd66e5da2": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:7af743148a3b25a1": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:18382097651410e7": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:4bc9cf85d7a0fed8": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:4910a0cfb62860a9": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:9e5906b08828161f": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:04d6fcf3970b23e2": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:bdfed039b86205d7": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:8a7db230d0698e61": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:32ff463a3ee0e860": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:7fbed7768d0d82ee": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:318d433ec5588a2f": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:a119ea0d5aca6ee4": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:f139769b33e5120b": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:28f2b004cc333cba": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:69b04fa5ce15309c": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:20f89baa8d7cc922": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:6fb4460bab36fd20": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:28e60365ca51f01a": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:2aea4b27674e67e8": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:3c243e2817c6574b": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:51c1713d4e1c42ac": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    },
+    "h1:fcfc608d90ba2a52": {
+      "snapshotId": "20261223T163708Z-implementation-e99a6ab5957a",
+      "path": "test/unit/tool_util/test_tool_patches.py",
+      "reviewedAt": "2026-12-23T16:37:08.825Z"
+    }
+  },
+  "commits": {}
+}

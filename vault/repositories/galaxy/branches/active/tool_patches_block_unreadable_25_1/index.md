@@ -12,7 +12,7 @@ related_records:
 
 ## Status
 
-Implemented at `e99a6ab5957`; the [independent review](subagents/independent_review_2026-12-23.md) covered the first commit, not the two after it.
+Polishing at `e99a6ab5957`; John reviewed that diff on GitHub (2026-12-23). The [independent review](subagents/independent_review_2026-12-23.md) covered the first commit, not the two after it.
 
 No PR yet.
 
