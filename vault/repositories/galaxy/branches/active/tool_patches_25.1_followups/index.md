@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: release_25.1
-related_records: galaxy/branches/tool_patches
+related_records:
+  - galaxy/branches/tool_patches
+  - galaxy/branches/tool_patches_block_unreadable_25_1
 ---
 
 # Tool patches 25.1 follow-ups: unreadable checks, removal messages, shorter admin page

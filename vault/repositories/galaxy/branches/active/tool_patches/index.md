@@ -4,6 +4,7 @@ related_records:
   - galaxy/branches/tool_security_static_findings
   - galaxy/branches/tool_patches_static_findings
   - galaxy/branches/tool_patches_25.1_followups
+  - galaxy/branches/tool_patches_block_unreadable_25_1
 ---
 # Tool patch database: declarative patches applied at tool load
 
