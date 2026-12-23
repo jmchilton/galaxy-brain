@@ -1,6 +1,6 @@
 # Galaxy Brain Index
 
-*144 notes. Auto-generated — run `make index` to refresh.*
+*145 notes. Auto-generated — run `make index` to refresh.*
 
 ## Plans
 
@@ -17,6 +17,7 @@
 - [[cwl]] — Project tracking CWL implementation in Galaxy: conformance tests, conditionals, packing, tool loading.
 - [[ga4gh_wes_tes]] — Running real IWC workflows through Galaxy's GA4GH WES API with Pulsar and TES backends, and what these APIs cost compared to Galaxy's own APIs.
 - [[architecture]] — Mirrored view of the galaxy-architecture repo — training topics rendered as vault-readable markdown.
+- [[galaxy_field_guides]] — Agent-powered tutorials and how-tos for Galaxy, on an Astro site developed independently and designed to move into galaxy-hub.
 - [[wes_tesp_api]] — How to configure, run and operate Galaxy WES jobs on tesp-api through the Pulsar TES runner, what was hardened, and what is still open.
 - [[history_markdown]] — Project implementing history-attached markdown pages in Galaxy's client and API.
 - [[invocation_graph_embedded_outputs]] — Outputs inside the invocation graph: hover previews, embedded workflow-output nodes, steps shown as a preferred output.
