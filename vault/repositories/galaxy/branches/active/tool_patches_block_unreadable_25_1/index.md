@@ -12,11 +12,11 @@ related_records:
 
 ## Status
 
-Implemented at `a958d2e2d35`; independent review in progress.
+Implemented at `aa26691e1ea`; [independent review](subagents/independent_review_2026-12-23.md) done and its main findings fixed.
 
 No PR yet.
 
-Fork CI started at `a958d2e2d35`.
+Fork CI started at `aa26691e1ea`.
 
 ## Decisions
 
