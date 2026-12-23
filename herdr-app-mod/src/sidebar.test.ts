@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { canFork, closePageCommand, groupPanes, machineIcon, pagePanes, rowText, type SidebarPane } from "./sidebar";
+import { CLEAN_TTL_S, canFork, cleanLabel, cleanSince, closeCleanCommand, closePageCommand, copyableName, expiredClean, groupPanes, machineIcon, pagePanes, rowText, type SidebarPane } from "./sidebar";
 
 const CLAUDE = { key: "claude", name: "Claude Code", agent: true };
 const ZSH = { key: "shell", name: "zsh", agent: false };
 
 function pane(over: Partial<SidebarPane>): SidebarPane {
-	return { pane: "p", terminal: "t1", cwd: "/v/agents/factory", status: "idle", title: "", program: CLAUDE, name: null, machine: null, session: null, ...over };
+	return { pane: "p", terminal: "t1", cwd: "/v/agents/factory", status: "idle", title: "", program: CLAUDE, name: null, machine: null, session: null, tab: "tab1", clean: null, ...over };
 }
 
 describe("groupPanes", () => {
@@ -59,6 +59,58 @@ describe("pagePanes", () => {
 
 	it("falls back to the mod's name without a named tab", () => {
 		expect(pagePanes([{ pane: "a", terminal: null, mod: "gb-board", tab: "gone" }], tabs)[0]!.name).toBe("gb-board");
+	});
+});
+
+describe("cleanLabel", () => {
+	it("is the gb.clean label's epoch seconds", () => {
+		expect(cleanLabel({ "gb.clean": "1798037547", "gb.session": "s" })).toBe(1798037547);
+	});
+
+	it("is null when absent or not a time", () => {
+		expect(cleanLabel(undefined)).toBeNull();
+		expect(cleanLabel({})).toBeNull();
+		expect(cleanLabel({ "gb.clean": "" })).toBeNull();
+		expect(cleanLabel({ "gb.clean": "soon" })).toBeNull();
+		expect(cleanLabel({ "gb.clean": "-5" })).toBeNull();
+	});
+});
+
+describe("cleanSince", () => {
+	it("is the clean finish's time once the agent settles", () => {
+		for (const status of ["done", "idle", null]) expect(cleanSince(pane({ status, clean: 100 }))).toBe(100);
+	});
+
+	it("is null while the agent works or needs a person, or without the label", () => {
+		for (const status of ["working", "blocked", "error"]) expect(cleanSince(pane({ status, clean: 100 }))).toBeNull();
+		expect(cleanSince(pane({ status: "done" }))).toBeNull();
+	});
+});
+
+describe("expiredClean", () => {
+	it("is the clean rows at least four hours old", () => {
+		const now = 100 + CLEAN_TTL_S;
+		const rows = [pane({ pane: "old", status: "done", clean: 100 }), pane({ pane: "young", status: "done", clean: 101 }), pane({ pane: "busy", status: "working", clean: 1 }), pane({ pane: "plain", status: "done" })];
+		expect(CLEAN_TTL_S).toBe(4 * 60 * 60);
+		expect(expiredClean(rows, now).map((r) => r.pane)).toEqual(["old"]);
+	});
+});
+
+describe("closeCleanCommand", () => {
+	const agent = { pane: "p1", tab: "tab1", terminal: "t1" };
+	const alone = [{ id: "sp1", tabs: [{ id: "tab1", panes: 1 }] }];
+	const own = { address: "t1", state: "live", labels: { "herdr.space": "sp1" } };
+
+	it("closes the agent's own space unasked, live as its terminal is", () => {
+		expect(closeCleanCommand(agent, alone, [own])).toEqual(["space.close", { id: "sp1", confirmed: true }]);
+	});
+
+	it("leaves the app's prompt for a live sub-agent", () => {
+		expect(closeCleanCommand(agent, alone, [own, { address: "t2", state: "live", parent: "t1" }])).toEqual(["pane.close", { pane: "p1" }]);
+	});
+
+	it("closes just the pane beside another pane", () => {
+		expect(closeCleanCommand(agent, [{ id: "sp1", tabs: [{ id: "tab1", panes: 2 }] }], [own])).toEqual(["pane.close", { pane: "p1" }]);
 	});
 });
 
@@ -145,6 +197,18 @@ describe("rowText", () => {
 		expect(rowText(pane({ name: "factory-tick", title: "✳ Tick" }))).toEqual({ name: "factory-tick", detail: "Tick" });
 		expect(rowText(pane({ name: "factory-5" }))).toEqual({ name: "factory-5", detail: null });
 		expect(rowText(pane({ name: "factory-5", cwd: "/v/agents/gx_branches", title: "✳ Tick" }))).toEqual({ name: "factory-5", detail: "Tick" });
+	});
+});
+
+describe("copyableName", () => {
+	it("is an agent's launch name, shown or not", () => {
+		expect(copyableName(pane({ name: "gx_branches-4", cwd: "/v/agents/gx_branches", title: "✳ Galaxy PR 24225" }))).toBe("gx_branches-4");
+		expect(copyableName(pane({ name: "rv-25177" }))).toBe("rv-25177");
+	});
+
+	it("is null for shells and unnamed terminals", () => {
+		expect(copyableName(pane({ name: "sh", program: ZSH }))).toBeNull();
+		expect(copyableName(pane({ title: "✳ Tick" }))).toBeNull();
 	});
 });
 

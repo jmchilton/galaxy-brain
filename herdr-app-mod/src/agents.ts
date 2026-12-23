@@ -13,10 +13,11 @@ import type { AutoActionChange, AutoActionsPanel } from "../../herdr-plugin/src/
 import { machineOf } from "./context";
 import { appHost, host, knownEnvironments, logRenderFailures, refreshEnvironments } from "./host";
 import { openRepositoryTab } from "./record-tab";
-import { canFork, closePageCommand, groupPanes, machineIcon, OTHER, type PagePane, pagePanes, RANK, rowText, type SidebarPane } from "./sidebar";
+import { CLEAN_TTL_S, canFork, cleanLabel, cleanSince, closeCleanCommand, closePageCommand, copyableName, expiredClean, groupPanes, machineIcon, OTHER, type PagePane, pagePanes, RANK, rowText, type SidebarPane } from "./sidebar";
 
 const MOD = "gb-agents";
 const ERROR_POLL_MS = 60_000;
+const CLEAN_SWEEP_MS = 5 * 60_000;
 const PAGES = { id: "grp-pages", label: "Pages" };
 
 interface NewAgentOptions {
@@ -130,10 +131,40 @@ function statusMark(t: any, status: string | null, compact = false): El {
 	return div().size(7).mx(3).flex_none().rounded(4).bg(status === "done" ? t.done : `${t.dim}00`);
 }
 
+// A clean finish's ✕ in place of the status mark: nothing to look at, click to close.
+function cleanMark(t: any, r: SidebarPane, compact = false): El {
+	const hours = Math.max(1, Math.ceil((CLEAN_TTL_S - (nowS() - (r.clean ?? 0))) / 3600));
+	return div()
+		.id(`gb-ag-clean-${r.pane}`)
+		.size(compact ? 14 : 18)
+		.flex_none()
+		.rounded(compact ? 4 : 5)
+		.bg(`${t.done}26`)
+		.text_size(compact ? 10 : 12)
+		.font_bold()
+		.text_color(t.done)
+		.flex()
+		.items_center()
+		.justify_center()
+		.cursor_pointer()
+		.hover((s: El) => s.bg(`${t.done}55`))
+		.tooltip(`Finished clean, nothing to look at. Close it (closes itself in ${hours}h)`)
+		.on_mouse_down("left", (_e: unknown, cx: Cx) => cx.stop_propagation())
+		.on_click((_e: unknown, cx: Cx) => {
+			cx.stop_propagation();
+			run(...closeCleanCommand(r, spaces(), terminals()));
+		})
+		.child("✕");
+}
+
+const nowS = () => Math.floor(Date.now() / 1000);
+
 const top = (rows: Array<{ status: string | null }>) => rows.reduce<string | null>((m, r) => ((RANK[r.status ?? ""] ?? 0) > (RANK[m ?? ""] ?? 0) ? r.status : m), null);
 
 export default class GbAgents extends View {
 	declare folded: Set<string>;
+	/** The row under the pointer, which shows its 📋. */
+	declare hovered: string | null;
 	declare environments: Environment[];
 	declare options: NewAgentOptions | null;
 	/** New agent popup: the chosen environment, and the dir whose profiles are shown. */
@@ -154,6 +185,7 @@ export default class GbAgents extends View {
 			return;
 		}
 		this.folded = new Set();
+		this.hovered = null;
 		this.environments = knownEnvironments();
 		this.options = null;
 		this.environment = null;
@@ -170,7 +202,25 @@ export default class GbAgents extends View {
 			const logErrors = (cx: Cx) => cx.spawn(async () => appHost({ type: "logStatusErrors" }).catch(() => undefined));
 			logErrors(cx);
 			cx.timer.every(ERROR_POLL_MS, logErrors);
+			// Closes clean finishes past their 4 hours; any that would ask (a live sub-agent) stay for John.
+			cx.timer.every(CLEAN_SWEEP_MS, (cx: Cx) => {
+				for (const r of expiredClean(this.sidebarPanes(), nowS())) {
+					const command = closeCleanCommand(r, spaces(), terminals());
+					if (command[0] === "space.close") run(...command);
+				}
+				cx.notify();
+			});
 		}
+	}
+
+	/** Every pane, with what the rows need from its core terminal. */
+	sidebarPanes(): SidebarPane[] {
+		const byAddress = new Map<string, any>(terminals().map((one: any) => [one.address, one]));
+		const allSpaces = spaces();
+		return panes().map((p: any) => {
+			const core = p.terminal ? byAddress.get(p.terminal) : undefined;
+			return { ...p, title: p.title ?? "", name: core?.name ?? null, machine: machineOf(p.tab, allSpaces), session: core?.labels?.["gb.session"] ?? null, clean: cleanLabel(core?.labels) };
+		});
 	}
 
 	render(_cx: Cx): El {
@@ -179,15 +229,9 @@ export default class GbAgents extends View {
 		if (props()?.view === "auto") return this.renderAuto(t);
 		if (props()?.view === "header") return this.renderHeader(t);
 		const compact = narrow();
-		const byAddress = new Map<string, any>(terminals().map((one: any) => [one.address, one]));
 		const allSpaces = spaces();
 		const shown = focused()?.pane;
-		const groups = groupPanes(
-			panes().map((p: any) => {
-				const core = p.terminal ? byAddress.get(p.terminal) : undefined;
-				return { ...p, title: p.title ?? "", name: core?.name ?? null, machine: machineOf(p.tab, allSpaces), session: core?.labels?.["gb.session"] ?? null };
-			}),
-		);
+		const groups = groupPanes(this.sidebarPanes());
 		setAgentOrder(groups.flatMap((g) => g.rows.filter((r) => r.program.agent).map((r) => r.terminal)));
 		const pages = pagePanes(panes(), allSpaces.flatMap((space: any) => space.tabs));
 		const pageGroup = { ...PAGES, rows: pages };
@@ -279,9 +323,9 @@ export default class GbAgents extends View {
 	}
 
 	// A group's header folds it; folded, it shows the count and the most urgent state.
-	header(t: any, g: { id: string; label: string; rows: Array<{ status: string | null }> }): El {
+	header(t: any, g: { id: string; label: string; rows: Array<{ status: string | null; clean?: number | null }> }): El {
 		const open = !this.folded.has(g.id);
-		const urgent = top(g.rows);
+		const urgent = top(g.rows.filter((r) => cleanSince({ status: r.status, clean: r.clean ?? null }) === null));
 		return h_flex()
 			.id(g.id)
 			.px(8)
@@ -319,7 +363,9 @@ export default class GbAgents extends View {
 		const pic = programIcon(r.program, 16, t.foreground);
 		const where = machineIcon(r.machine, this.environments);
 		const on = r.pane === shown;
-		const idle = (r.status === "idle" || !r.status) && !on;
+		const clean = cleanSince(r) !== null;
+		const idle = ((r.status === "idle" || !r.status) && !on) || (clean && !on);
+		const copy =(on || r.pane === this.hovered) && copyableName(r);
 		return h_flex()
 			.id(`gb-ag-${r.pane}`)
 			.px(8)
@@ -332,6 +378,11 @@ export default class GbAgents extends View {
 			.cursor_pointer()
 			.hover((s: El) => s.bg(t.hover))
 			.when(Boolean(tooltip), (el: El) => el.tooltip(tooltip))
+			.on_hover((hovered: boolean, cx: Cx) => {
+				if (hovered) this.hovered = r.pane;
+				else if (this.hovered === r.pane) this.hovered = null;
+				cx.notify();
+			})
 			.on_click(() => run("pane.focus", { pane: r.pane }))
 			.when(Boolean(pic), (el: El) => el.child(pic))
 			.when(Boolean(where), (el: El) => el.child(div().flex_none().text_size(12).child(where)))
@@ -345,8 +396,16 @@ export default class GbAgents extends View {
 					.child(div().min_w(0).max_w(detail ? 120 : 200).truncate().text_color(idle ? t.muted : t.foreground).child(name))
 					.when(Boolean(detail), (el: El) => el.child(div().flex_1().min_w(0).truncate().text_color(t.dim).child(`· ${detail}`))),
 			)
+			.when(Boolean(copy), (el: El) =>
+				el.child(
+					smallButton(t, `gb-ag-copy-${r.pane}`, "📋", `Copy ${copy}`, (cx) => {
+						cx.write_to_clipboard(copy);
+						notify({ title: `Copied ${copy}`, level: "info", timeout: 2000 });
+					}),
+				),
+			)
 			.when(canFork(r), (el: El) => el.child(smallButton(t, `gb-ag-fork-${r.pane}`, "⑂", "Fork this session into a new tab", () => void forkAgent(r))))
-			.child(statusMark(t, r.status));
+			.child(clean ? cleanMark(t, r) : statusMark(t, r.status));
 	}
 
 	railRow(t: any, r: SidebarPane, shown: string | null | undefined): El {
@@ -362,7 +421,7 @@ export default class GbAgents extends View {
 			.hover((s: El) => s.bg(t.hover))
 			.on_click(() => run("pane.focus", { pane: r.pane }))
 			.child(pic ?? div())
-			.child(h_flex().w(14).flex_none().items_center().justify_center().child(statusMark(t, r.status, true)));
+			.child(h_flex().w(14).flex_none().items_center().justify_center().child(cleanSince(r) !== null ? cleanMark(t, r, true) : statusMark(t, r.status, true)));
 	}
 
 	pageRow(t: any, p: PagePane, shown: string | null | undefined): El {

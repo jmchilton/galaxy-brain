@@ -15,7 +15,31 @@ export interface SidebarPane {
 	machine: string | null;
 	/** Its gb.session label (hc_session_label.sh). */
 	session: string | null;
+	tab: string;
+	/** Its gb.clean label (QUIET_FINISH.md), epoch seconds. */
+	clean: number | null;
 }
+
+export const CLEAN_TTL_S = 4 * 60 * 60;
+const UNSETTLED = new Set(["working", "blocked", "error"]);
+
+/** The gb.clean label's epoch seconds; null when absent or not a time. */
+export function cleanLabel(labels: Record<string, string> | undefined): number | null {
+	const value = labels?.["gb.clean"];
+	return value && /^\d+$/.test(value) ? Number(value) : null;
+}
+
+/** When the agent finished clean, unless it's working or needs a person again. */
+export const cleanSince = (p: Pick<SidebarPane, "status" | "clean">): number | null => (p.clean !== null && !UNSETTLED.has(p.status ?? "") ? p.clean : null);
+
+/** Clean rows old enough for the sidebar to close. */
+export const expiredClean = (rows: SidebarPane[], nowS: number): SidebarPane[] => rows.filter((r) => {
+	const since = cleanSince(r);
+	return since !== null && nowS - since >= CLEAN_TTL_S;
+});
+
+/** The name a 📋 button copies, for addressing the agent from another: its launch name. */
+export const copyableName = (p: SidebarPane): string | null => (p.program.agent && p.name) || null;
 
 /** Gets a ⑂ fork button: an agent with a session that isn't mid-turn. */
 export const canFork = (p: SidebarPane): boolean => p.program.agent && Boolean(p.session) && p.status !== "working";
@@ -103,6 +127,13 @@ export function closePageCommand(
 	});
 	return lastPane && !live ? ["space.close", { id: space.id, confirmed: true }] : ["pane.close", { pane: page.pane }];
 }
+
+/** The command behind a clean agent's ✕: as a page's, but its own terminal needs no prompt. */
+export const closeCleanCommand = (
+	agent: Pick<SidebarPane, "pane" | "tab" | "terminal">,
+	spaces: Array<{ id: string; tabs: Array<{ id: string; panes: number }> }>,
+	terminals: CoreTerminal[],
+): [string, object] => closePageCommand(agent, spaces, terminals.filter((t) => t.address !== agent.terminal));
 
 /** The program's title when it says something: no leading glyph, not a path, user@host or the program's name. */
 function telling(p: SidebarPane): string | null {
