@@ -42,7 +42,21 @@ One round. It corrected the claims that every old copy is dropped, that the erro
 
 ## Open questions for John
 
-- An earlier collection's broken `compat` file keeps a later collection's readable security patch off the tool, so the tool loads unprotected and is reported as `shadowed`. Should that stay?
 - When Galaxy can't read which changeset of a repository is installed, a tool with only override files loads unpatched, with a warning. Should it be blocked?
 - A request for a blocked version can run another installed version, Galaxy's usual fallback for a missing one. Is that right for a blocked version?
 - `galaxyproject/tool-patches` `main` still documents and lints for the opposite behaviour. It needs its own PR before or alongside this one.
+
+## After the PR opened
+
+John decided the first open question: a broken `compat` file that keeps a later collection's security patch off a tool now blocks it (`5b4ca783360`). `0c33943fc20` clears the registry's cached converter lookups, a gap found while writing the merge-forward directions, and `814b4f58bc2` fixes a type error that failed CI.
+
+```
+created .../differential-review/snapshots/20261223T182200Z-revision-5b4ca7833604.json
+  revision @ 5b4ca7833604 vs origin/release_25.1 (merge-base b3aba3e17aab)
+  since 20261223T170244Z-polishing-f5be6effea3c:
+    commits: 6 same, 0 rebased, 0 changed, 3 new, 0 dropped
+    hunks:   74 carried, 12 changed, 7 new, 3 dropped
+    new     814b4f58bc22 Fix a type error in the toolbox reload test
+    new     0c33943fc20d Forget cached converter lookups when dropping a refused converter
+    new     5b4ca7833604 Refuse a tool when an unreadable file keeps a security patch off it
+```

@@ -13,11 +13,11 @@ related_records:
 
 ## Status
 
-Approved by John at `f5be6effea3` (2026-12-23); `814b4f58bc2` adds only a type fix in a test.
+At `5b4ca783360`; John approved `f5be6effea3` (2026-12-23) and then asked for the change to broken `compat` files in an earlier collection, which hasn't been reviewed yet.
 
 [#25512](https://github.com/galaxyproject/galaxy/pull/25512) is open against `release_25.1`, published without a Human Review section because there is no `human_review.md`.
 
-CI is running at `814b4f58bc2`; the lint and package failures at `f5be6effea3` were the type error it fixes.
+CI is running at `5b4ca783360`.
 
 ## PR material
 
@@ -29,6 +29,11 @@ CI is running at `814b4f58bc2`; the lint and package failures at `f5be6effea3` w
 
 - Fail hard: when Galaxy can't read a tool's security patch file, the tool isn't usable (John, [2026-12-17 on #25233](https://github.com/galaxyproject/galaxy/pull/25233#issuecomment-7817208617), reaffirmed 2026-12-23). This replaces the opposite behaviour on `tool_patches_25.1_followups`.
 - Galaxy doesn't start when it can't read a listed collection (John, 2026-12-23).
-- Files that say they are `compat` or `python2to3` don't block (John, 2026-12-23).
+- Files that say they are `compat` or `python2to3` don't block, unless the broken file keeps a later collection's security patch off the tool (John, 2026-12-23).
+- No merge-forward branches for now: Marius's bot handles those, and the directions are in the PR body (John, 2026-12-23).
 - A `mismatch`, or a patch held back by a site limit, still leaves the tool loading unpatched.
 - The opposite behaviour (skip the unreadable check, apply the ops) is reverted on every tool patch branch (John, 2026-12-23), and tool-patches#2 is closed. `galaxyproject/tool-patches` `main` still has it in its docs, lint, tests and vendored engine; that needs its own PR there.
+
+## Diagnosed CI reds
+
+- Converter tests, `CONVERTER_archive_to_directory`: unrelated, the run timed out reading from quay.io. The same test failed on `tool_patches_25.1_followups` at `30521c1fda6`, which doesn't touch converters.
