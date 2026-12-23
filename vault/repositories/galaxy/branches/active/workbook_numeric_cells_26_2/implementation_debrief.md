@@ -48,7 +48,7 @@ Text forms: `1` and `1.0` give `1`; `1.5` gives `1.5`; booleans give `TRUE`/`FAL
 
 ## Sibling branch
 
-`workbook_blank_rows_26_2` (another session) owns the row loops in both `_load_row_data` functions. This branch edits nothing inside them. Its head `c75196349c5` merges into `09f871346b2` with no conflicts and 208 tests pass on the merge. Both sessions rechecked the merge after every push.
+`workbook_blank_rows_26_2` (another session) owns the row loops in both `_load_row_data` functions. This branch edits nothing inside them. Its final head `d19f6b3acf9` merges into `09f871346b2` with no conflicts and 212 tests pass on the merge. Both sessions rechecked the merge after every push.
 
 Two bugs reviewers found here are fixed by the sibling and not by this branch: an identifier or URI of `0` ends the sheet. The numeric-name fix is complete only with both branches.
 
