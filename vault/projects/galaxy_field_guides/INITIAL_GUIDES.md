@@ -8,7 +8,9 @@ Three guides to start with, chosen 2026-12-23. Each has a folder under `guides/`
 | [`sample-sheet-rnaseq`](guides/sample-sheet-rnaseq/) | Describe an RNA-seq experiment in a sample sheet and get differentially expressed genes | Yeast with and without CHD1 | Two open IWC pull requests, #1583 and #1584 |
 | [`notebook-to-workflow`](guides/notebook-to-workflow/) | Write up an analysis in a Galaxy Notebook, then extract a workflow that reruns it on new data | Mouse mammary gland, two cell types | A Galaxy 26.2 highlight, with worked use cases in the vault |
 
-They can be read alone. Together they form a pathway: get data in, describe the experiment and analyze it, then make the analysis reusable.
+A fourth, [`local-model-tuning`](guides/local-model-tuning/SOURCES.md), is a stub until John finds the details of the use case behind it.
+
+The three can be read alone. Together they form a pathway: get data in, describe the experiment and analyze it, then make the analysis reusable.
 
 ## Choosing the 26.2 topic
 

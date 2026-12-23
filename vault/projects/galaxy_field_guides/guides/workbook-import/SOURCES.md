@@ -21,6 +21,7 @@ Examples 1 to 3 use Zenodo record [3263975](https://zenodo.org/records/3263975) 
 - **Example 4 cannot be used as it stands.** The narration says its 12 files are several gigabytes each, and they come from the ENA FTP site instead of Zenodo. It also labels a histone mark `H3K4me27`, which does not exist. ENA lists the mark as H3K27me3, and shows that its two replicate labels are swapped.
 - **Wrong genome.** Examples 1 and 3 set the genome to `dm6`, which is *Drosophila*. Neither dataset is from a fly.
 - **Interface drift.** The narration dates from March 2026, before the 26.2 upload redesign. Check every label.
+- **Two importer bugs.** Rows after a blank row are silently dropped, and numeric sample names fail in Excel files. Both are reproduced and described in [`blockers/`](../../blockers/).
 - **No analysis.** The examples stop once data is loaded, so the guide needs a biological reason to load it and a result to look at.
 
 ## Existing coverage
