@@ -37,3 +37,4 @@ CI is running at `5b4ca783360`.
 ## Diagnosed CI reds
 
 - Converter tests, `CONVERTER_archive_to_directory`: unrelated, the run timed out reading from quay.io. The same test failed on `tool_patches_25.1_followups` at `30521c1fda6`, which doesn't touch converters.
+- Test Galaxy packages (3.13), `test_model_store.py::test_export_invocation_to_ro_crate_archive`, at `5b4ca783360`: unrelated, RO-Crate validation lost its network connection (`RemoteDisconnected`).
