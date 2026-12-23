@@ -10,12 +10,12 @@ samples ─────┐
 should_run ──┘
 ```
 
-| Connecting that list to | Today | Should be |
-|---|---|---|
-| Filter null | no, until #24435 | yes |
-| **Sort collection, then Filter null** | **no** | **yes, sorting keeps the nulls** |
-| **optional list input** | **yes** | **no, the list isn't missing; its elements are** |
-| optional single input, Pick value | yes | yes |
+| Connecting that list to               | Today            | Should be                                        |
+| ------------------------------------- | ---------------- | ------------------------------------------------ |
+| Filter null                           | no, until #24435 | yes                                              |
+| **Sort collection, then Filter null** | **no**           | **yes, sorting keeps the nulls**                 |
+| **optional list input**               | **yes**          | **no, the list isn't missing; its elements are** |
+| optional single input, Pick value     | yes              | yes                                              |
 
 Filtering before sorting avoids the second row, but nothing stops the third. Today the tool can read the nulls as data; with #25261, a list mixing nulls and datasets fails the workflow.
 
