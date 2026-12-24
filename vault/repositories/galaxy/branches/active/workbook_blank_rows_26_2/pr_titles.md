@@ -1,0 +1,4 @@
+- [26.2] Fix workbook import dropping every row after a blank row
+- [26.2] Skip blank rows in workbook imports and report rows missing their link
+- [26.2] Stop workbook import from silently losing rows below a blank row
+- [26.2] Read fetch and sample sheet workbooks past blank rows

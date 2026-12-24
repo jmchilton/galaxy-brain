@@ -1,6 +1,6 @@
 # Implementation debrief
 
-**STATUS: READY.** Implements [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md) on `release_26.2`. Head `d19f6b3acf9`, two commits (baseline tests, then the fix), pushed to `jmchilton`. Re-scoped once and hardened twice. No GitHub issue and no PR, by John's instruction.
+**STATUS: READY.** Implements [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md) on `release_26.2`. Head `d19f6b3acf9`, two commits (baseline tests, then the fix), pushed to `jmchilton`. Re-scoped once and hardened twice. No GitHub issue and no PR. (This line first attributed that to John's instruction; it came from the coordinating agent, gx_workhorse, not from John.)
 
 ## What it does
 
