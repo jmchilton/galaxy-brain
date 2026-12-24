@@ -1,6 +1,6 @@
 Fix workbook import silently dropping every row after the first blank row.
 
-Real sample sheets use blank rows to separate groups of samples. [nf-core/oncoanalyser's example sheet](https://github.com/nf-core/oncoanalyser/blob/20362dbcb24f8625e3266c3da0a811a3795e1c69/assets/samplesheet.csv) does: put its eight samples in a fetch workbook today and Galaxy imports one and says nothing about the other seven. With this PR it imports all eight. The same thing in a smaller sheet:
+Some real sample sheets use blank rows to separate groups of samples. [nf-core/oncoanalyser's example sheet](https://github.com/nf-core/oncoanalyser/blob/20362dbcb24f8625e3266c3da0a811a3795e1c69/assets/samplesheet.csv) does: put its eight samples in a fetch workbook today and Galaxy imports one and says nothing about the other seven. With this PR it imports all eight. The same thing in a smaller sheet:
 
 | | URI | List Identifier |
 | --- | --- | --- |
