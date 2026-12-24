@@ -1,0 +1,4 @@
+- [26.2] Fix Excel workbook imports failing on numeric sample names
+- [26.2] Read number, date and boolean cells as text in Excel workbook imports
+- [26.2] Make Excel and text workbooks give the same values on import
+- [26.2] Fix `.xlsx` fetch and sample sheet workbooks with numeric identifiers
