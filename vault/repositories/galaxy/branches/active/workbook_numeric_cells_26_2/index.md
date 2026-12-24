@@ -15,12 +15,12 @@ Status: `branches_ready_for_final_review`. Hardened and polished at head `1da1c3
 
 No PR, and none to be opened without John's say.
 
-CI (fork push runs on `jmchilton/galaxy`) on `1da1c333ef8`: 18 runs passed and two were red, both diagnosed as unrelated below and rerun once.
+CI (fork push runs on `jmchilton/galaxy`) on `1da1c333ef8`: 19 runs pass after one rerun; "macOS startup" is still red because no macOS runner was acquired on either attempt, so its startup test has not run on this branch.
 
 ## CI reds on `1da1c333ef8`
 
-- **"macOS startup" (run 51623919029): unrelated, never ran.** Both startup jobs were cancelled with "The job was not acquired by Runner of type hosted even after multiple attempts"; the build-client job passed. No test ran, so nothing failed in it.
-- **"Toolshed tests" (run 51623919036): unrelated, looks flaky.** One of 563 tests failed, on Python 3.15 standalone only: `test_shed_repositories.py::TestShedRepositoriesApi::test_reset_on_repository`, `assert 0 == 1`. It passed on 3.11 standalone and on both API jobs of the same run, and the branch changes no file under `lib/tool_shed`.
+- **"macOS startup" (run 51623919029): unrelated, never ran.** Both startup jobs were cancelled with "The job was not acquired by Runner of type hosted even after multiple attempts"; the build-client job passed. No test ran, so nothing failed in it. The rerun (attempt 2) ended the same way; it is not rerun again on this SHA.
+- **"Toolshed tests" (run 51623919036): unrelated, looks flaky.** One of 563 tests failed, on Python 3.15 standalone only: `test_shed_repositories.py::TestShedRepositoriesApi::test_reset_on_repository`, `assert 0 == 1`. It passed on 3.11 standalone and on both API jobs of the same run, and the branch changes no file under `lib/tool_shed`. The rerun (attempt 2) passed.
 
 ## Open for John
 
