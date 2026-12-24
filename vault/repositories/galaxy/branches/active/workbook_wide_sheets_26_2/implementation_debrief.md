@@ -1,5 +1,7 @@
 # Implementation debrief
 
+Since this was written the branch was rebased three times: head is `c75c5e791bd` on the parent at `381cb084ddf`. Two cell-count tests gained an `isinstance` check and an annotation for mypy, and the fetch `_load_row_data` now fills in the columns a short text line lacks, as the parent does. See the [polish debrief](polish_debrief.md). No GitHub issue exists; that was not an instruction from John.
+
 **STATUS: READY.** Implements [workbook_wide_sheets](../../../../../projects/galaxy_field_guides/blockers/workbook_wide_sheets.md) on top of `workbook_blank_rows_26_2` at `d19f6b3acf9`. Head `0323d8b6f29`, three commits (baseline tests, a refactor, the fix), pushed to `jmchilton`. Hardened once; the scope evaluation says keep the scope. No GitHub issue and no PR.
 
 ## What it does
