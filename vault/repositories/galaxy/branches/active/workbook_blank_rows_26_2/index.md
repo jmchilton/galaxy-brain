@@ -9,11 +9,11 @@ child_branches: workbook_wide_sheets_26_2
 
 ## Status
 
-Status: `branches_implemented_needs_ci`. READY; re-scoped once and hardened twice. Head `d19f6b3acf9`. Alt: `workbook_blank_rows_26_2_alt_original_scope`. Worktree: `~/projects/worktrees/galaxy/branch/workbook_blank_rows_26_2`.
+Status: `branches_implemented_needs_ci`. READY; re-scoped once and hardened twice. Head `1da06440452`. Alt: `workbook_blank_rows_26_2_alt_original_scope`. Worktree: `~/projects/worktrees/galaxy/branch/workbook_blank_rows_26_2`.
 
 No PR yet, and none to be opened without John's say.
 
-CI not yet seen.
+CI on the fork at `d19f6b3acf9`: `Python linting` and `Test Galaxy packages` failed on two mypy errors in `test_fetch_workbooks.py`; `macOS startup` failed after its jobs were cancelled; unit, tool and Tool Shed tests passed. `1da06440452` annotates the two row lists (`make mypy` clean locally). CI on that head not yet seen.
 
 Workbook import no longer stops silently at the first blank row. Blank rows are skipped, and a row with an identifier but no link is rejected by row number, in both the fetch and sample sheet parsers. Plan: [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md). No GitHub issue, by John's instruction.
 
