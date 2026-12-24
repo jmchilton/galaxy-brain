@@ -13,7 +13,7 @@ Reproduced 2026-12-23 against `release_26.2` at `fe84c387a65` by calling `galaxy
 | `.tsv`, blank row after the first sample | 2 | **1** | none |
 | `.xlsx`, second row has an identifier but no link | 3 | **1** | none |
 
-A blank row between groups is common in lab spreadsheets. The reader gets part of their data and no sign that anything is missing.
+Some sample sheets put blank rows between groups, such as [nf-core/oncoanalyser's example](https://github.com/nf-core/oncoanalyser/blob/20362dbcb24f8625e3266c3da0a811a3795e1c69/assets/samplesheet.csv). A survey of public tables on 2026-12-24 found few others. The reader gets part of their data and no sign that anything is missing.
 
 ## Cause
 

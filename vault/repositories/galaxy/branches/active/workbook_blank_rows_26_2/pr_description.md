@@ -1,6 +1,6 @@
 Fix workbook import silently dropping every row after the first blank row.
 
-A blank row between groups of samples is common in lab spreadsheets. Upload one as a fetch workbook today and Galaxy imports the samples above the first blank row and says nothing about the rest:
+Real sample sheets use blank rows to separate groups of samples. [nf-core/oncoanalyser's example sheet](https://github.com/nf-core/oncoanalyser/blob/20362dbcb24f8625e3266c3da0a811a3795e1c69/assets/samplesheet.csv) does: put its eight samples in a fetch workbook today and Galaxy imports one and says nothing about the other seven. With this PR it imports all eight. The same thing in a smaller sheet:
 
 | | URI | List Identifier |
 | --- | --- | --- |
@@ -15,9 +15,13 @@ A blank row between groups of samples is common in lab spreadsheets. Upload one 
 | Three samples, a blank row after the first (above) | ❌ 1 row, no message | ✅ 3 rows |
 | Three samples, the second has an identifier but no link | ❌ 1 row, no message | ✅ Rejected: `Row 3 has values but nothing in the "URI" column. Fill in that column or clear the other cells.` |
 
+***jmchilton the human didn't get this logic right the first time.*** Both of his parsers treated the first blank row as the end of the sheet. Widely used table readers skip empty lines by default: R's [`read.table`](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/read.table.html) has `blank.lines.skip = TRUE`, and Python's [`csv.DictReader`](https://github.com/python/cpython/blob/v3.14.0/Lib/csv.py#L180-L184) passes over them.
+
 Both parsers stopped reading at the first row whose link (fetch workbooks) or first cell (sample sheets) was empty, so anything below it was lost. They now share one row reader: a blank row is skipped wherever it is, and a row that names a dataset but has no link is reported by its row number in the sheet, up to ten rows in one message.
 
-***A sheet that used to import part of its rows without complaint can now be rejected, and that is the point: the alternative was samples missing from the history with no sign of it.*** The data import wizard already shows a failed parse's message. The sample sheet wizard only logged it to the console and moved on to an empty sheet, so it now shows the message too and stays on the upload step.
+***A sheet that used to import part of its rows without complaint can now be rejected, and that is the point: the alternative was samples missing from the history with no sign of it.*** It has a cost when the text below the data isn't a sample. The [SG-NEx sample table](https://github.com/GoekeLab/sg-nex-data/blob/32f0a75d7c25d5ba0334a0e621bfe55fd9a27cd7/docs/samples.tsv) ends with six blank rows and a footnote in its name column. With that column as the identifier, `release_26.2` imports all 113 samples, and this PR rejects the sheet and names row 121 until the footnote is removed. The parser can't tell a footnote from a sample with a missing link, so it asks.
+
+The data import wizard already shows a failed parse's message. The sample sheet wizard only logged it to the console and moved on to an empty sheet, so it now shows the message too and stays on the upload step.
 
 ***Columns a user adds for extra metadata never make a row incomplete.*** A fetch workbook row holding nothing but metadata, such as a genome with no link and no identifier, is still skipped without a message, and so is a sample sheet row with values only in columns the sheet doesn't define. Generated workbooks carry their instructions beside the data, under any metadata columns a user adds, and counting those cells would turn leftover instruction text into errors.
 
@@ -47,7 +51,7 @@ Risks are minimal - this change doesn't lock Galaxy into particular difficult to
 
 <details><summary>Risk Details</summary>
 
-- A sheet with identifiers filled in below the last link, such as a prefilled sample list, used to import the rows that had links. It is now rejected until those rows are completed or cleared.
+- A sheet with identifiers filled in below the last link, such as a prefilled sample list or a footnote in that column, used to import the rows that had links. It is now rejected until those rows are completed or cleared.
 - Anything typed in the link column below a blank row is now read as a row and reaches the wizard's preview. It used to be ignored. In an Excel fetch workbook a `0` there used to end the sheet and now fails validation of the response, as any other number in that column already did; the numeric cells branch reads such cells as text.
 - A line of a text fetch workbook with fewer cells than the header used to give a row without those columns, which the data import wizard can't show, and in a paired workbook it raised `KeyError`. Such a line is now reached below a blank line too, so its missing cells are read as `None`, as empty Excel cells are. Sample sheet rows are unchanged: a short line still leaves its missing columns out.
 
