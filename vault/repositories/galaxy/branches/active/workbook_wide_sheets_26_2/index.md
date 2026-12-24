@@ -13,7 +13,7 @@ Status: `branches_ready_for_final_review`. Polished at head `c75c5e791bd`, three
 
 No PR. John has not approved opening one.
 
-Fork CI on `c75c5e791bd` is pending with nothing failed yet; the run on `31b1d27b167` had no failures before a rebase cancelled ten of its workflows.
+Fork CI on `c75c5e791bd`: 19 workflows passed, CWL conformance and the Pulsar packages test were skipped, and `macOS startup` (run 51623925974) is red but unrelated: neither startup job was given a macOS runner ("The job was not acquired by Runner of type hosted even after multiple attempts"), so no code ran, and the job did not fail in the base's last three runs. Its failed jobs were rerun once on 2026-12-24.
 
 [PR description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Checklist](pr_checklist.md) · [Polish debrief](polish_debrief.md)
 
