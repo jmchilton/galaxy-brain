@@ -10,11 +10,11 @@ upstream_base_branch: release_26.2
 
 ## Status
 
-Hardened at `09f871346b2` and BLOCKED on a scope decision: whether to add reading an empty optional number or boolean cell of a text file as empty.
+Hardened at `09f871346b2`, head `f92b1ceaa69` (one type-only commit on top, for a mypy error CI found), and BLOCKED on a scope decision: whether to add reading an empty optional number or boolean cell of a text file as empty.
 
 No PR.
 
-CI not run.
+CI (fork push runs on `jmchilton/galaxy`): at `09f871346b2`, "Python linting" and "Test Galaxy packages" failed on one mypy `no-any-return` error this branch added in `sample_sheet_workbook.py`; "Converter tests" failed on a quay.io read timeout; the two "macOS startup" jobs were cancelled; the rest passed. `f92b1ceaa69` fixes the mypy error by typing `_is_cell_of_column_type` as a type guard, with no behavior change; the full `make mypy` passes locally. CI on `f92b1ceaa69` is pending.
 
 ## Context
 
