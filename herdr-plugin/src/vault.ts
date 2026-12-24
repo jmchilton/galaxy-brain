@@ -7,7 +7,7 @@ import { type Launcher, launcherScope, parseLaunchers, withSections } from "../.
 import { type Environment, LOCAL_ENVIRONMENT, parseEnvironments } from "../../obsidian-plugin/src/environments";
 import { FALLBACK_PROFILES, type Profile, parseProfiles } from "../../obsidian-plugin/src/profiles";
 import { collectRecords, type RecordSummary, type VaultFile } from "../../obsidian-plugin/src/repository";
-import { DEFAULTS_REPO, isTerminalStatus, RECORD_KINDS } from "../../site/src/lib/records";
+import { DEFAULTS_REPO, isTerminalStatus, RECORD_KINDS, type RecordKind } from "../../site/src/lib/records";
 
 const PROFILES_PATH = "agents/_shared/AGENT_PROFILES.yml";
 const ENVIRONMENTS_PATH = "agents/_shared/ENVIRONMENTS.yml";
@@ -46,22 +46,46 @@ function vaultFile(vaultRoot: string, path: string): VaultFile {
 /** Markdown files under `repositories/`, with vault-relative paths. */
 export const vaultFiles = (vaultRoot: string): VaultFile[] => markdownFiles(vaultRoot, "repositories");
 
-/** The part of {@link vaultFiles} that `<repo>/<kind>/<name>` records need: their own files, in any status, and their kinds' launchers. */
+/** Repositories with a directory in the vault; matching a name against them keeps it inside `repositories/`. */
+const repositoryDirs = (vaultRoot: string) => childNames(join(vaultRoot, "repositories"), true).filter((repo) => repo !== DEFAULTS_REPO);
+
+/** Vault-relative directories of a repository's records of a kind. */
+const recordDirs = (vaultRoot: string, repo: string, kind: string): string[] =>
+	childNames(join(vaultRoot, "repositories", repo, kind), true).flatMap((status) => {
+		const dir = `repositories/${repo}/${kind}/${status}`;
+		return childNames(join(vaultRoot, dir), true).map((name) => `${dir}/${name}`);
+	});
+
+/** The repository's own launchers for a kind, and the defaults. */
+const launcherFiles = (vaultRoot: string, repo: string, kind: string): VaultFile[] =>
+	[repo, DEFAULTS_REPO]
+		.map((owner) => join(vaultRoot, "repositories", owner, kind, "LAUNCHERS.md"))
+		.filter((path) => existsSync(path))
+		.map((path) => vaultFile(vaultRoot, path));
+
+export const isTracked = (vaultRoot: string, repo: string): boolean => repositoryDirs(vaultRoot).includes(repo) && RECORD_KINDS.some((kind) => recordDirs(vaultRoot, repo, kind).length > 0);
+
+/** The part of {@link vaultFiles} that searching a tracked repository's records of a kind needs: their index.md, and the launchers. */
+export const kindFiles = (vaultRoot: string, repo: string, kind: RecordKind): VaultFile[] => [
+	...launcherFiles(vaultRoot, repo, kind),
+	...recordDirs(vaultRoot, repo, kind).flatMap((dir) => {
+		const index = join(vaultRoot, dir, "index.md");
+		return existsSync(index) ? [vaultFile(vaultRoot, index)] : markdownFiles(vaultRoot, dir);
+	}),
+];
+
+/** The part of {@link vaultFiles} that `<repo>/<kind>/<name>` records need: their own files, in any status, and their kinds' launchers, which untracked ones have too. */
 export function recordFiles(vaultRoot: string, refs: string[]): VaultFile[] {
-	const root = join(vaultRoot, "repositories");
-	const repos = childNames(root, true).filter((repo) => repo !== DEFAULTS_REPO);
+	const repos = repositoryDirs(vaultRoot);
 	const dirs = new Set<string>();
-	const launchers = new Set<string>();
+	const launchers = new Map<string, VaultFile>();
 	for (const ref of refs) {
 		const [repo = "", kind = "", name = "", ...rest] = ref.split("/");
-		// Matched against listings, so a ref can't leave repositories/.
-		if (rest.length || !repos.includes(repo) || !(RECORD_KINDS as readonly string[]).includes(kind)) continue;
-		const statuses = childNames(join(root, repo, kind), true).filter((status) => childNames(join(root, repo, kind, status), true).includes(name));
-		if (!statuses.length) continue;
-		for (const status of statuses) dirs.add(`repositories/${repo}/${kind}/${status}/${name}`);
-		for (const owner of [repo, DEFAULTS_REPO]) launchers.add(join(root, owner, kind, "LAUNCHERS.md"));
+		if (rest.length || !name || !repos.includes(repo) || !(RECORD_KINDS as readonly string[]).includes(kind)) continue;
+		for (const dir of recordDirs(vaultRoot, repo, kind)) if (basename(dir) === name) dirs.add(dir);
+		for (const file of launcherFiles(vaultRoot, repo, kind)) launchers.set(file.path, file);
 	}
-	return [...[...launchers].filter((path) => existsSync(path)).map((path) => vaultFile(vaultRoot, path)), ...[...dirs].flatMap((dir) => markdownFiles(vaultRoot, dir))];
+	return [...launchers.values(), ...[...dirs].flatMap((dir) => markdownFiles(vaultRoot, dir))];
 }
 
 export const readVault = (vaultRoot: string, path: string): string => {

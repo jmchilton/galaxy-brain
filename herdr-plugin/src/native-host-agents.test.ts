@@ -200,3 +200,59 @@ describe("records", () => {
 		expect(prompts).toEqual(["Queued 1", "Any 1", "Default 1", "Any 2", "Default 2", "none"]);
 	});
 });
+
+describe("GitHub page lookups", () => {
+	const root = vault({
+		"agents/a/AGENTS.md": "",
+		"repositories/galaxy/branches/LAUNCHERS.md": "## Go\nagent_dir: a\n\nGo {name}\n",
+		"repositories/galaxy/branches/active/linked/index.md": "---\npr: 7\n---\n# Linked\n",
+		"repositories/galaxy/branches/active/late/index.md": "# Late\n",
+		"repositories/galaxy/reviews/active/7/index.md": "# Seven\n",
+		"repositories/galaxy/reviews/LAUNCHERS.md": "## Review\nstatus: untracked\nagent_dir: a\n\nReview {name}\n",
+		"repositories/pulsar/branches/active/b/index.md": "# B\n",
+	});
+	/** A host whose `gh` answers with the head branch `late`; `runs` lists every command. */
+	const deps = () => {
+		const runs: string[][] = [];
+		const host: HostDeps = {
+			vaultRoot: root,
+			run: (argv) => {
+				runs.push(argv);
+				return { status: 0, stdout: argv[0] === "gh" ? JSON.stringify({ headRefName: "late", headRepositoryOwner: { login: "jmchilton" } }) : "ok", stderr: "" };
+			},
+		};
+		return { runs, host };
+	};
+	const pull = (repo: string, number: number) => `https://github.com/galaxyproject/${repo}/pull/${number}`;
+	const keys = (request: Parameters<typeof handle>[0], host: HostDeps) => (handle(request, host) as { records: { key: string }[] }).records.map((r) => r.key);
+
+	it("asks GitHub for the head branch unless quick", () => {
+		const { runs, host } = deps();
+		const linked = ["repositories/galaxy/branches/active/linked", "repositories/galaxy/reviews/active/7"];
+		expect(keys({ type: "lookup", url: pull("galaxy", 7), quick: true }, host)).toEqual(linked);
+		expect(runs).toEqual([]);
+		expect(keys({ type: "lookup", url: pull("galaxy", 7) }, host)).toEqual(["repositories/galaxy/branches/active/late", ...linked]);
+		expect(runs.map((argv) => argv[0])).toEqual(["gh"]);
+	});
+
+	it("launches without asking GitHub when the page alone gives the record", () => {
+		const { runs, host } = deps();
+		const launch = (record: string) => handle({ type: "launch", url: pull("galaxy", 7), record, launcher: 0, profile: lookup(root).profiles[0]!.name, prompt: "x" }, host);
+		launch("repositories/galaxy/branches/active/linked");
+		expect(runs.map((argv) => argv[0] === "gh")).toEqual([false]);
+		launch("repositories/galaxy/branches/active/late");
+		expect(runs.map((argv) => argv[0] === "gh")).toEqual([false, true, false]);
+		expect(() => launch("repositories/pulsar/branches/active/b")).toThrow(/no record/);
+	});
+
+	it("offers an untracked PR's launchers", () => {
+		const { records } = handle({ type: "lookup", url: pull("galaxy", 99), quick: true }, deps().host) as { records: { key: string; launchers: { prompt: string }[] }[] };
+		expect(records.map((r) => [r.key, r.launchers.map((l) => l.prompt)])).toEqual([["untracked:galaxy/reviews/99", ["Review 99"]]]);
+	});
+
+	it("gives a stand-in in a repository tracked only by other kinds, and nothing for others", () => {
+		const { host } = deps();
+		expect(keys({ type: "lookup", url: "https://github.com/galaxyproject/pulsar/issues/3", quick: true }, host)).toEqual(["untracked:pulsar/issues/3"]);
+		for (const repo of ["nope", "..", "_defaults"]) expect(keys({ type: "lookup", url: pull(repo, 7), quick: true }, host)).toEqual([]);
+	});
+});

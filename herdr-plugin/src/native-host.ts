@@ -10,6 +10,7 @@ import { agentLaunchersPath, fillTemplate, type Launcher, launchersFor, type Rec
 import { defaultEnvironment, type Environment, launchArgv } from "../../obsidian-plugin/src/environments";
 import { type CrackDay, crackFiles, cracksPath, parseCrackDay, unreviewedCount } from "../../obsidian-plugin/src/missed-prs";
 import { defaultProfile, type Profile, profileArgs } from "../../obsidian-plugin/src/profiles";
+import type { VaultFile } from "../../obsidian-plugin/src/repository";
 import { type ListedTask, localDay, parseAgentTasks } from "../../obsidian-plugin/src/task-list";
 import { latestRound } from "../../review-factory/src/record";
 import { type RecordFileLinks, recordFileLinks } from "../../site/src/lib/file-docs";
@@ -18,10 +19,11 @@ import { isReviewableRecordKind } from "../../site/src/lib/records";
 import { FORK_OWNER, upstreamOwner } from "../../site/src/lib/repository-tabs";
 import { branchRecordsForUrl, type GithubRef, parseBranchUrl, parseGithubRef, recordsForRef } from "./github-ref";
 import { openLinks } from "./open-links";
-import { childNames, loadEnvironments, loadLaunchers, loadProfiles, loadRecords, readVault, recordFiles, vaultFiles } from "./vault";
+import { childNames, isTracked, kindFiles, loadEnvironments, loadLaunchers, loadProfiles, loadRecords, readVault, recordFiles, vaultFiles } from "./vault";
 
 export type Request =
-	| { type: "lookup"; url?: string }
+	/** `quick` skips asking GitHub for a PR's head branch, so a branch record that doesn't link its PR is missed. */
+	| { type: "lookup"; url?: string; quick?: boolean }
 	| { type: "records"; refs: string[] }
 	/** A `<repo>/<kind>/<name>` record's landing page. */
 	| { type: "recordPage"; ref: string }
@@ -151,9 +153,8 @@ export function agentsOverview(vaultRoot: string, today = localDay()): AgentsOve
 	return { agents, profiles, environments: environmentChoices(vaultRoot) };
 }
 
-/** Every record, or just those `refs` name, which skips reading the whole vault. */
-export function vaultRecords(vaultRoot: string, refs?: string[]) {
-	const files = refs ? recordFiles(vaultRoot, refs) : vaultFiles(vaultRoot);
+/** The records in `files`; all of the vault's by default, which is slow. */
+export function vaultRecords(vaultRoot: string, files = vaultFiles(vaultRoot)) {
 	const records = loadRecords(vaultRoot, files);
 	const body = (r: RecordRef) => (r.dir ? readVault(vaultRoot, `${r.dir}/index.md`) : "");
 	const titles = new Map(records.map((r) => [r.dir, r.title]));
@@ -167,9 +168,10 @@ function recordsFor(vaultRoot: string, url: string | undefined, headBranch?: Hea
 	const pr = url ? parseGithubRef(url) : null;
 	const branch = url && !pr ? parseBranchUrl(url) : null;
 	const repo = pr?.repo ?? branch?.repo;
-	if (!url || !repo) return null;
-	const vault = vaultRecords(vaultRoot);
-	if (!vault.records.some((r) => r.repo === repo)) return null;
+	if (!url || !repo || !isTracked(vaultRoot, repo)) return null;
+	// Any branch could be the PR's or the page's; a review or issue record is named for its number.
+	const files = [...(pr?.kind === "issues" ? [] : kindFiles(vaultRoot, repo, "branches")), ...(pr ? recordFiles(vaultRoot, [`${repo}/${pr.kind}/${pr.number}`]) : [])];
+	const vault = vaultRecords(vaultRoot, files);
 	const records = pr ? recordsForRef(pr, vault.records, vault.body, headBranch?.(pr)) : branchRecordsForUrl(url, vault.records)!;
 	const name = pr ? String(pr.number) : (records[0]?.name ?? branch!.path);
 	return { ...vault, ref: { repo, kind: pr?.kind ?? "branches", name }, records };
@@ -199,7 +201,7 @@ function lookupRecord(vaultRoot: string, vault: Pick<VaultRecords, "body" | "tit
 
 /** `<repo>/<kind>/<name>` refs to their records in any status; null when not in this vault. */
 export function recordsByRef(vaultRoot: string, refs: string[]): Array<{ ref: string; record: LookupRecord | null }> {
-	const vault = vaultRecords(vaultRoot, refs);
+	const vault = vaultRecords(vaultRoot, recordFiles(vaultRoot, refs));
 	const launchers = loadLaunchers(vaultRoot, vault.files);
 	const profiles = loadProfiles(vaultRoot);
 	return refs.map((ref) => {
@@ -245,7 +247,7 @@ function relatedRecords(vaultRoot: string, body: string, repo: string): RelatedR
 
 /** Null when the record isn't in this vault. */
 export function recordPage(vaultRoot: string, ref: string): RecordPage | null {
-	const vault = vaultRecords(vaultRoot, [ref]);
+	const vault = vaultRecords(vaultRoot, recordFiles(vaultRoot, [ref]));
 	const record = vault.records.find((r) => `${r.repo}/${r.kind}/${r.name}` === ref);
 	if (!record) return null;
 	const profiles = loadProfiles(vaultRoot);
@@ -319,16 +321,18 @@ export function reply(request: Request, deps: HostDeps): { ok: true; result: unk
 export function handle(request: Request, deps: HostDeps): unknown {
 	switch (request.type) {
 		case "lookup":
-			return lookup(deps.vaultRoot, request.url, ghHeadBranch(deps.run));
+			return lookup(deps.vaultRoot, request.url, request.quick ? undefined : ghHeadBranch(deps.run));
 		case "records":
 			return recordsByRef(deps.vaultRoot, request.refs);
 		case "recordPage":
 			return recordPage(deps.vaultRoot, request.ref);
 		case "launch": {
-			const found = request.url ? recordsFor(deps.vaultRoot, request.url, ghHeadBranch(deps.run)) : vaultRecords(deps.vaultRoot);
-			const record = found?.records.find((r) => recordKey(r) === request.record);
-			if (!found || !record) throw new Error(`no record ${request.record}${request.url ? ` for ${request.url}` : ""}`);
-			const launcher = launchersFor(loadLaunchers(deps.vaultRoot, found.files), record)[request.launcher];
+			const matching = (found: { files: VaultFile[]; records: RecordRef[] } | null) => ({ files: found?.files, record: found?.records.find((r) => recordKey(r) === request.record) });
+			let { files, record } = matching(request.url ? recordsFor(deps.vaultRoot, request.url) : vaultRecords(deps.vaultRoot));
+			// Asking GitHub is slow, so only for a record the page alone doesn't give.
+			if (!record && request.url) ({ files, record } = matching(recordsFor(deps.vaultRoot, request.url, ghHeadBranch(deps.run))));
+			if (!files || !record) throw new Error(`no record ${request.record}${request.url ? ` for ${request.url}` : ""}`);
+			const launcher = launchersFor(loadLaunchers(deps.vaultRoot, files), record)[request.launcher];
 			if (!launcher) throw new Error(`no launcher ${request.launcher} for ${request.record}`);
 			const profile = findProfile(deps.vaultRoot, request.profile);
 			const environment = findEnvironment(deps.vaultRoot, request.environment);
