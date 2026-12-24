@@ -15,7 +15,12 @@ Status: `branches_ready_for_final_review`. Hardened and polished at head `1da1c3
 
 No PR, and none to be opened without John's say.
 
-CI (fork push runs on `jmchilton/galaxy`): on the previous head `f92b1ceaa69` "Python linting" passed, confirming the mypy fix, and nothing failed before the polish push cancelled eight runs; runs on `1da1c333ef8` are pending, with "Test Galaxy packages", "Converter tests" and "macOS startup" not yet seen green on this branch.
+CI (fork push runs on `jmchilton/galaxy`) on `1da1c333ef8`: 18 runs passed and two were red, both diagnosed as unrelated below and rerun once.
+
+## CI reds on `1da1c333ef8`
+
+- **"macOS startup" (run 51623919029): unrelated, never ran.** Both startup jobs were cancelled with "The job was not acquired by Runner of type hosted even after multiple attempts"; the build-client job passed. No test ran, so nothing failed in it.
+- **"Toolshed tests" (run 51623919036): unrelated, looks flaky.** One of 563 tests failed, on Python 3.15 standalone only: `test_shed_repositories.py::TestShedRepositoriesApi::test_reset_on_repository`, `assert 0 == 1`. It passed on 3.11 standalone and on both API jobs of the same run, and the branch changes no file under `lib/tool_shed`.
 
 ## Open for John
 
