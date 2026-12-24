@@ -10,3 +10,4 @@ Workbook parsing has no note of its own: `Component - Data Fetch` gives it a few
 
 - vault/repositories/galaxy/branches/active/workbook_numeric_cells_26_2/index.md: how typed Excel cells flow through both parsers into models, validation and the client.
 - vault/repositories/galaxy/branches/active/workbook_blank_rows_26_2: which rows are read, skipped or rejected, where generated help cells sit relative to read columns, and size limits.
+- vault/repositories/galaxy/branches/active/workbook_wide_sheets_26_2: what the Excel and text readers load and keep per cell, the row shape they hand both parsers, and how memory follows sheet width and row count.

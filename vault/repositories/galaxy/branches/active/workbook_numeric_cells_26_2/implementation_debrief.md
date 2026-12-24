@@ -2,7 +2,7 @@
 
 **STATUS: BLOCKED on a scope decision.** The branch is hardened and safe to send to review as it stands. It is parked because the second [scope evaluation](scope_evaluation.md) recommends one more small expansion, and a second scope change is John's call.
 
-Branch `workbook_numeric_cells_26_2`, 12 commits on `release_26.2` at `fe84c387a65`, head `09f871346b2`, pushed to `jmchilton`. It implements [workbook_numeric_names](../../../../../projects/galaxy_field_guides/blockers/workbook_numeric_names.md). There is no GitHub issue and no PR.
+Branch `workbook_numeric_cells_26_2`, 13 commits on `release_26.2` at `fe84c387a65`, head `f92b1ceaa69`, pushed to `jmchilton`. Hardening ran at `09f871346b2`; the commit on top only types `_is_cell_of_column_type` as a type guard, to fix a mypy error CI found (the full `make mypy` now passes), with no behavior change. It implements [workbook_numeric_names](../../../../../projects/galaxy_field_guides/blockers/workbook_numeric_names.md). There is no GitHub issue and no PR.
 
 ```
 exists /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/workbook_numeric_cells_26_2/differential-review/snapshots/20261223T192606Z-hardening-09f871346b24.json
@@ -48,7 +48,7 @@ Text forms: `1` and `1.0` give `1`; `1.5` gives `1.5`; booleans give `TRUE`/`FAL
 
 ## Sibling branch
 
-`workbook_blank_rows_26_2` (another session) owns the row loops in both `_load_row_data` functions. This branch edits nothing inside them. Its final head `d19f6b3acf9` merges into `09f871346b2` with no conflicts and 212 tests pass on the merge. Both sessions rechecked the merge after every push.
+`workbook_blank_rows_26_2` (another session) owns the row loops in both `_load_row_data` functions. This branch edits nothing inside them. Its head `1da06440452` merges into `f92b1ceaa69` with no conflicts and 212 tests pass on the merge. Both sessions rechecked the merge after every push.
 
 Two bugs reviewers found here are fixed by the sibling and not by this branch: an identifier or URI of `0` ends the sheet. The numeric-name fix is complete only with both branches.
 

@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: release_26.2
+child_branches: workbook_wide_sheets_26_2
 ---
 # workbook_blank_rows_26_2
 
@@ -8,13 +9,15 @@ upstream_base_branch: release_26.2
 
 ## Status
 
-Status: `branches_implemented_needs_ci`. READY; re-scoped once and hardened twice. Head `d19f6b3acf9`. Alt: `workbook_blank_rows_26_2_alt_original_scope`. Worktree: `~/projects/worktrees/galaxy/branch/workbook_blank_rows_26_2`.
+Status: `branches_ready_for_final_review`. Polished; head `381cb084ddf`, four commits on `release_26.2`. Alt: `workbook_blank_rows_26_2_alt_original_scope`. Worktree: `~/projects/worktrees/galaxy/branch/workbook_blank_rows_26_2`.
 
-No PR yet, and none to be opened without John's say.
+No PR, and John hasn't approved opening one. No GitHub issue has been filed.
 
-CI not yet seen.
+CI on the fork at `381cb084ddf` was still running at hand-off. At `1da06440452`, the same tree without the last two commits, nothing failed and Python linting passed, but the push cancelled six runs before a verdict: Test Galaxy packages, macOS startup, Playwright, Integration, Toolshed and Build docs.
 
-Workbook import no longer stops silently at the first blank row. Blank rows are skipped, and a row with an identifier but no link is rejected by row number, in both the fetch and sample sheet parsers. Plan: [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md). No GitHub issue, by John's instruction.
+Workbook import no longer stops silently at the first blank row. Blank rows are skipped, and a row with an identifier but no link is rejected by row number, in both the fetch and sample sheet parsers. Plan: [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md).
+
+[PR description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Checklist](pr_checklist.md) · [Polish debrief](polish_debrief.md)
 
 [Implementation](implementation_debrief.md) · [Initial implementation](initial_implementation_debrief.md) · [Re-scope](implementation_rescope_debrief.md) · [Research](brain_research.md) · [Test challenges](test_challenges_debrief.md) · [Codex](codex_review.md) · [Code quality](thermo_nuclear_review.md) · [Baseline refactor](baseline_refactor.md) · [Scope evaluation](scope_evaluation.md) · Alt: [original scope](alts/original_scope.md) · Round 1 hardening: [earlier_drafts/1/](earlier_drafts/1/)
 
@@ -26,3 +29,7 @@ Workbook import no longer stops silently at the first blank row. Blank rows are 
   - The Excel reader uses openpyxl's private `Worksheet._cells`. The alt avoids it at the cost of a 1000-blank-row cutoff.
   - Rows holding only added metadata are skipped without a message.
   - Whether to backport to 25.1-26.1 as a separate branch.
+  - Whether to file a GitHub issue first. The description opens without an issue number.
+  - Two commits added in polish, each droppable on its own: the sample sheet wizard shows a rejected workbook's message (client), and the cells a short text line lacks are read as empty in fetch workbooks, where they used to break the wizard or raise `KeyError`.
+  - A sheet with identifiers prefilled below the last link is now rejected whole until those rows are completed or cleared.
+  - Text typed in the link column below a blank row is now read as a row.
