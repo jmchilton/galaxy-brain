@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: release_26.2
+child_branches: workbook_wide_sheets_26_2
 ---
 # workbook_blank_rows_26_2
 
