@@ -3,6 +3,7 @@ upstream_base_branch: release_25.1
 related_records:
   - galaxy/branches/tool_patches
   - galaxy/branches/tool_patches_block_unreadable_25_1
+pr_title: "[25.1] Tool patch follow-ups: clearer removal mismatches, shorter admin page"
 ---
 
 # Tool patches 25.1 follow-ups: removal messages, shorter admin page
