@@ -13,7 +13,7 @@ Status: `branches_ready_for_final_review`. Polished; head `381cb084ddf`, four co
 
 No PR, and John hasn't approved opening one. No GitHub issue has been filed.
 
-CI on the fork at `381cb084ddf` was still running at hand-off. At `1da06440452`, the same tree without the last two commits, nothing failed and Python linting passed, but the push cancelled six runs before a verdict: Test Galaxy packages, macOS startup, Playwright, Integration, Toolshed and Build docs.
+CI on the fork at `381cb084ddf`: 19 runs passed, two skipped (CWL conformance, Test Galaxy packages for Pulsar), and only macOS startup (run 51623531116) is red, diagnosed as unrelated: neither startup job got a macOS runner ("The job was not acquired by Runner of type hosted even after multiple attempts"), so both were cancelled with no steps run, and its client build job passed. Its failed jobs were rerun once on 2026-12-24.
 
 Workbook import no longer stops silently at the first blank row. Blank rows are skipped, and a row with an identifier but no link is rejected by row number, in both the fetch and sample sheet parsers. Plan: [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md).
 
