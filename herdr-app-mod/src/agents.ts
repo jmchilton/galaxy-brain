@@ -238,7 +238,7 @@ export default class GbAgents extends View {
 		const rows = compact
 			? [...groups.flatMap((g) => g.rows.map((r) => this.railRow(t, r, shown))), ...pages.map((p) => this.railPage(t, p, shown))]
 			: [
-					...groups.flatMap((g) => [this.header(t, g), ...(this.folded.has(g.id) ? [] : g.rows.map((r) => this.row(t, r, shown)))]),
+					...groups.flatMap((g) => [...(g.header ? [this.header(t, g)] : []), ...(g.header && this.folded.has(g.id) ? [] : g.rows.map((r) => this.row(t, r, shown)))]),
 					...(pages.length ? [this.header(t, pageGroup), ...(this.folded.has(PAGES.id) ? [] : pages.map((p) => this.pageRow(t, p, shown)))] : []),
 				];
 		return v_flex()

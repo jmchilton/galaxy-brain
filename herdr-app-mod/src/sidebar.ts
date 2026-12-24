@@ -47,26 +47,34 @@ export const canFork = (p: SidebarPane): boolean => p.program.agent && Boolean(p
 export interface SidebarGroup {
 	id: string;
 	label: string;
+	/** False for the desks, shown as top-level rows. */
+	header: boolean;
 	rows: SidebarPane[];
 }
 
 export const OTHER = "Other";
+const DESKS_LABEL = "Desks";
+/** Agent dirs that include _shared/DESK.md. */
+const DESKS = new Set(["duet", "telegram"]);
 export const RANK: Record<string, number> = { blocked: 4, done: 3, working: 2, idle: 1 };
 
 /** The agent dir an agent pane is grouped under; null for shells and agents elsewhere. */
 const agentDirOf = (p: SidebarPane): string | null => (p.program.agent && agentContext(p.cwd)?.agentDir) || null;
 
-/** Terminals by agent dir, alphabetically; shells and agents elsewhere go in Other, last. Rows keep pane order, so they don't jump on status changes. */
+const isDesk = (p: SidebarPane): boolean => DESKS.has(agentDirOf(p) ?? "");
+
+/** Desk agents first, headerless; then terminals by agent dir, alphabetically; shells and agents elsewhere go in Other, last. Rows keep pane order, so they don't jump on status changes. */
 export function groupPanes(panes: SidebarPane[]): SidebarGroup[] {
 	const groups = new Map<string, SidebarPane[]>();
 	for (const p of panes) {
 		if (!p.terminal) continue;
-		const label = agentDirOf(p) ?? OTHER;
+		const label = isDesk(p) ? DESKS_LABEL : (agentDirOf(p) ?? OTHER);
 		groups.set(label, [...(groups.get(label) ?? []), p]);
 	}
+	const last = (label: string) => (label === DESKS_LABEL ? -1 : Number(label === OTHER));
 	return [...groups]
-		.sort(([a], [b]) => Number(a === OTHER) - Number(b === OTHER) || a.localeCompare(b))
-		.map(([label, rows]) => ({ id: `grp-${label}`, label, rows }));
+		.sort(([a], [b]) => last(a) - last(b) || a.localeCompare(b))
+		.map(([label, rows]) => ({ id: `grp-${label}`, label, header: label !== DESKS_LABEL, rows }));
 }
 
 export interface PagePane {
@@ -152,9 +160,10 @@ function subject(p: SidebarPane): string | null {
 	return p.name.startsWith(`${dir}-`) ? p.name.slice(dir.length + 1) : null;
 }
 
-/** Launch name's subject plus the title (full name as tooltip); a bare or numeric subject gives way to the title; else the title, else the program. */
+/** A desk's launch name plus the title; else the launch name's subject plus the title (full name as tooltip); a bare or numeric subject gives way to the title; else the title, else the program. */
 export function rowText(p: SidebarPane): { name: string; detail: string | null; tooltip?: string } {
 	const detail = telling(p);
+	if (p.name && isDesk(p)) return { name: p.name, detail };
 	const rest = subject(p);
 	if (p.name && rest !== null && /^[\d-]*$/.test(rest)) return detail ? { name: detail, detail: null, tooltip: p.name } : { name: p.name, detail: null };
 	if (p.name && rest) return { name: rest, detail, tooltip: p.name };
