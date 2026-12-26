@@ -10,11 +10,11 @@ parent_branch: selenium_standalone_package
 
 ## Status
 
-Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalone_package`, head `b49e909da92`.
+Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalone_package`, head `5932b0a3a5b`.
 
 No PR.
 
-CI pending on `b49e909da92`.
+CI pending on `5932b0a3a5b`.
 
 ## Standing instructions
 
