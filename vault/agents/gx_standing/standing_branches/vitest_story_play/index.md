@@ -23,3 +23,4 @@ Move client test setup into Storybook stories and user-visible assertions into b
 - Title `[RFC][WIP] Adopt Storybook for richer, easier review of client unit tests` chosen by John 2026-10-20; keep draft.
 - Extract small domain batches (roughly 5–10 tests) when John requests.
 - 2026-11-02 John: one round straight onto the foundation; collapse stories and play into one lane (one commit per component). Stack: dev → `vitest_story_foundation` → `vitest_readability` → `vitest_story_play` (also `vitest_real_api_calls`, `vitest_readability_with_churn` on readability).
+- 2026-12-26 John: refresh, harden and polish `vitest_story_foundation`, no PR yet. Then rebase `vitest_readability` onto it and `vitest_story_play` onto that; the lanes keep descending on each other.
