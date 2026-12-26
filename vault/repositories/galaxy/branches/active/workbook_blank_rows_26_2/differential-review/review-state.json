@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-26T16:20:14.538Z",
+  "hunks": {
+    "h1:3dc61698d47f27ab": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "client/src/components/Collections/SampleSheetWizard.test.ts",
+      "reviewedAt": "2026-12-26T16:19:39.037Z"
+    },
+    "h1:c35b85f3d48e0250": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "client/src/components/Collections/SampleSheetWizard.vue",
+      "reviewedAt": "2026-12-26T16:19:45.315Z"
+    },
+    "h1:572e3b3eb244587b": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "client/src/components/Collections/SampleSheetWizard.vue",
+      "reviewedAt": "2026-12-26T16:19:45.315Z"
+    },
+    "h1:7274a368e09f4d1c": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "client/src/components/Collections/SampleSheetWizard.vue",
+      "reviewedAt": "2026-12-26T16:19:45.315Z"
+    },
+    "h1:e4df7dba7b2f67f2": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "client/src/components/Collections/SampleSheetWizard.vue",
+      "reviewedAt": "2026-12-26T16:19:45.315Z"
+    },
+    "h1:7a6fefdfbb69e8b8": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "client/src/components/Collections/SampleSheetWizard.vue",
+      "reviewedAt": "2026-12-26T16:19:45.315Z"
+    },
+    "h1:632f61e997f943e8": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:19:51.572Z"
+    },
+    "h1:cb48df1e33c81e0d": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:19:51.572Z"
+    },
+    "h1:7d0f65b237fee043": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:20:01.291Z"
+    },
+    "h1:ba0dbb12a059e8e8": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:20:01.291Z"
+    },
+    "h1:227103cbff043ff2": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:20:01.291Z"
+    },
+    "h1:ca3ce53423831078": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:20:01.291Z"
+    },
+    "h1:bdad5253a3cbb324": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:20:01.291Z"
+    },
+    "h1:6e53439c95b52967": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:20:04.368Z"
+    },
+    "h1:b5090944a3511b38": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:20:04.368Z"
+    },
+    "h1:ab8e5802dc8a5d0f": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:20:04.368Z"
+    },
+    "h1:4880e48d97085dd7": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:20:04.368Z"
+    },
+    "h1:e5eb9c3187e7b6fd": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "test/unit/app/tools/test_fetch_workbooks.py",
+      "reviewedAt": "2026-12-26T16:20:09.122Z"
+    },
+    "h1:811a09e77fb65f03": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "test/unit/app/tools/test_fetch_workbooks.py",
+      "reviewedAt": "2026-12-26T16:20:09.122Z"
+    },
+    "h1:ccadc3e06326af7c": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:20:10.369Z"
+    },
+    "h1:3fe26fab1afeb01a": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:20:10.369Z"
+    },
+    "h1:341b016dfdd73b70": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:20:10.369Z"
+    },
+    "h1:c4517c01b068fea8": {
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:20:10.369Z"
+    }
+  },
+  "commits": {
+    "2476adae03ff91c13acb2de84deb2e8a7f732697": {
+      "sha": "ea353db73883453149a17e306373e4c59fe0d70d",
+      "subject": "Baseline tests for workbook rows beside instructions and trailing blank rows",
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "signedOffAt": "2026-12-26T16:20:12.493Z"
+    },
+    "01f7700111992dac789110796c19513c5c94f720": {
+      "sha": "383fc366965db6c6246acebbce86eaae4556a5b6",
+      "subject": "Skip blank workbook rows and reject rows missing their first column",
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "signedOffAt": "2026-12-26T16:20:12.916Z"
+    },
+    "ab0b9467ffb43b32ce9e512bde84dc8255044e15": {
+      "sha": "e05af1bae32ec4c50c9ddd62e135b4cb01dd1481",
+      "subject": "Show why a sample sheet workbook was rejected",
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "signedOffAt": "2026-12-26T16:20:13.764Z"
+    },
+    "d69e48346a471be34c84e1da90ad4baeaf011034": {
+      "sha": "381cb084ddf0c4ea986845e04df1440440120cf6",
+      "subject": "Read the cells a short text workbook line lacks as empty",
+      "snapshotId": "20261226T161933Z-revision-381cb084ddf0",
+      "signedOffAt": "2026-12-26T16:20:14.538Z"
+    }
+  }
+}

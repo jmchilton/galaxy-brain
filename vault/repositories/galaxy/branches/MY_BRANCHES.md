@@ -22,6 +22,7 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 - [`job_cache_own_metadata_files_25_1`](active/job_cache_own_metadata_files_25_1/index.md) — Job cache and copied outputs own their metadata files, so pgcleanup purging the source keeps them. Base `release_25.1`. [#24902](https://github.com/galaxyproject/galaxy/pull/24902).
 - [`issue_25040_collection_paths_rewrite_26_2`](active/issue_25040_collection_paths_rewrite_26_2/index.md) — Collection and metadata file accessors give tools compute-side paths; nested export layout fix (#25040). [#25049](https://github.com/galaxyproject/galaxy/pull/25049).
 - [`issue_25004_mapped_job_outputs_26_1`](active/issue_25004_mapped_job_outputs_26_1/index.md) — Job Outputs on Dataset Details no longer lists the map-over HDCA as each mapped job's output. [#25067](https://github.com/galaxyproject/galaxy/pull/25067).
+- [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows instead of stopping at the first; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
@@ -100,7 +101,6 @@ None yet.
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
-- [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows instead of stopping at the first; rows with an identifier but no link fail by row number. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workbook_blank_rows_26_2?expand=1).
 - [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [Open PR](https://github.com/jmchilton/galaxy/compare/workbook_blank_rows_26_2...jmchilton:galaxy:workbook_wide_sheets_26_2?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types collection matching, structure, type description, registry modules; fixes two latent map-over bugs. Head `7fc6c4d3317`. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
