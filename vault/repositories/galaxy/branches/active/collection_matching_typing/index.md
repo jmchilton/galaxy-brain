@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: dev
 related_records:
+  - galaxy/branches/empty_collection_matching_26_2
   - galaxy/branches/subworkflow_mapping
   - galaxy/branches/mapping_axes_model
 ---
@@ -22,7 +23,7 @@ Fork CI on `cb69edc0b9d` just started; locally mypy, lint, 567 unit, 43 API and 
 ## Open questions
 
 - Keep the four `is None` checks in `workflow/map_over.py`? They were approved as having no visible effect, but some subworkflows mapped over an empty collection now fail or run jobs where `dev` ran none ([results](polish_debrief.md#the-open-question)). Recommended: apply [`map_over_checks_option.patch`](map_over_checks_option.patch), which restores `dev`'s checks there and keeps the `matching.py` fix.
-- Is it fine that two empty collections of different types no longer match (tool API: 200 on `dev`, 400 here)? It follows from the `matching.py` fix.
+- John (2026-12-26): refusing to match two empty collections of different types is a bug fix. The `matching.py` check goes to `release_26.2` on its own as `empty_collection_matching_26_2`, and reaches `dev` by merge-forward; this branch drops its copy after that.
 
 ## Decisions
 

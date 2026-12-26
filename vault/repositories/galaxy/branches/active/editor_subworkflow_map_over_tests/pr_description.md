@@ -31,7 +31,7 @@ Three commits, 5 files. The production change is a three-line helper in `termina
 
 ## Risks
 
-Risks are minimal. This is a client-only correction to which connections the editor offers for subworkflow steps; it changes no API, payload or scheduling (a two-way door). Saved workflows with a mismatched connection into a subworkflow collection input will now show it as invalid when opened in the editor, which is correct but newly visible.
+Risks are minimal. This is a client-only correction to which connections the editor offers for subworkflow steps; it changes no API, payload or scheduling (a two-way door). Saved workflows with a mismatched connection into a subworkflow collection input will now show it as invalid when opened in the editor, which is correct but newly visible. That includes connections the backend runs today without checking the declared type, such as a `list:paired` into an input declared `list`. An input that declares no collection type still accepts any collection.
 
 ## Context
 
