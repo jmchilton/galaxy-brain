@@ -1,6 +1,6 @@
 Revives the core of 🔀 #21199: browser tests and `gx-dump-tour` runs write their screenshots up as Markdown, HTML and PDF stories.
 
-Galaxy's browser tests call `self.screenshot()` about 400 times, and 8 tests carry the `gtn_screenshot` marker because they exist to produce Galaxy Training Network screenshots. All of it lands in one flat directory of loose PNGs, with no order and no text. `gx-dump-tour` has the same problem: it writes `0.png`, `1.png`, … and leaves the tour's text behind. With this branch, set `GALAXY_TEST_STORIES_DIRECTORY` and each `@selenium_test` writes a story, and every `gx-dump-tour` run writes one. Here's `gx-dump-tour config/plugins/tours/core.history.yaml`:
+Galaxy's browser tests call `self.screenshot()` about 500 times, and 8 tests carry the `gtn_screenshot` marker because they exist to produce Galaxy Training Network screenshots. All of it lands in one flat directory of loose PNGs, with no order and no text. `gx-dump-tour` has the same problem: it writes `0.png`, `1.png`, … and leaves the tour's text behind. With this branch, set `GALAXY_TEST_STORIES_DIRECTORY` and each `@selenium_test` writes a story, and every `gx-dump-tour` run writes one. Here's `gx-dump-tour config/plugins/tours/core.history.yaml`:
 
 ![story.html written by gx-dump-tour for the History tour](https://raw.githubusercontent.com/jmchilton/galaxy/pr-assets-selenium_stories_core/screenshots/story_html_core_history.png)
 
@@ -34,15 +34,17 @@ $GALAXY_TEST_STORIES_DIRECTORY/
 
 - `screenshot(label, caption=None)`. The caption defaults to the label. With stories on, the image goes into the story directory as `NNN_<label>.png`. If `GALAXY_TEST_SCREENSHOTS_DIRECTORY` is also set, it gets a copy rather than a second capture, because the page has moved on.
 - `document(markdown)` adds narration between screenshots. It does nothing when stories are off.
-- `selenium_test` writes the story on success, on skip and on final failure. A failed run ends with a "Test Failed" note that quotes the exception and names the run's error directory, when one was written. On retry the story is reset, so screenshots from the discarded attempt stay out of the document and the zip.
+- `selenium_test` writes the story on success, on skip and on final failure. A failed run ends with a "Test Failed" note that quotes the exception and names the run's error directory, when one was written. A skipped one ends with the reason it was skipped. On retry the story is reset, so screenshots from the discarded attempt stay out of the document and the zip.
 - `test_run_apply_rules_tutorial` captions all 15 screenshots and narrates two steps. Its `_tool_apply_with_source` helper now takes `(label, caption)` pairs.
+
+- A new section, "Screenshots and Stories" in `doc/source/dev/writing_tests.md`, documents both variables and `gx-dump-tour`.
 
 </details>
 
 <details><summary>Tours</summary>
 
 - `StoryTourCallback` (`galaxy/selenium/stories/tours.py`) adds each step to the context's story: a highlighted screenshot, then the step's text. The stock tour tests' callback subclasses it, so with stories on they narrate the four stock tours.
-- `gx-dump-tour` is built on the same callback. Each run gets its own story directory under `-o` (default `tour_dumps`), plus a `latest` link. When a walk fails or is interrupted, the steps it reached are still written, with a "Tour Failed" marker. The command prints where that partial story went and re-raises the error. If the story itself can't be written, the command fails. This also fixes two bugs: the old `%s` epoch timestamp, and the unformatted "exists" error.
+- `gx-dump-tour` is built on the same callback. Each run gets its own story directory under `-o` (default `tour_dumps`), plus a `latest` link. When a walk fails or is interrupted, the steps it reached are still written, with a "Tour Failed" note that quotes the error. The command prints where that partial story went and re-raises the error. If the story itself can't be written, the command fails. This also fixes two bugs: the old `%s` epoch timestamp, and the unformatted "exists" error.
 - `cli.DriverWrapper` is now a `GalaxySeleniumContext`, so it shares `screenshot()`, `document()` and URL building with the test framework. It drops its own copies.
 - `load_tour_steps`, `load_tour_from_path` and `get_tour_id_from_path` move from `galaxy.tours._impl` to `galaxy.navigation.tours`. The tours registry, `validate.py` and `run_tour` now share one loader, so `run_tour` sees normalized steps (`intro` → `content`, with `title_default` applied).
 - Selenium's `highlight_element` skips an element that has gone stale instead of raising, which matches how Playwright treats a detached handle. A live `test_core_history` run with stories on hit this under Selenium at "Dataset information", where the history item re-renders after upload.
@@ -51,26 +53,27 @@ $GALAXY_TEST_STORIES_DIRECTORY/
 
 <details><summary>Packaging</summary>
 
-- `to_html`, `to_pdf_raw` and `weasyprint_available` move from `galaxy.managers.markdown_util` into a new `galaxy.util.markdown_convert`, along with `markdown_export_base.css`. The CSS is a pure rename, and its `MANIFEST.in` entry moves from galaxy-app to galaxy-util. `galaxy-selenium` can't import `galaxy-app`.
+- Markdown conversion (`to_html`, `to_plain_text`, `to_pdf_raw`, `weasyprint_available`) moves from `galaxy.managers.markdown_util` into a new `galaxy.util.markdown_convert`, because `galaxy-selenium` can't import `galaxy-app`. The stylesheet and the three test files move with it. The code is unchanged apart from the type annotations dev now requires of new modules.
+  - ***PDFs still load nothing but `data:` URLs.*** A story embeds its screenshots in the PDF rather than asking `to_pdf_raw` to read files.
   - It's a new module rather than `galaxy.util.markdown`, because `galaxy.datatypes` imports that module on the metadata path, and a top-level `import markdown` there would load Markdown on every `set_metadata`.
   - The new extra `galaxy-util[markdown-convert] = ["Markdown"]` is now required by `galaxy-selenium`. weasyprint stays optional (cairo/Pango, #9651), and a story without it is written without `story.pdf`.
 - `galaxy-test-selenium` gets its own package test suite (`test/unit/test_selenium/`, linked from `packages/test_selenium/tests`), which holds the `selenium_test` decorator tests.
-- That suite surfaced a separate bug. Since #23525, `galaxy_test.base.api` imports `galaxy.celery` at module level, so it, and everything that imports it, fails to import from the published packages, because galaxy-test-base doesn't depend on galaxy-app. The import now happens inside the `celery_parameters` fixture. This piece can be split into its own PR if preferred.
-- `dump_test_information` now shares the run-directory and `latest` helpers with stories.
+- That suite surfaced a separate bug. Since #23525, `galaxy_test.base.api` imports `galaxy.celery` at module level, but galaxy-test-base doesn't depend on galaxy-app. On a clean install of the published 25.1.3 or 26.1.2 package, `import galaxy_test.base.api` raises `ModuleNotFoundError`. The import now happens inside the `celery_parameters` fixture. It's the first commit, so it can be split into its own PR if preferred.
+- `dump_test_information` now shares the run-directory and `latest` helpers with stories. `latest` is now a relative link; the old one was broken when `GALAXY_TEST_ERRORS_DIRECTORY` was set to a relative path.
 
 </details>
 
 ## Risks
 
-The one-way doors are small and in packaging and the CLI. `galaxy-selenium` gains a hard Markdown dependency. `to_html` leaves `galaxy.managers.markdown_util`. `gx-dump-tour`'s output layout changes.
+The one-way doors are small and in packaging and the CLI. `galaxy-selenium` gains a hard Markdown dependency. `to_html` and `to_plain_text` leave `galaxy.managers.markdown_util`. `gx-dump-tour`'s output layout changes.
 
 <details><summary>Risk Details</summary>
 
-- `to_html` leaves the `galaxy.managers.markdown_util` namespace with no re-export. `to_pdf_raw` and `weasyprint_available` are still imported there, and none of the three was in `__all__`. Nothing in this repository imports `to_html` from the old path.
+- `to_html` and `to_plain_text` leave the `galaxy.managers.markdown_util` namespace with no re-export. `to_pdf_raw` and `weasyprint_available` are still imported there, and none of the four was in `__all__`. Nothing in this repository imports the moved names from the old path.
 - Installing `galaxy-selenium` now pulls in Markdown, which is pure Python. weasyprint stays optional.
 - `gx-dump-tour -o` now names the parent of per-run directories, not the output directory itself. The default is now `tour_dumps`, and PNGs have numbered names such as `000_step_0.png`.
 - `cli.DriverWrapper.target_url` is gone in favor of the context's `url` and `target_url_from_selenium`.
-- Error-directory names change shape, from `<test><YYYYmmddHHMM><epoch>` to `<test><YYYYmmddHHMMSS>_<id>`. They're created by `tempfile.mkdtemp`, so their mode is 0700. The `latest` symlink is unchanged.
+- Error-directory names change shape, from `<test><YYYYmmddHHMM><epoch>` to `<test><YYYYmmddHHMMSS>_<id>`. They're created by `tempfile.mkdtemp`, so their mode is 0700. The `latest` symlink becomes relative.
 - `screenshot()` gains an optional `caption`. Overrides with the old signature still work unless a caller passes a caption.
 - With stories on, the tour tests highlight each step's target while they walk the tour.
 
@@ -144,9 +147,9 @@ Builds on 🔀 #23851, which added tour target highlighting and the E2E tour abs
 
 <details><summary>Tests and manual runs</summary>
 
-- `test/unit/selenium/test_story.py` covers the story model and run lifecycle. `test_tours.py` covers the tour loader and `StoryTourCallback`, and `test_dump_tour.py` covers per-run directories, `latest`, partial stories on failure or Ctrl-C, and write failures. `test_has_driver.py` covers stale highlights, and `test_context.py` covers `DriverWrapper` as a context.
+- `test/unit/selenium/test_story.py` covers the story model, the screenshots embedded in the PDF, and the run lifecycle. `test_tours.py` covers the tour loader and `StoryTourCallback`, and `test_dump_tour.py` covers per-run directories, `latest`, partial stories on failure or Ctrl-C, and write failures. `test_has_driver.py` covers stale highlights, and `test_context.py` covers `DriverWrapper` as a context.
 - `test/unit/test_selenium/test_selenium_test_decorator.py` covers the `selenium_test` glue, the failure note and screenshot routing.
-- `test/unit/util/test_markdown_convert.py` covers `to_pdf_raw(directory=)`, cleanup, and missing weasyprint.
+- `test/unit/util/test_markdown_to_html.py`, `test_markdown_to_plain_text.py` and `test_markdown_pdf.py` move with the code they cover.
 - Manual tour runs, against a running Galaxy:
 
   ```sh
@@ -161,7 +164,7 @@ Builds on 🔀 #23851, which added tour target highlighting and the E2E tour abs
   open /tmp/stories/latest/story.html
   ```
 
-- The screenshots above come from these runs under Playwright: `core.history` wrote 19 steps, and the tutorial test passed with 15. With weasyprint installed, the same stories rendered `story.pdf`, with one captioned screenshot per page.
+- The screenshots above come from these runs under Playwright: `core.history` wrote 19 steps, and the tutorial test passed with 15. The tutorial test passed again after the December rebase, writing all 15 screenshots into `story.md`, `story.html` and a 15-page `story.pdf`.
 
 </details>
 
