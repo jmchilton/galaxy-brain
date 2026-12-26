@@ -12,7 +12,7 @@ In progress (2026-12-26, gx_standing session): first hardening pass, then polish
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
-Fork CI on the new head is pending.
+Fork CI on that head: client unit and browser jobs pass; the two reds so far are the known release-script job and a network drop in a Python RO-Crate test; the rest are still running.
 
 ## Scope
 
@@ -40,6 +40,10 @@ All 11 commits kept; commit SHAs under Scope and in the 2026-11-02 validation ar
 - Lockfile: regenerated from dev's; `@vitest/browser-playwright` locked to vitest's 4.1.11.
 - HistoryExportWizard: dev's new "file name is required" assertion moved into the `SuggestsRemoteFileName` play. Dev's `g-form-input` class assertion was dropped as an implementation detail.
 - GDropdownItem: dev's `checked` tests merged without a conflict but called a removed `mount` helper; they now mount through the story helper, in the GDropdownItem commit.
+
+## Validation — 2026-12-26
+
+At `d68a978b5dd`: type-check passes (needs `NODE_OPTIONS=--max-old-space-size=4096`). Full unit suite: 820 files; five 5-second timeouts in `HistoryView.test.js` and `Workflow/Editor/Index.test.ts` on a loaded machine, and both files pass alone. Browser project: 2 files, 12 tests, run just before a unit-test-only fix.
 
 ## Validation — 2026-11-02
 
