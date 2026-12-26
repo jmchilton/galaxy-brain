@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-26T23:38:16.785Z",
+  "hunks": {
+    "h1:6532ac534dd04528": {
+      "snapshotId": "20261226T233810Z-revision-7c166e1b9639",
+      "path": "lib/galaxy_test/base/api.py",
+      "reviewedAt": "2026-12-26T23:38:15.664Z"
+    },
+    "h1:bf268d6b95ab1fab": {
+      "snapshotId": "20261226T233810Z-revision-7c166e1b9639",
+      "path": "lib/galaxy_test/base/api.py",
+      "reviewedAt": "2026-12-26T23:38:15.664Z"
+    }
+  },
+  "commits": {
+    "57f54d35ae3119ca9e4265fede3cd17246489b6f": {
+      "sha": "7c166e1b9639d8a3404dbec3d2783b16f1366b4b",
+      "subject": "Import galaxy.celery only where galaxy-test-base's celery fixture needs it",
+      "snapshotId": "20261226T233810Z-revision-7c166e1b9639",
+      "signedOffAt": "2026-12-26T23:38:16.785Z"
+    }
+  }
+}
