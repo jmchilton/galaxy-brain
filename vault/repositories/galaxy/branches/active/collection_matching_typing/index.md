@@ -11,21 +11,26 @@ related_records:
 
 ## Status
 
-Status: `branches_need_polish`; being rebased onto `dev` `7a37cb6d63d` and polished again (2026-12-26, at John's request). Hardened (scope expanded per John) and polished 2026-11-24. Fork head `7fc6c4d3317` (seven commits on `dev` `7dd58b00674`; backups `collection_matching_typing_pre_{baseline,checklist,api_tests}_backup`): fully types `galaxy.model.dataset_collections.{matching,structure,type_description,registry}`, drops all four from the `mypy.ini` red list and narrows the call sites in `tools/execute.py`, `workflow/modules.py` and `workflow/map_over.py`. Worktree: `~/projects/worktrees/galaxy/branch/collection_matching_typing`.
+Status: `branches_need_decision`: rebased onto `dev` `7a37cb6d63d` at `cb69edc0b9d` (2026-12-26); re-polishing stopped at two failed checklist items pending the open question below.
 
 No PR.
 
-Fork CI on `7fc6c4d3317` green except macOS startup (not triaged); conflicts with `dev` in `type_description.py` only (#24453 added `split_collection_type`, 2026-12-26). Locally flake8 and format clean, mypy matches `dev`, 455 unit tests, the framework guard and two new API tests pass.
+Fork CI on `cb69edc0b9d` just started; locally mypy, lint, 567 unit, 43 API and 5 framework workflow tests pass. The old head's only red (macOS startup) never got a runner.
 
-[Test challenges](test_challenges_debrief.md) · [Codex](codex_review.md) · [Thermo-nuclear](thermo_nuclear_review.md) · [Baseline refactor](baseline_refactor.md) · [Scope evaluation](scope_evaluation.md) · [Re-scope](implementation_rescope_debrief.md) · [Checklist](pr_checklist.md) · [Description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Polish](polish_debrief.md) · Earlier: [earlier_drafts/1/](earlier_drafts/1/), [earlier_drafts/2/](earlier_drafts/2/)
+[Test challenges](test_challenges_debrief.md) · [Codex](codex_review.md) · [Thermo-nuclear](thermo_nuclear_review.md) · [Baseline refactor](baseline_refactor.md) · [Scope evaluation](scope_evaluation.md) · [Re-scope](implementation_rescope_debrief.md) · [Checklist](pr_checklist.md) · [Description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Polish](polish_debrief.md) · Earlier: [earlier_drafts/1/](earlier_drafts/1/), [earlier_drafts/2/](earlier_drafts/2/), [earlier_drafts/3/](earlier_drafts/3/)
+
+## Open questions
+
+- Keep the four `is None` checks in `workflow/map_over.py`? They were approved as having no visible effect, but some subworkflows mapped over an empty collection now fail or run jobs where `dev` ran none ([results](polish_debrief.md#the-open-question)). Recommended: apply [`map_over_checks_option.patch`](map_over_checks_option.patch), which restores `dev`'s checks there and keeps the `matching.py` fix.
+- Is it fine that two empty collections of different types no longer match (tool API: 200 on `dev`, 400 here)? It follows from the `matching.py` fix.
 
 ## Decisions
 
 - Extracted from the standing branch [subworkflow_mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md) at John's request (2026-11-23) so he can read it on GitHub. It was written against `dev`, not cherry-picked: the typing commits on #23676 (`2cf5712cef7`, `adf1054cb7a`, `3c824c6e146`) are interleaved with the axes model.
-- Not behavior-neutral in three small places: unenumerated trees raise `NotImplementedError` where they raised `AttributeError` or a bare `Exception`; the map-over planner skips a nameless step input; `MatchingCollections.structure` no longer sets `when_values` on the shared `leaf`. Empty and unenumerated linked structures behave as on `dev` (regression caught and covered by test challenges).
+- Not behavior-neutral in three small places: unenumerated trees raise `NotImplementedError` where they raised `AttributeError` or a bare `Exception`; the map-over planner skips a nameless step input; `MatchingCollections.structure` no longer sets `when_values` on the shared `leaf`. The empty-collection differences under Open questions are separate from these.
 - `subworkflow_mapping` and `mapping_axes_model` will conflict with this in `matching.py`, `structure.py`, `type_description.py`, `tools/execute.py`, `workflow/modules.py` and `mypy.ini` until rebased onto it.
 - `MatchingCollections.structure` is now non-optional `BaseTree` (asserts; `for_collections` never builds a collection-less match).
 - John (2026-11-23): full scope expansion per [scope evaluation](scope_evaluation.md): `is None` for linked-match and `map_over.py` structure checks, `get_collection` in `_structure_for_output`, fully type `type_description.py` and `registry.py`.
-- `subworkflow_mapping` rebase onto this: its `map_over.py` `if linked_structure:` should become `is None`. Deferred: a source collection mapped over a subcollection type (e.g. `list:paired` over `paired`) still fails `_structure_for_output`'s shape check.
+- `subworkflow_mapping` rebase onto this: its `map_over.py` `if linked_structure:` should become `is None`, unless the open question above goes the other way. Deferred: a source collection mapped over a subcollection type (e.g. `list:paired` over `paired`) still fails `_structure_for_output`'s shape check.
 - John (2026-11-24): keep `test/unit/workflows/test_map_over.py` and add a framework guard for an empty-list subworkflow map-over (`subworkflow_map_over_empty_list.gxwf.yml`).
 - Follow-up candidate: `verify_collection` skips `element_count: 0`, so `filter_null.gxwf-tests.yml`'s zero count asserts nothing.

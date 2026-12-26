@@ -1,5 +1,7 @@
 Run via Claude Opus at high effort.
 
+> Correction (2026-12-26): scope 2 says the `map_over.py` `is None` checks cause no visible difference for an empty subworkflow map-over. That's wrong for `_reserve_outer_structure`. A subworkflow mapped over an empty `list:list:paired` whose inner input takes `paired` (or `list:list` into `paired_or_unpaired`) schedules on `dev` and fails with this branch. See Open questions in the [branch record](index.md). SHAs here predate the rebase.
+
 **Recommendation: a modest expansion. Keep the typing as implemented and fix two latent bugs in code the branch already rewrites. The first is the `is None` check in `MatchingCollections.__attempt_add_to_linked_match`, done together with the four `progress.subworkflow_structure` truthiness checks in `map_over.py` so the same bug class is handled the same way everywhere. The second is resolving the `default_identifier_source` collection through `get_collection` in `ExecutionTracker._structure_for_output`. Also type `type_description.py` and `registry.py` fully and drop both from `mypy.ini`.**
 
 Both bugs are user-reachable. I probed them against the branch's `lib` and traced the rest of the path through the code:

@@ -1,69 +1,63 @@
-Run via Claude Opus 5.5 (claude-opus-5-5); subagents Claude Opus at high effort, CI checks Sonnet at low.
+Run via Claude Opus 5.6 (claude-opus-5-6) at high effort; review and checklist subagents Claude Opus at high effort, CI check Sonnet at low.
 
-# Polish debrief: collection_matching_typing
+# Rebase and re-polish debrief: collection_matching_typing (2026-12-26)
 
-Polished at `7fc6c4d3317` (seven commits on `dev` `7dd58b00674`). The branch arrived unrecorded and unhardened: one fork commit extracted from #23676. John chose to harden, then polish (2026-11-23). Hardening expanded scope with John's approval. Polishing fixed two checklist failures and added two API tests. The description, titles and tags wait for John's read-through.
+Rebased and pushed at `cb69edc0b9d`. **Polishing stopped at the checklist (step 3)**: two items fail over a regression that needs John's decision, so the strengthening round wasn't run. The November polish is in [earlier_drafts/3/](earlier_drafts/3/).
 
-## What happened
+## The open question
 
-- **Setup.** Created the worktree, rebased onto `dev` with no conflicts, and bootstrapped the venv. A gx_standing session wrote the record at the same moment; I kept its version.
-- **Hardening** (debriefs linked from `index.md`):
-  - Test challenges caught a truthiness regression in the first typing pass.
-  - Codex had no findings, then one refuted finding on its second pass.
-  - Thermo-nuclear: six cleanups.
-  - Baseline refactor rebuilt the history into leading tests, prep and dead-code commits, then the typing.
-  - The scope evaluation recommended a modest expansion, and John took all of it: both latent bugs fixed and `type_description.py`/`registry.py` typed.
-  - Fork CI found a B018 lint red, fixed inside the typing commit.
-- **Polishing:**
-  - First checklist run, two failures:
-    - (a) `test_map_over.py` tests private helpers. John kept it and asked for a framework guard (`subworkflow_map_over_empty_list.gxwf.yml`).
-    - (b) Tests that pass on `dev` sat in fix commits. They moved into the leading commit `bae44125b40`, and the matching test was split by input order.
-  - Second run: the guard turned out not to reach the four `map_over.py` checks. John accepted the item as is.
-  - Strengthening round:
-    - Two API tests added, both red-to-green with the fix reverted: `test_empty_list_linked_with_nonempty_list_fails_to_match` (both orders) and `test_default_identifier_source_map_over_dce`.
-    - Description fixes: the mypy row (`type_description` was only partly typed), the "not how it's computed" sentence, `dict_map` (not dead on `dev`), the claim that asserts were removed in `execute.py`, the `when_value` bullet, and the `map_over.py` coverage wording.
-    - Nits: a test docstring.
-  - Branch check: flake8 and `make format` clean, mypy on touched modules and their callers matches `dev`. Full `make mypy` matched `dev` at `f45e16e607d`; only tests and a comment changed since.
+The four `is None` checks in `workflow/map_over.py` (`9466bd8d462`) were approved because an empty subworkflow map-over was thought to schedule zero jobs either way. It doesn't. Measured through the API with [`probes/`](probes/):
+
+| Mapped-over collection is empty | `dev` | This branch | `dev`'s `map_over.py`, rest of the branch |
+| --- | --- | --- | --- |
+| Subworkflow over `list:list:paired`, inner `paired` input | scheduled | fails, no details | scheduled |
+| Subworkflow over `list:list`, inner `paired_or_unpaired` input | scheduled | fails, no details | scheduled |
+| Subworkflow over `list`, unmapped list of 3 into a `multiple="true"` input | 0 jobs | 3 jobs | 0 jobs |
+| Same, with the mapped input on the same tool | 0 jobs | fails, "Cannot match collection types." | 0 jobs |
+| Tool linking an empty `list` with an empty `list:paired` or `list:list` | 200 | 400, "Cannot match collection types." | 400 |
+
+With elements in the mapped-over collection, `dev` already fails the first two and runs 3 jobs for the next two, so `dev`'s non-empty path has these bugs and the branch extends them to the empty case. The last row comes from the `matching.py` check, which fixes the empty-list-first bug.
+
+[`map_over_checks_option.patch`](map_over_checks_option.patch) (applies to `cb69edc0b9d`) puts `dev`'s four checks back and drops `test_map_over.py`, which pins the behavior behind the failures. It keeps the nameless-input skip and the `matching.py` fix. I recommend it, with a test for the empty map-over added.
+
+## Rebase
+
+- Old head `7fc6c4d3317` on `dev` `7dd58b00674`, kept as `backup/collection_matching_typing_pre_dev_rebase_20261226`. The worktree's stale local `47d70d843f6` held nothing the hardened history lacks: its extra lines are earlier wordings of the same typing.
+- One conflict, in `type_description.py`: kept `dev`'s `split_collection_type` (already fully annotated, one caller, which passes a string) and the branch's annotated `can_map_over`.
+- One mypy error from a clean merge: `dev`'s `0d9fdc6f11a` added input-default branches to the `when` loop in `SubWorkflowModule.execute`. Fixed in the typing commit with `value: StepInputReplacement`.
+- Checked by review with no change needed: the new output planning and preview code (it now also gets the DCE identifier fix), `map_over_type`, filtered-out elements, the nameless-input skip beside `dev`'s new connection check.
 
 ## Snapshot
 
 ```
-created /Users/jxc755/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/collection_matching_typing/differential-review/snapshots/20261124T174643Z-polishing-7fc6c4d3317e.json
-  polishing @ 7fc6c4d3317e vs origin/dev (merge-base 7dd58b006744)
-  since 20261123T231515Z-hardening-8a815b7a8071:
-    commits: 0 same, 3 rebased, 3 changed, 1 new, 1 dropped
-    hunks:   54 carried, 3 changed, 4 new, 0 dropped
-    changed bae44125b40b Add baseline tests for collection matching, identifier sources and map-over (6 differing hunks)
-    changed 64fcdcb75313 Remove dead code from the collection structure module (1 differing hunk)
-    changed efd89d36c85c Check optional collection structures against None, not truthiness (2 differing hunks)
-    new     81857737d90a Resolve a DCE default_identifier_source to its child collection
+created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/collection_matching_typing/differential-review/snapshots/20261226T205748Z-revision-cb69edc0b9de.json
+  revision @ cb69edc0b9de vs origin/dev (merge-base 7a37cb6d63d3)
+  first snapshot: 7 commits, 17 files, 62 hunks
 ```
 
-Since hardening, the only implementation change is the reworded TODO in `64fcdcb7531`. Everything else is tests: tests moved into the baseline commit, plus the framework guard and two API tests. The "new"/"dropped" pair is the DCE fix commit. Its unit control test moved out and an API test moved in, so the tool no longer matches it to the old commit. Its `lib/` change is identical.
+It says "first snapshot" because earlier ones are on John's Mac. Compared in a scratch record against the polished `7fc6c4d3317`:
 
-## SHA notes
+```
+  since polishing-7fc6c4d3317e:
+    commits: 0 same, 4 rebased, 3 changed, 0 new, 0 dropped
+    hunks:   61 carried, 0 changed, 1 new, 0 dropped
+```
 
-Earlier debriefs cite pre-rewrite SHAs. The current commits are:
-- `bae44125b40` baseline tests
-- `c2052dbbc51` prep
-- `64fcdcb7531` dead code
-- `32d2a8f6343` typing
-- `efd89d36c85` `is None` fix
-- `81857737d90` DCE fix
-- `7fc6c4d3317` neighbor typing
+The new hunk is the `StepInputReplacement` annotation. The three `matching.py` hunks John marked reviewed keep their IDs.
 
-Backups on `jmchilton`: `collection_matching_typing_pre_baseline_backup` (`772533a98a3`), `_pre_checklist_backup` (`8a815b7a807`), `_pre_api_tests_backup` (`5096d8476ec`).
+## Commits
+
+`0532fa6beb4` baseline tests · `9d7be009597` prep · `7fffbe82ac9` dead code · `8dc709b274a` typing · `9466bd8d462` `is None` fix · `79c65fb6d28` DCE fix · `cb69edc0b9d` neighbor typing
+
+## Tests
+
+- Unit, on `cb69edc0b9d`: 567 passed, 2 skipped (`test/unit/data/dataset_collections`, `test/unit/workflows`, `test_execution.py`, `test_meta_expansion.py`).
+- API: 43 passed (`default_identifier_source`, empty list, `paired_or_unpaired`, sample sheet and subworkflow map-over tests, including the branch's two). Framework workflows: 5 passed, including `subworkflow_map_over_empty_list`. Both ran one annotation before the final head.
+- ruff, black and isort clean on the changed files. Full `make mypy`: no errors in 2,759 files.
+- Fork CI on the old head: the only red, macOS startup, never got a runner.
 
 ## Left over
 
-- Two of the four `map_over.py` `is None` checks (the plan loop) have no test; accepted by John.
-- Not fixed: a `default_identifier_source` collection that is itself mapped over a subcollection type still falls back silently.
-- The pre-existing "type_registry not used" comment in `CollectionTypeDescriptionFactory.__init__` is stale on `dev`; left alone, since it's outside the diff.
-- Follow-up candidate: `verify_collection` skips `element_count: 0`, so `filter_null.gxwf-tests.yml` asserts nothing there.
-- When `subworkflow_mapping` rebases onto this, its `map_over.py` `if linked_structure:` should become `is None`.
-- Fork CI: green on `8a815b7a807` (code identical to head bar tests and a comment); `7fc6c4d3317` pending at hand-off.
-- Process: two galaxy-brain syncs dropped a local commit (reflog-recovered) while other sessions committed concurrently; saved as a memory.
-
-## Questions for John
-
-- Backport the two user-visible fixes to a release branch, or keep them dev-only with the typing?
+- `dev` bug: a subworkflow mapped over a non-empty `list:list:paired` into a `paired` input fails on a bare assert in `_consume_outer_structure`.
+- Optional follow-up: `ImplicitOutputPlan.structure` could be `BaseTree`, with return types on `_structure_for_output` and `_mapped_output_structure`.
+- The November debrief's question stands: backport the two user-visible fixes, or keep them on `dev`?
