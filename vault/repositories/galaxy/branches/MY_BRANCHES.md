@@ -102,11 +102,11 @@ None yet.
 
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
-- [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_celery_import_26_0?expand=1).
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
+- [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_celery_import_26_0?expand=1).
 - [`issue_20900_invocation_validation`](active/issue_20900_invocation_validation/index.md) — Rejects invalid workflow run requests, batch entries and landing requests before creating any history (#20900). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:issue_20900_invocation_validation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).

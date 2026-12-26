@@ -9,15 +9,15 @@ related_records: galaxy/branches/selenium_stories_core
 
 ## Status
 
-One commit, head `7c166e1b963`; hardened 2026-12-26 with no changes and READY, polish started.
+One commit, head `7c166e1b963`; hardened and polished 2026-12-26 with no code changes; ready for John's final review.
 
 No PR.
 
-CI pending.
+Fork CI on `7c166e1b963` is all still queued as of 2026-12-26; nothing has failed.
 
 ## Scope
 
-`galaxy_test.base.api` imports `galaxy.celery` at module level, but `galaxy-test-base` doesn't depend on `galaxy-app`. On a clean install of the published 25.1.3 or 26.1.2 package, `import galaxy_test.base.api` raises `ModuleNotFoundError`. #23525 introduced it on `release_25.1`. The import now happens inside the `celery_parameters` fixture.
+`galaxy_test.base.api` imports `galaxy.celery` at module level, but `galaxy-test-base` doesn't depend on `galaxy-app`. On a clean install of the published 26.0.2 package, `import galaxy_test.base.api` raises `ModuleNotFoundError`; 25.1.3 and 26.1.2 carry the same import but weren't install-tested. #23525 introduced it on `release_25.1`. The import now happens inside the `celery_parameters` fixture.
 
 With this fix `galaxy_test.base.populators` still doesn't import from a clean install: `gxformat2` is unbounded, and `rocrate` and `galaxy-schema` aren't declared. That's a recommended follow-up branch, not part of this one.
 
@@ -28,5 +28,7 @@ With this fix `galaxy_test.base.populators` still doesn't import from a clean in
 - #24137 keeps its own copy as its first commit, because its new package suite needs it. Drop that copy once this merges forward to `dev`.
 
 ## Notes
+
+[PR description](pr_description.md) · [PR titles](pr_titles.md) · [PR tags](pr_tags.md) · [PR checklist](pr_checklist.md) · [Polish debrief](polish_debrief.md)
 
 [Implementation debrief](implementation_debrief.md) · [Import check evidence](import_check_evidence.md) · [Scope evaluation](scope_evaluation.md) · [Codex review](codex_review.md) · [Baseline refactor](baseline_refactor.md)

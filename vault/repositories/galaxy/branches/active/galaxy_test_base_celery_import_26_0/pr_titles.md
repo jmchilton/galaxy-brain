@@ -1,0 +1,4 @@
+- [26.0] Import galaxy.celery only where galaxy-test-base's celery fixture needs it
+- [26.0] Fix `import galaxy_test.base.api` without galaxy-app installed
+- [26.0] Don't require galaxy-app to import `galaxy_test.base.api`
+- [26.0] Move galaxy-test-base's `galaxy.celery` import into the celery fixture
