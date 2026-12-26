@@ -17,6 +17,8 @@ PR [#25539](https://github.com/galaxyproject/galaxy/pull/25539) open against `re
 
 Fork CI on `c75c5e791bd`: 19 workflows passed, CWL conformance and the Pulsar packages test were skipped, and `macOS startup` (run 51623925974) is red but unrelated: neither startup job was given a macOS runner ("The job was not acquired by Runner of type hosted even after multiple attempts"), so no code ran, and the job did not fail in the base's last three runs. Its failed jobs were rerun once on 2026-12-24 and attempt 2 ended the same way, again with no runner; it is not to be rerun again on this head.
 
+PR CI: only "Integration" 3.11 default 1 (run 51976738197) is red, unrelated and on base: `test_pulsar_embedded.py::test_tools[collection_nested_default]`, the same intermittent embedded Pulsar failure as on #25538 and on `release_26.2` at `97d38313876`. Not rerun.
+
 [PR description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Checklist](pr_checklist.md) · [Polish debrief](polish_debrief.md)
 
 [Implementation](implementation_debrief.md) · [Initial implementation](initial_implementation_debrief.md) · [Research](brain_research.md) · [Normal review](subagents/normal_review.md) · [Test challenges](test_challenges_debrief.md) · [Codex](codex_review.md) · [Code quality](thermo_nuclear_review.md) · [Baseline refactor](baseline_refactor.md) · [Scope evaluation](scope_evaluation.md)

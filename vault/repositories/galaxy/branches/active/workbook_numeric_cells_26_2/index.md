@@ -19,10 +19,14 @@ PR [#25540](https://github.com/galaxyproject/galaxy/pull/25540) open against `re
 
 CI (fork push runs on `jmchilton/galaxy`) on `1da1c333ef8`: 19 runs pass after one rerun; "macOS startup" is still red because no macOS runner was acquired on either attempt, so its startup test has not run on this branch.
 
+PR CI: two reds, both failed fetches from `raw.githubusercontent.com`; failed jobs rerun once on 2026-12-26.
+
 ## CI reds on `1da1c333ef8`
 
 - **"macOS startup" (run 51623919029): unrelated, never ran.** Both startup jobs were cancelled with "The job was not acquired by Runner of type hosted even after multiple attempts"; the build-client job passed. No test ran, so nothing failed in it. The rerun (attempt 2) ended the same way; it is not rerun again on this SHA.
 - **"Toolshed tests" (run 51623919036): unrelated, looks flaky.** One of 563 tests failed, on Python 3.15 standalone only: `test_shed_repositories.py::TestShedRepositoriesApi::test_reset_on_repository`, `assert 0 == 1`. It passed on 3.11 standalone and on both API jobs of the same run, and the branch changes no file under `lib/tool_shed`. The rerun (attempt 2) passed.
+- **PR "Tool framework tests" 3.11 always (run 51978569345): unrelated, network.** One test, `select_from_url/0.1.0-0`: its select options come from `raw.githubusercontent.com` and arrived empty (`cannot read property 'chrom_info' of null`). Not failing on the base.
+- **PR "Test Galaxy packages" 3.15 (run 51978569122): unrelated, network.** One test, `test_predictions_match_tensorflow`: 503 `Backend.max_conn reached` downloading a model from `raw.githubusercontent.com`. Not failing on the base.
 
 ## Open for John
 

@@ -17,6 +17,8 @@ PR [#25538](https://github.com/galaxyproject/galaxy/pull/25538) open, not draft;
 
 CI on the fork at `381cb084ddf`: 19 runs passed, two skipped (CWL conformance, Test Galaxy packages for Pulsar), and only macOS startup (run 51623531116) is red, diagnosed as unrelated: neither startup job got a macOS runner ("The job was not acquired by Runner of type hosted even after multiple attempts"), so both were cancelled with no steps run, and its client build job passed. Its failed jobs were rerun once on 2026-12-24. Client unit and lint ran at `ea7e4e18537`, whose client tree matches this head.
 
+PR CI: only "Integration" 3.11 default 1 (run 51974678661) is red, unrelated and on base: `test_pulsar_embedded.py::test_tools` `[cat_default]` and `[collection_nested_default]`, `UnknownParameterTypeError: Unknown Galaxy parameter type file`. Both also failed on `release_26.2` at `97d38313876` and passed on its next two push runs, so they are intermittent. Not rerun.
+
 Workbook import no longer stops silently at the first blank row. Blank rows are skipped, and a row with an identifier but no link is rejected by row number, in both the fetch and sample sheet parsers. Plan: [workbook_blank_rows](../../../../../projects/galaxy_field_guides/blockers/workbook_blank_rows.md).
 
 [PR description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Checklist](pr_checklist.md) · [Polish debrief](polish_debrief.md)
