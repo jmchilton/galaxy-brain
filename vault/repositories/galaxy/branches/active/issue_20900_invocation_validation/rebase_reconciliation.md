@@ -1,3 +1,23 @@
+# Rebase onto dev — 2026-12-26
+
+Old head `bcbd2de187c` (7 commits on dev `7e16f446410`), preserved as `backup/issue_20900_before_dev_rebase_20261226` on the fork. New base: dev `7a37cb6d63d`, 3,435 commits later. Still 7 commits, same order and subjects. `cc84804f6e8` is the new head, after polishing.
+
+**One conflict**, in `lib/galaxy/workflow/run_request.py`. Dev's `766931f5588` charges a user's quota for datasets copied from other histories (`copied_hdas`, `history.charge_added_datasets`) in the per-input block that the branch had moved. The call moved with the copy into `_add_data_input_to_history`, still after `stage_addition`. Library datasets, URL inputs and `no_add_to_history` charge as on dev.
+
+## Behavior that merged cleanly, checked by hand
+
+| Dev change | Result |
+| --- | --- |
+| `65b7e930e13`, `6ce3bcb0ba1`: unset optional parameters skip validation at scheduling | Agrees. The branch skips `null`, and returns `""` unchecked for an optional input. |
+| `efcda1cc27d`, `0d9fdc6f11a`: subworkflow input defaults and `when` | No overlap. The new checks only see the invoked workflow's own inputs. |
+| `6a1bcbe586c`: `numeric_default_error` for saved defaults | **Disagreed on `5.0` for an integer**: valid as a default, rejected when submitted. Integral floats are now accepted; `5.5` and `true` still aren't. |
+| `afa302dc95d`: tools reject malformed colors | **Gap**: a bad color passed submission and failed in the tool. Now a 400. |
+| `76abc799f6c`: a `sample_sheet` input is never a map-over target | Agrees. The branch uses the same `HistoryQuery`. |
+| Restricted inputs no longer preselect their first option | Agrees. `""` for a required one is a 400. |
+| `WorkflowInvocationCompletionWatch`, duplicate `on_complete` and user-defined tool ownership checks | No overlap. |
+
+The [review of this rebase](subagents/rebase_review_debrief.md) covers these too.
+
 # Rebase onto dev — 2026-11-04
 
 Old head `07377e10531` (24 commits on dev `88127f42979`), preserved as `backup/issue_20900_before_dev_rebase_20261104` on the fork. New base: dev `7e16f446410`, after all eight extracted PRs merged.

@@ -1,0 +1,4 @@
+- Validate workflow run requests before creating histories
+- Reject invalid workflow invocation requests before creating histories
+- Reject invalid workflow inputs at submission instead of after creating a history
+- Check workflow inputs, batches and landing requests before invoking
