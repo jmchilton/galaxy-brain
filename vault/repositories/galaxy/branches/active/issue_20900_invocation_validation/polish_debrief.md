@@ -18,6 +18,10 @@ Polished on 2026-12-26 at head `cc84804f6e8`, 7 commits on dev `7a37cb6d63d`. Th
 
 `git range-diff` against the old head: the two refactor commits are unchanged, and the other five changed.
 
+## After polishing
+
+John asked for the run form to stay usable for reruns. `1f94349848d` converts recorded and landing request values: [rerun check](rerun_check.md). The checks below are for `cc84804f6e8`.
+
 ## Measurements
 
 The dev columns come from a server on `7a37cb6d63d`, the branch columns from one on this branch before the last commit-message rewrite (same code). Scripts: [requests asking for a new history](scripts/test_probe_requests.py), [values passed on to a tool](scripts/test_probe_tools.py), [IWC inputs](scripts/iwc_input_check.py). To run a probe, copy it to `lib/galaxy_test/api/` and set `PROBE_OUT`.

@@ -27,7 +27,7 @@ Implement 🎯 #20900 - reject an invalid workflow run request when it is submit
 
 ***A number sent for a text input runs today and will now get a 400. That is deliberate: the declared type becomes the contract, and in a `planemo` job file the fix is to quote the value (`"5"`).*** It is the example given in #20900. That comment links an error, but on current `dev` the request runs. The checks would reject none of the inputs in the test files of all 136 IWC workflows. Risks lists the other requests that change this way.
 
-***This is mainly for requests sent straight to the API, such as by `planemo run` or a script. The run form already does most of these checks.***
+***This is mainly for requests sent straight to the API, such as by `planemo run` or a script. The run form already does most of these checks, and it still reruns old invocations and opens landing links that hold a number for a text input.***
 
 ***Only what is sent for the workflow's own inputs is checked.*** Misspelled input names, wrong dataset formats, deleted library datasets and options that an input takes from a connected tool still get through. Mapping over still works: a `list:list` given to a `list` input is accepted.
 
@@ -50,6 +50,7 @@ The commits, in order:
 - The landing check.
 - Untyped collection inputs staying untyped.
 - The collection type check, which uses the same `HistoryQuery` matching as the run form.
+- Converting recorded and landing request values, so that reruns and landing links pass the checks.
 
 </details>
 
@@ -82,7 +83,14 @@ Requests that can succeed on `dev` and are now rejected:
 - A list that mixes values and labels for a restricted text input that takes several. All values or all labels work.
 - A private landing request that is unclaimed (409), or one claimed by someone else (403).
 
-Rerunning an old invocation from the run form is affected too. The form sends the recorded values back as they are, so if a text input was recorded as the number `5`, the rerun gets a 400 until the value is retyped. This comes from reading the form's code; it has not been tried.
+Rerunning an old invocation keeps working when its recorded value can be converted. `/api/invocations/{id}/request`, which both the run form and API clients use to rerun, now returns a number recorded for a text input as text, and `"yes"` or `1` recorded for a boolean as `true`. That is what the tools got the first time. The run form converts the values in a landing request the same way.
+
+These reruns now get a 400:
+
+- From the form or the API: a recorded value that can't be converted, such as one outside the input's restrictions, or `5.5` for an integer. It has to be corrected in the form.
+- From the API only: a deleted dataset or collection, a dataset for a collection input, or a collection of the wrong type. The form already replaces these with a valid item and marks the input as changed.
+
+28 kinds of invocation were recorded on `dev` and rerun on this branch, all through the API and 14 through the form as well.
 
 To look for false rejections, the checks were run over the inputs in the test files of all 136 IWC workflows (at `dd51e500`): 157 collections, 615 parameter values and 60 restricted values. None would be rejected. Every collection input there has a type, so this says nothing about inputs saved as `list` by default.
 
@@ -291,6 +299,8 @@ Two renames that make existing helpers public, and helpers extracted from `build
 - `lib/galaxy_test/api/test_workflows.py`: one test per kind of rejection. The `*_creates_no_history` ones also check that no history with the requested name exists.
 - `lib/galaxy_test/api/test_landing.py`: unknown, unclaimed and someone else's landing requests.
 - `test/unit/workflows/test_modules.py`: untyped collection inputs, saved and as shown in the editor.
+- `test/unit/workflows/test_invocation_request.py`: values recorded by older invocations are exported as ones the checks accept.
+- `requestState.test.ts`, `WorkflowRunFormSimple.test.ts` and `test_workflow_landing.py`: a landing request with a number for a text input.
 
 </details>
 

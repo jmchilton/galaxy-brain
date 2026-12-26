@@ -6,7 +6,7 @@ record: galaxy/branches/issue_20900_invocation_validation
 
 - No PR yet · [branch record](../../../../repositories/galaxy/branches/active/issue_20900_invocation_validation/index.md) · refs [#20900](https://github.com/galaxyproject/galaxy/issues/20900)
 
-Reject bad workflow invocation requests at the API before creating histories or other side effects. Fork head `cc84804f6e8` (2026-12-26): 7 commits on dev `7a37cb6d63d`, rebased and polished as one PR, waiting for John's final review.
+Reject bad workflow invocation requests at the API before creating histories or other side effects. Fork head `1f94349848d` (2026-12-26): 8 commits on dev `7a37cb6d63d`, rebased and polished as one PR, waiting for John's final review.
 
 ## Children
 
@@ -30,6 +30,7 @@ All eight extracted PRs merged; every merge commit is in `dev` (checked 2026-11-
 - `0468a6c3365`: landing-request lookup before invocation.
 - `bbe75c27ff4`: untyped collection inputs are no longer saved as `list` (new editor nodes still default to `list`).
 - `cc84804f6e8`: collection-type check on collection inputs.
+- `1f94349848d`: recorded and landing request values are converted, so reruns and landing links keep working.
 
 ## Decisions
 
@@ -39,5 +40,6 @@ All eight extracted PRs merged; every merge commit is in `dev` (checked 2026-11-
 - 2026-11-05, John: reject datasets (by id or URL) given to collection inputs; fix tests that mis-declare such inputs.
 - 2026-11-05, John: a missing collection type defaulting to `list` is a Galaxy bug; fix it (only new editor nodes default to `list`), then enforce declared collection types.
 - 2026-12-26, John: the remaining work is ready to PR; rebase onto dev and polish first. Replaces the 2026-10-16 "do not PR as-is".
+- 2026-12-26, John: reruns that worked before must keep working from the run form; fixed in `1f94349848d` (see the branch record's `rerun_check.md`).
 - Multiple-text per-value validator (`119716e6a2f`) is superseded upstream; drop on rebase, don't extract.
 - 2026-11-02, John: no response to the `no_add_to_history` [decision gist](https://gist.github.com/jmchilton/c68c645a8fa6d8da58af9a5e70f060c1); go with 26.1 server-only, abandon the 26.2 generator branch and describe it in the PR as the path not taken. The generator isn't needed by the remaining #20900 work.
