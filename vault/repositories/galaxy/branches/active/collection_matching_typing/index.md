@@ -11,7 +11,7 @@ related_records:
 
 ## Status
 
-Status: `branches_ready_for_final_review`; hardened (scope expanded per John) and polished 2026-11-24. Head `7fc6c4d3317` (seven commits on `dev` `7dd58b00674`; backups `collection_matching_typing_pre_{baseline,checklist,api_tests}_backup`): fully types `galaxy.model.dataset_collections.{matching,structure,type_description,registry}`, drops all four from the `mypy.ini` red list and narrows the call sites in `tools/execute.py`, `workflow/modules.py` and `workflow/map_over.py`. Worktree: `~/projects/worktrees/galaxy/branch/collection_matching_typing`.
+Status: `branches_need_polish`; being rebased onto `dev` `7a37cb6d63d` and polished again (2026-12-26, at John's request). Hardened (scope expanded per John) and polished 2026-11-24. Fork head `7fc6c4d3317` (seven commits on `dev` `7dd58b00674`; backups `collection_matching_typing_pre_{baseline,checklist,api_tests}_backup`): fully types `galaxy.model.dataset_collections.{matching,structure,type_description,registry}`, drops all four from the `mypy.ini` red list and narrows the call sites in `tools/execute.py`, `workflow/modules.py` and `workflow/map_over.py`. Worktree: `~/projects/worktrees/galaxy/branch/collection_matching_typing`.
 
 No PR.
 
