@@ -6,8 +6,8 @@ tags:
   - galaxy/testing
 status: draft
 created: 2026-09-16
-revised: 2026-10-20
-revision: 37
+revised: 2026-12-26
+revision: 38
 ai_generated: true
 summary: "Recover PR #21199's core, upstream galaxy_ui_driver's fixes with E2E coverage, and finish gxui; the Selenium-to-Playwright migration is done (#24020)."
 ---
@@ -38,7 +38,8 @@ removes the last `selenium_only` decorator. It is no longer a goal.
 - `PROBLEMS_AND_GOALS.md` — big-picture context.
 - `BACKLOG.md` — open issues to work down.
 - `BRANCHES.md` — short view of live branches; mirrors `vault/repositories/galaxy/branches/MY_BRANCHES.md`.
-- `GALAXY_UI_DRIVER_UPSTREAM.md` — long-running task: break `galaxy_ui_driver` into PRs off dev; agreed breakdown, order and coverage to add.
+- [`galaxy_ui_driver` standing record](../../agents/gx_standing/standing_branches/galaxy_ui_driver/index.md) — current state of the branch and its child PRs; `gx_standing` owns it.
+- `GALAXY_UI_DRIVER_UPSTREAM.md` — original breakdown of `galaxy_ui_driver` into PRs, with per-commit notes.
 - `GXUI_POLISH.md` — long-running task: finish gxui and the skill; points at the planned work and drafts what "done" means.
 - `GALAXY_UI_SKILL_DESIGN.md` — **start here for the UI skill**: status/next steps, `gxui` daemon + CLI over `NavigatesGalaxy`, playwright-cli escape hatch, prerequisite PRs, spikes S1–S3.
 - `GALAXY_UI_SKILL_LOOP.md` — setup/drive/verify/report/triage loop over GTN tutorials and IWC workflows, with arm comparison and token measurement.

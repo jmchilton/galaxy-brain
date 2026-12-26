@@ -1,4 +1,5 @@
 ---
+pr: 24301
 upstream_base_branch: release_26.2
 ---
 # user_activation_register_masthead
@@ -8,11 +9,9 @@ upstream_base_branch: release_26.2
 
 ## Status
 
-Polished on `release_26.2`, head `7857f4ca51e`, framed as missing E2E coverage for the release.
+Merged to `release_26.2` at `7857f4ca51e`.
 
-Draft [#24301](https://github.com/galaxyproject/galaxy/pull/24301) opened 2026-10-20 at John's request, titled "[26.2] Test account registration from the masthead through email activation"; screenshots hosted on `pr-assets-user_activation_register_masthead`.
-
-CI pending on `7857f4ca51e`.
+[#24301](https://github.com/galaxyproject/galaxy/pull/24301) merged 2026-10-22.
 
 ## Scope
 
@@ -22,7 +21,7 @@ Bottom commit adds a `ConfiguresMockEmails` mixin in `galaxy_test.driver.integra
 
 Brings `c31fcb13a8e` (one-line `register` docstring) because the test commit edits that docstring. The upstreaming plan had it folded into the `galaxy.selenium` PR; it goes here instead.
 
-Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). Drop `c31fcb13a8e` and `4d391ac7e36` from `galaxy_ui_driver` once this merges.
+Pulled out of [`galaxy_ui_driver`](../../active/galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). Drop `c31fcb13a8e` and `4d391ac7e36` from `galaxy_ui_driver` once this merges.
 
 [Initial implementation](initial_implementation_debrief.md) · [Implementation debrief](implementation_debrief.md)
 

@@ -3,16 +3,17 @@
 Long-running task (John, 2026-10-09): break `galaxy_ui_driver` down and land its Galaxy fixes in
 dev. Replaces the old "decide what to pull out at the end" rule.
 
+**Current state is in the [standing record](../../agents/gx_standing/standing_branches/galaxy_ui_driver/index.md)**
+(John, 2026-12-26). This page keeps the original breakdown and per-commit notes; its hashes are from
+before the 2026-12-26 restack.
+
 ## Rules
 
 - Each PR comes off dev and holds one theme from the commits below the gxui tip.
 - Prefer PRs that grow E2E coverage. A fix or abstraction lands with a Selenium/Playwright test
   that uses it, so the suite becomes its regression test and the PR has a non-gxui motivation.
-- **`galaxy_ui_driver` sits on `release_26.2` for now** (John, 2026-10-20). It drives 26.2 QA,
-  so its `navigation.yml` has to match the release. Once a PR merges, restack onto
-  `release_26.2` and drop its commits if 26.2 has them. A dev-only merge keeps its commit, as
-  #24139 does. gxui stays the tip.
-- **The final gxui PR targets dev.** Rebase onto dev before opening it.
+- **`galaxy_ui_driver` sits on `dev`** (John, 2026-12-26), as will the gxui PR. Once a child merges, restack
+  and drop its commits. gxui stays the tip.
 - Commits only gxui motivates (CDP port, storage state) go up with gxui. They don't get
   separate PRs.
 - Branch records, PR descriptions and opening follow `vault/agents/gx_branches/`.
@@ -57,7 +58,7 @@ green under both backends and red without their change. Queued in `MY_BRANCHES.m
 
 | Branch | Commits | Tests |
 |---|---|---|
-| [`selenium_tool_form_helpers`](../../repositories/galaxy/branches/active/selenium_tool_form_helpers/index.md) | 6a, 6a′, 6b, 6c, 7a, 7e, 7f | new E2E: fill an editor step's form (7a), describe a rerun form (6c); `test_tool_form.py` 29/29 |
+| [`selenium_tool_form_helpers`](../../repositories/galaxy/branches/merged/selenium_tool_form_helpers/index.md) | 6a, 6a′, 6b, 6c, 7a, 7e, 7f | new E2E: fill an editor step's form (7a), describe a rerun form (6c); `test_tool_form.py` 29/29 |
 | [`selenium_multiview_copy`](../../repositories/galaxy/branches/merged/selenium_multiview_copy/index.md) | 4c, 5e | 5e's copy E2E, red without 4c's hooks; Multiview file green |
 | [`selenium_standalone_package`](../../repositories/galaxy/branches/active/selenium_standalone_package/index.md) | 5a, 5b, 5c, 5d, 7k, 7l, 7n + consumer | `GalaxySeleniumContext` includes `UsesUploadActivity`; new E2E uploads through a standalone context; upload/extraction spot checks |
 
@@ -133,7 +134,7 @@ FAQ-loop commits ([HARDEN_AGAINST_FAQ.md](HARDEN_AGAINST_FAQ.md)) land below gxu
   the rule source JSON), then checks Sort collection maps over the `list:list`. Adds
   `rule_builder_add_column_basename`. Needs `ad16fdd6a66`'s `history_wait_for_new_collection`.
   Extracted into
-  [`selenium_apply_rules_nest_menus`](../../repositories/galaxy/branches/active/selenium_apply_rules_nest_menus/index.md)
+  [`selenium_apply_rules_nest_menus`](../../repositories/galaxy/branches/merged/selenium_apply_rules_nest_menus/index.md)
   (`release_26.2`, 2026-10-21; green under both backends). It carries its own byte-identical copy of the wait
   helper and widens to baseline asserts on the GTN rules examples plus a column-selector target for the
   single-column rule builder helpers. On restack, drop the commit.
@@ -146,7 +147,7 @@ FAQ-loop commits ([HARDEN_AGAINST_FAQ.md](HARDEN_AGAINST_FAQ.md)) land below gxu
   tested). Adds `edit_dataset_attributes.auto_detect_metadata_button` (sibling selector, no client
   change) and `metadata_input(name)`. Green under Playwright and Selenium. Standalone.
 - `639d18429fa` and `a7669dbb0be` were extracted together into
-  [`selenium_dataset_tags_auto_detect`](../../repositories/galaxy/branches/active/selenium_dataset_tags_auto_detect/index.md)
+  [`selenium_dataset_tags_auto_detect`](../../repositories/galaxy/branches/merged/selenium_dataset_tags_auto_detect/index.md)
   (`release_26.2`, 2026-10-21, green under both backends). It shares the tag loop as
   `tags_add_from_button` and adds a success-alert helper. It also gives the Attributes tab's
   Auto-detect button an id, so `auto_detect_metadata_button` targets

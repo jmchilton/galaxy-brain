@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: dev
+child_branches: galaxy_ui_driver
 ---
 # selenium_standalone_package
 
@@ -8,11 +9,11 @@ upstream_base_branch: dev
 
 ## Status
 
-Implemented on `dev`, head `bb1add2eeba`. 58 files, +365/−190 against dev.
+Rebased onto `dev` `7a37cb6d63d` 2026-12-26: 8 commits, head `ed67864f07b`, 59 files, +366/−193; not yet polished.
 
 No PR.
 
-CI not yet observed.
+CI pending on `ed67864f07b`.
 
 ## Scope
 
@@ -25,7 +26,7 @@ Makes `galaxy.selenium` usable outside the test suite:
 - test-framework context checks leave the package suite (7l);
 - `galaxy_url` keeps a path prefix (7n).
 
-**Consumer** (new commit, `bb1add2eeba`): `GalaxySeleniumContext` includes `UsesUploadActivity`, so a standalone `GalaxySeleniumContextImpl` can upload. Test classes drop their own `UsesUploadActivity` mixin; `TestDataset(UsesUploadActivity, SeleniumTestCase)` would otherwise be an MRO error. `UsesUploadActivity` comes first in the bases, because under `TYPE_CHECKING` it subclasses `NavigatesGalaxy`. The other order made mypy report ~1700 errors. `writing_tests.md` was updated to match. New E2E test `test_upload_activity.py::TestUploadActivity::test_paste_content_from_standalone_context`. The no-test-framework import check now covers `galaxy.selenium.context`.
+**Consumer** (tip commit): `GalaxySeleniumContext` includes `UsesUploadActivity`, so a standalone `GalaxySeleniumContextImpl` can upload. Test classes drop their own `UsesUploadActivity` mixin; `TestDataset(UsesUploadActivity, SeleniumTestCase)` would otherwise be an MRO error. `UsesUploadActivity` comes first in the bases, because under `TYPE_CHECKING` it subclasses `NavigatesGalaxy`. The other order made mypy report ~1700 errors. `writing_tests.md` was updated to match. New E2E test `test_upload_activity.py::TestUploadActivity::test_paste_content_from_standalone_context`. The no-test-framework import check now covers `galaxy.selenium.context`.
 
 **Dev-only fix-up in 7k:** dev's newer `test_workbook_mapping.py` imported the old `.upload_activity_helpers`. Its import was moved with the rest. Context conflict on 7n (the tool-form code isn't on this branch), resolved to the `urljoin` import and `galaxy_url` only.
 
@@ -36,4 +37,4 @@ Red → green:
 - The touched unit tests pass.
 - mypy from `lib/` gives the same 23 errors as the other dev branches.
 
-Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). Once it merges, gxui's `GxuiContext` can drop its own `UsesUploadActivity`. A dev-only merge keeps these commits on `galaxy_ui_driver` until it restacks onto a base that has them. Open question: is it too big for one PR? 7k alone moves about 1,000 lines.
+Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). gxui's `GxuiContext` no longer needs its own `UsesUploadActivity`. `galaxy_ui_driver` is stacked on this branch. Open question: is it too big for one PR? 7k alone moves about 1,000 lines.
