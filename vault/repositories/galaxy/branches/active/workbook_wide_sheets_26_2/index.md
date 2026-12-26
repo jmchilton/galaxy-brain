@@ -28,13 +28,14 @@ Stacked on `workbook_blank_rows_26_2`, which rewrote the readers this changes. T
 ## Decisions
 
 - John decided this is an ordinary memory bug, worked on in public; that decision covers this bug only.
+- John chose the title "[26.2] Fix memory use of wide, mostly empty workbooks on import" and the description's opening on 2026-12-26. The problem is in `release_26.2` already, so this is not presented as a follow-up to the parent.
 - There is no GitHub issue. John has given no instruction about filing one.
 - Merges cleanly with `workbook_numeric_cells_26_2` at `1da1c333ef8` in either order.
 - Open for John:
   - A function-level `import tracemalloc` in the fetch workbook tests keeps the merge with `workbook_numeric_cells_26_2` clean. The alternative is a top-level import and a one-line conflict.
   - The memory test is a ratio of `tracemalloc` peaks with a bound of 1.5 (1.04 here, 3.24 on the parent), not a count of cells.
   - The two cell-count tests in the baseline commit pass on the parent, so they guard the parent's property. They could move to the parent.
-  - The description opens with "Follow-up to" the parent's branch link, since the parent has no PR number yet. Whether this opens stacked on the parent or against `release_26.2` after the parent merges.
+  - The description links the parent's branch, since the parent has no PR number yet. Whether this opens stacked on the parent or against `release_26.2` after the parent merges.
   - Whether to file an issue for this, and for the follow-up below.
   - The Excel reader's private openpyxl `_cells` is the parent's question; this branch follows whatever is decided there.
 - Data fetch rows carry every column name, `None` where a text line is shorter than the header, following the parent's last commit. `read_data_rows` leaves those names out, as sample sheets expect, and the fetch caller fills them in.

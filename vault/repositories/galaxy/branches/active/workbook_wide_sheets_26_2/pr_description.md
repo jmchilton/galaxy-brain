@@ -1,14 +1,17 @@
-Follow-up to 🌿[`workbook_blank_rows_26_2`](https://github.com/jmchilton/galaxy/tree/workbook_blank_rows_26_2) - parsing an uploaded workbook no longer spends memory on the columns Galaxy doesn't read.
+Importing a small but very wide spreadsheet can use gigabytes of memory, because Galaxy holds every row at the full width of the sheet, including columns it ignores. `release_26.2` already has this problem. The blank rows fix reduces it for most sheets, but it also reads rows that `release_26.2` never reached, so a wide sheet with an early blank row can now use more. With this PR, memory follows the filled cells in the columns Galaxy reads.
 
-A workbook uploaded for data fetch or for a sample sheet can have any number of columns Galaxy doesn't recognize, and Galaxy ignores them. Until now they were not free: every row was held as wide as the sheet. A 100 KB `.xlsx` with two columns Galaxy reads, at either end of a wide and otherwise empty sheet, is enough to show it, and a 246 KB one still needs 2.7 GB after the blank rows fix:
+This is stacked on 🌿[`workbook_blank_rows_26_2`](https://github.com/jmchilton/galaxy/tree/workbook_blank_rows_26_2) only because both change the same row-reading code.
+
+Each sheet below has two columns Galaxy reads, at either end of a wide and otherwise empty sheet:
 
 | Sheet (one filled cell per row) | `.xlsx` size | `release_26.2` | with the blank rows fix | with this PR | two-cell sheet |
 | --- | --- | --- | --- | --- | --- |
 | 2,000 columns, 5,000 rows | 56 KB | 24.7 s, 2,558 MB | 0.8 s, 349 MB | 0.1 s, 273 MB | 268 MB |
 | 16,000 columns, 2,000 rows | 100 KB | out of memory at a 4 GB limit | 2.6 s, 532 MB | 0.6 s, 288 MB | 268 MB |
 | 16,000 columns, 20,000 rows | 246 KB | not run | 22.8 s, 2,737 MB | 1.0 s, 297 MB | 268 MB |
+| Same, with row 2 blank | 246 KB | 1.0 s, 293 MB, **imports no rows** | 23.3 s, 2,734 MB | 1.0 s, 295 MB | 268 MB |
 
-Time and peak memory of one `parse()` call for data fetch, measured as the peak resident memory of the whole Python process. The last column is what the process costs for a sheet with two cells, so it is the floor. The sample sheet parser shows the same shape: 2,669 MB to 231 MB for the last sheet, against a floor of 191 MB.
+Time and peak memory of one `parse()` call for data fetch, measured as the peak resident memory of the whole Python process. The last column is what the process costs for a sheet with two cells, so it is the floor. The sample sheet parser shows the same shape: 2,669 MB to 231 MB for the 20,000 row sheet without the blank row, against a floor of 191 MB.
 
 ***The blank rows fix this is stacked on stops openpyxl creating a cell for every empty position, but it still holds a tuple as wide as the sheet for every row, so its cost grows with rows times columns. This PR removes that.*** After it, memory follows the filled cells in the columns Galaxy reads.
 
