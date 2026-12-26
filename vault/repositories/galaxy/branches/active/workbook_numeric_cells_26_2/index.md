@@ -1,9 +1,11 @@
 ---
 upstream_base_branch: release_26.2
+pr: 25540
+pr_title: "[26.2] Fix Excel workbook imports failing on numeric sample names"
 ---
 # Read numeric, date and boolean cells as text in Excel workbook imports
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workbook_numeric_cells_26_2?expand=1)
+- [Open PR](https://github.com/galaxyproject/galaxy/pull/25540)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/workbook_numeric_cells_26_2)
 - [PR description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Checklist](pr_checklist.md) · [Polish debrief](polish_debrief.md)
 - [Implementation debrief](implementation_debrief.md) · [Scope evaluation](scope_evaluation.md) · [Re-scope debrief](implementation_rescope_debrief.md)
@@ -11,9 +13,9 @@ upstream_base_branch: release_26.2
 
 ## Status
 
-Status: `branches_ready_for_final_review`. Hardened and polished at head `1da1c333ef8`, with one scope question still open for John (below).
+Status: `ready`. Head `1da1c333ef8`, hardened and polished.
 
-No PR, and none to be opened without John's say.
+PR [#25540](https://github.com/galaxyproject/galaxy/pull/25540) open against `release_26.2`, not draft; John approved opening it on 2026-12-26 at `1da1c333ef840ba3b98e35578695e316b4d4f722`.
 
 CI (fork push runs on `jmchilton/galaxy`) on `1da1c333ef8`: 19 runs pass after one rerun; "macOS startup" is still red because no macOS runner was acquired on either attempt, so its startup test has not run on this branch.
 
@@ -25,7 +27,7 @@ CI (fork push runs on `jmchilton/galaxy`) on `1da1c333ef8`: 19 runs pass after o
 ## Open for John
 
 - **Should an empty optional `int`, `float` or `boolean` cell in a text file read as empty?** The [scope evaluation](scope_evaluation.md) recommends it (one line in `_typed_column_value`, a docstring sentence and a test). It is not on the branch. Today such a cell is `""` and is rejected when the collection is created, the same as on `release_26.2`; the description says so.
-- **Nobody has opened a generated template in Excel, LibreOffice or Google Sheets.** The Text format is asserted on the written workbook only. If that check isn't done before a PR, decide whether the template commit stays.
+- **Nobody has opened a generated template in Excel, LibreOffice or Google Sheets.** The Text format is asserted on the written workbook only. The PR is open without that check; decide whether the template commit stays if it can't be done before merge.
 - **No GitHub issue exists**, so the description opens with a plain "Fix ..." line and no issue number.
 - Whether to add a sample sheet parse API test; only the fetch route has one.
 

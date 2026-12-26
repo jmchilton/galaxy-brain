@@ -24,6 +24,7 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 - [`issue_25004_mapped_job_outputs_26_1`](active/issue_25004_mapped_job_outputs_26_1/index.md) — Job Outputs on Dataset Details no longer lists the map-over HDCA as each mapped job's output. [#25067](https://github.com/galaxyproject/galaxy/pull/25067).
 - [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows instead of stopping at the first; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538).
 - [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [#25539](https://github.com/galaxyproject/galaxy/pull/25539).
+- [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read numbers, dates and booleans as text; typed columns match text files. [#25540](https://github.com/galaxyproject/galaxy/pull/25540).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
@@ -128,7 +129,6 @@ None yet.
 - [`issue_23521_conditional_case_resolution`](active/issue_23521_conditional_case_resolution/index.md) — Rejects conditional cases that resolve to nothing instead of running the last when-case (#23521). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:issue_23521_conditional_case_resolution?expand=1).
 - [`issue_24389_reject_duplicate_test_params_26.2`](active/issue_24389_reject_duplicate_test_params_26.2/index.md) — Conflicting duplicate tool-test params error at load from 26.2 (#24389). Stacked on the 26.1 lint branch. [Open PR](https://github.com/jmchilton/galaxy/compare/issue_24389_lint_duplicate_test_params_26.1...issue_24389_reject_duplicate_test_params_26.2?expand=1).
 - [`editor_subworkflow_map_over_tests`](active/editor_subworkflow_map_over_tests/index.md) — Editor honors a subworkflow input's declared collection type; tests pin how a subworkflow step maps over a list. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:editor_subworkflow_map_over_tests?expand=1)
-- [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read number, date and boolean cells as text in text columns; typed sample sheet columns match text files. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workbook_numeric_cells_26_2?expand=1).
 
 ## Galaxy branches — approved, opens when green (`branches_need_pr`)
 

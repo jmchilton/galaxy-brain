@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-26T16:41:31.487Z",
+  "hunks": {
+    "h1:21352aafea4e1c5f": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:dbf6e5a100805c04": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:e7a0e5f8c3d651df": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:d2020b49596d7d50": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:e61fe398e7df1a20": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:89942314158cc833": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:c3c9c07160e75d10": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:adef4be3cbac71d9": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:40:47.144Z"
+    },
+    "h1:bc578e2f120b1b5f": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:40:51.209Z"
+    },
+    "h1:02d797157153c925": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:40:51.209Z"
+    },
+    "h1:e2393afec5a0c092": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:40:51.209Z"
+    },
+    "h1:f4327a4067c8737d": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:40:51.209Z"
+    },
+    "h1:0ccf95ed8a7b1e5c": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:40:51.209Z"
+    },
+    "h1:dc5dfef30e58a6dd": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:40:52.568Z"
+    },
+    "h1:0bb361193347c55e": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:40:52.568Z"
+    },
+    "h1:c2fe7236b219d52f": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:40:52.568Z"
+    },
+    "h1:4932f1a6d8aedc89": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:40:52.568Z"
+    },
+    "h1:4ce2993435b047d7": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:40:52.568Z"
+    },
+    "h1:cb9a0d99881e0add": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy_test/api/test_tools.py",
+      "reviewedAt": "2026-12-26T16:40:54.685Z"
+    },
+    "h1:ff4962ff6593ade4": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy_test/api/test_tools.py",
+      "reviewedAt": "2026-12-26T16:40:54.685Z"
+    },
+    "h1:6d55f6a83146183e": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "lib/galaxy_test/base/populators.py",
+      "reviewedAt": "2026-12-26T16:40:58.667Z"
+    },
+    "h1:d705cb6ceac0ad2c": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "test/unit/app/tools/test_fetch_workbooks.py",
+      "reviewedAt": "2026-12-26T16:41:10.973Z"
+    },
+    "h1:27e3225752d0c88a": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "test/unit/app/tools/test_fetch_workbooks.py",
+      "reviewedAt": "2026-12-26T16:41:10.973Z"
+    },
+    "h1:92ff3b46398b5a11": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:41:23.997Z"
+    },
+    "h1:357700794228ee7f": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:41:23.997Z"
+    },
+    "h1:4bcf7d1c32113de1": {
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:41:23.997Z"
+    }
+  },
+  "commits": {
+    "c412be0765179b95c605d58400c8b2c6be5ef70b": {
+      "sha": "dbc9cb5f17377e838a65a955252e8154243883c4",
+      "subject": "Baseline tests for Excel workbook cells holding numbers, dates and booleans",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:26.241Z"
+    },
+    "55ea9375c8b5a326cfa0a05929da60e92a924acf": {
+      "sha": "e5b4925f8dadb082a3b29af4977024bcb8a6586e",
+      "subject": "Refactor: read each text sample sheet cell once, by its column's type",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:27.154Z"
+    },
+    "0e17a957e643741681727689ca94ec588c3e1e3f": {
+      "sha": "2f6ede413850d3a56cf8996db360b6bd4c2a10de",
+      "subject": "Read numbers, dates and booleans in Excel workbooks as text in text columns",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:27.609Z"
+    },
+    "af43677e7f143d7bf58f3ee789d34af225d8dbed": {
+      "sha": "49ffa11452975d46dbdf4d1150e03538993827d9",
+      "subject": "Read numeric column titles, long durations and large whole numbers as text",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:27.806Z"
+    },
+    "2e1782bcd5b807ab9cf295dabd6d928124d6b9ff": {
+      "sha": "3aada6bcc851889957ab52b938aed15ad6199b86",
+      "subject": "Test typed Excel cells through real workbooks and the fetch parse API",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:28.011Z"
+    },
+    "10ab44faf632437839fbfb2f848655747f65f254": {
+      "sha": "2bd28b49f4ef7baa870a06130c5181f199ad78ae",
+      "subject": "Give text workbooks for an existing collection typed column values",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:28.378Z"
+    },
+    "d836d1e7d2b55caf6c88bc5cd2a044b42a90f066": {
+      "sha": "35bcf47bef4f0e29b90033c8d405c56950530db0",
+      "subject": "Convert fetch workbook cells to text in a step of its own",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:28.774Z"
+    },
+    "8db9a2ce187ff15289eb1b0909887bf85969ceef": {
+      "sha": "6c330a44bb805c3e701fea2121d218f64ae2bbbe",
+      "subject": "Read typed sample sheet columns from Excel as from text files",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:29.168Z"
+    },
+    "e150ef057bfc9f543b06f092959662f7f65d47b5": {
+      "sha": "34430788eaca318c979f7e9b11b0ec7a198d2304",
+      "subject": "Format the text columns of generated workbooks as Text",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:29.541Z"
+    },
+    "8f439a596f74d6bc1c2e741ba1fa529f0b0a9f24": {
+      "sha": "1c150b7845b61798d7cd017f470d6ba6a3854d21",
+      "subject": "Test whole numbers stored as floats through real workbooks",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:29.791Z"
+    },
+    "66a316890e1423220a53dfac3ccc8fcb86a5243e": {
+      "sha": "072f356b377bd8f3cf5c440f101ea41a280d6059",
+      "subject": "Read whole floats as integers in int columns; keep prefilled number cells General",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:30.200Z"
+    },
+    "0ffc46f5035f2886b91ea94ccf1bc6ac10b9c95c": {
+      "sha": "2c7f44aaad5a1246f31663007a07c662d402c37b",
+      "subject": "Type the Excel cell type check as a type guard",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:30.448Z"
+    },
+    "86164bd3925030041cdab682d987a8262d084bfe": {
+      "sha": "1335776dfb18ad058f32240c453b60120d70f2c7",
+      "subject": "Test a sample named 0 between other rows of an Excel workbook",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:30.688Z"
+    },
+    "57030ee47249f5c495209be70daf13bef135ae0c": {
+      "sha": "1da1c333ef840ba3b98e35578695e316b4d4f722",
+      "subject": "Correct the docstrings of the workbook cell conversion",
+      "snapshotId": "20261226T164041Z-revision-1da1c333ef84",
+      "signedOffAt": "2026-12-26T16:41:31.487Z"
+    }
+  }
+}
