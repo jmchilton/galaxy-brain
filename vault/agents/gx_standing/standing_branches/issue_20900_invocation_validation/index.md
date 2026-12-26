@@ -38,5 +38,6 @@ All eight extracted PRs merged; every merge commit is in `dev` (checked 2026-11-
 - 2026-11-05: extractions all merged; the re-hardened branch moved to `branches_need_decision` on scope (see the branch record's implementation debrief).
 - 2026-11-05, John: reject datasets (by id or URL) given to collection inputs; fix tests that mis-declare such inputs.
 - 2026-11-05, John: a missing collection type defaulting to `list` is a Galaxy bug; fix it (only new editor nodes default to `list`), then enforce declared collection types.
+- 2026-12-26, John: the remaining work is ready to PR; rebase onto dev and polish first. Replaces the 2026-10-16 "do not PR as-is".
 - Multiple-text per-value validator (`119716e6a2f`) is superseded upstream; drop on rebase, don't extract.
 - 2026-11-02, John: no response to the `no_add_to_history` [decision gist](https://gist.github.com/jmchilton/c68c645a8fa6d8da58af9a5e70f060c1); go with 26.1 server-only, abandon the 26.2 generator branch and describe it in the PR as the path not taken. The generator isn't needed by the remaining #20900 work.
