@@ -15,7 +15,7 @@ Polished, but waiting for fork CI on the last commit; on `release_26.2`, pushed:
 
 No PR.
 
-Fork CI on the follow-up commit is pending; `a92b870744e` was red on the two Playwright tests it updates.
+Fork CI on the follow-up commit `4ee531045e9` can't pass until a rebase: the 2026-11-23 base pins `mercurial==7.2.4`, which no longer resolves; `a92b870744e` was red on the two Playwright tests it updates.
 
 ## Decisions
 
