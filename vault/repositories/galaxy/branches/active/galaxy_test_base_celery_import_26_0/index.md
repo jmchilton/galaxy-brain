@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: release_26.0
 related_records: galaxy/branches/selenium_stories_core
+pr_title: "[26.0] Fix `import galaxy_test.base.api` without galaxy-app installed"
 ---
 # Import galaxy.celery only where galaxy-test-base's celery fixture needs it
 
