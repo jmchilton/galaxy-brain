@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-26T21:23:54.101Z",
+  "hunks": {
+    "h1:a02189e0ec79d880": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/managers/landing.py",
+      "reviewedAt": "2026-12-26T21:23:49.182Z"
+    },
+    "h1:7c929d7e38fff299": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/managers/landing.py",
+      "reviewedAt": "2026-12-26T21:23:49.182Z"
+    },
+    "h1:bd0403e25566bcde": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/model/dereference.py",
+      "reviewedAt": "2026-12-26T21:23:50.003Z"
+    },
+    "h1:638e7c95b5d5e324": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/model/dereference.py",
+      "reviewedAt": "2026-12-26T21:23:50.003Z"
+    },
+    "h1:66bc1cf41b6b3a5c": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/webapps/galaxy/services/workflows.py",
+      "reviewedAt": "2026-12-26T21:23:50.821Z"
+    },
+    "h1:a8bcefda4aa94793": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/webapps/galaxy/services/workflows.py",
+      "reviewedAt": "2026-12-26T21:23:50.821Z"
+    },
+    "h1:a1fadd8a877811d4": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/webapps/galaxy/services/workflows.py",
+      "reviewedAt": "2026-12-26T21:23:50.821Z"
+    },
+    "h1:8c6af3eefd5536d3": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/webapps/galaxy/services/workflows.py",
+      "reviewedAt": "2026-12-26T21:23:50.821Z"
+    },
+    "h1:8d2bbfa5ff47b303": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/webapps/galaxy/services/workflows.py",
+      "reviewedAt": "2026-12-26T21:23:50.821Z"
+    },
+    "h1:0d4f9a3dd912ef09": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/webapps/galaxy/services/workflows.py",
+      "reviewedAt": "2026-12-26T21:23:50.821Z"
+    },
+    "h1:7e891de6a8924483": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/modules.py",
+      "reviewedAt": "2026-12-26T21:23:51.438Z"
+    },
+    "h1:a4a83f95875be6cc": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/modules.py",
+      "reviewedAt": "2026-12-26T21:23:51.438Z"
+    },
+    "h1:6c078d850c34c08e": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/modules.py",
+      "reviewedAt": "2026-12-26T21:23:51.438Z"
+    },
+    "h1:150d60ee04f94f66": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/modules.py",
+      "reviewedAt": "2026-12-26T21:23:51.438Z"
+    },
+    "h1:971b2aaf4025f919": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/modules.py",
+      "reviewedAt": "2026-12-26T21:23:51.438Z"
+    },
+    "h1:6551858d1a22e11c": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:d23510f1274e53d0": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:efee7a3881264953": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:eacaf61547515fb1": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:b7f3fd69e4e838a5": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:c5c1f97faabfabc2": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:59b231566721766b": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:a1bebb6595b60b46": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:71cd04b0c57e0d88": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:b8ac5fd5136a769b": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:5324a0b20e08f6e4": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:750d6b45c0f81d6b": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/run_request.py",
+      "reviewedAt": "2026-12-26T21:23:51.899Z"
+    },
+    "h1:9d692f41c06e5641": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/workflow_parameter_input_definitions.py",
+      "reviewedAt": "2026-12-26T21:23:52.775Z"
+    },
+    "h1:1cdbe8f6efc66d54": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy/workflow/workflow_parameter_input_definitions.py",
+      "reviewedAt": "2026-12-26T21:23:52.775Z"
+    },
+    "h1:a1cf42116263a85d": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy_test/api/test_landing.py",
+      "reviewedAt": "2026-12-26T21:23:53.434Z"
+    },
+    "h1:8c7a39378dc0b8bd": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy_test/api/test_landing.py",
+      "reviewedAt": "2026-12-26T21:23:53.434Z"
+    },
+    "h1:67de7b4e1e68cf32": {
+      "snapshotId": "20261105T115302Z-hardening-9f2d892ad170",
+      "path": "lib/galaxy_test/api/test_workflows.py",
+      "reviewedAt": "2026-12-26T21:23:54.101Z"
+    }
+  },
+  "commits": {}
+}
