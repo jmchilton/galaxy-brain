@@ -1,6 +1,8 @@
 Run via gpt-6-sol at medium effort.
 
-**Acted on 1 of 2.** Collection URIs with invalid sample-sheet metadata are now rejected before any history is created. Not acted on: the URI dataset-vs-collection check, because dev's own tests rely on the current behavior. That one needs a decision from John.
+**Both findings are now fixed.** The second was fixed on 2026-11-05, after John decided to reject datasets for collection inputs and correct two test declarations (see the [debrief](implementation_debrief.md)).
+
+At the time: **acted on 1 of 2.** Collection URIs with invalid sample-sheet metadata are now rejected before any history is created. Not acted on: the URI dataset-vs-collection check, because dev's own tests rely on the current behavior. That one needs a decision from John.
 
 - **Not acted on — URI dataset for a collection input step (NEEDS-DECISION).** Codex is right: URI requests skip `validate_input_content`, so `{"src": "url", ...}` given to a `data_collection_input` step is accepted. I tried adding the check, and it broke dev's `test_run_workflow_from_url_with_implicit_conversion_on_collection`. That test feeds a dataset URL to an untyped `collection` input and expects the workflow to run. Rejecting this case would mean changing that test, which looks like it mis-declares its input. The ID path (`src: hda` to a collection input) is rejected on the branch, so the two paths are now inconsistent. Reverted.
 

@@ -1,6 +1,6 @@
 # Open PR and branch queue
 
-Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
+Snapshot: 2026-12-26 (CWL and #23676 only). Previous 2026-12-17.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
@@ -77,7 +77,7 @@ None yet.
 
 - [`issue_24176_rerun_full_form_prefill`](active/issue_24176_rerun_full_form_prefill/index.md) — Prefills the expanded rerun form from the original run (server-seeded steps, inputs incl. legacy input keys, workflow settings) (#24176). Stacked on `issue_24178_subworkflow_step_params_export`; re-scoped, head `ced412c6248`; fresh CI pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/issue_24178_subworkflow_step_params_export...jmchilton:galaxy:issue_24176_rerun_full_form_prefill?expand=1).
 - [`issue_24177_rerun_step_params_full_form`](active/issue_24177_rerun_step_params_full_form/index.md) — Keeps reruns with tool step params in the expanded form, prefills simple-form settings and fixes simple-form workflow params (`replacement_params`) (#24177). Stacked on `issue_24176_rerun_full_form_prefill`; re-scoped, head `46db8f9d5b6`; fresh CI pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/issue_24176_rerun_full_form_prefill...jmchilton:galaxy:issue_24177_rerun_step_params_full_form?expand=1).
-- [`cwl_fixes_5`](active/cwl_fixes_5/index.md) — Collects CWL validation, typing, output-path and job-document fixes. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:cwl_fixes_5?expand=1).
+- [`cwl_fixes_5`](active/cwl_fixes_5/index.md) — Standing branch for CWL tool and workflow conformance. PR split pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:cwl_fixes_5?expand=1).
 - [`wes_api_fixes_26_0`](active/wes_api_fixes_26_0/index.md) — WES fixes: boolean `use_cached_job`, anonymous 403, idempotent cancel, no leftovers, null outputs, spec paging. Hardened READY (re-scoped). Base `release_26.0`, head `67305c6d0a1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:wes_api_fixes_26_0?expand=1).
 - [`tes_task_state_polling`](active/tes_task_state_polling/index.md) — Pulsar TES runner fails jobs whose TES task dies before Pulsar reports; cancelling an ended task counts as done. Hardened READY; watches keyed by TES URL and task id. Base `release_26.2`, head `54d2aa613df`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:tes_task_state_polling?expand=1).
 
@@ -98,13 +98,12 @@ None yet.
 
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
-- [`issue_20900_invocation_validation`](active/issue_20900_invocation_validation/index.md) — Rejects invalid workflow run requests, batch entries and landing requests before creating any history (#20900). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:issue_20900_invocation_validation?expand=1).
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
+- [`issue_20900_invocation_validation`](active/issue_20900_invocation_validation/index.md) — Rejects invalid workflow run requests, batch entries and landing requests before creating any history (#20900). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:issue_20900_invocation_validation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
-- [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types collection matching, structure, type description, registry modules; fixes two latent map-over bugs. Head `7fc6c4d3317`. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).
 
 - [`invocation_graph_embedded_outputs`](active/invocation_graph_embedded_outputs/index.md) — Stage 3: steps can star a preferred output; with Embed Outputs on, a step is drawn as it and the layout grows. [Open PR](https://github.com/jmchilton/galaxy/compare/invocation_graph_embedded_workflow_outputs...invocation_graph_embedded_outputs?expand=1).
@@ -137,6 +136,7 @@ None yet.
 
 
 
+- [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types four collection modules, fixes two bugs. Decide: keep `is None` checks that change empty map-overs? [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. Closed [#25112](https://github.com/galaxyproject/galaxy/pull/25112). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:harden_url_abstractions_25.1?expand=1).
 
 - [`harden_url_abstractions_26.0`](active/harden_url_abstractions_26.0/index.md) — 26.0 port of `harden_url_abstractions_25.1`. Closed [#25113](https://github.com/galaxyproject/galaxy/pull/25113). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:harden_url_abstractions_26.0?expand=1).

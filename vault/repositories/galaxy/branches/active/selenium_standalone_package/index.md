@@ -9,11 +9,11 @@ child_branches: galaxy_ui_driver
 
 ## Status
 
-Rebased onto `dev` `7a37cb6d63d` 2026-12-26: 8 commits, head `ed67864f07b`, 59 files, +366/−193; not yet polished.
+Rebased onto `dev` `7a37cb6d63d` 2026-12-26: 8 commits, head `fd70665756a`, 59 files, +366/−193; not yet polished.
 
 No PR.
 
-CI pending on `ed67864f07b`.
+CI pending on `fd70665756a`.
 
 ## Scope
 

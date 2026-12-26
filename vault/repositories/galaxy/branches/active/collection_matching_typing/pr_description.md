@@ -8,10 +8,19 @@ Refactor ahead of 🔀 #23676 - bringing subworkflow mapping in line between the
 
 The collection matching and structure modules decide how every mapped-over tool and workflow step is sliced into jobs, and #23676 rewrites them. They were untyped and on the mypy red list, so a `Tree`, an unenumerated `UninitializedTree`, `None` and the shared `leaf` singleton were all interchangeable as far as the checker knew. ***Typing them turned up two places that test a tree's truthiness or read the wrong collection, and both are user-visible bugs, so this isn't a behavior-neutral typing PR:*** each fix is its own commit with unit and API tests that fail without it.
 
-- **Empty list linked first.** `MatchingCollections.__attempt_add_to_linked_match` used `if not self.linked_structure:`. An empty list's `Tree` is falsy, so a later linked input silently replaced it and slicing then hit a `KeyError`. It now checks `is None`, as do the four `progress.subworkflow_structure` checks in `workflow/map_over.py`. Those four have no visible effect on their own, because an empty subworkflow map-over schedules zero jobs either way. Direct tool and API runs are unaffected: they already reject mismatched lengths with a 400 before matching.
+- **Empty list linked first.** `MatchingCollections.__attempt_add_to_linked_match` used `if not self.linked_structure:`. An empty list's `Tree` is falsy, so a later linked input silently replaced it and slicing then hit a `KeyError`. It now checks `is None`, as do the four `progress.subworkflow_structure` checks in `workflow/map_over.py`. Direct tool and API runs that link an empty list with a non-empty one are unaffected: they already reject mismatched lengths with a 400 before matching.
+- **Empty map-overs that get worse.** An empty collection now takes the same path as a non-empty one, and that path has bugs of its own on `dev`:
+
+  | Case, mapped-over collection empty | `dev` | This PR | Non-empty, both |
+  | --- | --- | --- | --- |
+  | Subworkflow over `list:list:paired` with a `paired` input inside, or `list:list` with `paired_or_unpaired` | ✅ schedules | ❌ bare `unexpected_failure` | ❌ bare `unexpected_failure` |
+  | Subworkflow with a second, unmapped list of 3 feeding a `multiple="true"` input | ✅ 0 jobs | ❌ 3 jobs, or "Cannot match collection types." when the tool also takes the mapped input | 3 jobs |
+  | Tool linking an empty `list` with an empty `list:paired` or `list:list` | runs, empty outputs | 400 "Cannot match collection types." | |
+
+  The first two come from the `map_over.py` checks, the third from `matching.py`.
 - **DCE identifier source.** `ExecutionTracker._structure_for_output` read `source_collection.collection`, which for a `DatasetCollectionElement` is its *parent* collection, so the shape check failed and the output fell back to the first linked input's identifiers. It now goes through `get_collection`, as `sliced_input_collection_structure` above it already does.
 
-***Beyond those two fixes, it changes how mapping is typed, not how it's computed: the axes model and the rest of #23676 stay there, and #23676 rebases onto this in place of its own interleaved typing commits.***
+***Beyond those two fixes and those empty map-overs, it changes how mapping is typed, not how it's computed: the axes model and the rest of #23676 stay there, and #23676 rebases onto this in place of its own interleaved typing commits.***
 
 <details><summary>What the typing changes</summary>
 
@@ -29,11 +38,13 @@ The collection matching and structure modules decide how every mapped-over tool 
 
 ## Risks
 
-Risks are minimal - this change doesn't lock Galaxy into particular difficult to change choices (a two-way door). The user-visible changes are a clearer error for an invocation that already failed, and correct identifiers where they were silently wrong.
+Risks are minimal - this change doesn't lock Galaxy into particular difficult to change choices (a two-way door). The user-visible changes are a clearer error for an invocation that already failed, correct identifiers where they were silently wrong, and some subworkflows mapped over an empty collection that now fail or run jobs.
 
 <details><summary>Risk Details</summary>
 
 - Outputs of a tool mapped over a `src: "dce"` input named by `default_identifier_source` now get different element identifiers, the ones the tool declares.
+- Workflows whose mapped-over list is filtered to nothing can now fail or run jobs where `dev` ran none (table above).
+- Two empty collections of different types no longer match.
 - The empty-list-first workflow failure is still an `unexpected_failure`, now with details and a step id.
 - `UninitializedTree` raises `NotImplementedError` instead of `Exception`/`AttributeError`; no `except` site catches either.
 - New asserts encode invariants (a match has a structure; slicing has a linked structure; a DCE being walked has a child collection). Traces found no path that breaks them; if one does, it fails as bare as before.
@@ -43,9 +54,9 @@ Risks are minimal - this change doesn't lock Galaxy into particular difficult to
 
 <details><summary>Risk Review Advice</summary>
 
-The two fixes are small and separately committed: `efd89d36c85` (`is None` checks) and `81857737d90` (`get_collection`). The commit worth reading slowly is the typing commit `32d2a8f6343`, in particular `MatchingCollections.structure` and `walk_collections`/`compatible_shape` in `structure.py`, which were restructured rather than just annotated.
+The two fixes are small and separately committed: `9466bd8d462` (`is None` checks) and `79c65fb6d28` (`get_collection`). The commit worth reading slowly is the typing commit `8dc709b274a`, in particular `MatchingCollections.structure` and `walk_collections`/`compatible_shape` in `structure.py`, which were restructured rather than just annotated.
 
-History: baseline tests that pass on `dev` (`bae44125b40`, including a framework test mapping a subworkflow over an empty list), a type-description prep commit (`c2052dbbc51`), dead-code removal (`64fcdcb7531`), the typing (`32d2a8f6343`), the two fixes, then typing `type_description.py` and `registry.py` (`7fc6c4d3317`).
+History: baseline tests that pass on `dev` (`0532fa6beb4`, including a framework test mapping a subworkflow over an empty list), a type-description prep commit (`9d7be009597`), dead-code removal (`7fffbe82ac9`), the typing (`8dc709b274a`), the two fixes, then typing `type_description.py` and `registry.py` (`cb69edc0b9d`).
 
 </details>
 
@@ -109,14 +120,14 @@ The second pass read the removed inner `if when_value is not False:` in `ToolMod
 
 </details>
 
-### ✅ [John's Agentic Checklist](https://github.com/jmchilton/galaxy-brain/blob/main/vault/agents/_shared/gx_pr_checklists/GENERAL.md)
+### ❌ [John's Agentic Checklist](https://github.com/jmchilton/galaxy-brain/blob/main/vault/agents/_shared/gx_pr_checklists/GENERAL.md)
 
-<details><summary>All items pass; one accepted with a known gap in <code>map_over.py</code> coverage.</summary>
+<details><summary>Two items fail, both over the <code>map_over.py</code> checks for empty map-overs.</summary>
 
-- [x] What does the user see when it fails? A workflow step that links an empty list first fails with "Cannot match collection types." and its step id, where `dev` gave a detail-less `unexpected_failure`.
+- [ ] What does the user see when it fails? Better for an empty list linked first ("Cannot match collection types." and the step id); worse for some subworkflows mapped over an empty collection, which schedule on `dev`.
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
-- [x] Are unit tests not just testing the literal implementation? Accepted with a known gap: of the four `map_over.py` `is None` checks, the two in `_declared_collection_input_types` and `_reserve_outer_structure` are covered only by `test_map_over.py`'s private-helper asserts (red without the fix), and the two in the plan loop have no test. The framework guard exercises an empty subworkflow map-over but not those lines, and no end-to-end test can fail first since zero jobs are scheduled either way.
-- [x] Are baseline tests in their own leading commits (if applicable)? Yes. `bae44125b40` adds only tests, which pass on `dev`; each fix's tests fail on its parent, except the non-empty-first case of the parametrized empty-list API test, kept beside its red twin.
+- [ ] Are unit tests not just testing the literal implementation? Mostly, but `test_map_over.py` only asserts what two private helpers return for an empty structure, and those values cause the failures above.
+- [x] Are baseline tests in their own leading commits (if applicable)? Yes. `0532fa6beb4` adds only tests, which pass on `dev`; each fix's tests fail without it, except the non-empty-first case of the parametrized empty-list API test, kept beside its red twin.
 - [x] Are the comments free of excess archeology? Yes.
 - [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? N/A
 
@@ -139,7 +150,7 @@ The second pass read the removed inner `if when_value is not False:` in `ToolMod
   - `test_workflows.py::TestWorkflowsApi::test_empty_list_linked_with_nonempty_list_fails_to_match` (both orders): invocation fails with details "Cannot match collection types." and the step id. Without the fix the empty-first case has no details (`KeyError` in the log).
   - `test_tools.py::TestToolsApi::test_default_identifier_source_map_over_dce`: `outputB` takes the DCE's `[x, y]`. Without the fix it gets `inputA`'s `[p, q]`.
 - Framework: `lib/galaxy_test/workflow/subworkflow_map_over_empty_list.gxwf.yml` maps a subworkflow over an empty list and checks the output is an empty `list`.
-- Typing: `make mypy` reports the same errors as `dev`.
+- Typing: `make mypy` reports no errors.
 
 </details>
 

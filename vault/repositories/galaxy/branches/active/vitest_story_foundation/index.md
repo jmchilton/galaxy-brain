@@ -8,13 +8,11 @@ upstream_base_branch: dev
 
 ## Status
 
-Built and pushed 2026-11-02; head `e27f0e5bdf1`, on dev `38dc259318c`.
+In progress (2026-12-26, gx_standing session): first hardening pass, then polish; rebased onto dev `7a37cb6d63d` and pushed at `d68a978b5dd`.
 
-No PR yet; John to approve title and description.
+No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
-Fork CI green on Client Unit Testing including the new blocking browser step; only red is "Test Galaxy release script", from the fork's stale `master` (green on upstream dev).
-
-Lanes restacked on it 2026-11-02: `vitest_readability` (#24038) is its child; the combined stories + play lane (`vitest_story_play`, #24300), `vitest_real_api_calls` and `vitest_readability_with_churn` sit on that.
+Fork CI on that head: client unit and browser jobs pass; the two reds so far are the known release-script job and a network drop in a Python RO-Crate test; the rest are still running.
 
 ## Scope
 
@@ -30,6 +28,22 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 ## Decisions
 
 - 2026-11-02 John: story and play infra merge into one commit; browser CI blocking, in its own commit; add HistoryExportWizard; name `vitest_story_foundation`; make this the base of the other lanes.
+
+- 2026-12-26 John: rebase, harden and polish this branch without opening a PR; then rebase `vitest_readability` onto it and `vitest_story_play` onto that.
+
+## Rebased onto dev — 2026-12-26
+
+All 11 commits kept; commit SHAs under Scope and in the 2026-11-02 validation are from before this rebase. Previous head `e27f0e5bdf1` is at the local ref `refs/archive/restack-20261226/vitest_story_foundation`.
+
+- Register: kept this branch's version; dev had only dropped the ignored `mocks` option.
+- tsconfig: kept both sides (dev's `vega-embed` path, our Storybook paths).
+- Lockfile: regenerated from dev's; `@vitest/browser-playwright` locked to vitest's 4.1.11.
+- HistoryExportWizard: dev's new "file name is required" assertion moved into the `SuggestsRemoteFileName` play. Dev's `g-form-input` class assertion was dropped as an implementation detail.
+- GDropdownItem: dev's `checked` tests merged without a conflict but called a removed `mount` helper; they now mount through the story helper, in the GDropdownItem commit.
+
+## Validation — 2026-12-26
+
+At `d68a978b5dd`: type-check passes (needs `NODE_OPTIONS=--max-old-space-size=4096`). Full unit suite: 820 files; five 5-second timeouts in `HistoryView.test.js` and `Workflow/Editor/Index.test.ts` on a loaded machine, and both files pass alone. Browser project: 2 files, 12 tests, run just before a unit-test-only fix.
 
 ## Validation — 2026-11-02
 

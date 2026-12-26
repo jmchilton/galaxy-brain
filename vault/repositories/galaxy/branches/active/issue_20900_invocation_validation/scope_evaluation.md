@@ -1,5 +1,7 @@
 Run via Claude Opus at high effort.
 
+**Later decisions:** items 1 and 3 were done. Item 3 went further than recommended: a missing type is no longer saved as `list`, so every declared type is checked, including `list`. Item 2 was left out as a possible follow-up (John, 2026-12-26).
+
 **Recommend a modest expansion: keep the branch as implemented, and add three things.**
 
 1. Reject URI datasets for collection input steps. Fix the input declarations in two of dev's tests with it (needs John's sign-off):

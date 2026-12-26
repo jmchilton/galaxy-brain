@@ -1,6 +1,6 @@
 # issue_20900_invocation_validation — re-harden after rebase
 
-**STATUS: BLOCKED.** The branch is parked for John's scope decision. Scope evaluation recommends a modest expansion, and two of its items change test data in dev's own tests.
+**Later:** decisions 1, 2 and 6 are made and 3 and 4 are left out. The commits below were rebased and changed again on 2026-12-26; see the [polish debrief](polish_debrief.md). The rest describes the branch as of November.
 
 John asked on 2026-11-04 for a rebase and re-harden once all eight extracted PRs had merged. Head is `9f2d892ad17` on dev `7e16f446410`, pushed to `jmchilton`. The 60 dev commits since then don't touch the branch's files. The old head is preserved as `backup/issue_20900_before_dev_rebase_20261104`.
 

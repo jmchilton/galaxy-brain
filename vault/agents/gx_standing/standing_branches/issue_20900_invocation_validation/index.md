@@ -6,7 +6,7 @@ record: galaxy/branches/issue_20900_invocation_validation
 
 - No PR yet · [branch record](../../../../repositories/galaxy/branches/active/issue_20900_invocation_validation/index.md) · refs [#20900](https://github.com/galaxyproject/galaxy/issues/20900)
 
-Reject bad workflow invocation requests at the API before creating histories or other side effects. Fork head `bcbd2de187c` (2026-11-05): 7 commits on dev `7e16f446410`, rebased and re-hardened after every extraction merged.
+Reject bad workflow invocation requests at the API before creating histories or other side effects. Fork head `cc84804f6e8` (2026-12-26): 7 commits on dev `7a37cb6d63d`, rebased and polished as one PR, waiting for John's final review.
 
 ## Children
 
@@ -24,12 +24,12 @@ All eight extracted PRs merged; every merge commit is in `dev` (checked 2026-11-
 
 ## Remaining in the standing branch
 
-- `fde4e03dd8d`: baseline tests.
-- `cc2099794c5` and `7e670abd636`: behavior-neutral refactors.
-- `f4d51ef252a`: validate every batch entry before side effects. This covers parameter type, restriction and validator checks; deleted inputs; dataset-vs-collection checks (by id or URL); sample-sheet URIs; and null replacement/resource params.
-- `cf54435a4ef`: landing-request lookup before invocation.
-- `2aab3a22916`: untyped collection inputs are no longer saved as `list` (new editor nodes still default to `list`).
-- `bcbd2de187c`: collection-type check on collection inputs.
+- `cf6347988ca`: baseline tests.
+- `c3137a79a8b` and `a407d51f241`: behavior-neutral refactors.
+- `15482f1d15f`: validate every batch entry before side effects. This covers parameter type, restriction and validator checks; deleted inputs; dataset-vs-collection checks (by id or URL); sample-sheet URIs; and null replacement/resource params.
+- `0468a6c3365`: landing-request lookup before invocation.
+- `bbe75c27ff4`: untyped collection inputs are no longer saved as `list` (new editor nodes still default to `list`).
+- `cc84804f6e8`: collection-type check on collection inputs.
 
 ## Decisions
 
