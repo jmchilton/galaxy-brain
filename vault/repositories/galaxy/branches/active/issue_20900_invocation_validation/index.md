@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: dev
+pr_title: "Check workflow inputs, batches and landing requests before invoking"
 ---
 # issue_20900_invocation_validation
 
