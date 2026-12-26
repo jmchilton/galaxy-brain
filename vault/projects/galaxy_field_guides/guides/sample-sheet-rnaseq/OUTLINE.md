@@ -151,7 +151,7 @@ Each count table has a header line and 7,127 genes. The counts come from reads s
 ### 7. What the cutoff does (5 min)
 
 - **Does:** goes back to the first run and finds TEF4 in `Significantly differentially expressed genes`.
-- **Concept:** testing thousands of genes produces some small p-values by chance. The adjusted p-value controls for that. With a cutoff of 0.1, expect up to about 10% of the genes on the list to be false alarms, on average. It isn't the chance that one particular gene is wrong.
+- **Concept:** testing thousands of genes produces some small p-values by chance. The adjusted p-value controls for that. With a cutoff of 0.1, expect up to about 10% of the genes that pass it to be false alarms, on average. It isn't the chance that one particular gene is wrong. This workflow then also drops genes with a small fold change, so the 10% doesn't carry over to the final, shorter list.
 - **Question:** would TEF4 be on the list at 0.05? Did its expression change? **Solution:** no, because 0.097 is above 0.05. Its measurements are the same. Only the rule for making the list changed. PHO84 stays on the list at either cutoff.
 - **Question:** a gene isn't on the list. Is it unaffected by CHD1 loss? **Solution:** not necessarily. With two replicates and few reads, many real changes can't be detected. CHD1 itself has only 12 and 27 reads in `wt`. **Whether it makes the list is unverified** and must be filled in from the test run.
 - **Agent check:** PHO84 and TEF4 are both in the filtered table. The tests don't state how many genes it holds.

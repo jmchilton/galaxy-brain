@@ -4,7 +4,7 @@ Evidence labels: "checked" means read in source, returned by an API, or calculat
 
 ## 1. Pitch
 
-Which genes change most in the milk-producing (luminal) cells of the mouse mammary gland when pregnancy turns to lactation, and do the neighbouring basal cells change the same way? The reader answers the first half with a short table analysis, writes it up in a Galaxy Notebook, and turns that notebook into a workflow. They then run the workflow on the basal cell table and get a second report with new counts, genes and heatmap, without rebuilding anything.
+Which genes show the clearest change in the milk-producing (luminal) cells of the mouse mammary gland when pregnancy turns to lactation, and do the neighbouring basal cells change the same way? The reader answers the first half with a short table analysis, writes it up in a Galaxy Notebook, and turns that notebook into a workflow. They then run the workflow on the basal cell table and get a second report with new counts, genes and heatmap, without rebuilding anything.
 
 **Why this analysis**
 
@@ -23,7 +23,7 @@ level: Introductory
 time_estimation: 1H30M        # estimate, to be replaced by a timed run
 zenodo_link: https://zenodo.org/records/2491305   # the counts are in a second record, 2529926
 questions:
-  - Which genes change most in luminal cells between pregnancy and lactation?
+  - Which genes show the clearest change in luminal cells between pregnancy and lactation?
   - How can a written-up analysis be run again on another cell type?
 objectives:
   - Record results and interpretation next to the data in a Galaxy Notebook
@@ -56,7 +56,9 @@ contributions: TODO
 | MCL1.DI, MCL1.DJ | basal, pregnant | MCL1.LC, MCL1.LD | luminal, pregnant |
 | MCL1.DK, MCL1.DL | basal, lactating | MCL1.LE, MCL1.LF | luminal, lactating |
 
-This key comes from `factordata` in record 2491305. `SampleInfo.txt` in record 4273218 labels DG and LA differently, so do not use it.
+This key comes from `factordata` in record 2491305. The sample records in GEO GSE60450 give the same cell type and stage for all 12 samples (checked 2026-12-26). `SampleInfo.txt` in record 4273218 labels DG and LA differently, so do not use it.
+
+**"Clearest", not "largest".** The top 20 are ranked by P value, not by size of change. In the luminal table, the top 10 by P value and the top 10 by fold change among significant genes share only Csn1s2b and Atp2b2.
 
 **Files.** All CC-BY-4.0. Sizes and checksums match the Zenodo API.
 
@@ -158,6 +160,7 @@ The centre of the guide.
 - **Likely mistake:** choosing the luminal table again. The report then repeats 941 and 669. Check the **Inputs** tab.
 - **Agent check:** counts, ordered top 20 and matrix from the run match stored values. The report's dataset IDs belong to this run. The heatmap differs from the first one.
 - **Question:** which parts of the report changed, and which did not? *Solution: both tables and the figure changed. The background text did not, and it is still true.*
+- **Say this on the page:** the heatmap now shows the basal top 20, but its columns are still all 12 samples from both cell types, because the counts file is the same.
 
 ### 4.8 Compare and write the conclusion (5 min)
 
