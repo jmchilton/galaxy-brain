@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-26T16:22:18.120Z",
+  "hunks": {
+    "h1:5293ce5e7b4fe80f": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:21:39.589Z"
+    },
+    "h1:6a45a9abd4d0b23b": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/types/sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:21:39.589Z"
+    },
+    "h1:37539102a8e05808": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:21:48.263Z"
+    },
+    "h1:725ba3e35aa06fea": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:21:48.263Z"
+    },
+    "h1:c085e733ed5bb8a4": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:21:48.263Z"
+    },
+    "h1:b7eaa182e0eaebdd": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:21:48.263Z"
+    },
+    "h1:6dfd0d91270f7707": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:21:48.263Z"
+    },
+    "h1:1144efbba6fbb940": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:21:48.263Z"
+    },
+    "h1:7ca6270fa6508cb0": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/model/dataset_collections/workbook_util.py",
+      "reviewedAt": "2026-12-26T16:21:48.263Z"
+    },
+    "h1:c8a3be4bb877916e": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "lib/galaxy/tools/fetch/workbooks.py",
+      "reviewedAt": "2026-12-26T16:21:50.610Z"
+    },
+    "h1:79af70c92cb9d40c": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "test/unit/app/tools/test_fetch_workbooks.py",
+      "reviewedAt": "2026-12-26T16:22:17.038Z"
+    },
+    "h1:94995e6e75705f01": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "test/unit/app/tools/test_fetch_workbooks.py",
+      "reviewedAt": "2026-12-26T16:22:17.038Z"
+    },
+    "h1:bba08254ddcf6165": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:22:18.120Z"
+    },
+    "h1:5717083333829f3d": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:22:18.120Z"
+    },
+    "h1:0343ac796a9ccfcd": {
+      "snapshotId": "20261226T162128Z-revision-c75c5e791bd5",
+      "path": "test/unit/data/dataset_collections/test_sample_sheet_workbook.py",
+      "reviewedAt": "2026-12-26T16:22:18.120Z"
+    }
+  },
+  "commits": {}
+}
