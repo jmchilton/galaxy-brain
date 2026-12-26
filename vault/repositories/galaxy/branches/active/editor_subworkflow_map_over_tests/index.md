@@ -11,14 +11,15 @@ related_records:
 
 ## Status
 
-Polished, ready for final review; head `a92b870744e` on `release_26.2`, pushed: baseline vitest tests `aa47be35ea6`, editor fix `2885dc64873`, Selenium test `a92b870744e`.
+Polished, but not ready to PR: two existing Selenium tests need updating for the fix; head `a92b870744e` on `release_26.2`, pushed: baseline vitest tests `aa47be35ea6`, editor fix `2885dc64873`, Selenium test `a92b870744e`.
 
 No PR.
 
-Fork CI on `2885dc64873`: client unit, linting and API tests green, only unrelated reds (release script version check, macOS startup); `a92b870744e` (adds the Selenium test) pending.
+Fork CI on `a92b870744e`: Playwright red on `test_editor_embed_workflow` and `test_conditional_subworkflow_step`, which share `setup_subworkflow`.
 
 ## Decisions
 
+- To fix (found 2026-12-26 by reading the code, not run): `setup_subworkflow` connects a `list` input to a subworkflow input declared `paired` (`WORKFLOW_OPTIONAL_TRUE_INPUT_COLLECTION`). The editor fix now refuses that connection, so the tests relied on the bug. Likely change: make the parent's `input_collection` `paired`.
 - Codex hardening found a real bug: the editor ignored the singular `collection_type` the server sends for a subworkflow's collection input. It treated the input as any-collection, so a `paired` would connect to a `list` input, and a `list:list` would connect directly without mapping over. John chose a client fix (2026-11-23): `terminalFactory` falls back to `collection_type`. The server fix was rejected because `get_all_inputs` feeds scheduling. See [codex_review.md](codex_review.md).
 - Retargeted from `dev` to `release_26.2` per [scope_evaluation.md](scope_evaluation.md) (John, 2026-11-24): the bug ships there, and the fix merges forward. The fix commit also drops `fields` and `column_definitions` from `DataCollectionStepInput`, which step input descriptions never carry.
 - Extracted from the standing branch [subworkflow_mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md) at John's request (2026-11-23): the client half of `adae6a060d6` on #23676, which changes no client source.
