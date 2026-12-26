@@ -1,12 +1,12 @@
 # Candidate goals
 
-Proposed 2026-12-26 for John to accept, change or reject. `DESIGN_GOALS.md` hasn't been changed.
+Proposed 2026-12-26. John accepted 31 to 36, 38 and 39 and dropped 37. The accepted wording is in [`DESIGN_GOALS.md`](DESIGN_GOALS.md), where 38 and 39 are narrower than the drafts below. The changes to existing goals further down aren't settled.
 
 They merge four pieces of work done separately: design reviews by [Codex](reviews/codex.md) and [Fable](reviews/fable.md), [research on agent-written manuals](RESEARCH_AGENT_WRITTEN_MANUALS.md), and the [evals plan](EVALS_PLAN.md).
 
-**Shared conclusion:** the current goals describe the site well. They say much less about how we know a guide is true and that a scientist can follow it.
+**Shared conclusion:** the first 30 goals describe the site well. They said much less about how we know a guide is true and that a scientist can follow it.
 
-## Recommended new goals
+## New goals
 
 31. **Run before writing.** An exploratory run on a real Galaxy server comes before a guide's outline is approved. Expected results in the outline link to that run or to another named source.
     - *Why:* goal 23 only requires a run before publication. All three outlines are waiting for review with results nobody has seen in Galaxy.

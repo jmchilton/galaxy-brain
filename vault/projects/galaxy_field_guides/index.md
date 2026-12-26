@@ -7,7 +7,7 @@ tags:
 status: draft
 created: 2026-12-23
 revised: 2026-12-26
-revision: 5
+revision: 6
 ai_generated: true
 summary: "Agent-powered tutorials and how-tos for Galaxy, on an Astro site developed independently and designed to move into galaxy-hub."
 ---
@@ -20,9 +20,9 @@ There is no implementation plan yet. Three initial guides have been outlined.
 
 ## Files
 
-- [`DESIGN_GOALS.md`](DESIGN_GOALS.md) — 30 design goals, the open questions, and the upstream sources they were checked against.
+- [`DESIGN_GOALS.md`](DESIGN_GOALS.md) — 38 design goals, the open questions, and the upstream sources they were checked against.
 - [`INITIAL_GUIDES.md`](INITIAL_GUIDES.md) — the first three guides, how the topics were chosen, and what every guide must have.
-- [`GOAL_CANDIDATES.md`](GOAL_CANDIDATES.md) — eight proposed goals and changes to existing ones, waiting for John.
+- [`GOAL_CANDIDATES.md`](GOAL_CANDIDATES.md) — why goals 31 to 39 were proposed, and suggested changes to existing goals that aren't settled.
 - [`EVALS_PLAN.md`](EVALS_PLAN.md) — how to test guides, reviewers and readers, and how the project works with gxui.
 - [`RESEARCH_AGENT_WRITTEN_MANUALS.md`](RESEARCH_AGENT_WRITTEN_MANUALS.md) — what others have tried, what studies found, and eight suggestions.
 - `reviews/` — independent design reviews by [Codex](reviews/codex.md) and [Fable](reviews/fable.md).

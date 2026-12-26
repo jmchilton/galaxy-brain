@@ -1,6 +1,6 @@
 # Galaxy Field Guides design goals
 
-These goals come before the implementation plan. John reviewed the first draft and approved it apart from goal 4. Goals 21 and 29 were reworded from his notes. The new wording of goal 4 is still a proposal.
+These goals come before the implementation plan. John reviewed the first draft and approved it apart from goal 4. Goals 21 and 29 were reworded from his notes. The new wording of goal 4 is still a proposal. Goals 31 to 36, 38 and 39 were added on 2026-12-26 after two design reviews and two research reports, and John dropped 37. [`GOAL_CANDIDATES.md`](GOAL_CANDIDATES.md) gives the reasons for each and lists proposed changes to goals 4, 18 to 20, 23, 26 and 29, which aren't settled.
 
 ## Purpose and scope
 
@@ -49,6 +49,20 @@ These goals come before the implementation plan. John reviewed the first draft a
 28. **Feeds and machine-readable access.** Provide RSS/Atom and JSON feeds for the whole site, topics and tags, separating new pages from major updates. Also offer a JSON catalog, plain Markdown for each page and an `llms.txt`.
 29. **Agent-powered conversion, starting with OTTR.** Astro content is the only source. A supported skill converts tutorials to OTTR-compatible Quarto, with automated checks for lost content, and converted copies are never edited by hand. Sphinx and Docsify are future targets: they aren't implemented now, but they inform design choices. Content therefore stays mostly plain Markdown, and every custom component defines a plain-text fallback.
 30. **Accessible, open and cheap to run.** Meet WCAG 2.1 AA, work on mobile and in print, and deploy as a static site with pull request previews. License content CC BY 4.0 and code MIT, matching the hub.
+
+## Evidence and correctness
+
+31. **Run before writing.** An exploratory run on a real Galaxy server comes before a guide's outline is approved. Expected results in the outline link to that run or to another named source.
+32. **The printed page is enough.** Before publication, an agent follows the rendered page in a browser with a fresh account. It can't see the outline, Galaxy's source, the API or gxui. It records each place it had to guess or depart from the text, and any unresolved departure blocks publication, even if the final result is right.
+33. **Checks are shown to catch wrong answers.** Checkers and agent reviewers are tested on planted mistakes, such as swapped read pairs, swapped conditions, a reversed fold change or a missing step. A reviewer's status counts only if its catch rate is known. Values that support a biological conclusion have a source other than the run being checked.
+34. **Scientific claims have evidence.** Each conclusion points to an output, a source or a stated assumption. Every guide says what the reader can and can't conclude. Someone who has read the cited paper and knows the field checks the claims, and the page says so if nobody has.
+35. **Readers know where it works.** Each guide lists the Galaxy version, tools and features it needs. A scheduled check compares that list with the public servers, and the page names the servers where it should work. At least one is open to ordinary accounts.
+36. **Everything a guide depends on is pinned and owned.** Datasets, workflows, spreadsheets, tool versions, open pull requests and known bugs are listed in one file per guide, each with a version and an owner. A change to any of them prompts a recheck, and advice that works around a bug is removed once the fix ships.
+
+## Transfer and step records
+
+38. **Readers can use it on their own data.** Each tutorial has a short section on using your own data: what to change, what the method assumes and when to stop. It ends with an optional task that gives a goal and a way to check the answer, but no steps. Short how-tos don't need the task.
+39. **Each step has one record.** Every hands-on step has a stable ID and a small structured record beside the Markdown with its on-screen labels, expected result and screenshot name. The page stays ordinary Markdown, CI fails if it disagrees with the record, and scripts read the record directly. Start with those four fields and try them on the workbook guide first.
 
 ## Open questions
 
