@@ -13,11 +13,11 @@ related_records:
 
 ## Status
 
-At `5b4ca783360`; John approved `f5be6effea3` (2026-12-23) and then asked for the change to broken `compat` files in an earlier collection, which hasn't been reviewed yet.
+At `3fed5a2ddd8`, which addresses Marius's three review comments (2026-12-25, none blocking); John approved `f5be6effea3` (2026-12-23) and hasn't reviewed the commits after it.
 
 [#25512](https://github.com/galaxyproject/galaxy/pull/25512) is open against `release_25.1`, published without a Human Review section because there is no `human_review.md`.
 
-CI is running at `5b4ca783360`.
+CI was green at `5b4ca783360` and is running at `3fed5a2ddd8`.
 
 ## PR material
 
@@ -31,8 +31,10 @@ CI is running at `5b4ca783360`.
 - Galaxy doesn't start when it can't read a listed collection (John, 2026-12-23).
 - Files that say they are `compat` or `python2to3` don't block, unless the broken file keeps a later collection's security patch off the tool (John, 2026-12-23).
 - No merge-forward branches for now: Marius's bot handles those, and the directions are in the PR body (John, 2026-12-23).
+- Refusals compare each tool's own resolved path rather than caching `realpath` as Marius suggested: `Tool` resolves it at load, so no link can go stale.
+- A restarted job handler fails a refused tool's running jobs; documented here, recovering them is a possible follow-up (Marius's review).
 - A `mismatch`, or a patch held back by a site limit, still leaves the tool loading unpatched.
-- The opposite behaviour (skip the unreadable check, apply the ops) is reverted on every tool patch branch (John, 2026-12-23), and tool-patches#2 is closed. `galaxyproject/tool-patches` `main` still has it in its docs, lint, tests and vendored engine; [tool-patches#3](https://github.com/galaxyproject/tool-patches/pull/3) fixes that (`90add41`, checkout at `~/projects/worktrees/tool-patches/branch/block_unreadable_files`). It should merge after #25512, and its docs say #25512 is open, so edit those lines once it merges.
+- The opposite behaviour (skip the unreadable check, apply the ops) is reverted on every tool patch branch (John, 2026-12-23), and tool-patches#2 is closed. [tool-patches#3](https://github.com/galaxyproject/tool-patches/pull/3), merged 2026-12-23, did the same for `galaxyproject/tool-patches`; its docs say #25512 is open, so edit those lines once it merges.
 - No backport of Marius's `truevalue`/`falsevalue`/`format` comparison change (`36e02d8732c`): only 26.1's parameter models have those fields, and 26.1 got the engine and the change in one merge. His tests pass on `release_25.1` and `release_26.0` without it (2026-12-23).
 
 ## Diagnosed CI reds
