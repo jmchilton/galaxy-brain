@@ -26,9 +26,7 @@ They merge four pieces of work done separately: design reviews by [Codex](review
 36. **Everything a guide depends on is pinned and owned.** Datasets, workflows, spreadsheets, tool versions, open pull requests and known bugs are listed in one file per guide, each with a version and an owner. A change to any of them prompts a recheck, and advice that works around a bug is removed once the fix ships.
     - *Why:* the RNA-seq guide depends on two open IWC pull requests and a workflow that doesn't exist yet.
     - *From:* Codex, Fable.
-37. **Evidence expires.** A run or review applies to one version of the page and its dependencies, and changing either clears the affected status. The status is also written in the Markdown, feeds and converted copies, and names the most important missing check.
-    - *Why:* otherwise a page keeps its "executed" badge after its workflow changes, and agents reading the Markdown never see the badge.
-    - *From:* Codex, manuals research.
+37. *Dropped by John, 2026-12-26 (evidence expiring when a page or its dependencies change).*
 38. **Readers can use it on their own data.** Each guide says what to change, what the method assumes and when to stop. It ends with a short task that gives a goal and a way to check the answer, but no steps.
     - *Why:* someone can follow every click and still be unable to import their own spreadsheet. Across 24 studies, training that encouraged errors helped most on unfamiliar tasks (d = 0.80).
     - *From:* Codex, Fable, manuals research.
