@@ -30,7 +30,7 @@ what: review records whose latest round has checked actions — `actions` set tr
 Suggest:
 
 ```
-prompt: Respond to galaxyproject/galaxy#{n}. This launch is my approval to run the actions checked in the latest round's findings YAML (or its initial_response_action.md, for a round on Markdown) - which may include opening pull requests, creating issues, pushing commits to the target PR branch, and posting comments.
+prompt: Respond to galaxyproject/galaxy#{n}. This launch is my approval to run the actions checked in the latest round's findings YAML (or its initial_response_action.md, for a round on Markdown) - which may include opening pull requests, creating issues, pushing commits to the target PR branch, and posting comments. Then finish per ../_shared/QUIET_FINISH.md.
 agent_dir: gx_reviews
 link: https://github.com/galaxyproject/galaxy/pull/{n}
 record: galaxy/reviews/{n}

@@ -6,7 +6,7 @@ agent_dir: gx_reviews
 name: {name}
 profile: Sonnet (medium)
 
-Respond to galaxyproject/galaxy#{name}. This launch is my approval to run the actions checked in the latest round's findings YAML (or its initial_response_action.md, for a round on Markdown) - which may include opening pull requests, creating issues, pushing commits to the target PR branch, and posting comments.
+Respond to galaxyproject/galaxy#{name}. This launch is my approval to run the actions checked in the latest round's findings YAML (or its initial_response_action.md, for a round on Markdown) - which may include opening pull requests, creating issues, pushing commits to the target PR branch, and posting comments. Then finish per ../_shared/QUIET_FINISH.md.
 
 ## ✂️ Trim findings
 status: active
