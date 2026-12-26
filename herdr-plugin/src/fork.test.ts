@@ -45,7 +45,7 @@ describe("forkPlan", () => {
 		const plan = forkPlan(claude, ["rv-24873"], IDS);
 		expect(plan.name).toBe("gx_reviews-rv-24873-fork");
 		expect(plan.machine).toBeNull();
-		expect(plan.argv.slice(0, 7)).toEqual(["hc", "run", "--bg", "--json", "--no-parent", "--name", "gx_reviews-rv-24873-fork"]);
+		expect(plan.argv.slice(0, 8)).toEqual(["hc", "run", "--bg", "--json", "--keep", "--no-parent", "--name", "gx_reviews-rv-24873-fork"]);
 		expect(labels(plan.argv)).toEqual([
 			"herdr.space=spOLD",
 			"herdr.tab=tbNEW",

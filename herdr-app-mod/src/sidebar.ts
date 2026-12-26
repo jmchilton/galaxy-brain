@@ -9,7 +9,7 @@ export interface SidebarPane {
 	cwd: string | null;
 	status: string | null;
 	title: string;
-	program: { key: string; name: string; agent: boolean };
+	program: { key: string; name: string; agent: boolean; shell: boolean };
 	/** The terminal's launch name (`hc run --name`). */
 	name: string | null;
 	machine: string | null;
@@ -44,6 +44,9 @@ export const copyableName = (p: SidebarPane): string | null => (p.program.agent 
 /** Gets a ⑂ fork button: an agent with a session that isn't mid-turn. */
 export const canFork = (p: SidebarPane): boolean => p.program.agent && Boolean(p.session) && p.status !== "working";
 
+/** Gets a ↻ resume button: a shell where an agent with a session was, e.g. hc's replacement after a restart. */
+export const canResume = (p: SidebarPane): boolean => p.program.shell && Boolean(p.session);
+
 export interface SidebarGroup {
 	id: string;
 	label: string;
@@ -58,12 +61,12 @@ const DESKS_LABEL = "Desks";
 const DESKS = new Set(["duet", "telegram"]);
 export const RANK: Record<string, number> = { blocked: 4, done: 3, working: 2, idle: 1 };
 
-/** The agent dir an agent pane is grouped under; null for shells and agents elsewhere. */
-const agentDirOf = (p: SidebarPane): string | null => (p.program.agent && agentContext(p.cwd)?.agentDir) || null;
+/** The agent dir an agent pane, or the shell left where one was, is grouped under; null for other shells and agents elsewhere. */
+const agentDirOf = (p: SidebarPane): string | null => ((p.program.agent || canResume(p)) && agentContext(p.cwd)?.agentDir) || null;
 
 const isDesk = (p: SidebarPane): boolean => DESKS.has(agentDirOf(p) ?? "");
 
-/** Desk agents first, headerless; then terminals by agent dir, alphabetically; shells and agents elsewhere go in Other, last. Rows keep pane order, so they don't jump on status changes. */
+/** Desk agents first, headerless; then terminals by agent dir, alphabetically; other shells and agents elsewhere go in Other, last. Rows keep pane order, so they don't jump on status changes. */
 export function groupPanes(panes: SidebarPane[]): SidebarGroup[] {
 	const groups = new Map<string, SidebarPane[]>();
 	for (const p of panes) {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { CLEAN_TTL_S, canFork, cleanLabel, cleanSince, closeCleanCommand, closePageCommand, copyableName, expiredClean, groupPanes, machineIcon, pagePanes, rowText, type SidebarPane } from "./sidebar";
+import { CLEAN_TTL_S, canFork, canResume, cleanLabel, cleanSince, closeCleanCommand, closePageCommand, copyableName, expiredClean, groupPanes, machineIcon, pagePanes, rowText, type SidebarPane } from "./sidebar";
 
-const CLAUDE = { key: "claude", name: "Claude Code", agent: true };
-const ZSH = { key: "shell", name: "zsh", agent: false };
+const CLAUDE = { key: "claude", name: "Claude Code", agent: true, shell: false };
+const ZSH = { key: "shell", name: "zsh", agent: false, shell: true };
 
 function pane(over: Partial<SidebarPane>): SidebarPane {
 	return { pane: "p", terminal: "t1", cwd: "/v/agents/factory", status: "idle", title: "", program: CLAUDE, name: null, machine: null, session: null, tab: "tab1", clean: null, ...over };
@@ -36,6 +36,20 @@ describe("groupPanes", () => {
 			["Desks", false, ["tg", "duet"]],
 			["factory", true, ["a"]],
 			["Other", true, ["bridge"]],
+		]);
+	});
+
+	it("keeps a shell that replaced a lost agent in the agent's group", () => {
+		const groups = groupPanes([
+			pane({ pane: "agent" }),
+			pane({ pane: "lost", program: ZSH, status: null, session: "s1" }),
+			pane({ pane: "desk", cwd: "/v/agents/telegram", program: ZSH, status: null, session: "s2" }),
+			pane({ pane: "shell", program: ZSH, status: null }),
+		]);
+		expect(groups.map((g) => [g.label, g.rows.map((r) => r.pane)])).toEqual([
+			["Desks", ["desk"]],
+			["factory", ["agent", "lost"]],
+			["Other", ["shell"]],
 		]);
 	});
 
@@ -255,6 +269,15 @@ describe("machineIcon", () => {
 		expect(machineIcon("bare", environments)).toBeNull();
 		expect(machineIcon("elsewhere", environments)).toBeNull();
 		expect(machineIcon(null, [])).toBeNull();
+	});
+});
+
+describe("canResume", () => {
+	it("is a shell with an agent's session label", () => {
+		expect(canResume(pane({ session: "s1", program: ZSH, status: null }))).toBe(true);
+		expect(canResume(pane({ session: "s1" }))).toBe(false);
+		expect(canResume(pane({ session: null, program: ZSH }))).toBe(false);
+		expect(canResume(pane({ session: "s1", program: { key: "nvim", name: "Neovim", agent: false, shell: false } }))).toBe(false);
 	});
 });
 

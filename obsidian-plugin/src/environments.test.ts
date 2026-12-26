@@ -90,6 +90,13 @@ describe("launchArgv", () => {
 	});
 });
 
+describe("resume_agent.sh", () => {
+	it("cleans the environment as a launch does", () => {
+		const script = readFileSync(new URL("../../vault/agents/_shared/scripts/resume_agent.sh", import.meta.url), "utf8");
+		expect(script).toContain(`clean='${CLEAN_ENV}'`);
+	});
+});
+
 describe("launch_agent.sh", () => {
 	const prompt = `Read it's "x" '''\nthen $(echo no) \`x\` $HOME\n`;
 
@@ -128,7 +135,7 @@ describe("launch_agent.sh", () => {
 		const tab = label(run, "tab");
 		expect(space).toMatch(/^sp[0-9a-f]{32}$/);
 		expect(tab).toMatch(/^tb[0-9a-f]{32}$/);
-		expect(run).toEqual(["hc", "run", "--bg", "--json", "--no-parent", "--name", "gx_branches-note-2", "--label", `herdr.space=${space}`, "--label", `herdr.tab=${tab}`,
+		expect(run).toEqual(["hc", "run", "--bg", "--json", "--keep", "--no-parent", "--name", "gx_branches-note-2", "--label", `herdr.space=${space}`, "--label", `herdr.tab=${tab}`,
 			"--cwd", "<root>/agents/gx_branches", "--", "sh", "-c", CLEAN_ENV, "sh", "claude", "--model", "opus", prompt]);
 		expect(calls).toContainEqual(["herdr-app", "do", "space.rename", "--id", space, "--name", "gx_branches"]);
 		expect(calls).toContainEqual(["herdr-app", "do", "tab.rename", "--id", tab, "--name", "gx_branches-note-2"]);

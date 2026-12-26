@@ -1,5 +1,5 @@
 // `app` requests, for the Herdr app's mods only, not Chrome: note edits, the findings and branch PR panels, environments and auto actions, which keep the YAML
-// parser out of the app's one script heap, repository listings, the error log, and forking an agent's session.
+// parser out of the app's one script heap, repository listings, the error log, and forking or resuming an agent's session.
 
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -17,6 +17,7 @@ import { spawnRun } from "./host-run";
 import { agentDirs } from "./native-host";
 import { recordIndex, repositoryPage } from "./repository-host";
 import type { RepositoryPageRequest } from "./repository-types";
+import { resume } from "./resume";
 import { loadEnvironments, writeAtomic } from "./vault";
 
 /** Its `source` is the agent dir whose TASKS.md lists it. */
@@ -50,7 +51,8 @@ export type AppRequest =
 	| { type: "logRenderFailure"; mod: string; message: string }
 	| { type: "logStatusErrors" }
 	/** An hc terminal address, e.g. t7 or box/t7. */
-	| { type: "fork"; terminal: string };
+	| { type: "fork"; terminal: string }
+	| { type: "resume"; terminal: string };
 
 export interface AppHostDeps extends ErrorLogDeps {
 	vaultRoot: string;
@@ -122,6 +124,8 @@ export function appRequest(request: AppRequest, deps: AppHostDeps): unknown {
 			return logStatusErrors(deps);
 		case "fork":
 			return fork({ run: deps.run, query: spawnRun, ids: newIds, sleep: sleepSync }, request.terminal);
+		case "resume":
+			return resume({ run: deps.run, query: spawnRun, vaultRoot, environments: loadEnvironments(vaultRoot) }, request.terminal);
 		default:
 			throw new Error(`unknown app request: ${JSON.stringify(request)}`);
 	}

@@ -7,12 +7,12 @@ import type { AgentKind } from "../../obsidian-plugin/src/launchers";
 import { profileFlags } from "../../obsidian-plugin/src/profiles";
 import type { HostDeps } from "./native-host";
 
-/** `hc get --json`, the fields a fork reads. */
+/** `hc get --json`, the fields a fork or resume reads. */
 export interface HcTerminal {
 	address: string;
 	name?: string | null;
 	cwd?: string | null;
-	foreground?: { argv?: string[]; cwd?: string } | null;
+	foreground?: { name?: string; argv?: string[]; cwd?: string } | null;
 	status?: { app?: string; state?: string } | null;
 	labels?: Record<string, string>;
 }
@@ -34,7 +34,7 @@ export interface ForkDeps {
 	sleep: (ms: number) => void;
 }
 
-const HARNESSES: AgentKind[] = ["claude", "codex"];
+export const HARNESSES: AgentKind[] = ["claude", "codex"];
 const RENAME_TRIES = 20;
 
 /** launch_agent.sh's naming: <agent dir>-<subject>, [a-z][a-z0-9_-], cut to 28 keeping -fork, then -2, -3… past taken names. */
@@ -71,7 +71,7 @@ export function forkPlan(source: HcTerminal, taken: string[], ids: { space: stri
 	const records = Object.entries(labels).filter(([key]) => key.startsWith("gb.record."));
 	const label = (key: string, value: string) => ["--label", `${key}=${value}`];
 	const argv = [
-		...["hc", "run", "--bg", "--json", "--no-parent", "--name", name],
+		...["hc", "run", "--bg", "--json", "--keep", "--no-parent", "--name", name],
 		...label("herdr.space", labels["herdr.space"] ?? ids.space),
 		...label("herdr.tab", ids.tab),
 		...records.flatMap(([key, value]) => label(key, value)),
@@ -85,21 +85,21 @@ export function forkPlan(source: HcTerminal, taken: string[], ids: { space: stri
 	return { name, machine, tab: ids.tab, argv };
 }
 
-function json(result: ReturnType<HostDeps["run"]>, what: string): any {
+export function hcJson(result: ReturnType<HostDeps["run"]>, what: string): any {
 	if (result.status !== 0) throw new Error((result.stderr || result.stdout).trim() || `${what} exited ${result.status}`);
 	return JSON.parse(result.stdout);
 }
 
 /** Starts the fork and names its tab once the window shows it (without herdr-app it keeps Herdr's name). */
 export function fork(deps: ForkDeps, terminal: string): { message: string; terminal: string } {
-	const source: HcTerminal = json(deps.query(["hc", "get", terminal, "--json"]), "hc get");
-	const taken = (json(deps.query(["hc", "ls", "--json"]), "hc ls").terminals ?? []).flatMap((t: HcTerminal) => (t.name ? [t.name] : []));
+	const source: HcTerminal = hcJson(deps.query(["hc", "get", terminal, "--json"]), "hc get");
+	const taken = (hcJson(deps.query(["hc", "ls", "--json"]), "hc ls").terminals ?? []).flatMap((t: HcTerminal) => (t.name ? [t.name] : []));
 	const plan = forkPlan(source, taken, deps.ids());
 	const transcript = source.labels?.["gb.transcript"];
 	if (transcript && deps.query(["hc", "exec", ...(plan.machine ? ["--on", plan.machine] : []), "test", "-f", transcript]).status !== 0) {
 		throw new Error(`${source.name ?? terminal}'s transcript was never written (transcript saving off, likely an inherited CLAUDE_CODE_CHILD_SESSION), so it can't be forked`);
 	}
-	const address = json(deps.run(plan.argv), "hc run").address as string;
+	const address = hcJson(deps.run(plan.argv), "hc run").address as string;
 	const rename = ["herdr-app", "do", "tab.rename", "--id", plan.machine ? `${plan.machine}/${plan.tab}` : plan.tab, "--name", plan.name];
 	for (let n = 0; n < RENAME_TRIES && deps.run(rename).status !== 0; n++) deps.sleep(250);
 	const where = plan.machine ? ` on ${plan.machine}` : "";

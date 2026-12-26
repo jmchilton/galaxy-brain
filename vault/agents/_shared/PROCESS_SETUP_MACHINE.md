@@ -59,7 +59,7 @@ Install from `jmchilton/ghwt` main, not npm, because the npm release lags main. 
 - Missing: `curl -fsSL https://claude.ai/install.sh | bash`
 - Present: `claude update`
 - If `claude auth status` shows it isn't logged in, ask John to run `! ssh -t MACHINE claude` and `/login`.
-- So the Herdr app can resume and fork sessions, `~/.claude/settings.json` needs a `SessionStart` hook with no matcher running `sh '<clone>/vault/agents/_shared/scripts/hc_session_label.sh' claude` (timeout 5), and the same command as a `UserPromptSubmit` hook so a new prompt drops a [quiet finish](QUIET_FINISH.md). Add them if they're missing.
+- So the Herdr app can resume and fork sessions, and agents come back after a restart (needs hc 0.1.23: `hc update`), `~/.claude/settings.json` needs a `SessionStart` hook with no matcher running `sh '<clone>/vault/agents/_shared/scripts/hc_session_label.sh' claude` (timeout 5), and the same command as a `UserPromptSubmit` hook so a new prompt drops a [quiet finish](QUIET_FINISH.md) and renews the resume command. Add them if they're missing.
 - On chickenstraws, which is always on, set `"remoteControlAtStartup": true` in `~/.claude/settings.json`. Every Claude session there then shows in the Claude app and Claude Duet. Remote Control needs the `/login` account, so a session on a setup-token stays off it.
 
 ## Codex

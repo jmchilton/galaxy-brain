@@ -13,7 +13,7 @@ import type { AutoActionChange, AutoActionsPanel } from "../../herdr-plugin/src/
 import { machineOf } from "./context";
 import { appHost, host, knownEnvironments, logRenderFailures, refreshEnvironments } from "./host";
 import { openRepositoryTab } from "./record-tab";
-import { CLEAN_TTL_S, canFork, cleanLabel, cleanSince, closeCleanCommand, closePageCommand, copyableName, expiredClean, groupPanes, machineIcon, OTHER, type PagePane, pagePanes, RANK, rowText, type SidebarPane } from "./sidebar";
+import { CLEAN_TTL_S, canFork, canResume, cleanLabel, cleanSince, closeCleanCommand, closePageCommand, copyableName, expiredClean, groupPanes, machineIcon, OTHER, type PagePane, pagePanes, RANK, rowText, type SidebarPane } from "./sidebar";
 
 const MOD = "gb-agents";
 const ERROR_POLL_MS = 60_000;
@@ -56,6 +56,17 @@ async function forkAgent(r: SidebarPane): Promise<void> {
 		notify({ title: `Forked ${label}`, body: message, level: "info", timeout: 5000 });
 	} catch (error) {
 		notify({ title: `${label} not forked`, body: error instanceof Error ? error.message : String(error), level: "error" });
+	}
+}
+
+/** Resumes the session in the shell that took its agent's place (herdr-plugin/src/resume.ts); a toast says how it went. */
+async function resumeAgent(r: SidebarPane): Promise<void> {
+	const label = rowText(r).name;
+	notify({ title: `Resuming ${label}`, level: "info", timeout: 3000 });
+	try {
+		await appHost({ type: "resume", terminal: r.terminal });
+	} catch (error) {
+		notify({ title: `${label} not resumed`, body: error instanceof Error ? error.message : String(error), level: "error" });
 	}
 }
 
@@ -405,6 +416,7 @@ export default class GbAgents extends View {
 				),
 			)
 			.when(canFork(r), (el: El) => el.child(smallButton(t, `gb-ag-fork-${r.pane}`, "⑂", "Fork this session into a new tab", () => void forkAgent(r))))
+			.when(canResume(r), (el: El) => el.child(smallButton(t, `gb-ag-resume-${r.pane}`, "↻", "Its agent is gone: resume the session here", () => void resumeAgent(r))))
 			.child(clean ? cleanMark(t, r) : statusMark(t, r.status));
 	}
 
