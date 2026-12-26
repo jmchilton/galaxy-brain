@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: dev
 related_records:
+  - galaxy/branches/workflow_test_collection_types_26_2
   - galaxy/branches/empty_collection_matching_26_2
   - galaxy/branches/subworkflow_mapping
   - galaxy/branches/mapping_axes_model

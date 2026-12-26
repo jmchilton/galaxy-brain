@@ -9,9 +9,11 @@ related_records: galaxy/branches/collection_matching_typing
 
 ## Status
 
-In progress on `release_26.2` `6724495c325`: tests written, fix under test, not pushed.
+Implemented and pushed: `f04ec3b6bfa`, one commit on `release_26.2` `6724495c325`; not hardened or polished. [Debrief](implementation_debrief.md).
 
 No PR.
+
+Fork CI is running.
 
 ## The bug
 

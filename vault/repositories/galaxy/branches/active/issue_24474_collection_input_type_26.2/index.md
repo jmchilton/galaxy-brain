@@ -1,4 +1,5 @@
 ---
+related_records: galaxy/branches/workflow_test_collection_types_26_2
 upstream_base_branch: release_26.2
 ---
 # issue_24474_collection_input_type_26.2
