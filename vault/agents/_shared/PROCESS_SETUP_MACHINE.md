@@ -69,6 +69,16 @@ Install from `jmchilton/ghwt` main, not npm, because the npm release lags main. 
 - The first codex launch in the galaxy-brain clone stops on a trust prompt. Accept it over ssh with `herdr pane send-keys <pane> Enter`.
 - `~/.codex/hooks.json` needs a `SessionStart` group and a `UserPromptSubmit` group, each running `sh '<clone>/vault/agents/_shared/scripts/hc_session_label.sh' codex` (timeout 5). Append each as the last group of its event, because the hook trust entries in `config.toml` are keyed by position. The next codex launch then asks you to review hooks. Choose "Trust all and continue" only if it lists exactly the hooks you added.
 
+## Antigravity
+
+Optional, only when John asks.
+
+- Missing: `brew install --cask antigravity-cli` on a Mac, else `curl -fsSL https://antigravity.google/cli/install.sh | bash`, which appends a PATH line to `~/.bashrc` and `~/.profile`; drop it if `~/.local/bin` is already on PATH.
+- Present: `brew upgrade --cask antigravity-cli`, or `agy update`.
+- If `agy login --status` shows it isn't signed in, John runs `ssh -t MACHINE agy login --no-browser` in a terminal of their own, since `!` can't take the code. Without a system keyring, `agy` keeps separate logins for SSH and Herdr terminals, so they also sign in from a Herdr shell on MACHINE. Check that one with `hc run --rm --on MACHINE -- agy login --status`.
+- John runs `agy` once there to get through its first-run setup, which blocks launches.
+- On Ubuntu, AppArmor can block its sandbox. `--mode auto` then falls back to asking before commands.
+
 ## Desks
 
 Only on chickenstraws, and only when John asks. The [telegram desk](../telegram/AGENTS.md) and the [Duet desk](../duet/AGENTS.md) share [DESK.md](DESK.md). Run each on one machine only: two telegram desks would fight over the bot.

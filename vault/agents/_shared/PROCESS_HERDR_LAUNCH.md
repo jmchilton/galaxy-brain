@@ -1,19 +1,19 @@
-Launch a new Herdr workspace running Claude or Codex in an agent directory and hand it an initial prompt. Callers supply:
+Launch a new Herdr workspace running Claude, Codex or Antigravity (`agy`) in an agent directory and hand it an initial prompt. Callers supply:
 
 - `AGENT_DIR` - directory under `vault/agents/` to start in, e.g. `gx_branches`.
 - `PROMPT` - the initial prompt.
 - `NAME` - the subject, e.g. `<branch>` or `<PR number>`. The agent runs as `<AGENT_DIR>-<NAME>` (just `<AGENT_DIR>` when empty). The script sanitizes it to Herdr's `[a-z][a-z0-9_-]{0,31}` and de-duplicates it against live agents.
 
-Use whatever agent you are unless the user requests the other.
+Use whatever agent you are unless the user requests another.
 
 ## Launch
 
 ```sh
 /Users/jxc755/projects/repositories/galaxy-brain/vault/agents/_shared/scripts/launch_agent.sh \
-  <AGENT_DIR> <claude-or-codex> <NAME> "<PROMPT>" [agent args...]
+  <AGENT_DIR> <claude|codex|agy> <NAME> "<PROMPT>" [agent args...]
 ```
 
-Agent args go to the agent for that session only, e.g. `--model opus --effort xhigh` for Claude or `-m <model> -c model_reasoning_effort="high"` for Codex. Pass them only when the user asks for a model or effort.
+Agent args go to the agent for that session only, e.g. `--model opus --effort xhigh` for Claude `-m <model> -c model_reasoning_effort="high"` for Codex, or `--model gemini-4-carbon --effort high` for `agy`. Pass them only when the user asks for a model or effort.
 
 It creates a background workspace, starts the agent, sends the prompt, waits until the agent is working, and prints the kind, name and pane ID. It talks to the Herdr server's socket, so it works outside Herdr too - the same script backs the launch buttons in Obsidian ([`LAUNCHERS.md`](agents/_shared/LAUNCHERS.md)).
 

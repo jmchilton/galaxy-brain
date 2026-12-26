@@ -17,10 +17,14 @@ describe("parseProfiles", () => {
   - agent: codex
   - name: Codex
     agent: codex
+  - name: Carbon
+    agent: agy
+    model: carbon
 `);
 		expect(parseProfiles(data)).toEqual([
 			{ name: "Opus", agent: "claude", model: "opus", effort: "xhigh", args: ["--verbose"] },
 			{ name: "Codex", agent: "codex", args: [] },
+			{ name: "Carbon", agent: "agy", model: "carbon", args: [] },
 		]);
 	});
 
@@ -34,7 +38,7 @@ describe("parseProfiles", () => {
 		const data = parse(yaml);
 		const profiles = parseProfiles(data);
 		expect(profiles).toHaveLength(data.profiles.length);
-		expect(new Set(profiles.map((p) => p.agent))).toEqual(new Set(["claude", "codex"]));
+		expect(new Set(profiles.map((p) => p.agent))).toEqual(new Set(["claude", "codex", "agy"]));
 	});
 });
 
@@ -46,6 +50,7 @@ describe("profileArgs", () => {
 		expect(profileArgs({ name: "b", agent: "codex", model: "gpt", effort: "high", args: [] })).toEqual([
 			"-m", "gpt", "-c", 'model_reasoning_effort="high"',
 		]);
+		expect(profileArgs({ name: "d", agent: "agy", model: "carbon", effort: "high", args: [] })).toEqual(["--model", "carbon", "--effort", "high"]);
 		expect(profileArgs({ name: "c", agent: "claude", args: [] })).toEqual([]);
 	});
 });
@@ -55,6 +60,7 @@ describe("profileFlags", () => {
 		for (const profile of [
 			{ name: "a", agent: "claude" as const, model: "opus", effort: "max", args: [] },
 			{ name: "b", agent: "codex" as const, model: "gpt", effort: "high", args: [] },
+			{ name: "c", agent: "agy" as const, model: "carbon", effort: "high", args: [] },
 		]) {
 			expect(profileFlags(profile.agent, ["/bin/x", ...profileArgs(profile), "the prompt"])).toEqual(profileArgs(profile));
 		}

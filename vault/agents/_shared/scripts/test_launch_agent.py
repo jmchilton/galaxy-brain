@@ -1,5 +1,6 @@
 """launch_agent.sh's `hc run` call, against stub hc and herdr-app binaries."""
 
+import json
 import os
 import re
 import subprocess
@@ -9,7 +10,7 @@ SCRIPT = Path(__file__).with_name("launch_agent.sh")
 VAULT = SCRIPT.parents[3]
 
 
-def run_launch(tmp_path, prompt, *flags, kind="claude", name="probe", rc_hosts=""):
+def run_launch(tmp_path, prompt, *flags, kind="claude", name="probe", rc_hosts="", agent_dir="factory", agent_args=()):
     """The finished run and the stub's `hc run` arguments (None if it didn't run); `hc exec` runs here, git skipped."""
     log = tmp_path / "run.log"
     bin_dir = tmp_path / ".local" / "bin"
@@ -27,7 +28,7 @@ def run_launch(tmp_path, prompt, *flags, kind="claude", name="probe", rc_hosts="
     (bin_dir / "herdr-app").chmod(0o755)
     env = {k: v for k, v in os.environ.items() if k != "GB_REMOTE_CONTROL_HOSTS"}
     env.update(HOME=str(tmp_path), GB_HERDR="app", **({} if rc_hosts is None else {"GB_REMOTE_CONTROL_HOSTS": rc_hosts}))
-    result = subprocess.run([SCRIPT, *flags, "factory", kind, name, prompt], env=env, capture_output=True, text=True)
+    result = subprocess.run([SCRIPT, *flags, agent_dir, kind, name, prompt, *agent_args], env=env, capture_output=True, text=True)
     return result, (log.read_text().splitlines() if log.exists() else None)
 
 
@@ -100,6 +101,66 @@ def test_claude_gets_no_daemon_flag(tmp_path):
     result, args = run_launch(tmp_path, "x")
     assert result.returncode == 0, result.stderr
     assert agent_command(args)[1] == ["claude", "x"]
+
+
+def agy_trust(cwd):
+    return ["--settings", json.dumps({"trustedWorkspaces": [str(cwd)]}, separators=(",", ":"))]
+
+
+def test_agy_takes_the_prompt_by_flag_and_trusts_its_folder(tmp_path):
+    result, args = run_launch(tmp_path / "a", "x", kind="agy", agent_args=("--model", "m", "--effort", "high"))
+    assert result.returncode == 0, result.stderr
+    trust = agy_trust(VAULT / "agents" / "factory")
+    assert agent_command(args)[1] == ["agy", *trust, "--model", "m", "--effort", "high", "-i", "x"]
+    result, args = run_launch(tmp_path / "b", "", kind="agy")
+    assert result.returncode == 0, result.stderr
+    assert agent_command(args)[1] == ["agy", *trust]
+
+
+def test_agy_trusts_the_hosts_folder(tmp_path):
+    result, args = run_launch(tmp_path, "x", "--host", "box", "--vault", str(VAULT), kind="agy", rc_hosts="box")
+    assert result.returncode == 0, result.stderr
+    assert agent_command(args)[1] == ["agy", *agy_trust(f"{VAULT}/agents/factory"), "-i", "x"]
+
+
+def test_security_work_never_goes_to_agy(tmp_path):
+    for n, flags in enumerate([(), ("--host", "box", "--vault", str(VAULT))]):
+        result, args = run_launch(tmp_path / str(n), "x", *flags, kind="agy", agent_dir="gx_security")
+        assert result.returncode == 2
+        assert "gx_security" in result.stderr
+        assert args is None
+    result, args = run_launch(tmp_path / "claude", "x", agent_dir="gx_security")
+    assert result.returncode == 0, result.stderr
+
+
+def test_unknown_kinds_are_refused(tmp_path):
+    result, args = run_launch(tmp_path, "x", kind="gemini")
+    assert result.returncode == 2
+    assert args is None
+
+
+def test_agy_in_the_tui_gets_trust_but_no_prompt_flag(tmp_path):
+    """There herdr sends the prompt once the agent is ready."""
+    log = tmp_path / "herdr.log"
+    bin_dir = tmp_path / ".local" / "bin"
+    bin_dir.mkdir(parents=True)
+    herdr = bin_dir / "herdr"
+    herdr.write_text(
+        "#!/bin/sh\n"
+        'case "$1 $2" in\n'
+        "  'workspace create') echo '{\"result\":{\"root_pane\":{\"pane_id\":\"p1\"}}}' ;;\n"
+        f"  'agent start'|'agent prompt') printf '%s\\n' \"$@\" >> {log} ;;\n"
+        "esac\n"
+    )
+    herdr.chmod(0o755)
+    env = {**os.environ, "HOME": str(tmp_path), "GB_HERDR": "tui", "GB_REMOTE_CONTROL_HOSTS": ""}
+    result = subprocess.run([SCRIPT, "factory", "agy", "probe", "x", "--model", "m"], env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    lines = log.read_text().splitlines()
+    end = lines.index("prompt") - 1
+    assert lines[lines.index("--kind") + 1] == "agy"
+    assert lines[lines.index("--") + 1 : end] == [*agy_trust(VAULT / "agents" / "factory"), "--model", "m"]
+    assert lines[end:] == ["agent", "prompt", "p1", "x"]
 
 
 def test_claude_on_a_remote_control_host_joins_under_its_name(tmp_path):

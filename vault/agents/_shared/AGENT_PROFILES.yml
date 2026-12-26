@@ -2,9 +2,11 @@
 # The first profile is the default unless a launcher names one with `profile:`.
 #
 #   name:   shown in the dropdown; what `profile:` refers to
-#   agent:  claude or codex
-#   model:  optional; claude: alias (fable, opus, sonnet) or full id; codex: model name
-#   effort: optional; claude: low, medium, high, xhigh, max; codex: model_reasoning_effort value
+#   agent:  claude, codex or agy (Antigravity)
+#   model:  optional; claude: alias (fable, opus, sonnet) or full id; codex: model name;
+#           agy: a name from `agy models` without its effort suffix
+#   effort: optional; claude: low, medium, high, xhigh, max; codex: model_reasoning_effort value;
+#           agy: low, medium, high, xhigh, as `agy models` lists for the model
 #   args:   optional list of extra command-line arguments
 #
 # Unset model/effort use the agent's own defaults.
@@ -60,3 +62,16 @@ profiles:
     agent: codex
     model: gpt-5.6-luna
     effort: medium
+  # Antigravity access runs through 2027-06-15 (Google's program for scientists). Non-commercial research work only.
+  - name: Carbon (high)
+    agent: agy
+    model: gemini-4-carbon
+    effort: high
+  - name: Carbon (medium)
+    agent: agy
+    model: gemini-4-carbon
+    effort: medium
+  - name: Neon (high)
+    agent: agy
+    model: gemini-4-neon
+    effort: high

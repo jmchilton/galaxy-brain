@@ -1,6 +1,6 @@
 // Agent profiles from vault/agents/_shared/AGENT_PROFILES.yml: agent kind plus model, effort and extra args.
 
-import type { AgentKind, Launcher } from "./launchers";
+import { AGENT_KINDS, type AgentKind, type Launcher } from "./launchers";
 
 export interface Profile {
 	name: string;
@@ -24,8 +24,8 @@ export function parseProfiles(data: unknown): Profile[] {
 	if (!Array.isArray(entries)) return [];
 	return entries.flatMap((entry: Record<string, unknown>) => {
 		const name = text(entry?.name);
-		const agent = entry?.agent;
-		if (!name || (agent !== "claude" && agent !== "codex")) return [];
+		const agent = AGENT_KINDS.find((kind) => kind === entry?.agent);
+		if (!name || !agent) return [];
 		const model = text(entry.model);
 		const effort = text(entry.effort);
 		const args = Array.isArray(entry.args) ? entry.args.map(String) : [];
@@ -33,9 +33,10 @@ export function parseProfiles(data: unknown): Profile[] {
 	});
 }
 
-const FLAGS: Record<AgentKind, { model: string; effort: string; also: string[] }> = {
+const FLAGS: Record<AgentKind, { model: string; effort: string; effortValue?: (effort: string) => string; also: string[] }> = {
 	claude: { model: "--model", effort: "--effort", also: [] },
-	codex: { model: "-m", effort: "-c", also: ["--model"] },
+	codex: { model: "-m", effort: "-c", effortValue: (effort) => `model_reasoning_effort="${effort}"`, also: ["--model"] },
+	agy: { model: "--model", effort: "--effort", also: [] },
 };
 
 /** Command-line arguments for the agent. */
@@ -43,7 +44,7 @@ export function profileArgs(profile: Profile): string[] {
 	const flags = FLAGS[profile.agent];
 	const args: string[] = [];
 	if (profile.model) args.push(flags.model, profile.model);
-	if (profile.effort) args.push(flags.effort, profile.agent === "claude" ? profile.effort : `model_reasoning_effort="${profile.effort}"`);
+	if (profile.effort) args.push(flags.effort, flags.effortValue?.(profile.effort) ?? profile.effort);
 	return [...args, ...profile.args];
 }
 

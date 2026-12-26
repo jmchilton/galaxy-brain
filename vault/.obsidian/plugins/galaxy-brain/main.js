@@ -12804,6 +12804,7 @@ var import_obsidian5 = require("obsidian");
 // src/launchers.ts
 init_records();
 var CLI_BIN_DIRS = ["/usr/local/bin", "/opt/homebrew/bin", "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"];
+var AGENT_KINDS = ["claude", "codex", "agy"];
 var KEY_LINE = /^(status|agent_dir|name|profile|command|routine|icon):\s*(.*)$/;
 var list = (value) => value.split(",").map((item2) => item2.trim()).filter(Boolean);
 function launcherScope(path) {
@@ -13575,8 +13576,8 @@ function parseProfiles(data) {
   if (!Array.isArray(entries)) return [];
   return entries.flatMap((entry) => {
     const name = text(entry?.name);
-    const agent = entry?.agent;
-    if (!name || agent !== "claude" && agent !== "codex") return [];
+    const agent = AGENT_KINDS.find((kind) => kind === entry?.agent);
+    if (!name || !agent) return [];
     const model = text(entry.model);
     const effort = text(entry.effort);
     const args = Array.isArray(entry.args) ? entry.args.map(String) : [];
@@ -13585,13 +13586,14 @@ function parseProfiles(data) {
 }
 var FLAGS = {
   claude: { model: "--model", effort: "--effort", also: [] },
-  codex: { model: "-m", effort: "-c", also: ["--model"] }
+  codex: { model: "-m", effort: "-c", effortValue: (effort) => `model_reasoning_effort="${effort}"`, also: ["--model"] },
+  agy: { model: "--model", effort: "--effort", also: [] }
 };
 function profileArgs(profile) {
   const flags = FLAGS[profile.agent];
   const args = [];
   if (profile.model) args.push(flags.model, profile.model);
-  if (profile.effort) args.push(flags.effort, profile.agent === "claude" ? profile.effort : `model_reasoning_effort="${profile.effort}"`);
+  if (profile.effort) args.push(flags.effort, flags.effortValue?.(profile.effort) ?? profile.effort);
   return [...args, ...profile.args];
 }
 function defaultProfile(profiles, launcher) {

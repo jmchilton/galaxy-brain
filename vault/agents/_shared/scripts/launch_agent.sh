@@ -1,7 +1,7 @@
 #!/bin/sh
-# Launch Claude or Codex under vault/agents/<agent_dir> in a new Herdr space (app) or workspace (tui) and send it a prompt.
-# Usage: launch_agent.sh [--host <host> --vault <host's vault>] [--require <vault path>] <agent_dir> <claude|codex> <name> <prompt> [agent args...]
-# <name> is the subject (a record id, a routine); the agent runs as <agent_dir>-<name>. An empty prompt just starts the agent. Agent args go to claude/codex, e.g. --model opus --effort xhigh.
+# Launch Claude, Codex or Antigravity (agy) under vault/agents/<agent_dir> in a new Herdr space (app) or workspace (tui) and send it a prompt.
+# Usage: launch_agent.sh [--host <host> --vault <host's vault>] [--require <vault path>] <agent_dir> <claude|codex|agy> <name> <prompt> [agent args...]
+# <name> is the subject (a record id, a routine); the agent runs as <agent_dir>-<name>. An empty prompt just starts the agent. Agent args go to the agent, e.g. --model opus --effort xhigh.
 # Flavor: GB_HERDR, else herdr: in ../DISPATCH_CONFIG.yml. app starts it with hc and names it in the window if open;
 # tui starts a headless server if needed. --host pulls that host's vault first; app runs the agent on hc machine <host>,
 # tui runs the host's own copy over ssh. --require starts nothing unless that vault-relative path is in the vault it runs in,
@@ -10,7 +10,7 @@ set -eu
 
 PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 
-usage() { echo "usage: $0 [--host <host> --vault <host's vault>] [--require <vault path>] <agent_dir> <claude|codex> <name> <prompt> [agent args...]" >&2; exit 2; }
+usage() { echo "usage: $0 [--host <host> --vault <host's vault>] [--require <vault path>] <agent_dir> <claude|codex|agy> <name> <prompt> [agent args...]" >&2; exit 2; }
 
 host= vault= require=
 while [ $# -ge 2 ]; do
@@ -25,7 +25,8 @@ shift 4
 # Names are <agent_dir>-<subject>, or just <agent_dir> without a subject.
 case $name in "" | "$agent_dir") name=$agent_dir ;; "$agent_dir"-*) ;; *) name="$agent_dir-$name" ;; esac
 
-case $kind in claude|codex) ;; *) echo "kind must be claude or codex: $kind" >&2; exit 2 ;; esac
+case $kind in claude|codex|agy) ;; *) echo "kind must be claude, codex or agy: $kind" >&2; exit 2 ;; esac
+case $kind/$agent_dir in agy/gx_security) echo "gx_security doesn't run on agy: security findings stay off that provider" >&2; exit 2 ;; esac
 
 shared=$(cd "$(dirname "$0")/.." && pwd)
 config="$shared/DISPATCH_CONFIG.yml"
@@ -66,6 +67,9 @@ else
   [ -z "$require" ] || [ -e "$(dirname "$(dirname "$shared")")/$require" ] || { echo "$require isn't in $(dirname "$(dirname "$shared")")" >&2; exit 2; }
 fi
 
+# agy asks to trust each folder on its first launch there, parents don't count; this trusts cwd for the session only.
+[ "$kind" != agy ] || agy_settings=$(jq -nc --arg cwd "$cwd" '{trustedWorkspaces: [$cwd]}')
+
 # Herdr and hc names: [a-z][a-z0-9_-]{0,31}, unique among live agents/terminals.
 unique_name() {
   base=$(printf '%s' "$name" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9_-' '-' | sed 's/^[^a-z]*//' | cut -c1-28)
@@ -89,9 +93,12 @@ if [ "$herdr" = app ]; then
   described="$kind${*:+ $*}"
   labels=$(record_labels)
   if remote_control; then set -- --remote-control "$name" "$@"; fi
-  [ -z "$prompt" ] || set -- "$@" "$prompt"
+  if [ -n "$prompt" ]; then
+    [ "$kind" != agy ] || set -- "$@" -i
+    set -- "$@" "$prompt"
+  fi
   # Codex's shared daemon would run its hooks with another terminal's HC_TERMINAL_ID.
-  [ "$kind" = codex ] && set -- --no-daemon "$@"
+  case $kind in codex) set -- --no-daemon "$@" ;; agy) set -- --settings "$agy_settings" "$@" ;; esac
   # An hc core started from a Claude shell passes on CLAUDE_* (CLAUDE_CODE_CHILD_SESSION turns off transcripts); fork.ts has the same.
   # Then the agent dir's own env file on the machine it runs on, e.g. a CLAUDE_CODE_OAUTH_TOKEN for one agent.
   clean='for v in $(env | sed -n "s/^\(CLAUDE[A-Za-z0-9_]*\)=.*/\1/p"); do unset "$v"; done; f=$HOME/.config/galaxy-brain/agent_env/${PWD##*/}.env; if [ -r "$f" ]; then set -a; . "$f"; set +a; fi; exec "$@"'
@@ -126,6 +133,7 @@ fi
 
 unique_name "$(herdr agent list 2>/dev/null | jq -r '.result.agents[]?.name // empty' 2>/dev/null || true)"
 if remote_control; then set -- --remote-control "$name" "$@"; fi
+[ "$kind" != agy ] || set -- --settings "$agy_settings" "$@"
 
 pane=$(herdr workspace create --cwd "$cwd" --label "$agent_dir" --no-focus | jq -r '.result.root_pane.pane_id')
 [ -n "$pane" ] && [ "$pane" != null ] || { echo "workspace create returned no pane" >&2; exit 1; }
