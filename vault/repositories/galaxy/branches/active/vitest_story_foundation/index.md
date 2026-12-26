@@ -8,11 +8,11 @@ upstream_base_branch: dev
 
 ## Status
 
-In progress (2026-12-26, gx_standing session): first hardening pass, then polish; rebased onto dev `7a37cb6d63d` and pushed at `d68a978b5dd`.
+BLOCKED on John's scope decision (2026-12-26, gx_standing session): hardening reviews are done and pushed at `ad0f8d216dd`; [scope_evaluation.md](scope_evaluation.md) recommends spacing the include-options switches here. Static checks, any re-hardening and polish follow the answer.
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
-Fork CI on that head: client unit and browser jobs pass; the two reds so far are the known release-script job and a network drop in a Python RO-Crate test; the rest are still running.
+Fork CI on `ad0f8d216dd` is queued.
 
 ## Scope
 
@@ -33,7 +33,7 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 
 ## Rebased onto dev — 2026-12-26
 
-All 11 commits kept; commit SHAs under Scope and in the 2026-11-02 validation are from before this rebase. Previous head `e27f0e5bdf1` is at the local ref `refs/archive/restack-20261226/vitest_story_foundation`.
+All 11 commits kept; commit SHAs under Scope and in the 2026-11-02 validation are from before this rebase. Hardening then rewrote the history into 14 commits, listed in [baseline_refactor.md](baseline_refactor.md); interface changes the lanes must follow are in [thermo_nuclear_review.md](thermo_nuclear_review.md). Previous head `e27f0e5bdf1` is at the local ref `refs/archive/restack-20261226/vitest_story_foundation`.
 
 - Register: kept this branch's version; dev had only dropped the ignored `mocks` option.
 - tsconfig: kept both sides (dev's `vega-embed` path, our Storybook paths).
