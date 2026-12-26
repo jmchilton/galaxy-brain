@@ -23,6 +23,7 @@ Snapshot: 2026-12-17 (#24225 rebased, to `ci_wait`). Previous 2026-12-14.
 - [`issue_25040_collection_paths_rewrite_26_2`](active/issue_25040_collection_paths_rewrite_26_2/index.md) — Collection and metadata file accessors give tools compute-side paths; nested export layout fix (#25040). [#25049](https://github.com/galaxyproject/galaxy/pull/25049).
 - [`issue_25004_mapped_job_outputs_26_1`](active/issue_25004_mapped_job_outputs_26_1/index.md) — Job Outputs on Dataset Details no longer lists the map-over HDCA as each mapped job's output. [#25067](https://github.com/galaxyproject/galaxy/pull/25067).
 - [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows instead of stopping at the first; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538).
+- [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [#25539](https://github.com/galaxyproject/galaxy/pull/25539).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
@@ -101,7 +102,6 @@ None yet.
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
-- [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [Open PR](https://github.com/jmchilton/galaxy/compare/workbook_blank_rows_26_2...jmchilton:galaxy:workbook_wide_sheets_26_2?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types collection matching, structure, type description, registry modules; fixes two latent map-over bugs. Head `7fc6c4d3317`. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).
