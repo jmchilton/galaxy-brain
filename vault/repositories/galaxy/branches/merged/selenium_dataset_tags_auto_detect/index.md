@@ -9,11 +9,9 @@ pr: 24347
 
 ## Status
 
-Polished; John read it through. Rebased onto `release_26.2` 2026-11-06 (conflict with new `test_history_dataset_assign_interval_columns` test and `attribute_field` nav entry resolved by keeping both); head `aa6b71e7ace`. Earlier: Marius's optional tweaks folded in 2026-10-27. See the [implementation debrief](implementation_debrief.md) and [polish debrief](polish_debrief.md).
+Merged to `release_26.2` at `aa6b71e7ace`.
 
-[#24347](https://github.com/galaxyproject/galaxy/pull/24347) opened 2026-10-21, approved by mvdbeek; title is pr_titles.md option 1. [Description](pr_description.md), [titles](pr_titles.md), [tags](pr_tags.md).
-
-CI pending on `aa6b71e7ace` after the force-push (reds on prior head `29f5d9c46ce` were diagnosed unrelated 2026-11-01).
+[#24347](https://github.com/galaxyproject/galaxy/pull/24347) merged 2026-11-09.
 
 ## Scope
 
@@ -27,7 +25,7 @@ Missing E2E tests for 26.2, five commits:
 
 The version with no client change, which uses a sibling selector, is kept as [an alt](alts/original_scope.md).
 
-Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) (FAQ-loop commits "Test tagging a history item and its name tag reaching a tool output" and "Test re-detecting metadata with Auto-detect on the Attributes tab"), following [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). On restack onto a 26.2 that has this branch, drop both commits from `galaxy_ui_driver`.
+Pulled out of [`galaxy_ui_driver`](../../active/galaxy_ui_driver/index.md) (FAQ-loop commits "Test tagging a history item and its name tag reaching a tool output" and "Test re-detecting metadata with Auto-detect on the Attributes tab"), following [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). On restack onto a 26.2 that has this branch, drop both commits from `galaxy_ui_driver`.
 
 Merges cleanly (`git merge-tree`) with `selenium_history_datatype_citations`, `selenium_collection_build_convert`, `selenium_apply_rules_nest_menus` and `selenium_multiview_copy`.
 

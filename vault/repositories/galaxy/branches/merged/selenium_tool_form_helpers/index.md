@@ -11,11 +11,9 @@ upstream_base_branch: dev
 
 ## Status
 
-`attention`: review points fixed and rebased onto `dev` (2026-11-06) at `438b14a9fa5`; `ci_diagnosis.md` covers the older `38c2ac06b3c` reds.
+Merged to `dev` at `438b14a9fa5`.
 
-[#24331](https://github.com/galaxyproject/galaxy/pull/24331) open, not draft.
-
-CI is not yet run on `438b14a9fa5`.
+[#24331](https://github.com/galaxyproject/galaxy/pull/24331) merged 2026-12-07.
 
 ## Scope
 
@@ -36,4 +34,4 @@ The original scope is kept as `selenium_tool_form_helpers_alt_original_scope` ([
 - Every SHA was rewritten, so `galaxy_ui_driver`'s dev-only merge of the old SHAs is stale and will need a restack. On restack, take this branch's `test/unit/selenium/test_tool_form_fill.py`.
 - 2026-11-06 rebase: `tool_form_set_parameter` now delegates to `dev`'s shared `form_element_set_value` (adds radio; old `_detect_param_type`/`_set_*` dropped). Fixtures `nested_repeat.html`/`sections.html` gained `.ui-form-field` wrappers (John-approved).
 
-Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md).
+Pulled out of [`galaxy_ui_driver`](../../active/galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md).
