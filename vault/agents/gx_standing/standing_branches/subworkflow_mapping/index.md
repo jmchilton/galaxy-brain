@@ -26,7 +26,7 @@ Map every step inside a mapped-over subworkflow over the subworkflow's input sha
 - John: "I just don't understand this PR." Making it understandable comes before splitting it; [branch review](../../../../repositories/galaxy/branches/active/subworkflow_mapping/subworkflow_mapping_branch_review.md) is the starting point.
 - 2026-11-02: John abandoned `subworkflow_mapping_when_alignment` and `subworkflow_mapping_per_step_semantics` as superseded by this branch. The 2 `when_alignment` API scenarios were ported here with callable-semantics assertions (`16a961062b6`).
 - `mapping_axes_model` is not merged (only #23681 is); tracked as this branch's foundation slice.
-- `cwl_fixes_5_subworkflow_mapping` (fork ref, 2026-09-03, no record): `cwl_fixes_5` plus the first 2 commits of an early #23676. Not a child.
+- The [CWL standing branch](../cwl_fixes_5/index.md) needs inherited mapping for scatter into subworkflows. Keep the generic fix independent. The fork experiment `cwl_fixes_5_subworkflow_mapping` (2026-09-03) adds only two early commits to CWL and remains outside this stack.
 
 ## Split ideas
 

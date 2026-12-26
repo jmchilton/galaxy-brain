@@ -2,6 +2,7 @@
 upstream_base_branch: dev
 pr: 23676
 related_records:
+  - galaxy/branches/cwl_fixes_5
   - galaxy/branches/mapping_axes_model
   - galaxy/branches/collection_matching_typing
   - galaxy/branches/editor_subworkflow_map_over_tests
