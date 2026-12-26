@@ -19,4 +19,4 @@ CI pending.
 
 The GTN webhook decides whether the server proxies `/training-material/` by checking for a 200. Galaxy answers unknown paths with its own client page, so the check always passes and tutorial mode shows a blank frame. The webhook now requests `/training-material/api/topics.json` and requires JSON.
 
-CI can't show the bug. It serves Galaxy under `/galaxypf`, so `/training-material/` is a real 404 there and `test_activate_tutorial_mode` passes with or without the fix. The test fails without the fix only when Galaxy is at the root URL. It passed on `galaxy_ui_driver`'s old 26.2 base; it has not been rerun on this branch.
+CI can't show the bug. It serves Galaxy under `/galaxypf`, so `/training-material/` is a real 404 there and `test_activate_tutorial_mode` passes with or without the fix. With Galaxy at the root URL it failed on the old webhook and passed on this one (local, Playwright, 26.2 client, 2026-12-26).
