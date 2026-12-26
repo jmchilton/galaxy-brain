@@ -1,6 +1,9 @@
 ---
 upstream_base_branch: dev
-related_records: galaxy/branches/subworkflow_mapping
+related_records:
+  - galaxy/branches/subworkflow_mapping
+  - galaxy/branches/cwl_scatter_inputs
+  - galaxy/branches/cwl_output_collection_polling
 ---
 # cwl_fixes_5
 
