@@ -11,15 +11,16 @@ related_records:
 
 ## Status
 
-Polished, but not ready to PR: two existing Selenium tests need updating for the fix; head `a92b870744e` on `release_26.2`, pushed: baseline vitest tests `aa47be35ea6`, editor fix `2885dc64873`, Selenium test `a92b870744e`.
+Polished, but not ready to PR: a semantics decision is open (below); on `release_26.2`, pushed: baseline vitest tests `aa47be35ea6`, editor fix `2885dc64873`, Selenium test `a92b870744e`, and a follow-up commit updating two existing Selenium tests.
 
 No PR.
 
-Fork CI on `a92b870744e`: Playwright red on `test_editor_embed_workflow` and `test_conditional_subworkflow_step`, which share `setup_subworkflow`.
+Fork CI on the follow-up commit is pending; `a92b870744e` was red on the two Playwright tests it updates.
 
 ## Decisions
 
-- To fix (found 2026-12-26 by reading the code, not run): `setup_subworkflow` connects a `list` input to a subworkflow input declared `paired` (`WORKFLOW_OPTIONAL_TRUE_INPUT_COLLECTION`). The editor fix now refuses that connection, so the tests relied on the bug. Likely change: make the parent's `input_collection` `paired`.
+- 2026-12-26: `setup_subworkflow` connected a `list` to a subworkflow input declared `paired`, which the fix now refuses, so two existing Selenium tests went red. The parent input is now `paired`. Reproduced locally; the connection is accepted with the change, but the full tests only have fork CI to confirm them.
+- **Open for John:** should a subworkflow input declared `list` accept `list:paired`? The backend runs it today (checked 2026-12-26: `cat1` inside gives `list:paired`, a paired-collection tool maps over the list), and #24474 dropped a request-time check because three API tests rely on it for workflow inputs. The fix refuses it and flags saved connections as invalid, which `pr_description.md` doesn't mention. Options: stay strict and retarget to `dev` with the rule stated in `collection_semantics` (recommended), or accept deeper types that extend the declared one.
 - Codex hardening found a real bug: the editor ignored the singular `collection_type` the server sends for a subworkflow's collection input. It treated the input as any-collection, so a `paired` would connect to a `list` input, and a `list:list` would connect directly without mapping over. John chose a client fix (2026-11-23): `terminalFactory` falls back to `collection_type`. The server fix was rejected because `get_all_inputs` feeds scheduling. See [codex_review.md](codex_review.md).
 - Retargeted from `dev` to `release_26.2` per [scope_evaluation.md](scope_evaluation.md) (John, 2026-11-24): the bug ships there, and the fix merges forward. The fix commit also drops `fields` and `column_definitions` from `DataCollectionStepInput`, which step input descriptions never carry.
 - Extracted from the standing branch [subworkflow_mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md) at John's request (2026-11-23): the client half of `adae6a060d6` on #23676, which changes no client source.
