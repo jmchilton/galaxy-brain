@@ -17,6 +17,7 @@ Galaxy development matters most, so it's split across narrowly scoped agents:
 | `gx_workhorse`  | Implement a scoped Galaxy change, then hand the branch off.                 |
 | `gx_spike`      | Build a throwaway exploration to talk through a design, then hand it off.   |
 | `gx_branches`   | Own Galaxy's `MY_BRANCHES.md`: track CI, rebase, polish, open approved PRs, undraft. |
+| `gx_security`   | Verify, route and privately fix suspected Galaxy security issues; keeps no records here. |
 
 ### Project agents
 
@@ -68,5 +69,5 @@ Implementers never open PRs; only the branch manager does, and only per its Auto
 
 - **Automatic Actions** are pre-authorized exactly as written. Anything else outward-facing needs John.
 - Commit and push galaxy-brain tracking changes on `main` after meaningful batches (`VAULT_SYNC`).
-- Security findings go to a private file outside the vault (`SECURITY_REPORTS`).
+- Security findings go to a private file outside the vault, and Galaxy ones on to `gx_security`. Security branches skip our public records, pages and pushes (`SECURITY_REPORTS`).
 - Prefer editing a shared fragment over adding agent-local rules. Resist over-specifying; the process mostly works.

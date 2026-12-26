@@ -4,7 +4,7 @@ If a Galaxy pull request linked you here, coding agents developed it under the p
 
 ## Overview
 
-Three agents, each with a narrow job, pass the work along. Agents never open their own PRs, and each handoff goes through a tracked queue.
+Three agents, each with a narrow job, pass the work along. Agents never open their own PRs, and each handoff goes through a tracked queue. Fixes for security issues are the exception: they're handled privately until disclosed, per Galaxy's [security policy](https://github.com/galaxyproject/galaxy/blob/dev/SECURITY.md).
 
 ```mermaid
 flowchart LR

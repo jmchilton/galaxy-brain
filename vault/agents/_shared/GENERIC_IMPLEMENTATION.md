@@ -18,7 +18,7 @@ Work red to green: write a test that fails on the base for the reported reason, 
 
 ## Review Debriefs
 
-A review debrief has a top-line written by you describing what you acted on and didn't. Follow it with a quick list of things you didn't act on and why. Place the full review under a `details` section. If the review identifies any security issues at all - please skip this document and write out a security report for me according to `SECURITY_REPORTS.md`.
+A review debrief has a top-line written by you describing what you acted on and didn't. Follow it with a quick list of things you didn't act on and why. Place the full review under a `details` section. Keep any security issues out of this document and handle them according to `SECURITY_REPORTS.md`; if this is a security branch, don't write it in galaxy-brain at all.
 
 ## Normal Review Subagent
 
