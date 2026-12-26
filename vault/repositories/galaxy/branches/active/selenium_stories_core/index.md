@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: dev
 pr: 24137
+related_records: galaxy/branches/galaxy_test_base_celery_import_26_0
 ---
 # selenium_stories_core
 
@@ -19,11 +20,14 @@ CI on `fbe5f753726` has two network-failure reds, packages (3.11) and integratio
 
 ## Decisions waiting on John
 
-- Split the first commit, the `galaxy.celery` import fix, into its own PR against a release branch? Recommended: yes.
 - Keep the Selenium stale-highlight fix here? Recommended: yes.
 - Update the PR body from [pr_description.md](pr_description.md). The live body has the human-read box ticked; the tests and comments changed after that.
 
 The pre-rebase head is `jmchilton/selenium_stories_core_backup_20261226` (`c9cbdb03895`).
+
+## Decisions
+
+- 2026-12-26, John: the `galaxy.celery` import fix gets its own PR against `release_26.0`, [`galaxy_test_base_celery_import_26_0`](../galaxy_test_base_celery_import_26_0/index.md). Drop it here once that merges forward.
 
 ## Notes
 
