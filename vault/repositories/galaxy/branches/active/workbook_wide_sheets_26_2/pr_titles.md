@@ -1,4 +1,4 @@
+- [26.2] Fix memory use of wide, mostly empty workbooks on import
 - [26.2] Read only the mapped columns of an uploaded workbook
 - [26.2] Stop workbook import memory following sheet width
-- [26.2] Fix memory use of wide, mostly empty workbooks on import
 - [26.2] Keep only mapped columns when parsing fetch and sample sheet workbooks
