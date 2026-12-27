@@ -4,7 +4,7 @@ Run via Fable 5.2 at default effort.
 
 The review found no blocking or medium findings and endorsed replacing the row over the alternatives. I acted on one point: the unit tests stub the grid and cannot see a redraw, so I added a Selenium test, `test_build_paired_list_swapped`, that swaps, splits, re-pairs and creates. It fails with the fix reverted and passes with it.
 
-Reviewed: `6ee1a24ff3b` (baseline test) and `9f094a12b7c` (fix). The Selenium test in `ad78f4c2be4` came after and was not part of this review.
+Reviewed: `6ee1a24ff3b` (baseline test) and `9f094a12b7c` (fix). The Selenium test came after and was not part of this review. The commits were later rebuilt as `463ea263bf2` (baseline), `3152c491cc3` (fix) and `7865c5175d8` (Selenium test).
 
 ## Not acted on
 

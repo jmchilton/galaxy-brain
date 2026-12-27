@@ -1,5 +1,9 @@
 Run via Fable 5.2 (claude-fable-5-2) at low effort.
 
+## Coordinator top-line
+
+Nothing to refactor. I applied the one optional suggestion: "keeps an edited list identifier" moved into the baseline commit, now `463ea263bf2`. The baseline commit is sixth, after the pushed cherry-picks; it touches one test file none of them touch, so it can be cherry-picked onto `release_26.2` alone.
+
 No refactoring of the base branch was performed.
 
 This run was read-only: I read `git log`/`git show` for `origin/release_26.2..HEAD` (8 commits) and the surrounding component code. No tests, builds or linters were run and the worktree was not touched. One optional history change is recommended below; it is not applied.

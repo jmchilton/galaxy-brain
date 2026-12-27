@@ -1,5 +1,17 @@
 Run via Fable 5.2 (claude-fable-5-2) at low effort.
 
+## Coordinator top-line
+
+The review passed the swap fix and asked for small cleanups. Acted on: the comment on `onSwap` is shorter, which also puts the component back under 1000 lines (999).
+
+Hashes below are from before the three commits were rebuilt; they are now `463ea263bf2`, `3152c491cc3`, `7865c5175d8`, plus `597ff8d53f7`.
+
+Not acted on:
+
+- **S2, read `context` as a prop of the grid stub.** That changes two existing tests that read it from `$attrs`. Left for `dev` (F4).
+- **S3 and S4, shared setup helpers** in the unit and Selenium tests. They mean editing existing tests on a release branch.
+- **F1-F7** are follow-ups for `dev`. F5 was half done: the forward and reverse names got `data-description` attributes, but the swap button kept its icon-class selector because an attribute there conflicts on merge forward.
+
 Reviewed `6ee1a24ff3b`, `9f094a12b7c` and `ad78f4c2be4` on top of the five earlier commits, by reading `git show` and the surrounding files. Read-only: no tests, type checks or builds were run, so nothing below is confirmed by execution.
 
 ## Verdict
