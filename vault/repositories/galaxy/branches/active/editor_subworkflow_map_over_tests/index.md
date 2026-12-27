@@ -11,14 +11,15 @@ related_records:
 
 ## Status
 
-Polished, but waiting for fork CI on the last commit; on `release_26.2`, pushed: baseline vitest tests `aa47be35ea6`, editor fix `2885dc64873`, Selenium test `a92b870744e`, and a follow-up commit updating two existing Selenium tests.
+Polished, but waiting for fork CI on the last commit; rebased 2026-12-27 onto `release_26.2` `6724495c325` and pushed: baseline vitest tests `8464d602086`, editor fix `a4c81291f57`, Selenium test `3ce1fef6d62`, and `a0cbe087912` updating two existing Selenium tests.
 
 No PR.
 
-Fork CI on the follow-up commit `4ee531045e9` can't pass until a rebase: the 2026-11-23 base pins `mercurial==7.2.4`, which no longer resolves; `a92b870744e` was red on the two Playwright tests it updates.
+Fork CI is running on `a0cbe087912`; the 96 `terminals.test.ts` tests pass locally.
 
 ## Decisions
 
+- 2026-12-27: rebased with John's OK because the old base's `mercurial` pin no longer resolved. The four commits are unchanged; the old head is on the fork as `backup/editor_subworkflow_map_over_tests_pre_rebase_20261227`.
 - 2026-12-26: `setup_subworkflow` connected a `list` to a subworkflow input declared `paired`, which the fix now refuses, so two existing Selenium tests went red. The parent input is now `paired`. Reproduced locally; the connection is accepted with the change, but the full tests only have fork CI to confirm them.
 - John (2026-12-26): a subworkflow input declared `list` must not accept `list:paired`; the editor refusing it is right. The backend still runs it unchecked. The three API tests behind #24474's dropped request-time check don't argue otherwise: they write a bare `input: collection`, which the backend defaults to `list`, and pass `list:paired` or `list:list:paired`. An undeclared subworkflow input sends no type, so the editor still treats it as any collection.
 - Codex hardening found a real bug: the editor ignored the singular `collection_type` the server sends for a subworkflow's collection input. It treated the input as any-collection, so a `paired` would connect to a `list` input, and a `list:list` would connect directly without mapping over. John chose a client fix (2026-11-23): `terminalFactory` falls back to `collection_type`. The server fix was rejected because `get_all_inputs` feeds scheduling. See [codex_review.md](codex_review.md).
