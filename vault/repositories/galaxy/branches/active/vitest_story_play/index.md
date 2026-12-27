@@ -11,13 +11,33 @@ Renamed from `storybook_interactions` on 2026-10-09; the worktree directory keep
 
 ## Status
 
-Status: `ci_wait` (2026-11-02) — stories and plays folded into one lane on restacked `vitest_readability`; head `f43eeb9477f` pushed.
+Status: `ci_wait` (2026-12-27) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `ca8d8aa9f93`; head `fb876b0966c` pushed.
 
-Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the foundation and readability layers.
+Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the checkbox fix, foundation and readability layers.
 
-CI: new-head checks pending; the blocking browser step is expected red on known strict a11y failures (128 locally, all `toHaveNoViolations`).
+CI: new-head checks pending; the blocking browser step is expected red on the 131 stories described below.
 
-Worktree: `~/projects/worktrees/galaxy/branch/storybook_interactions`. Pushed to `jmchilton/vitest_story_play`. Parent: `vitest_readability`.
+Worktree: `~/projects/worktrees/galaxy/branch/vitest_story_play`. Pushed to `jmchilton/vitest_story_play`. Parent: `vitest_readability`.
+
+## Rebased onto the refreshed stack — 2026-12-27
+
+John (2026-12-26) asked for this lane to follow the refreshed foundation and readability lanes. All 99 commits kept, with authors, dates and messages. Previous head `f43eeb9477f` is at the local ref `refs/archive/restack-20261226/vitest_story_play`.
+
+- **Conflicts:** 42 files (41 specs and the Storybook README). Four Opus agents rebuilt the specs. A script compared dev's newer test names with the result: 12 differed, five of them renamed and seven now stories. It did not compare every assertion.
+- **Followed dev and the foundation:** `modelValue`/`update:modelValue`, new toast and alert markup, the read-only `toolsById`, `StoryContext`, and `mountStory`'s `stubs`.
+- **Checks:** type-check, lint and prettier pass. The full unit run on the assembled lane had 7,563 passed, 1 skipped and 3 failed. The two specs behind those failures were then fixed and pass (15 tests); the full suite was not rerun. Individual commits were not tested one by one.
+- **Stories:** 460 of 591 pass, 124 fail on accessibility and 7 on console warnings. The shared setup now fails a story on any console warning.
+
+### Stories left red
+
+Nothing was hidden: no new `a11y: todo`, and no product changes in this lane.
+
+- **Accessibility, 124 stories in 33 files.** 121 were already failing in CI on the old head. New: ToolSourceDisplay `Xml Tool Source` (`color-contrast`), and ToolsList `Data Cleanup Tools` and `Collection Tools From Legacy Link` (`target-size`, `heading-order`). Most common rules, by stories: `target-size` 54, `label` 33, `nested-interactive` 27, `color-contrast` 21.
+- **DatasetAttributes, 4 stories.** `FormSelect` declares `modelValue` as `[String, Array]`, but its type allows numbers and dataset column metadata sends them. Suggested fix: accept `Number` and `Object` too.
+- **PairedOrUnpairedListCollectionCreator, 2 stories.** AG Grid's `setRowData` is deprecated, and the `datasets` column holds objects without a formatter. AG Grid seems to log each warning once per page, so another story may fail instead if the order changes.
+- **HistoryExport `Chooses Repository Destination`.** The file dialog is a separate Vue app, so Storybook's filter for expected warnings misses its `BFormInput`. Suggested fix: `GFormInput` in `DataDialogSearch.vue`.
+
+`a11y: todo` markers were not rechecked; some may be stale. `WorkflowInvocationStepsPolling.test.ts` now also holds dev's selection and search tests, so its name is too narrow.
 
 ## Combined stories + play lane — 2026-11-02
 
