@@ -10,8 +10,8 @@ Land gxui, a CLI that drives a live Galaxy through Galaxy's own UI test abstract
 
 ## Children
 
-- [`selenium_standalone_package`](../../../../repositories/galaxy/branches/active/selenium_standalone_package/index.md) — `wip` · `stacked` — Makes `galaxy.selenium` usable outside the test suite. Hardened; waiting on John's scope decision. Everything else sits on it, and `galaxy_ui_driver` needs a restack onto it.
-- [`toolshed_install_tool_panel_26_2`](../../../../repositories/galaxy/branches/active/toolshed_install_tool_panel_26_2/index.md) — `wip` · `extracted` — Tool panel shows newly installed Tool Shed tools without a reload; targets `release_26.2`. Hardened; waiting on John's scope decision and the Tool Shed.
+- [`selenium_standalone_package`](../../../../repositories/galaxy/branches/active/selenium_standalone_package/index.md) — `wip` · `stacked` — Makes `galaxy.selenium` usable outside the test suite. Hardened; adding the two approved expansions and fixing a `click()` regression, then polish. Everything else sits on it, and `galaxy_ui_driver` needs a restack onto it.
+- [`toolshed_install_tool_panel_26_2`](../../../../repositories/galaxy/branches/active/toolshed_install_tool_panel_26_2/index.md) — `wip` · `extracted` — Tool panel shows newly installed Tool Shed tools without a reload; targets `release_26.2`. Hardened; adding the approved refresh, then the `test_admin_toolshed` runs and polish.
 - [`gtn_webhook_proxy_probe_26_2`](../../../../repositories/galaxy/branches/active/gtn_webhook_proxy_probe_26_2/index.md) — `wip` · `extracted` — Tutorial mode opens the real GTN when Galaxy doesn't proxy it; targets `release_26.2`. Polished with root-URL tests, a fallback and a doc update; awaiting John's final review.
 - [`selenium_workflow_preview_import_26.2`](../../../../repositories/galaxy/branches/active/selenium_workflow_preview_import_26.2/index.md) — `wip` · `extracted` — Public workflow preview and import. Stays on `release_26.2` (John, 2026-12-26). Its fixes landed in #24618; rebased to the tests 26.2 still lacks and hardened; The preview's own Import button is tested too (John, 2026-12-27). Polished; waiting on John's final review.
 - Dataset tests — `proposed` · `extracted` — Datatype change and convert, Copy Link, error report, tool logs, Show Related Items, Datasets list.
@@ -52,6 +52,7 @@ Land gxui, a CLI that drives a live Galaxy through Galaxy's own UI test abstract
 ## Decisions
 
 - 2026-12-27, John: harden and polish these one after another, because the host is short on memory: `gtn_webhook_proxy_probe_26_2`, `toolshed_install_tool_panel_26_2`, `selenium_standalone_package`. Hold the tool panel PR until the main Tool Shed is back and `test_admin_toolshed` passes on 26.2. Then extract the test groups, dataset tests first.
+- 2026-12-27, John: `selenium_standalone_package` takes both expansions (collection upload hids, standalone-use README section). `toolshed_install_tool_panel_26_2` also refreshes when an install or uninstall request finishes; keep it a client-side change.
 - 2026-10-06, John: never PR this branch as is, and don't polish it.
 - 2026-10-09, John: break it into PRs that each add E2E coverage. The breakdown is in [the upstreaming plan](../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md).
 - 2026-12-26, John: track it here as a standing branch and restack onto `dev`. Remaining tests target `dev`; only the two client fixes target `release_26.2`.
