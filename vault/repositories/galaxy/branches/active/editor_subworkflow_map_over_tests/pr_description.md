@@ -106,7 +106,7 @@ Every editor terminal is built through `terminalFactory`, so one translation the
 - [x] What does the user see when it fails? An incompatible collection dropped on a subworkflow's collection input gets the existing orange "Incompatible collection type(s) for attachment." and no connection is made. Existing saved connections of that kind are marked invalid in the editor.
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
 - [x] Are unit tests not just testing the literal implementation? Yes. They assert through `canAccept`, `getInvalidConnectedTerminals` and a downstream step's `mapOver`, all of which the editor uses, against a fixture in the server's real payload shape.
-- [x] Are baseline tests in their own leading commits (if applicable)? Yes. `aa47be35ea6` changes no source and passes on `release_26.2`. With the fix reverted, only the fix commit's two vitest cases fail.
+- [x] Are baseline tests in their own leading commits (if applicable)? Yes. `8464d602086` changes no source and passes on `release_26.2`. With the fix reverted, only the fix commit's two vitest cases fail.
 - [x] Are the comments free of excess archeology? Yes.
 - [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? N/A.
 - [x] Which existing workflows change behavior (if any)? None at runtime. In the editor, a saved workflow that connects a mismatched collection to a subworkflow collection input now shows that connection as invalid. One that connects a deeper collection (e.g. `list:list` to `list`) now shows the step as mapped over, with output types downstream matching the run.
