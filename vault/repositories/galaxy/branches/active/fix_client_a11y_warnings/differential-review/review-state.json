@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T23:35:16.523Z",
+  "hunks": {
+    "h1:179cbdfb9aa86b85": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GBadge.vue",
+      "reviewedAt": "2026-12-27T23:34:49.277Z"
+    },
+    "h1:7fa63cdfc78f3ac5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GBadge.vue",
+      "reviewedAt": "2026-12-27T23:34:49.277Z"
+    },
+    "h1:c891217d57592c62": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GButton.vue",
+      "reviewedAt": "2026-12-27T23:34:53.608Z"
+    },
+    "h1:7370a59e6485fbf0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GButton.vue",
+      "reviewedAt": "2026-12-27T23:34:53.608Z"
+    },
+    "h1:ea385df20271755b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GButton.vue",
+      "reviewedAt": "2026-12-27T23:34:53.608Z"
+    },
+    "h1:41fea1aa53a019be": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GButton.vue",
+      "reviewedAt": "2026-12-27T23:34:53.608Z"
+    },
+    "h1:a4ae3eac09e01442": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GButton.vue",
+      "reviewedAt": "2026-12-27T23:34:53.608Z"
+    },
+    "h1:18e1989da264a864": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GButton.vue",
+      "reviewedAt": "2026-12-27T23:34:53.608Z"
+    },
+    "h1:ebaeb1e1a008b78a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GDropdown.vue",
+      "reviewedAt": "2026-12-27T23:34:55.125Z"
+    },
+    "h1:9b3bb144cda79aea": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTable.test.ts",
+      "reviewedAt": "2026-12-27T23:34:58.403Z"
+    },
+    "h1:6fc34dc0bb43e5ce": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTable.types.ts",
+      "reviewedAt": "2026-12-27T23:34:59.407Z"
+    },
+    "h1:7e5dd92a613e8965": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTable.vue",
+      "reviewedAt": "2026-12-27T23:35:00.509Z"
+    },
+    "h1:19c753b21601d0dd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTable.vue",
+      "reviewedAt": "2026-12-27T23:35:00.509Z"
+    },
+    "h1:9da96ca9fe0cf2c5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTable.vue",
+      "reviewedAt": "2026-12-27T23:35:00.509Z"
+    },
+    "h1:772bb7ffa93a2d36": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTable.vue",
+      "reviewedAt": "2026-12-27T23:35:00.509Z"
+    },
+    "h1:fca20004728a98ac": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTooltip.vue",
+      "reviewedAt": "2026-12-27T23:35:01.290Z"
+    },
+    "h1:f6441065f39aa5c6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/components/GTooltip.vue",
+      "reviewedAt": "2026-12-27T23:35:01.290Z"
+    },
+    "h1:d08711bc12452f54": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/directives/vSanitizeHtml.ts",
+      "reviewedAt": "2026-12-27T23:35:01.968Z"
+    },
+    "h1:4822a6d8d7b2cdb1": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/directives/vSanitizeHtml.ts",
+      "reviewedAt": "2026-12-27T23:35:01.968Z"
+    },
+    "h1:10d7ee26620e371a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/packages/ui/src/styles/_visually-hidden.scss",
+      "reviewedAt": "2026-12-27T23:35:02.791Z"
+    },
+    "h1:9700ebdc6d0b5ed6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/patches/vue-multiselect@3.5.0.patch",
+      "reviewedAt": "2026-12-27T23:35:04.044Z"
+    },
+    "h1:2d9b3662a43338ca": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T23:35:05.075Z"
+    },
+    "h1:bad21857c03f78db": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T23:35:05.075Z"
+    },
+    "h1:0f8e30803af5ec35": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T23:35:05.075Z"
+    },
+    "h1:7c978459caaab7cf": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityBar.test.js",
+      "reviewedAt": "2026-12-27T23:35:05.951Z"
+    },
+    "h1:4c823271e7784a13": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityBar.test.js",
+      "reviewedAt": "2026-12-27T23:35:05.951Z"
+    },
+    "h1:cac36ee71d0382e0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityBar.vue",
+      "reviewedAt": "2026-12-27T23:35:06.626Z"
+    },
+    "h1:c1285010f567ac97": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityBar.vue",
+      "reviewedAt": "2026-12-27T23:35:06.626Z"
+    },
+    "h1:52cd122c87a66577": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityBar.vue",
+      "reviewedAt": "2026-12-27T23:35:06.626Z"
+    },
+    "h1:3c0179909cab50ed": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityBar.vue",
+      "reviewedAt": "2026-12-27T23:35:06.626Z"
+    },
+    "h1:7a92c9c865227543": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityItem.test.js",
+      "reviewedAt": "2026-12-27T23:35:07.369Z"
+    },
+    "h1:1bfe84524a007526": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityItem.vue",
+      "reviewedAt": "2026-12-27T23:35:08.059Z"
+    },
+    "h1:dfbd6982479037ea": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityItem.vue",
+      "reviewedAt": "2026-12-27T23:35:08.059Z"
+    },
+    "h1:ba3dc97450804ef7": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivityItem.vue",
+      "reviewedAt": "2026-12-27T23:35:08.059Z"
+    },
+    "h1:e4531846ae2dab5f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivitySettings.test.js",
+      "reviewedAt": "2026-12-27T23:35:08.891Z"
+    },
+    "h1:0e31790981b775bb": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivitySettings.vue",
+      "reviewedAt": "2026-12-27T23:35:09.728Z"
+    },
+    "h1:2a3835689c99cad6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivitySettings.vue",
+      "reviewedAt": "2026-12-27T23:35:09.728Z"
+    },
+    "h1:952961f602db82cb": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ActivityBar/ActivitySettings.vue",
+      "reviewedAt": "2026-12-27T23:35:09.728Z"
+    },
+    "h1:6fddbe8065030527": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Collections/PairedOrUnpairedListCollectionCreator.vue",
+      "reviewedAt": "2026-12-27T23:35:11.246Z"
+    },
+    "h1:a93861de6e030f60": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Collections/PairedOrUnpairedListCollectionCreator.vue",
+      "reviewedAt": "2026-12-27T23:35:11.246Z"
+    },
+    "h1:fe73532f8526fb11": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.test.ts",
+      "reviewedAt": "2026-12-27T23:35:12.091Z"
+    },
+    "h1:eb95766da9c40cbc": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.test.ts",
+      "reviewedAt": "2026-12-27T23:35:12.091Z"
+    },
+    "h1:848801414d3447d3": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.test.ts",
+      "reviewedAt": "2026-12-27T23:35:12.091Z"
+    },
+    "h1:6e8708092487d9dc": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.test.ts",
+      "reviewedAt": "2026-12-27T23:35:12.091Z"
+    },
+    "h1:9eb30c58a7039ed8": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:d01cb84adcb41e5b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:e3ba5bec106a4666": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:2170b12cb1340263": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:8ed3c9d913f850ec": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:5ac97cdfbcd9902c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:61680b9efab18b0a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:2b729fc3dce74182": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:1609f0d375057edc": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/GCard.vue",
+      "reviewedAt": "2026-12-27T23:35:12.773Z"
+    },
+    "h1:1ec7c7d06fe06843": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/PublishedItem.vue",
+      "reviewedAt": "2026-12-27T23:35:14.010Z"
+    },
+    "h1:fe3ce4c0a193b2dd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/VegaWrapper.test.ts",
+      "reviewedAt": "2026-12-27T23:35:15.806Z"
+    },
+    "h1:725681939a32182f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/VegaWrapper.vue",
+      "reviewedAt": "2026-12-27T23:35:16.523Z"
+    },
+    "h1:29dcd48c665e5ffb": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Common/VegaWrapper.vue",
+      "reviewedAt": "2026-12-27T23:35:16.523Z"
+    }
+  },
+  "commits": {}
+}
