@@ -14,14 +14,14 @@ Writes Selenium and Playwright test screenshots, and tours, as Markdown, HTML an
 
 Rebased onto `dev` `7a37cb6d63d` and re-reviewed 2026-12-26: 11 commits, head `fbe5f753726`.
 
-The PR is open, not a draft and mergeable, with no reviews; its live description predates the rebase.
+The PR is open, not a draft and mergeable, with no reviews; its description was replaced 2026-12-27 with the post-rebase version, which leaves the human-read box for John to tick.
 
-CI on `fbe5f753726` has two network-failure reds, packages (3.11) and integration host-services, and nothing pending.
+CI on `fbe5f753726` had two network-failure reds, packages (3.11) and integration host-services, both rerun 2026-12-27.
 
 ## Decisions waiting on John
 
 - Keep the Selenium stale-highlight fix here? Recommended: yes.
-- Update the PR body from [pr_description.md](pr_description.md). The live body has the human-read box ticked; the tests and comments changed after that.
+- Re-read the tests and comments changed by the rebase, then tick the human-read box in the PR.
 
 The pre-rebase head is `jmchilton/selenium_stories_core_backup_20261226` (`c9cbdb03895`).
 

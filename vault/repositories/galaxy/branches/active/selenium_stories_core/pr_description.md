@@ -58,7 +58,7 @@ $GALAXY_TEST_STORIES_DIRECTORY/
   - It's a new module rather than `galaxy.util.markdown`, because `galaxy.datatypes` imports that module on the metadata path, and a top-level `import markdown` there would load Markdown on every `set_metadata`.
   - The new extra `galaxy-util[markdown-convert] = ["Markdown"]` is now required by `galaxy-selenium`. weasyprint stays optional (cairo/Pango, #9651), and a story without it is written without `story.pdf`.
 - `galaxy-test-selenium` gets its own package test suite (`test/unit/test_selenium/`, linked from `packages/test_selenium/tests`), which holds the `selenium_test` decorator tests.
-- That suite surfaced a separate bug. Since #23525, `galaxy_test.base.api` imports `galaxy.celery` at module level, but galaxy-test-base doesn't depend on galaxy-app. On a clean install of the published 25.1.3 or 26.1.2 package, `import galaxy_test.base.api` raises `ModuleNotFoundError`. The import now happens inside the `celery_parameters` fixture. It's the first commit, so it can be split into its own PR if preferred.
+- That suite surfaced a separate bug. Since #23525, `galaxy_test.base.api` imports `galaxy.celery` at module level, but galaxy-test-base doesn't depend on galaxy-app. On a clean install of the published 25.1.3 or 26.1.2 package, `import galaxy_test.base.api` raises `ModuleNotFoundError`. The import now happens inside the `celery_parameters` fixture. That fix is now 🔀 #25541 against `release_26.0`; the first commit here is the same change, and it drops out once #25541 merges forward to `dev`.
 - `dump_test_information` now shares the run-directory and `latest` helpers with stories. `latest` is now a relative link; the old one was broken when `GALAXY_TEST_ERRORS_DIRECTORY` was set to a relative path.
 
 </details>
@@ -172,3 +172,5 @@ Builds on 🔀 #23851, which added tour target highlighting and the E2E tour abs
 - [x] I agree to license these and all my past contributions to the core galaxy codebase under the [MIT license](https://opensource.org/licenses/MIT).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01S9mD3kswnDQRt7ik51ZZZG

@@ -51,6 +51,7 @@ Land gxui, a CLI that drives a live Galaxy through Galaxy's own UI test abstract
 
 ## Decisions
 
+- 2026-12-27, John: harden and polish these one after another, because the host is short on memory: `gtn_webhook_proxy_probe_26_2`, `toolshed_install_tool_panel_26_2`, `selenium_standalone_package`. Hold the tool panel PR until the main Tool Shed is back and `test_admin_toolshed` passes on 26.2. Then extract the test groups, dataset tests first.
 - 2026-10-06, John: never PR this branch as is, and don't polish it.
 - 2026-10-09, John: break it into PRs that each add E2E coverage. The breakdown is in [the upstreaming plan](../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md).
 - 2026-12-26, John: track it here as a standing branch and restack onto `dev`. Remaining tests target `dev`; only the two client fixes target `release_26.2`.
