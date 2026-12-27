@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T03:51:29.521Z",
+  "hunks": {
+    "h1:03e242719d1a0a7d": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": ".github/workflows/client-unit.yaml",
+      "reviewedAt": "2026-12-27T03:49:39.381Z"
+    },
+    "h1:ac6ad365ad39d86b": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": ".gitignore",
+      "reviewedAt": "2026-12-27T03:49:41.355Z"
+    },
+    "h1:fffd17a4ed86afc2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": ".pre-commit-config.yaml.sample",
+      "reviewedAt": "2026-12-27T03:49:42.748Z"
+    },
+    "h1:91724a7057345c42": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/.prettierignore",
+      "reviewedAt": "2026-12-27T03:49:44.661Z"
+    },
+    "h1:c9cae2e2f43003c2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/.storybook/README.md",
+      "reviewedAt": "2026-12-27T03:50:10.616Z"
+    },
+    "h1:ef0609c5278598f7": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/.storybook/main.ts",
+      "reviewedAt": "2026-12-27T03:50:12.408Z"
+    },
+    "h1:098fbab596d0e2c9": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/.storybook/msw.ts",
+      "reviewedAt": "2026-12-27T03:50:16.444Z"
+    },
+    "h1:277a6f92e6ee45f2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/.storybook/preview.ts",
+      "reviewedAt": "2026-12-27T03:50:20.415Z"
+    },
+    "h1:2e291873477f151d": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/.storybook/public/mockServiceWorker.js",
+      "reviewedAt": "2026-12-27T03:50:28.148Z"
+    },
+    "h1:7b60bb0ee30ec178": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/.storybook/viteConfig.ts",
+      "reviewedAt": "2026-12-27T03:50:31.173Z"
+    },
+    "h1:94b25948264f67b7": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:359e276d5597f123": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:4aac4df820625435": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:a673a5be8e2cf600": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:b0f65ea9a15d7904": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:954df612b781a5f5": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:0cd847e2b50921d5": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:dbe9325c8fc19fdd": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:f5f8f56abef03ea6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:23e1aacc04704ff5": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/README.md",
+      "reviewedAt": "2026-12-27T03:50:57.265Z"
+    },
+    "h1:6ae620f6455cb7ed": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/package.json",
+      "reviewedAt": "2026-12-27T03:50:58.188Z"
+    },
+    "h1:53c74db5b30683c0": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/package.json",
+      "reviewedAt": "2026-12-27T03:50:58.188Z"
+    },
+    "h1:4b5df033ef736df1": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/package.json",
+      "reviewedAt": "2026-12-27T03:50:58.188Z"
+    },
+    "h1:242b05a636ffc7e7": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/package.json",
+      "reviewedAt": "2026-12-27T03:50:58.188Z"
+    },
+    "h1:c06e0f5ec6ef5190": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:c2c62095a5c055d6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:6e5cfe62ec2aae50": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:723108bdab9be6b8": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:367baf76983e54e4": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:4171a0c12405fe28": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:4913968ee15699da": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3824213354041ca0": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:6f59c1e3658517d0": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:fde4b12f419427cd": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:678c37d5679eaeb5": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:8b74a441b3a5938f": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:f7d4581d934b30d5": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:55b18ae5a3a6128b": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:9539fa073f27a493": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2e5347e4569b0d56": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:24a46c54af0b217e": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3f095c2402d8b563": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:80c277cd663b7fd6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:bc48b3377c5aa943": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:a52059e470c0b902": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:26dd61613b8a46a1": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:14a2a8c4077ebfa4": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:630a4c4574d5d892": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:666e719d1164f721": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:b5c79c113cb39025": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:279bd26b5f621c25": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:c5dbc15026ffff1f": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:6635a2f071e38596": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2f552a7e88304d57": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:be46b75549a613e6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3562725b4140508c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:dcc4fd4b50f21be5": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3bb2c41485f14012": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2f8df77a0ef9bee2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:8c944dd3a99eee70": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:fbef99a1b31c216c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:76f3e3e1ea4cc946": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:e0d3067b971926f4": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:d727d4cc35a3b005": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:9297b9f20ec28f57": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:b23a3af4ff0adcef": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:b7ca1d2a0462edaa": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:7133872c34c6d7b2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:50143f8aa1d52807": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:da77e2d3f6ae6827": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:99d9740287b60147": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:c8d2cf7a1215c688": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:89065cdfacc9eff1": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:4192a9bffa964393": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:0c8c71a597e20412": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:13c2ddd47b1b3530": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:4d3788c66a517b4d": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:1678742542bb4d76": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:73c0ff9a242c0427": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:59b125977bfd7e2d": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2dfa7d30d69bce58": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:a6fd3fcfe7386c14": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:e0150ca718b7b21a": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:f8505ce9c8ba6ef9": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:0e6974d35e12d5e1": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:5792516b2e942426": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:dc823c391622c158": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:28b43fc60cfbb3ef": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:9dd9b6c757490fa2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:fb13390a3ed81176": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:9af2a4b287e7c412": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:cd5036dee933e9ff": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:ef15f3b951eb9933": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:6d257160c99e1fb3": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:dc2b6d272f05dedd": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:d23b88264107e1ed": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:cfd3c5a61de23fa7": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:8880bef75f72db5e": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:15f6746b028d4a98": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3f2d7f73a5522757": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:a94a9e64b5d7b2f8": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:e5dd6197887d0e93": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2b5f09bef3990761": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:718771696ac0fe01": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:5980bc00dffbf12e": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:7800a11863f43cc0": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:ac09ac1f7485a161": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:a44d77a9228d969b": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3ab8464b1166e192": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:589550ef4e9efc30": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:4f5568075be7a471": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:07efdc20f0b30832": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:986b09b540ff498c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3d8a573edc18c215": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:5e7daf3853b8f530": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:e95029d97c22962a": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:b2b33d1dff9630e6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3fe41119ddc0d568": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:bcdd684a7669ba8d": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:9af700a9362aa4d7": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:dc635970d4bc0c13": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:c61e649b18910b06": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:21f9769445b033b8": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:c0c711f2f867a797": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:fadc0d5baaff0279": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:c6654af89c9bc40f": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:3a33c0981bbcceb0": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:84c453fdb299cb9f": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:b312c8353d2784d6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:dce02ff1a313a042": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:374671a47a71449f": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:f9987abfe6ba7fc2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:65dda2bc29164b99": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:0df3ecd7434d75d9": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:df4751bfb2964abf": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:e6bfddf80167bd15": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:00d78a1e792c44b2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:b3bb214c3675238a": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:0fbdb59b1c07b80d": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:e0f1e38193f8f8d3": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:321de51d032a8cdb": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:6c594bd6202a8c07": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:5226b1fb1a58fb5c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:df6e4f5dd90f9436": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:13085a3ab162fe28": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:1a878e83c4c91268": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:aa16c80a036d3eed": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:9b0648b81bcdb02c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:0350641c60529a82": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:efda755ebaea489d": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2d320814780f056a": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:fdec957442252e65": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2f83dac216cda68a": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:81ca9faeb32d4634": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:f3eab943d8cb288f": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:2568efa272cfe3f4": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:606a9430a5b8d048": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:78aacf1fda58c6e0": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:005b4e17a94ea2a6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:88bc91899fb3f1f4": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:a9acf85e3db4b3ef": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/pnpm-lock.yaml",
+      "reviewedAt": "2026-12-27T03:50:58.918Z"
+    },
+    "h1:4f73646bd634cd68": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/api/client/__mocks__/http.ts",
+      "reviewedAt": "2026-12-27T03:51:03.208Z"
+    },
+    "h1:89990007aa54261b": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/api/client/__mocks__/index.ts",
+      "reviewedAt": "2026-12-27T03:51:03.843Z"
+    },
+    "h1:b6aac4f5e1b320a6": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/api/client/__mocks__/index.ts",
+      "reviewedAt": "2026-12-27T03:51:03.843Z"
+    },
+    "h1:87e682b3d0fa7761": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/api/client/__mocks__/index.ts",
+      "reviewedAt": "2026-12-27T03:51:03.843Z"
+    },
+    "h1:0a3dc66b71c4b553": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/api/client/__mocks__/index.ts",
+      "reviewedAt": "2026-12-27T03:51:03.843Z"
+    },
+    "h1:6ce04c2957ba132b": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/BaseComponents/GDropdownItem.stories.ts",
+      "reviewedAt": "2026-12-27T03:51:14.288Z"
+    },
+    "h1:13aa904d728bc26c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/BaseComponents/GDropdownItem.test.ts",
+      "reviewedAt": "2026-12-27T03:51:17.694Z"
+    },
+    "h1:ab680ef14ae226d4": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/BaseComponents/GDropdownItem.test.ts",
+      "reviewedAt": "2026-12-27T03:51:17.694Z"
+    },
+    "h1:0e6ef8e5b74cf1fa": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/BaseComponents/GDropdownItem.test.ts",
+      "reviewedAt": "2026-12-27T03:51:17.694Z"
+    },
+    "h1:8ba88f36a0b0b795": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/Common/RDMDestinationSelector.test.ts",
+      "reviewedAt": "2026-12-27T03:51:18.589Z"
+    },
+    "h1:8fdc7f87cd635134": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/Common/RDMDestinationSelector.test.ts",
+      "reviewedAt": "2026-12-27T03:51:18.589Z"
+    },
+    "h1:581ca3b2952d24ee": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/Common/RDMDestinationSelector.test.ts",
+      "reviewedAt": "2026-12-27T03:51:18.589Z"
+    },
+    "h1:782fa61853ed1f08": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/History/Export/HistoryExportWizard.stories.ts",
+      "reviewedAt": "2026-12-27T03:51:19.277Z"
+    },
+    "h1:f3c43b15487c4149": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/History/Export/HistoryExportWizard.test.ts",
+      "reviewedAt": "2026-12-27T03:51:20.182Z"
+    },
+    "h1:9784d55ac7781929": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/History/Export/HistoryExportWizard.test.ts",
+      "reviewedAt": "2026-12-27T03:51:20.182Z"
+    },
+    "h1:34210efdcb074afb": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:c48fb46e1e6669b2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:60359a85b13a2c8c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:73400de088ebdcf0": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:f3618eae9639642e": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:7fd6a2b539ba78a4": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:0ffbda8cc320f292": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:67a3676b7e431922": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/components/User/UserBeaconSettings.test.ts",
+      "reviewedAt": "2026-12-27T03:51:21.004Z"
+    },
+    "h1:5710fe7db716a937": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/entry/analysis/modules/Register.test.ts",
+      "reviewedAt": "2026-12-27T03:51:22.288Z"
+    },
+    "h1:8ecd7625718af336": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/src/utils/parseBool.test.ts",
+      "reviewedAt": "2026-12-27T03:51:25.014Z"
+    },
+    "h1:9ab0623bd2620f91": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/tests/test-data/fileSources.ts",
+      "reviewedAt": "2026-12-27T03:51:25.765Z"
+    },
+    "h1:5526186399acc284": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/tests/vitest/stories.ts",
+      "reviewedAt": "2026-12-27T03:51:26.803Z"
+    },
+    "h1:afa5209619d777bc": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/tsconfig.json",
+      "reviewedAt": "2026-12-27T03:51:27.480Z"
+    },
+    "h1:715e969971b083e3": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/tsconfig.json",
+      "reviewedAt": "2026-12-27T03:51:27.480Z"
+    },
+    "h1:42d5e9848bc5737c": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/types/msw-storybook-addon.d.ts",
+      "reviewedAt": "2026-12-27T03:51:28.165Z"
+    },
+    "h1:5b75288642f43cc2": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/vitest.config.mts",
+      "reviewedAt": "2026-12-27T03:51:28.855Z"
+    },
+    "h1:eeed1827fd99f172": {
+      "snapshotId": "20261227T034934Z-revision-e27f0e5bdf1e",
+      "path": "client/vitest.storybook.config.mts",
+      "reviewedAt": "2026-12-27T03:51:29.521Z"
+    }
+  },
+  "commits": {}
+}
