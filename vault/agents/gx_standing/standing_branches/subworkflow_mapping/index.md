@@ -12,7 +12,7 @@ Map every step inside a mapped-over subworkflow over the subworkflow's input sha
 ## Children
 
 - `map_over_extraction` — [#23681](https://github.com/galaxyproject/galaxy/pull/23681) · `merged` · `prerequisite` — Extracts `galaxy.workflow.map_over` (`plan_map_over`) ahead of #23676.
-- [`mapping_axes_model`](../../../../repositories/galaxy/branches/active/mapping_axes_model/index.md) — `wip` · `stacked` — Bottom 7 commits of #23676 (ordered, persistable mapping axes) + 2 review fixes; the PR-to-be after a clarity pass.
+- [`mapping_axes_model`](../../../../repositories/galaxy/branches/active/mapping_axes_model/index.md) — `wip` · `stacked` — Map-over as ordered axes plus two `when` fixes, on `collection_matching_typing`; rewritten for clarity 2026-12-27, so #23676 needs a rebase onto it.
 - [`collection_matching_typing`](../../../../repositories/galaxy/branches/active/collection_matching_typing/index.md) — `wip` · `extracted` — Types `matching.py` and `structure.py` on `dev` and drops their mypy exemptions, without the axes model.
 - [`empty_collection_matching_26_2`](../../../../repositories/galaxy/branches/active/empty_collection_matching_26_2/index.md) — `wip` · `prerequisite` — Matching bug fix split from `collection_matching_typing`; targets `release_26.2`.
 - [`workflow_test_collection_types_26_2`](../../../../repositories/galaxy/branches/active/workflow_test_collection_types_26_2/index.md) — `wip` · `prerequisite` — Tests declare the collection types they use; ahead of the typing work, targets `release_26.2`.

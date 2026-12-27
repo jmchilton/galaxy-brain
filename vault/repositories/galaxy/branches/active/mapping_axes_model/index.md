@@ -1,28 +1,39 @@
 ---
 upstream_base_branch: dev
+parent_branch: collection_matching_typing
 related_records:
   - galaxy/branches/subworkflow_mapping
   - galaxy/branches/mapping_axes_clarity_correctness
-  - galaxy/branches/collection_matching_typing
 ---
 # mapping_axes_model
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:mapping_axes_model?expand=1)
+- [Open PR](https://github.com/jmchilton/galaxy/compare/collection_matching_typing...mapping_axes_model?expand=1)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/mapping_axes_model)
 
 ## Status
 
-Head `3be5917ecf9` (pushed): the foundation slice of #23676, 9 commits rebased onto `dev` `38dc259318c` on 2026-11-02; it merges cleanly with `dev` as of 2026-12-26, and there is no worktree.
+Status: `branches_need_decision`: rebased onto `collection_matching_typing` `1fcd0d181c0` and rewritten for clarity as 5 commits, head `2e1358e62a8` (2026-12-27); not hardened or polished.
 
 No PR.
 
-Fork CI on `3be5917ecf9` is green except API tests: `test_invocation_double_map_over` fails with "Condition values do not match outer collection elements", not fixed.
+Fork CI is queued on `2e1358e62a8`; locally 718 unit, 227 API and 24 framework workflow tests pass, including `test_invocation_double_map_over`.
+
+[Implementation debrief](implementation_debrief.md)
+
+## Open questions
+
+1. What should the system do when a conditional subworkflow is mapped over nested lists, a step inside takes a whole inner list, and the `when` values within that list differ? `dev` uses an unrelated value. The branch fails the workflow with a message. Recommended: keep that until #23676 decides how such steps run.
+2. What should the system do when a step in a conditional mapped subworkflow maps over an unrelated collection? The branch keeps `dev`'s behavior: values are matched by position if they differ, or the step fails if its collection is longer. Recommended: leave it to #23676, which runs the step in every subworkflow execution.
+3. Should the last two commits (axis identities and their JSON form), which nothing calls yet, be in this PR? Recommended: move them to the start of #23676, so this PR is two bug fixes and the model they rest on.
+4. Should a stored axis identity be allowed to be a bare name (`literal`)? Only tests use it. Recommended: drop it from the JSON format before anything is stored.
+5. Should the wrong output identifiers for tools run with linked and unlinked collections together be fixed on their own? This is an existing `dev` bug that mislabels data without an error ([details](implementation_debrief.md#an-existing-bug-not-fixed)). Recommended: yes, as a separate bug fix.
 
 ## Decisions
 
-- The first 7 commits model collection mapping as ordered axes, serialize and hydrate axis references, and type the matching layer; the last 2 are the review fixes. The pre-rebase tip `a6bb814032f` is kept as the fork ref `mapping_axes_clarity_correctness`; the rebase only folded in its make format commit.
-- This is the slice meant to become a PR. It was cut from `subworkflow_mapping` on 2026-09-24, which was then rebased onto it. It is marked "not yet intelligible, needs a clarity pass" (deleted `workflow_core/WORK_GRAPH.md`, 2026-10-01).
-- It is not a pure no-behavior-change slice: without #23676's planner path it needs `3be5917ecf9` (was `a6bb814032f`), which indexes inherited conditions by outer element. #23676 doesn't need that commit, but it carries `174e74528bd`, cherry-picked as `77807fafe07`.
-- 2026-11-02: the review fixes from the typo-named `mapping_axes_clarity_correctness` were folded in by fast-forward.
+- This is the slice meant to become a PR. It was cut from `subworkflow_mapping` on 2026-09-24. The clarity pass it was waiting for was done on 2026-12-27.
+- It is not a no-behavior-change slice. The first two commits fix `when` bugs that `dev` has.
+- The previous head `3be5917ecf9` is the fork ref `backup/mapping_axes_model_pre_typing_rebase_20261227`. `subworkflow_mapping` still builds on that version; the [debrief](implementation_debrief.md#for-the-subworkflow_mapping-rebase) lists what its rebase needs.
+- 2026-11-02: the review fixes from the typo-named `mapping_axes_clarity_correctness` were folded in. The rewrite replaces them.
+- Keep the truthiness checks on the enclosing structure in `map_over.py`, and leave the `matching.py` `is None` line to the parent's open question.
 - It is not the same as merged #23681 (`map_over_extraction`), which extracted `galaxy.workflow.map_over` and is on `dev`.
 - Standing branch: [subworkflow_mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md).

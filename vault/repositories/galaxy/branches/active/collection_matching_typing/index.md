@@ -1,10 +1,10 @@
 ---
 upstream_base_branch: dev
+child_branches: mapping_axes_model
 related_records:
   - galaxy/branches/workflow_test_collection_types_26_2
   - galaxy/branches/empty_collection_matching_26_2
   - galaxy/branches/subworkflow_mapping
-  - galaxy/branches/mapping_axes_model
 ---
 # collection_matching_typing
 
@@ -34,7 +34,7 @@ Fork CI is running on `1fcd0d181c0`; locally mypy, lint, 573 unit, 46 API and 26
 
 - Extracted from the standing branch [subworkflow_mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md) at John's request (2026-11-23) so he can read it on GitHub. It was written against `dev`, not cherry-picked: the typing commits on #23676 (`2cf5712cef7`, `adf1054cb7a`, `3c824c6e146`) are interleaved with the axes model.
 - Not behavior-neutral in three small places: unenumerated trees raise `NotImplementedError` where they raised `AttributeError` or a bare `Exception`; the map-over planner skips a nameless step input; `MatchingCollections.structure` no longer sets `when_values` on the shared `leaf`. The empty-collection changes from the `matching.py` fix are separate from these.
-- `subworkflow_mapping` and `mapping_axes_model` will conflict with this in `matching.py`, `structure.py`, `type_description.py`, `tools/execute.py`, `workflow/modules.py` and `mypy.ini` until rebased onto it.
+- `mapping_axes_model` was rebased onto this on 2026-12-27. `subworkflow_mapping` will conflict with this in `matching.py`, `structure.py`, `type_description.py`, `tools/execute.py`, `workflow/modules.py` and `mypy.ini` until rebased onto it.
 - `MatchingCollections.structure` is now non-optional `BaseTree` (asserts; `for_collections` never builds a collection-less match).
 - John (2026-11-23): full scope expansion per [scope evaluation](scope_evaluation.md): `is None` for the linked-match structure check (and for `map_over.py`'s, undone 2026-12-27), `get_collection` in `_structure_for_output`, fully type `type_description.py` and `registry.py`.
 - `subworkflow_mapping` and `mapping_axes_model` rebases onto this: keep the truthiness checks on the enclosing structure in `map_over.py` (`if linked_structure:` there); don't switch them to `is None`. Deferred: a source collection mapped over a subcollection type (e.g. `list:paired` over `paired`) still fails `_structure_for_output`'s shape check.
