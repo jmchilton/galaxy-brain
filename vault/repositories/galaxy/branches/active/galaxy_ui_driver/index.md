@@ -10,11 +10,11 @@ parent_branch: selenium_standalone_package
 
 ## Status
 
-Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalone_package`, head `5932b0a3a5b`.
+Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalone_package`, head `30b94c50c6d`.
 
 No PR.
 
-Fork CI on `5932b0a3a5b` fails three of this branch's own Playwright tests on the `dev` client: `test_run_from_preview_and_import` and `test_paste_content_spaces_to_tabs` are fixed locally but not yet run or pushed, and `test_tool_form_fill_multiple_datasets_runs_one_job_each` loses its first pick, cause unknown.
+Fork CI is running on `30b94c50c6d`, which fixes the three of this branch's own Playwright tests that failed on `5932b0a3a5b`; all three pass locally.
 
 ## Standing instructions
 
