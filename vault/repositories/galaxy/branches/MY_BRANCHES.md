@@ -103,6 +103,7 @@ None yet.
 
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 - [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. Hardened with both scope additions, head `500976102fa`; polish not launched yet. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_standalone_package?expand=1).
+- [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed from the Tool Shed show in the tool panel without a page reload, also when the repository's details were closed first. Re-scoped and re-hardened, head `543629be80a`; browser test passed on Playwright and Selenium; polish launched. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:toolshed_install_tool_panel_26_2?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
@@ -144,7 +145,6 @@ None yet.
 - [`empty_collection_matching_26_2`](active/empty_collection_matching_26_2/index.md) — Refuse to link an empty collection with one of a different structure. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:empty_collection_matching_26_2?expand=1).
 
 
-- [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed from the Tool Shed show in the tool panel without a page reload. Hardened; browser test unverified while the main Tool Shed is down. Decide: also refresh when the install request finishes, so it survives leaving the repository's details? Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:toolshed_install_tool_panel_26_2?expand=1).
 - [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types four collection modules, fixes two bugs. Decide: accept one empty nested subworkflow case failing? [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. Closed [#25112](https://github.com/galaxyproject/galaxy/pull/25112). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:harden_url_abstractions_25.1?expand=1).
 

@@ -1,78 +1,87 @@
 # Implementation debrief: toolshed_install_tool_panel_26_2
 
-**STATUS: BLOCKED on a scope decision.** Hardening ran to the scope evaluation, which recommends a modest expansion, so polish has not started. The browser test `test_admin_toolshed` is unverified on `release_26.2`: the main Tool Shed has not answered this host since 2026-12-26 (checked once on 2026-12-27, 15 s timeout), and the test installs from it.
+**STATUS: READY.** John approved the scope expansion on 2026-12-27; it is in, re-hardened, and `test_admin_toolshed` has now passed on `release_26.2` under Playwright and Selenium. Polish is launched. No PR: it stops at John's final review.
 
-The branch is pushed to `jmchilton` at `664a104d4e6`: 8 commits on `release_26.2`, 527 lines added and 73 removed in 11 files (application code +75/−13, unit tests +349/−18, browser test, helpers and selectors +103/−42).
+The branch is pushed to `jmchilton` at `543629be80a`: 9 commits on `release_26.2`, 691 lines added and 112 removed in 11 files (application code +120/−52, unit tests +465/−18, browser test, helpers and selectors +106/−42).
 
 ```
-created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/toolshed_install_tool_panel_26_2/differential-review/snapshots/20261227T072758Z-hardening-664a104d4e63.json
-  hardening @ 664a104d4e63 vs origin/release_26.2 (merge-base 6724495c3252)
-  first snapshot: 8 commits, 11 files, 28 hunks
+created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/toolshed_install_tool_panel_26_2/differential-review/snapshots/20261227T180308Z-hardening-543629be80ae.json
+  hardening @ 543629be80ae vs origin/release_26.2 (merge-base 6724495c3252)
+  since 20261227T175920Z-hardening-dfae32bb2219:
+    commits: 7 same, 1 rebased, 1 changed, 0 new, 0 dropped
+    hunks:   30 carried, 1 changed, 0 new, 0 dropped
+    changed cc79d6367ca7 Refresh the tool panel after Tool Shed installs (2 differing hunks)
 ```
 
-## The decision
+The previous debrief, from when the branch was parked on the scope decision, is in [earlier_drafts/1/](earlier_drafts/1/implementation_debrief.md). Its account of what hardening changed in the first eight commits still holds.
 
-The scope evaluation ([scope_evaluation.md](scope_evaluation.md)) recommends also calling `invalidate()` when the install or uninstall request itself finishes.
+## What reloads when
 
-- **The gap:** the trigger only fires while the repository's details row is mounted and polling. If the admin collapses the row, runs another search, switches to Installed Only or leaves the page before the install finishes, the tool panel stays stale until a reload. The test challenge, the performance challenge, Codex (as a P1) and the quality review each raised this.
-- **The proposed change:** Galaxy installs inside the request, so `POST /api/tool_shed_repositories` answers only after the repository and its dependencies are installed, and `DELETE` only after the uninstall. Calling `invalidate()` when that request returns is about ten lines and two or three unit tests. The status trigger stays as the fallback for a request a proxy cuts off.
-- **What it rests on:** that the request stays open for the whole install. That is from reading the server code, not from a run.
-- **If declined:** the branch can ship as it is, with the gap stated in the PR description.
+This is the behaviour the PR description should state. All of it is client-side.
 
-Either way, these still apply: every debrief below, the unit tests, and the branch checks. An expansion needs a normal review, a rerun of the three unit test files, the client type check, and a fresh scope look. It adds nothing to the browser test.
+- **When the install or uninstall request is answered**, the tool store forgets its cached tools, tags, searches and panel sections. This happens wherever the admin is in the app by then.
+- **When the open details row sees a revision reach Installed or Uninstalled**, the same. This is the fallback for a request that fails or hangs while Galaxy works on, and it only works while the row is open.
+- **An open tool panel reloads** as soon as the store forgets its tools. A closed one loads fresh when next opened.
+- **The install dialog's Target Section list** is refetched while the details row is open.
+- **Nothing reloads** for installs made by another admin, through the API or by ephemeris, or for a request that was cut off after the details row was closed. A page reload is still needed there.
+- **Not refreshed by this branch:** an open interactive tools panel keeps its list, and the command palette lists no recent or favourite tools until the next tool search.
 
-Two smaller decisions came out of the reviews:
+[implementation_rescope_debrief.md](implementation_rescope_debrief.md) has the re-scope in detail.
 
-- **The `allToolsDropped` flag in the tool store.** On `release_26.2` the store treats "has any tool" as "has all tools". After `invalidate()`, a component that fetches one tool (job information, workflow step titles, tool links) would leave the panel listing just that tool. The quality review added a three-line private flag, with a test, to prevent that. It borrows the idea of `dev`'s `allToolsLoaded` without porting it. The alternatives are to accept the case or to backport `dev`'s flag.
-- **`@flakey` on `test_admin_toolshed`.** Two steps recommend swapping it for `skip_if_toolshed_down` once the test has passed, so a real regression fails CI. The cost is a red job when the Tool Shed is slow but up. Left as is.
+## Browser test
 
-## What hardening changed
+`test_admin_toolshed` installs from the main Tool Shed, which answered again from 17:04 UTC on 2026-12-27. Every run below had `GALAXY_TEST_SKIP_FLAKEY_TESTS_ON_ERROR` unset, so a failure would have been a failure. None was a skip.
 
-The branch came in as one commit (`002fe1bf1fb`, 64 lines). Hardening found five defects in or next to it and fixed them:
+| Run | Code | Backend | Result |
+| --- | --- | --- | --- |
+| gx_standing's | `664a104d4e6` (before the re-scope) | Playwright | passed |
+| Green | `543629be80a` | Playwright | passed |
+| Green | `543629be80a` | Selenium | passed |
+| Red A: nothing refreshes the tool store | mutated | Playwright | failed at `tool_open`, as the recipe predicts |
+| Red B: only installs refresh it | mutated | Playwright | failed in `tool_panel_assert_tool_absent`, at the "No results found" wait, as predicted |
 
-- **The install dialog's Target Section list stayed stale** after an install, because the component held the store's old sections object. It now follows the store. The dialog also threw on a null panel, which it can now be handed during the reload.
-- **An open tool panel stuck on "Loading Toolbox"** when an install finished beside it. The panel now reloads when the store drops its tools. This was a regression from the original commit.
-- **A request sent before `invalidate()` cached its stale answer.** The store now asks again.
-- **The one-tool panel case** above.
-- **A polling leak that predates the branch** (also on `dev`): a closed details row resumed polling every 2 s after a tab switch. It is its own commit.
+The source was restored after the red runs and the client rebuilt from the head.
 
-The browser test was finished: no raw selectors or sleeps remain, Install and Uninstall buttons are found by revision row, three dropped screenshots are back, and after the uninstall it now asserts the tool leaves the panel without a reload.
+Three earlier runs were invalid through my own script errors and are not counted: a Selenium run that never started a browser (twice, for a missing display library and then a missing driver on `PATH`), a "red A" whose mutation did not apply (so it passed, as unmutated code should), and a "red B" whose mutation broke the page.
 
-The history was then rebuilt as 8 commits: baseline tests, the polling fix, the dialog guard, two browser-test refactors, then the fix in three commits. [baseline_refactor.md](baseline_refactor.md) has the list. A later three-line type fix was folded into commit 6, so its hashes for commits 6 to 8 are now `aaca70ff9aa`, `1a52e7975ac` and `664a104d4e6`. Hashes in the earlier debriefs name the pre-rebuild commits, which are kept on the local branch `toolshed_install_tool_panel_26_2_pre_baseline_refactor`.
+The green runs happened on `dfae32bb221` plus two uncommitted screenshot lines, which is the same tree as `543629be80a`. An earlier Playwright run on `dfae32bb221` without those lines also passed.
 
-## What was verified
+**Not covered in a browser:** closing the details row before the installation finishes. The test repository installs in a few seconds, so the browser test cannot get there first. That path is covered by two unit tests that hold the request, close the details, and then finish the work.
 
-- **Unit tests:** `toolStore.test.ts`, `components/Toolshed/` and `Panels/ToolPanel.test.ts` pass, 46 tests in 12 files. Each new test was seen to fail without its fix.
-- **Client type check:** whole-project `vue-tsc --noEmit` passes. It caught two type errors that vitest had let through; both are fixed.
-- **Lint and format:** `make format`, ruff, isort, eslint and prettier are clean on the changed files.
-- **mypy:** the two changed Python files give the same 828 errors as on the base.
-- **Selectors:** every `admin.toolshed` selector matches exactly the intended element at each step, in DOM dumped from a vitest mount of the real components. That says nothing about visibility, clicks or timing in a browser.
+## What else was verified
+
+- **Unit tests:** `components/Toolshed/`, `toolStore.test.ts` and `Panels/ToolPanel.test.ts` pass, 52 tests in 12 files. Five mutations of the new code each fail a test.
+- **Client type check:** whole-project `vue-tsc --noEmit` passes with no errors.
+- **Lint and format:** eslint (no errors) and prettier on the changed client files; ruff and black on the test file.
+- **Screenshots:** nine, see [screenshot_debrief.md](screenshot_debrief.md).
 
 ## What was not verified
 
-- **`test_admin_toolshed` on `release_26.2`, on either backend.** It last passed on `galaxy_ui_driver`'s older 26.2 base, before most of the current test existed. CI does not vouch for it: `@flakey` turns a failure into a skip, and a skip is not a pass. [polish_e2e_tests_debrief.md](polish_e2e_tests_debrief.md) lists what to check when the Tool Shed is back, with a red/green recipe.
-- **Anything in a browser.** The dialog, tool panel and store fixes are covered by unit tests only.
-- **Screenshots.** That step was not run; it needs the same browser test.
-- **Fork CI on `664a104d4e6`.** The push was the last step; nobody has read the result.
-- **The full client unit suite.** Only the three test locations above were run.
+- **Fork CI on `543629be80a`.** The push was the last step; nobody has read the result.
+- **The full client unit suite.** Only the three locations above were run.
+- **mypy** was not rerun; the only Python change since the last run is three lines in the test.
+
+## Decisions still open for John
+
+- **The `allToolsDropped` flag in the tool store.** Unchanged and still his to decide: keep it, accept the one-tool panel case, or backport `dev`'s `allToolsLoaded`. The earlier debrief has the detail.
+- **`@flakey` on `test_admin_toolshed`.** Left as is. The test has now passed on both backends, which was the condition two hardening steps set for swapping it to `skip_if_toolshed_down`.
 
 ## Steps run
 
 | Step | Result |
 | --- | --- |
-| Brain research | [brain_research.md](brain_research.md): 7 documents, no research requests |
-| Test challenge | [test_challenges_debrief.md](test_challenges_debrief.md) |
-| E2E polish | [polish_e2e_tests_debrief.md](polish_e2e_tests_debrief.md) |
-| Performance challenge | [performance_challenges_debrief.md](performance_challenges_debrief.md) |
-| Codex review | [codex_review.md](codex_review.md): 3 of 5 findings fixed, 1 refuted, 1 became the scope question |
-| Quality review | [thermo_nuclear_review.md](thermo_nuclear_review.md) |
-| Baseline refactor | [baseline_refactor.md](baseline_refactor.md) |
-| Scope evaluation | [scope_evaluation.md](scope_evaluation.md): expand, modestly |
+| Brain research | [brain_research.md](brain_research.md) |
+| Test challenge | [test_challenges_debrief.md](test_challenges_debrief.md), first eight commits |
+| E2E polish | [polish_e2e_tests_debrief.md](polish_e2e_tests_debrief.md); its red/green recipe was run, see above |
+| Performance challenge | [performance_challenges_debrief.md](performance_challenges_debrief.md), first eight commits |
+| Codex review | [codex_review.md](codex_review.md), and again on the re-scope commit |
+| Quality review | [thermo_nuclear_review.md](thermo_nuclear_review.md), first eight commits |
+| Baseline refactor | [baseline_refactor.md](baseline_refactor.md); commit 8 is now `cc79d6367ca` |
+| Scope evaluation | [scope_evaluation.md](scope_evaluation.md): expand, modestly. Approved and done |
+| Re-scope review | [subagents/rescope_review.md](subagents/rescope_review.md) |
 | Branch checks | run, see above |
-| Screenshots | not run |
-
-Two corrections to earlier debriefs, from the scope evaluation: the interactive tools panel stays stale after an install as it did before the branch (the performance debrief says empty), and the command palette lists no recent or favourite tools after an invalidate until the first tool search.
+| Screenshots | [screenshot_debrief.md](screenshot_debrief.md) |
 
 ## Forward merge
 
-`dev`'s store also tracks `allToolsLoaded` and missing-tool requests, which `invalidate()` must reset there. `galaxy_ui_driver` carries that version, but it predates the two guards added here. On `dev`, drop `allToolsDropped` in favour of `allToolsLoaded`, and send the all-tools request through `fetchCurrent`, clearing any in-flight `allToolsRequest`. `dev` already has `admin.toolshed.installed_only` and `upgrade_notification` selectors for its own markup; keep those and take this branch's version of the test.
+`dev`'s store also tracks `allToolsLoaded` and missing-tool requests, which `invalidate()` must reset there. `galaxy_ui_driver` carries that version, but it predates the two guards added here. On `dev`, drop `allToolsDropped` in favour of `allToolsLoaded`, and send the all-tools request through `fetchCurrent`, clearing any in-flight `allToolsRequest`. `dev` already has `admin.toolshed.installed_only` and `upgrade_notification` selectors for its own markup; keep those and take this branch's version of the test. `dev` changed one import line in `RepositoryDetails/Index.vue`, so the re-scope commit should merge with at most a trivial conflict there.

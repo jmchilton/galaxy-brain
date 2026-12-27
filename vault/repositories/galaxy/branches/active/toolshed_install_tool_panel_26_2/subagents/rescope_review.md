@@ -2,7 +2,7 @@ Subagent run via claude-fable-5-2. Codex ran as `gpt-6.3-astra`, reasoning effor
 
 # Review of the re-scope commit
 
-Two independent reviews read the first version of the re-scope commit (`5f4790e5b3b`): a review subagent and Codex. Both found the same flaw in how that version avoided a second refresh, and the subagent found a second one. I replaced the mechanism with a simpler one, which removes both, and reworded the comment and two names they flagged. The commit as pushed is the reworked one.
+Two independent reviews read the first version of the re-scope commit (`5f4790e5b3b`, not pushed): a review subagent and Codex. Both found the same flaw in how that version avoided a second refresh, and the subagent found a second one. I replaced the mechanism with a simpler one, which removes both, and reworded the comment and two names they flagged. The commit as pushed, `543629be80a`, is the reworked one.
 
 The first version kept, per revision, a note that a request from the page was unanswered, and held back the status trigger while it was. The reworked version has no such note. The status trigger fires as it did before the re-scope. After a successful answer the page refreshes the tools and reads the status once, and that one read is not taken as a change.
 
