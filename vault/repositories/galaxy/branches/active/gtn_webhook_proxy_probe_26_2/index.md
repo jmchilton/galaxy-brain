@@ -9,7 +9,7 @@ related_records: galaxy/issues_incubator/gtn_webhook_proxy_probe_always_passes
 
 ## Status
 
-Extracted from `galaxy_ui_driver` onto `release_26.2` 2026-12-26: 1 commit, head `3e8ca7e2c30`; not yet hardened or polished.
+Blocked on a scope decision: hardening stopped 2026-12-27 because the [scope evaluation](scope_evaluation.md) recommends adding a CI-visible test, a `.catch` on the probe and a doc update; see the [debrief](implementation_debrief.md). Head is still `3e8ca7e2c30`, 1 commit; not polished.
 
 No PR.
 

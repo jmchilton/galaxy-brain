@@ -77,7 +77,6 @@ None yet.
 - [`issue_24474_collection_input_type_26.2`](active/issue_24474_collection_input_type_26.2/index.md) — Reject `data_collection` inputs of undeclared collection types (tool APIs, form, job prep), check sample sheet columns, fail tool steps fed incompatible collections at workflow scheduling (#24474). Hardened + re-scoped READY; decisions: release-branch behavior change, squash C add/drop commits. Base `release_26.2`, local head `069a65d9c3f`; **remote stale (`8f11cea7dc9`) — force-push needed**. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:issue_24474_collection_input_type_26.2?expand=1).
 - [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_standalone_package?expand=1).
 - [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed from the Tool Shed show in the tool panel without a page reload. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:toolshed_install_tool_panel_26_2?expand=1).
-- [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a blank frame, when Galaxy doesn't proxy it. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:gtn_webhook_proxy_probe_26_2?expand=1).
 - [`issue_24264_library_metadata_file_name_25.1`](active/issue_24264_library_metadata_file_name_25.1/index.md) — Library folder listing/dataset serialization no longer 500s when a nested object store can't locate a dataset (metadata file + `extra_files_path` paths degrade to null) (#24264). Base `release_25.1`, head `654118f2dd6`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24264_library_metadata_file_name_25.1?expand=1).
 
 - [`issue_24176_rerun_full_form_prefill`](active/issue_24176_rerun_full_form_prefill/index.md) — Prefills the expanded rerun form from the original run (server-seeded steps, inputs incl. legacy input keys, workflow settings) (#24176). Stacked on `issue_24178_subworkflow_step_params_export`; re-scoped, head `ced412c6248`; fresh CI pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/issue_24178_subworkflow_step_params_export...jmchilton:galaxy:issue_24176_rerun_full_form_prefill?expand=1).
@@ -87,7 +86,6 @@ None yet.
 - [`cwl_output_collection_polling`](active/cwl_output_collection_polling/index.md) — Avoid waiting on the whole history for each completed CWL output element. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:cwl_output_collection_polling?expand=1).
 - [`wes_api_fixes_26_0`](active/wes_api_fixes_26_0/index.md) — WES fixes: boolean `use_cached_job`, anonymous 403, idempotent cancel, no leftovers, null outputs, spec paging. Hardened READY (re-scoped). Base `release_26.0`, head `67305c6d0a1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:wes_api_fixes_26_0?expand=1).
 - [`tes_task_state_polling`](active/tes_task_state_polling/index.md) — Pulsar TES runner fails jobs whose TES task dies before Pulsar reports; cancelling an ended task counts as done. Hardened READY; watches keyed by TES URL and task id. Base `release_26.2`, head `54d2aa613df`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:tes_task_state_polling?expand=1).
-- [`backport_24113_icon_listeners_26_2`](active/backport_24113_icon_listeners_26_2/index.md) — Backport of #24113 to 26.2: click and drop handlers on FontAwesome icons work again and the clickable icons become buttons; adds a test that clicks the workbook upload icon, and fixes swapping a pair in the paired list builder, which the repaired swap button reaches (unit and Selenium tests). READY; head `597ff8d53f7`. Decide: whether the swap fix also goes to `release_26.1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:backport_24113_icon_listeners_26_2?expand=1).
 
 ## Galaxy branches — implemented, work left, green (`branches_implemented`)
 
@@ -105,6 +103,7 @@ None yet.
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
+- [`backport_24113_icon_listeners_26_2`](active/backport_24113_icon_listeners_26_2/index.md) — Backport #24113 to 26.2 (FontAwesome icon click handlers work again) and fix swapping a pair in the paired list builder. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:backport_24113_icon_listeners_26_2?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
@@ -143,6 +142,7 @@ None yet.
 
 
 
+- [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a blank frame, when Galaxy doesn't proxy it. Decide: add a CI-visible test, a `.catch` on the probe and a doc update before polish? [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:gtn_webhook_proxy_probe_26_2?expand=1).
 - [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types four collection modules, fixes two bugs. Decide: keep `is None` checks that change empty map-overs? [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. Closed [#25112](https://github.com/galaxyproject/galaxy/pull/25112). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:harden_url_abstractions_25.1?expand=1).
 
