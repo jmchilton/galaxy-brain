@@ -12,7 +12,7 @@ Polished and ready for John's final review at `d7af0650dd1`: tests and helpers o
 
 PR not opened.
 
-Fork CI on `d7af0650dd1` had no failures at hand-off but was mostly still queued; it will be the first Selenium-backend run.
+Fork CI on `d7af0650dd1`: Playwright and Integration Selenium pass, the new published-workflow tests included; the Tool framework red is GitHub's raw file host answering 503, macOS startup got no runner, and Tool form harness is still queued.
 
 ## Decisions
 
