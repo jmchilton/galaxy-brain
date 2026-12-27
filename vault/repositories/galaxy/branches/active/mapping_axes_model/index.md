@@ -19,7 +19,7 @@ Status: `branches_implemented_needs_ci`: rebased onto `collection_matching_typin
 
 No PR.
 
-Fork CI is running on `72ef0f663d0`; it was green with the two commits that moved to #23676.
+Fork CI never started on `72ef0f663d0`; its last run, on `108d7acf0da`, also had the two commits that moved to #23676 and was green except macOS startup.
 
 [Implementation debrief](implementation_debrief.md)
 

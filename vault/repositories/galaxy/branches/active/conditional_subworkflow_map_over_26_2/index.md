@@ -15,7 +15,7 @@ Implemented and pushed: `5bdf40e77b6`, two commits on `release_26.2` `6724495c32
 
 No PR.
 
-Fork CI is running.
+Fork CI is green except macOS startup and the mulled unit tests, which got 503s from outside servers and are being rerun.
 
 ## Decisions
 

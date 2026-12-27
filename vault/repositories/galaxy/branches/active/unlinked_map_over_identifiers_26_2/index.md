@@ -13,7 +13,7 @@ Implemented and pushed: `f360a62d956`, one commit on `release_26.2` `6724495c325
 
 No PR.
 
-Fork CI is running.
+Fork CI is green except macOS startup and the tool framework tests, which got 503s from outside servers and are being rerun.
 
 ## Open question
 
