@@ -2,6 +2,7 @@
 upstream_base_branch: dev
 parent_branch: stacked_checkbox_target_size
 child_branches: vitest_story_foundation
+pr_title: "Fix client accessibility failures and console warnings"
 ---
 # Fix client accessibility failures and warnings found by the stories
 
