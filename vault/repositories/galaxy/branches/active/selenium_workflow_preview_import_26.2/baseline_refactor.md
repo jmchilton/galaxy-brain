@@ -1,41 +1,25 @@
 Run via Claude Fable 5.2 at default effort.
 
-The five local commits were folded into two: a "Baseline tests" commit that passes on release_26.2 on its own, then the `workflow_preview_open` helper extraction on top. The final tree is unchanged.
+No refactoring of the base branch was performed.
 
-## History
+The branch already has the shape this process aims for, so its two commits were left as they are (`d4b6904c585`, then `d7af0650dd1` on `origin/release_26.2` = `6724495c325`).
 
-Before, on `origin/release_26.2` (6724495c325):
+## Why nothing moved
 
-- `955b64b8ecc` Baseline tests for public workflow preview import and TRS run-form launch links
-- `409b58cbde9` Add workflow_preview_open for opening a workflow's preview from a list tab
-- `fcc813ba734` Make the public workflow import test safe to retry
-- `6233b0f829c` Return the preview from workflow_preview_open; find TRS run-form imports by new id
-- `1fcb2e2a39b` Use the workflow populator's index_ids in the TRS run-form helper
+The branch has no product change, only tests and test helpers. Its one refactoring is already a commit of its own: `d7af0650dd1` adds `workflow_preview_open` and a `tab` argument to `_workflow_card_action` in `lib/galaxy/selenium/navigates_galaxy.py`, then switches the new public workflow tests and the existing `test_workflow_management.py::test_view` to it.
 
-After:
+That helper commit could be reordered to sit on the base ahead of the tests, since `test_view` gives it a caller on unmodified `release_26.2`. I did not do that, for two reasons:
 
-- `d9dfd3dc717` Baseline tests for public workflow preview import and TRS run-form launch links
-- `2e6ca8aac06` Add workflow_preview_open for opening a workflow's preview from a list tab
+- The "Baseline tests" commit has to stay first so it can be split into its own PR. It is self-contained: it opens the preview with a local `_open_preview_of_workflow_1` and touches no shared helper.
+- With the tests first, the helper commit removes the local copy it replaces, so the commit shows the duplication it removes. Reordered, the `tab` argument would arrive with no caller that passes it.
 
-The old head is kept as the local branch `selenium_workflow_preview_import_26.2_pre_baseline_refactor` (1fcb2e2a39b). Nothing was pushed.
+## Other candidates checked
 
-## What moved where
-
-The baseline commit (`d9dfd3dc717`) touches only test code and three `navigation.yml` selectors, and uses only helpers release_26.2 already has (`_workflow_card_named`, `workflow_populator.index_ids`):
-
-- `test_published_workflows.py`: the original baseline test, which opens the preview with the existing card helpers inline, plus the retry-safe change from `fcc813ba734` (record the user's workflow ids first, find the copy by new id).
-- `test_trs_import.py`: the two `run_form=true` tests with `_import_workflow_to_run_form` in its final form (the test halves of `6233b0f829c` and `1fcb2e2a39b`).
-
-The helper commit (`2e6ca8aac06`) is the refactor: `workflow_preview_open(name, tab=None)` in `navigates_galaxy.py`, returning the preview container (the helper half of `6233b0f829c`), and its two callers, the public workflow test and `test_workflow_management.py::test_view`.
-
-The helper is not placed before the baseline tests. AGENTS.md asks that "Baseline tests" commits stay first so they can be split into their own PR, and the helper has no behavior of its own to pin down on the base.
+- **`setup_shared_state` storing on `self.__class__`** (in the Baseline commit): not a separable refactoring. The base stored the shared values on the instance that ran setup, which worked only because the class had one test. The new tests need the values on the class.
+- **The three `navigation.yml` selectors**: additions used only by the new tests, so they belong with them.
+- **`_import_workflow_to_run_form` in `test_trs_import.py`**: a new helper shared by the two new tests. It does not rework `_import_workflow_by_url` or any other existing code.
+- **Splitting `d7af0650dd1`** into "add helper and move `test_view`" and "move the new tests": possible, but it would turn a 36-line commit into two with no gain for a reviewer.
 
 ## Verification
 
-- `git diff 1fcb2e2a39b HEAD` is empty; both heads have tree `c4479515347`.
-- Both commits carry the `Co-Authored-By` and `Claude-Session` trailers.
-- `ruff check` passes on the two test files at the baseline commit.
-- With `d9dfd3dc717` checked out detached, under Playwright against the running servers:
-  - `bash database/tmp/e2e.sh run playwright lib/galaxy_test/selenium/test_published_workflows.py::TestPublishedWorkflowsGrid::test_run_from_preview_and_import`: 1 passed in 77s.
-  - `bash database/tmp/e2e.sh run playwright test/integration_selenium/test_trs_import.py -k run_form`: 2 passed (`test_auto_import_by_trs_url_run_form`, `test_auto_import_by_trs_id_run_form`), 11 deselected, in 54s.
-- Not rerun after the rewrite: the head commit's tests (`test_view`, and the public test through the helper). The head tree is byte-identical to `1fcb2e2a39b`, so earlier results for that tree still apply.
+No commit content changed, so no browser tests were rerun. The worktree is at `d7af0650dd1` with no tracked changes.

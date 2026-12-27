@@ -8,17 +8,17 @@ upstream_base_branch: release_26.2
 
 ## Status
 
-BLOCKED on a scope decision: rebased onto `release_26.2` after #24618, re-hardened and pushed at `2e6ca8aac06` as tests and helpers only; polish not started.
+READY: scope expanded to test the preview's own Import button, re-hardened and pushed at `d7af0650dd1` as tests and helpers only; polish started.
 
 PR not opened.
 
-No fork CI yet on `2e6ca8aac06`.
+No fork CI result yet on `d7af0650dd1`; it will be the first Selenium-backend run.
 
 ## Decisions
 
 - 2026-12-26, John: keep this on `release_26.2`; missing tests count as a bug. #24618 landed the TRS launch-link fixes, so rebase, keep only what 26.2 still lacks, then re-harden and polish.
-- Open, for John: the [scope evaluation](scope_evaluation.md) recommends also testing the preview's own Import button. Add it, or land as is and start polish?
+- 2026-12-27, John: expand the scope as the scope evaluation recommended (test the preview's own Import button), then polish.
 
 ## Handoff
 
-[Implementation debrief](implementation_debrief.md) records what the rebase kept and dropped, the hardening results and what remains. A parked [alt branch](alts/run_button_hook.md) adds a test hook to the preview's Run button.
+[Implementation debrief](implementation_debrief.md) records what the branch holds, the hardening results and what was not run. [Re-scope debrief](implementation_rescope_debrief.md) covers the expansion. Two alt branches are parked: the [original scope](alts/original_scope.md) and a [test hook on the preview's Run button](alts/run_button_hook.md).
