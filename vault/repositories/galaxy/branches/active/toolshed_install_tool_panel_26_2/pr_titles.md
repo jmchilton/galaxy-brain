@@ -1,0 +1,4 @@
+- [26.2] Fix tool panel staying stale after a Tool Shed install or uninstall
+- [26.2] Show tools installed from the Tool Shed in the tool panel without a page reload
+- [26.2] Refresh the admin's tool panel when a Tool Shed install or uninstall finishes
+- [26.2] Fix newly installed Tool Shed tools missing from the tool panel until reload
