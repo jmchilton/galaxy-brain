@@ -1,19 +1,21 @@
 ---
 upstream_base_branch: dev
 child_branches: vitest_story_foundation
+pr: 25547
+pr_title: "Space stacked checkboxes, switches and radios for WCAG 2.2 target size"
 ---
 # Keep stacked checkboxes, switches and radios 24px apart
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:stacked_checkbox_target_size?expand=1)
+- [PR #25547](https://github.com/galaxyproject/galaxy/pull/25547)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/stacked_checkbox_target_size)
 
 ## Status
 
-Polished (2026-12-27, gx_standing session) and waiting for John's final review at `fb9c5c3aa8f`.
+Reviewed by John and approved to open (2026-12-26) at `fb9c5c3aa8f`.
 
-No PR yet.
+Draft [#25547](https://github.com/galaxyproject/galaxy/pull/25547), opened 2026-12-26.
 
-Fork CI on `fb9c5c3aa8f` is queued.
+Fork CI on `fb9c5c3aa8f` is queued; the PR waits as a draft on it.
 
 ## For review
 
@@ -31,4 +33,4 @@ Measured in Chromium with throwaway stories on [`vitest_story_foundation`](../vi
 - Fixed in the shared components and not with a gap in `ExportIncludeOptions`: tool form multi-selects, sharing and embed settings and the Tool Shed install dialog stack them the same way.
 - Based on dev, where the export options use `GCheckbox`, and so the foundation can sit on it.
 
-Worktree: `~/projects/worktrees/galaxy/branch/stacked_checkbox_target_size` (`git worktree add`, not ghwt).
+PR screenshots are hosted on the fork's `pr-assets-stacked_checkbox_target_size` branch.

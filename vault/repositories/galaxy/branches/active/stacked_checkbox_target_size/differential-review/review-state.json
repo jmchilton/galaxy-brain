@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T03:43:15.227Z",
+  "hunks": {
+    "h1:330a9c1f48258ce8": {
+      "snapshotId": "20261227T034309Z-revision-fb9c5c3aa8f1",
+      "path": "client/packages/ui/src/components/Form/GRadio.vue",
+      "reviewedAt": "2026-12-27T03:43:12.265Z"
+    },
+    "h1:6b9e01750ef234c6": {
+      "snapshotId": "20261227T034309Z-revision-fb9c5c3aa8f1",
+      "path": "client/packages/ui/src/components/GCheckbox.vue",
+      "reviewedAt": "2026-12-27T03:43:13.071Z"
+    },
+    "h1:8df5459dcbef2fe6": {
+      "snapshotId": "20261227T034309Z-revision-fb9c5c3aa8f1",
+      "path": "client/src/components/Common/FilterMenuBoolean.vue",
+      "reviewedAt": "2026-12-27T03:43:14.024Z"
+    },
+    "h1:6e595eb59da4cacf": {
+      "snapshotId": "20261227T034309Z-revision-fb9c5c3aa8f1",
+      "path": "client/src/components/Form/FormElement.vue",
+      "reviewedAt": "2026-12-27T03:43:15.227Z"
+    },
+    "h1:586b2b8d753bb54a": {
+      "snapshotId": "20261227T034309Z-revision-fb9c5c3aa8f1",
+      "path": "client/src/components/Form/FormElement.vue",
+      "reviewedAt": "2026-12-27T03:43:15.227Z"
+    }
+  },
+  "commits": {}
+}

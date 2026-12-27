@@ -1,6 +1,6 @@
 # Open PR and branch queue
 
-Snapshot: 2026-12-26 (CWL, its first two extractions and #23676). Previous 2026-12-17.
+Snapshot: 2026-12-26 (CWL, its first two extractions and #23676; #25547 opened). Previous 2026-12-17.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
@@ -40,6 +40,7 @@ None yet.
 
 ## Draft Galaxy PRs — waiting for CI (`ci_wait`)
 
+- [`stacked_checkbox_target_size`](active/stacked_checkbox_target_size/index.md) — Stacked checkboxes, switches and radios sit 24px apart (WCAG 2.2 target size). [#25547](https://github.com/galaxyproject/galaxy/pull/25547).
 - [`tool_help_relative_images`](active/tool_help_relative_images/index.md) — Relative tool help images (Markdown/RST, shed and local) via new `/api/tools/{id}/help_image`. [#25077](https://github.com/galaxyproject/galaxy/pull/25077).
 - [`wf_tool_state`](active/wf_tool_state/index.md) — Adds gxwf CLI tooling for validating and converting stateful workflows. [#22996](https://github.com/galaxyproject/galaxy/pull/22996). Rebased 2026-11-09 at `6c670761a20`.
 - [`reference_data_followups`](active/reference_data_followups/index.md) — #24798 review follow-ups: reference_data guard, authoring-model loading, tests; fixes YAML text defaults. [#24855](https://github.com/galaxyproject/galaxy/pull/24855).
@@ -107,7 +108,6 @@ None yet.
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
-- [`stacked_checkbox_target_size`](active/stacked_checkbox_target_size/index.md) — Stacked checkboxes, switches and radios sit 24px apart (WCAG 2.2 target size). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:stacked_checkbox_target_size?expand=1).
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).
