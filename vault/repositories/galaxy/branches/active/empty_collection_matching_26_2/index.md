@@ -13,7 +13,7 @@ Implemented and pushed: `f04ec3b6bfa`, one commit on `release_26.2` `6724495c325
 
 No PR.
 
-Fork CI is running.
+Fork CI on `f04ec3b6bfa` is green except `test_multi_server_realtime_tool` (an interactive tool job killed with exit code -9, looks unrelated) and macOS startup, which never got a runner.
 
 ## The bug
 

@@ -22,17 +22,17 @@ Brings subworkflow mapping inline between the workflow editor and the backend.
 
 ## Status
 
-Status: `author_work`: rebased onto `mapping_axes_model` `2e1358e62a8` as 7 commits, head `e999eddcd7a` (2026-12-27); not hardened or polished.
+Status: `author_work`: rebased onto `mapping_axes_model` `108d7acf0da` as 7 commits, head `833b82695e3` (2026-12-27); not hardened or polished.
 
 PR #23676 is an open draft against `dev`, so it shows the parents' commits too, and its description hasn't been updated for the rebase.
 
-Fork CI hasn't been checked on `e999eddcd7a`; local test results are in the [debrief](implementation_debrief.md#tests).
+Fork CI hasn't been checked on `833b82695e3`; local test results are in the [debrief](implementation_debrief.md#tests).
 
 [Implementation debrief](implementation_debrief.md) · [branch review of the old version](subworkflow_mapping_branch_review.md) · [tracking history](tracking_history.md)
 
 ## Open questions
 
-1. Should Galaxy store the axes of step outputs in the database now, or plan earlier steps again in each scheduling round? The third commit does the latter without a schema change and passes the recovery tests. Recommended: leave the migration (`c79b6a963f9`) out of the first PR, if a test with a pause and one with inner lists of different lengths over several rounds pass without it.
+1. Should Galaxy store the axes of step outputs in the database now, or plan earlier steps again in each scheduling round? The third commit does the latter without a schema change and passes the recovery tests. Recommended: leave the migration (`8a6fb892d58`) out of the first PR, if a test with a pause and one with inner lists of different lengths over several rounds pass without it.
 2. What should a job get when a `multiple="true"` input in a mapped subworkflow has two connections? Now it gets the datasets of every execution, like on the parent. Recommended: only those of its own execution, as a separate fix.
 3. Should a call be able to take one `list:list` both by dataset and by inner list? It fails in the outer workflow, on the parent too, but works for `list:paired`. Recommended: yes, as a fix to matching in the parents.
 4. What should a tool request record for a step whose inputs are on different axes? It now says that all of them are linked. Recommended: decide before anything reruns jobs from it; until then record the inputs of such steps as not captured.

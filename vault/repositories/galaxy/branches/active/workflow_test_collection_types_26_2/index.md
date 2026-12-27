@@ -15,7 +15,7 @@ Implemented and pushed: `8e5b8204668`, one tests-only commit on `release_26.2` `
 
 No PR.
 
-Fork CI is running; it's the only check on the edited Selenium helper.
+Fork CI on `8e5b8204668` is green, Playwright included; macOS startup was cancelled without getting a runner.
 
 ## Decisions
 

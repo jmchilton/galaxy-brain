@@ -30,17 +30,17 @@ Map every step inside a mapped-over subworkflow over the subworkflow's input sha
 - `mapping_axes_model` is not merged (only #23681 is); tracked as this branch's foundation slice.
 - The [CWL standing branch](../cwl_fixes_5/index.md) needs inherited mapping for scatter into subworkflows. Keep the generic fix independent. The fork experiment `cwl_fixes_5_subworkflow_mapping` (2026-09-03) adds only two early commits to CWL and remains outside this stack.
 
-- 2026-12-27: rebased onto the rewritten `mapping_axes_model`, new head `e999eddcd7a` ([debrief](../../../../repositories/galaxy/branches/active/subworkflow_mapping/implementation_debrief.md)). The commits are now cut along the likely split lines.
+- 2026-12-27: rebased onto the rewritten `mapping_axes_model`, new head `833b82695e3` ([debrief](../../../../repositories/galaxy/branches/active/subworkflow_mapping/implementation_debrief.md)). The commits are now cut along the likely split lines.
 
 ## Ready to split
 
-As of `e999eddcd7a`. None has been split off.
+As of `833b82695e3`. None has been split off.
 
-- `5c8de6a5604`, the editor tests: independent of the rest. Check for overlap with `editor_subworkflow_map_over_tests` first.
-- `7e60b7f6d72`, slow test timeouts: independent, apart from the workflow it names, which `4e2bca2328f` adds.
-- `4e2bca2328f`, pass-through outputs: a PR of its own on top of `2a6d5b8de22`.
-- `c79b6a963f9`, persistence and the migration: last, or not at all. The recovery tests pass without it (9 of 9); pauses and inner lists of different lengths over several rounds are untested.
-- `2a6d5b8de22`, the core, isn't smaller yet: about 1,700 added lines with tests. The refinement of axes for inner lists of different lengths is the part to consider deferring.
+- `f8d9a2a25c7`, the editor tests: independent of the rest. Check for overlap with `editor_subworkflow_map_over_tests` first.
+- `09c3ff5c8ff`, slow test timeouts: independent, apart from the workflow it names, which `1e1089cdfe9` adds.
+- `1e1089cdfe9`, pass-through outputs: a PR of its own on top of `1c1a7d8666d`.
+- `8a6fb892d58`, persistence and the migration: last, or not at all. The recovery tests pass without it (9 of 9); pauses and inner lists of different lengths over several rounds are untested.
+- `1c1a7d8666d`, the core, isn't smaller yet: about 1,700 added lines with tests. The refinement of axes for inner lists of different lengths is the part to consider deferring.
 
 ## Split ideas
 

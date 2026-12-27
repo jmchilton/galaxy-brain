@@ -13,11 +13,11 @@ related_records:
 
 ## Status
 
-Status: `branches_need_decision`: rebased onto `collection_matching_typing` `1fcd0d181c0` and rewritten for clarity as 5 commits, head `2e1358e62a8` (2026-12-27); not hardened or polished.
+Status: `branches_need_decision`: rebased onto `collection_matching_typing` `1fcd0d181c0` and rewritten for clarity as 5 commits, head `108d7acf0da` (2026-12-27); not hardened or polished.
 
 No PR.
 
-Fork CI is queued on `2e1358e62a8`; locally 718 unit, 227 API and 24 framework workflow tests pass, including `test_invocation_double_map_over`.
+Fork CI is queued on `108d7acf0da`; locally 718 unit, 227 API and 24 framework workflow tests pass, including `test_invocation_double_map_over`.
 
 [Implementation debrief](implementation_debrief.md)
 

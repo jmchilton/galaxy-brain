@@ -1,6 +1,6 @@
 # Rebase onto the rewritten mapping_axes_model
 
-2026-12-27. Old head `77807fafe07`, new head `e999eddcd7a` (7 commits) on `mapping_axes_model` `2e1358e62a8`. The old head is the fork ref `backup/subworkflow_mapping_pre_axes_rebase_20261227`.
+2026-12-27. Old head `77807fafe07`, new head `833b82695e3` (7 commits) on `mapping_axes_model` `108d7acf0da`. The old head is the fork ref `backup/subworkflow_mapping_pre_axes_rebase_20261227`.
 
 The changes were ported as a whole onto the parent's names and types and then cut into new commits, so range-diff can't match them to the old ones.
 
@@ -8,13 +8,13 @@ The changes were ported as a whole onto the parent's names and types and then cu
 
 | Commit | What it does |
 |---|---|
-| `5c8de6a5604` | Editor tests that pin the connection types of mapped subworkflows |
-| `2a6d5b8de22` | Every step in a mapped subworkflow starts with the axes of the call. The core change |
-| `4e2bca2328f` | Pass-through outputs get the shape of the map-over |
-| `c79b6a963f9` | The `output_mapping` column, its migration, and recovery from it |
-| `a445fa2501f` | API tests |
-| `7e60b7f6d72` | Longer timeouts for slow framework workflow tests |
-| `e999eddcd7a` | "Callable workflow boundaries" in the collection semantics document |
+| `f8d9a2a25c7` | Editor tests that pin the connection types of mapped subworkflows |
+| `1c1a7d8666d` | Every step in a mapped subworkflow starts with the axes of the call. The core change |
+| `1e1089cdfe9` | Pass-through outputs get the shape of the map-over |
+| `8a6fb892d58` | The `output_mapping` column, its migration, and recovery from it |
+| `d19ba491809` | API tests |
+| `09c3ff5c8ff` | Longer timeouts for slow framework workflow tests |
+| `833b82695e3` | "Callable workflow boundaries" in the collection semantics document |
 
 ## What was dropped, merged or rewritten
 
@@ -23,12 +23,12 @@ The changes were ported as a whole onto the parent's names and types and then cu
 | `b5c5721dae3`, `8357b76f2de`, `34171ee1883`, `70e2ae1e9c5` (axes slice) | Dropped: `mapping_axes_model` |
 | `2cf5712cef7`, `adf1054cb7a`, `3c824c6e146` (typing) | Dropped: `collection_matching_typing` |
 | `77807fafe07` (prefix shape validation, tests in `test_matching.py`) | Dropped: `BaseTree.refines` and its tests |
-| `defb5666c69`, `6ece27c39d8` | Rewritten in `2a6d5b8de22` on frozen axes and bindings |
-| `9588503efcf`, `8d71eb6e701`, `ed6a96c8b80` | Merged in `4e2bca2328f` |
-| `02b331d35e1`, `c3cce8d2570` | Merged in `c79b6a963f9`, writing `AxisReference` instead of hand-written JSON |
+| `defb5666c69`, `6ece27c39d8` | Rewritten in `1c1a7d8666d` on frozen axes and bindings |
+| `9588503efcf`, `8d71eb6e701`, `ed6a96c8b80` | Merged in `1e1089cdfe9` |
+| `02b331d35e1`, `c3cce8d2570` | Merged in `8a6fb892d58`, writing `AxisReference` instead of hand-written JSON |
 | `adae6a060d6`, `16a961062b6` | Split over the commits they test |
-| `485c68ba354`, `4d38ff04a81` | Squashed in `7e60b7f6d72` |
-| `d6df56743e9`, `367704064c1` | Merged in `e999eddcd7a`. The parent's "Mapping Axes" section replaces the explanation of an axis |
+| `485c68ba354`, `4d38ff04a81` | Squashed in `09c3ff5c8ff` |
+| `d6df56743e9`, `367704064c1` | Merged in `833b82695e3`. The parent's "Mapping Axes" section replaces the explanation of an axis |
 | `f5660599834` | Folded in |
 
 `when_values_from` and its error message are gone from `mapping_axes.py`, since `nested_in` replaces its only caller.
@@ -66,7 +66,7 @@ The empty `list:paired` probe of `collection_matching_typing` completes with no 
 
 ## Tests
 
-| Suite | Parent `2e1358e62a8` | Now |
+| Suite | Parent `108d7acf0da` | Now |
 |---|---|---|
 | Unit: dataset collections, workflows, tool execution | 756 passed, 2 skipped | 797 passed, 2 skipped |
 | API `test_workflows.py`, map-over, `when`, subworkflows, reports | 143 passed | 146 passed |
@@ -85,7 +85,7 @@ The integration skips need the public Tool Shed, which was unavailable. The unit
 
 ## Is the migration needed?
 
-`4e2bca2328f` recovers the axes of earlier steps by planning them again, without a schema change. With the integration tests of the next commit copied onto it, `test_workflow_scheduling_options.py` passes there too (9 tests, including `test_subworkflow_mapping_axes_survive_scheduling_rounds`). Not covered by that: steps after a pause, which need the next commit to keep their axes, and inner lists of different lengths over several rounds.
+`1e1089cdfe9` recovers the axes of earlier steps by planning them again, without a schema change. With the integration tests of the next commit copied onto it, `test_workflow_scheduling_options.py` passes there too (9 tests, including `test_subworkflow_mapping_axes_survive_scheduling_rounds`). Not covered by that: steps after a pause, which need the next commit to keep their axes, and inner lists of different lengths over several rounds.
 
 ## Not fixed
 
@@ -95,3 +95,7 @@ The integration skips need the public Tool Shed, which was unavailable. The unit
 - An approved pause on an input that has only the inner levels of an axis fails with a message. No workflow that reaches this is known.
 
 The [branch record](index.md#open-questions) has these as questions.
+
+## After the handoff
+
+2026-12-27: fork CI's `test_validate_workflow_tests` failed because nested collections in new `-tests.yml` expectations lacked `class: Collection`. Fixed in the commit that added them, so every SHA here is from after that. The first pushed head was `e999eddcd7a`; only those lines differ. The format check and the 3 affected framework workflows pass; the other results above are from before it.

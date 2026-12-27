@@ -1,6 +1,6 @@
 # Rebase onto collection_matching_typing and clarity pass
 
-2026-12-27. Old head `3be5917ecf9` (9 commits), new head `2e1358e62a8` (5 commits) on `collection_matching_typing` `1fcd0d181c0`. The old head is kept on the fork as `backup/mapping_axes_model_pre_typing_rebase_20261227`.
+2026-12-27. Old head `3be5917ecf9` (9 commits), new head `108d7acf0da` (5 commits) on `collection_matching_typing` `1fcd0d181c0`. The old head is kept on the fork as `backup/mapping_axes_model_pre_typing_rebase_20261227`.
 
 The work had two stages: a rebase that kept the old commits, compared with range-diff, then a rewrite of the result as new commits. Range-diff can't match the new commits to the old ones, so the tables below account for both stages.
 
@@ -8,11 +8,11 @@ The work had two stages: a rebase that kept the old commits, compared with range
 
 | Commit | What it does |
 |---|---|
-| `08efe098086` | Bug fix: each execution of a mapped step gets its own `when` value |
-| `495aac112f1` | Bug fix: a step's `when` values no longer leak to its siblings |
-| `d2880d3d2c9` | The axes model, its module documentation and a "Mapping Axes" section in the collection semantics document |
-| `e5014338dfb` | Axis identities, nesting a plan in another, refining an axis. No callers yet |
-| `2e1358e62a8` | JSON form of an axis identity. No callers yet |
+| `d0a32fecb2b` | Bug fix: each execution of a mapped step gets its own `when` value |
+| `d8221aaa473` | Bug fix: a step's `when` values no longer leak to its siblings |
+| `72ef0f663d0` | The axes model, its module documentation and a "Mapping Axes" section in the collection semantics document |
+| `22dd5af308c` | Axis identities, nesting a plan in another, refining an axis. No callers yet |
+| `108d7acf0da` | JSON form of an axis identity. No callers yet |
 
 ## The failing API test
 
@@ -116,3 +116,7 @@ The API, framework and full unit runs were on `57df59eee86`. The pushed head dif
 New framework workflows, all failing on the parent and passing here: `subworkflow_conditional_map_over_nested_list`, `subworkflow_map_over_shorter_than_inner_list`, `subworkflow_map_over_with_skipped_inner_subworkflow`.
 
 Not run: the rest of the API and framework suites, integration, Selenium and client tests, and fork CI.
+
+## After the handoff
+
+2026-12-27: fork CI's `test_validate_workflow_tests` failed because nested collections in new `-tests.yml` expectations lacked `class: Collection`. Fixed in the commit that added them, so every SHA here is from after that. The first pushed head was `2e1358e62a8`; only those lines differ. The format check and the 3 affected framework workflows pass; the other results above are from before it.
