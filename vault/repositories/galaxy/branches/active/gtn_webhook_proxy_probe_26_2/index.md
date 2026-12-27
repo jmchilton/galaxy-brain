@@ -13,7 +13,7 @@ Polished 2026-12-27 and ready for John's final review: 3 commits on `release_26.
 
 No PR.
 
-Fork CI is running on this head; nothing had failed on the previous one when polishing replaced it.
+Fork CI passes on this head, the three new browser tests included; only macOS startup is red.
 
 ## Scope
 
