@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T18:38:09.654Z",
+  "hunks": {
+    "h1:513380f337fd190f": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "client/src/components/Workflow/Import/TrsUrlImport.vue",
+      "reviewedAt": "2026-12-27T18:37:55.526Z"
+    },
+    "h1:e977f70b5e99ee34": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "client/src/components/Workflow/WorkflowImport.vue",
+      "reviewedAt": "2026-12-27T18:37:56.221Z"
+    },
+    "h1:2793ca8ec850ba96": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T18:37:57.092Z"
+    },
+    "h1:3c11295ce788789b": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T18:37:57.092Z"
+    },
+    "h1:3a5a7c636bbf9e28": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-27T18:37:57.825Z"
+    },
+    "h1:6fa0ff7d61bb0c2e": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "lib/galaxy_test/selenium/test_published_workflows.py",
+      "reviewedAt": "2026-12-27T18:38:01.073Z"
+    },
+    "h1:a11312d765928edc": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "lib/galaxy_test/selenium/test_workflow_management.py",
+      "reviewedAt": "2026-12-27T18:38:04.508Z"
+    },
+    "h1:b5bba3f7b07eebc1": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:3e68c532c8fe722c": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:a9460d8ea9a19a52": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:4475a92f07831a7c": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:d77292e65b14b6be": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:8877002c51d0476b": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:5630584c0ecea8f1": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:0d66a5659d3315f9": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    },
+    "h1:37f67b5ccf70a355": {
+      "snapshotId": "20261026T182546Z-hardening-ef7bf72fdea9",
+      "path": "test/integration_selenium/test_trs_import.py",
+      "reviewedAt": "2026-12-27T18:38:09.654Z"
+    }
+  },
+  "commits": {}
+}
