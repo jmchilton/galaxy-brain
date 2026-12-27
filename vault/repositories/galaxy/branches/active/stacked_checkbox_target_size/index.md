@@ -9,7 +9,7 @@ child_branches: vitest_story_foundation
 
 ## Status
 
-Implemented (2026-12-27, gx_standing session), hardening in progress; polish follows.
+Polish in progress (2026-12-27, gx_standing session); hardened and pushed at `87b7e3e9448`, see [implementation_debrief.md](implementation_debrief.md).
 
 No PR yet.
 

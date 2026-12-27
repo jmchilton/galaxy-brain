@@ -58,7 +58,6 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
-- [`stacked_checkbox_target_size`](active/stacked_checkbox_target_size/index.md) — Stacked checkboxes, switches and radios sit 24px apart (WCAG 2.2 target size). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:stacked_checkbox_target_size?expand=1).
 - [`empty_collection_matching_26_2`](active/empty_collection_matching_26_2/index.md) — Refuse to link an empty collection with one of a different structure. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:empty_collection_matching_26_2?expand=1).
 - [`workflow_test_collection_types_26_2`](active/workflow_test_collection_types_26_2/index.md) — Tests declare the collection types they pass to workflow inputs. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workflow_test_collection_types_26_2?expand=1).
 - [`first_contribution_check`](active/first_contribution_check/index.md) — Asks first-time contributors how they use Galaxy; CI checks PRs for the license line and first PRs for the template. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:first_contribution_check?expand=1).
@@ -102,6 +101,7 @@ None yet.
 
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
+- [`stacked_checkbox_target_size`](active/stacked_checkbox_target_size/index.md) — Stacked checkboxes, switches and radios sit 24px apart (WCAG 2.2 target size). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:stacked_checkbox_target_size?expand=1).
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
