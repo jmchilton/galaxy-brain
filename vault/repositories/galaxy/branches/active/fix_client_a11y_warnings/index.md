@@ -44,7 +44,7 @@ Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check
 
 ## Before a PR
 
-- Decide whether to split it: the commits are independent by area.
+- Finish hardening and polishing.
 
 ## Found and left alone
 
@@ -60,4 +60,6 @@ Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check
 ## Decisions
 
 - 2026-12-27 John: harden first, then polish.
+- 2026-12-27 John: keep it as one PR, not split.
+- 2026-12-27 John: from the [scope evaluation](scope_evaluation.md), add the remaining labels, tooltip and headers, the upload batch clicks and the axe checks in E2E. The activity bar drop was offered and not chosen.
 - 2026-12-27 John: fixes that belong upstream get a branch ahead of the story work; the rest is fixed in the lane that owns it.
