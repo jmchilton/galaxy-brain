@@ -9,7 +9,7 @@ related_records: galaxy/branches/mapping_axes_model
 
 ## Status
 
-Implemented and pushed: `f360a62d956`, one commit on `release_26.2` `6724495c325`; not hardened or polished. [Debrief](implementation_debrief.md).
+Polishing in progress. One commit, `f360a62d956`, on `release_26.2` `6724495c325`; not hardened. [Debrief](implementation_debrief.md).
 
 No PR.
 
