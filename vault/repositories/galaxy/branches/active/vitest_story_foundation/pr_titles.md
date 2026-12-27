@@ -1,0 +1,3 @@
+- Add Storybook so client tests can be watched and checked for accessibility
+- Add Storybook with browser tests and accessibility checks to the client
+- Run client component stories as browser tests with Storybook
