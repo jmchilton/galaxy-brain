@@ -1,0 +1,4 @@
+- [26.2] Add browser tests for importing a public workflow from its preview and for `run_form=true` TRS launch links
+- [26.2] Test public workflow import from the preview and TRS launch links that open the run form
+- [26.2] Browser tests for public workflow preview Import/Run and `run_form=true` launch links
+- [26.2] Cover the workflow preview's Import button and `run_form=true` TRS launch links with Selenium tests

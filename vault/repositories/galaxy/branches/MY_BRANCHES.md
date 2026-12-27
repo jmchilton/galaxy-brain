@@ -61,7 +61,6 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
-- [`selenium_workflow_preview_import_26.2`](active/selenium_workflow_preview_import_26.2/index.md) — Missing tests on 26.2: importing a public workflow from its preview (Import button, and Run then Import) and `run_form=true` TRS launch links. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:selenium_workflow_preview_import_26.2?expand=1).
 - [`empty_collection_matching_26_2`](active/empty_collection_matching_26_2/index.md) — Refuse to link an empty collection with one of a different structure. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:empty_collection_matching_26_2?expand=1).
 - [`workflow_test_collection_types_26_2`](active/workflow_test_collection_types_26_2/index.md) — Tests declare the collection types they pass to workflow inputs. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workflow_test_collection_types_26_2?expand=1).
 - [`first_contribution_check`](active/first_contribution_check/index.md) — Asks first-time contributors how they use Galaxy; CI checks PRs for the license line and first PRs for the template. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:first_contribution_check?expand=1).
@@ -109,6 +108,7 @@ None yet.
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
+- [`selenium_workflow_preview_import_26.2`](active/selenium_workflow_preview_import_26.2/index.md) — Missing 26.2 tests: public workflow import from its preview and `run_form=true` TRS launch links. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:selenium_workflow_preview_import_26.2?expand=1).
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).

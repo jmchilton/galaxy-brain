@@ -8,11 +8,11 @@ upstream_base_branch: release_26.2
 
 ## Status
 
-READY: scope expanded to test the preview's own Import button, re-hardened and pushed at `d7af0650dd1` as tests and helpers only; polish started.
+Polished and ready for John's final review at `d7af0650dd1`: tests and helpers only, no code change since hardening.
 
 PR not opened.
 
-No fork CI result yet on `d7af0650dd1`; it will be the first Selenium-backend run.
+Fork CI on `d7af0650dd1` had no failures at hand-off but was mostly still queued; it will be the first Selenium-backend run.
 
 ## Decisions
 
@@ -22,3 +22,7 @@ No fork CI result yet on `d7af0650dd1`; it will be the first Selenium-backend ru
 ## Handoff
 
 [Implementation debrief](implementation_debrief.md) records what the branch holds, the hardening results and what was not run. [Re-scope debrief](implementation_rescope_debrief.md) covers the expansion. Two alt branches are parked: the [original scope](alts/original_scope.md) and a [test hook on the preview's Run button](alts/run_button_hook.md).
+
+## Polish
+
+[PR description](pr_description.md), [titles](pr_titles.md), [tags](pr_tags.md), [checklist](pr_checklist.md) and the [polish debrief](polish_debrief.md), which lists open questions.
