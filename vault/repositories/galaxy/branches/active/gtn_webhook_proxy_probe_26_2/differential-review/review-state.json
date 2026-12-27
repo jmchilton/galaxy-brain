@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T18:30:31.943Z",
+  "hunks": {
+    "h1:eae8f6723f9d8fd0": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T18:26:22.231Z"
+    },
+    "h1:1228a0153ae821c8": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "config/plugins/webhooks/gtn/script.js",
+      "reviewedAt": "2026-12-27T18:26:39.372Z"
+    },
+    "h1:a625774002007127": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "config/plugins/webhooks/gtn/script.js",
+      "reviewedAt": "2026-12-27T18:26:39.372Z"
+    },
+    "h1:5247bc40d4d8a7bf": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "config/plugins/webhooks/gtn/script.js",
+      "reviewedAt": "2026-12-27T18:26:39.372Z"
+    },
+    "h1:82cd03df836dfa41": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "doc/source/admin/special_topics/gtn.md",
+      "reviewedAt": "2026-12-27T18:26:52.589Z"
+    },
+    "h1:d3a3f1e8676105a0": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "doc/source/admin/special_topics/gtn.md",
+      "reviewedAt": "2026-12-27T18:26:52.589Z"
+    },
+    "h1:66c4a8fb10a1abdb": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-27T18:26:54.878Z"
+    },
+    "h1:910bf8f013c32c73": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-27T18:26:54.878Z"
+    },
+    "h1:78ec84609b5434f2": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "lib/galaxy_test/selenium/test_tutorial_mode.py",
+      "reviewedAt": "2026-12-27T18:26:55.928Z"
+    },
+    "h1:da28dab30a8fb96b": {
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "path": "test/integration_selenium/test_tutorial_mode.py",
+      "reviewedAt": "2026-12-27T18:27:06.786Z"
+    }
+  },
+  "commits": {
+    "736791286ab0b8c7c73f58dc17347ab7bceec2d2": {
+      "sha": "c67184a3031276ae877c1e3802d14d7e8865bb33",
+      "subject": "Baseline tests for tutorial mode with a proxied GTN",
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "signedOffAt": "2026-12-27T18:30:30.917Z"
+    },
+    "23d7f4e7d1c46f1eb924856f21c7826f8feb2b29": {
+      "sha": "c97686081d749970936f34e47732ce52a4db9777",
+      "subject": "Open the real GTN in tutorial mode when Galaxy doesn't proxy it",
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "signedOffAt": "2026-12-27T18:30:31.451Z"
+    },
+    "231737a580ca277115c99873af13dce2ac716022": {
+      "sha": "2aad4f84eabc3efdcc92a32cc407fb2b73f903b8",
+      "subject": "Fall back to the real GTN when the tutorial mode proxy check fails",
+      "snapshotId": "20261227T182618Z-revision-2aad4f84eabc",
+      "signedOffAt": "2026-12-27T18:30:31.943Z"
+    }
+  }
+}
