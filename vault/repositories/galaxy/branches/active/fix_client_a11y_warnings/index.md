@@ -10,11 +10,11 @@ child_branches: vitest_story_foundation
 
 ## Status
 
-Being hardened, then polished (2026-12-27, gx_branches session), starting from `56acc51099e`.
+Hardened (2026-12-27, gx_branches session) at `1792f2ea0ec`; being polished.
 
 No PR.
 
-Fork CI on `56acc51099e` is green, Playwright and integration Selenium included; the macOS startup jobs were cancelled.
+Fork CI on `1792f2ea0ec` is queued.
 
 ## What it fixes
 
@@ -30,7 +30,7 @@ The stories on [`vitest_story_play`](../vitest_story_play/index.md) failed 124 a
 
 ## Checks
 
-Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check (client and `packages/ui`), lint and prettier pass. Shift-click ranges were compared with the old cards using real mouse input in Chromium. The Playwright run in fork CI passes, including the edited `test_rendered_markup.py`.
+At `1792f2ea0ec`: type-check, lint, formatting and the specs of everything changed pass locally, and so do the new and related E2E tests with Playwright. The full unit and E2E suites run in fork CI. The history was rewritten, so the three story branches on top still sit on `56acc51099e` and need a rebase; interface changes for them are in [thermo_nuclear_review.md](thermo_nuclear_review.md).
 
 ## What people can notice
 
@@ -38,13 +38,15 @@ Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check
 - History item icons sit a few pixels further apart, and rows are about 3px taller while selecting. Deleting a collection is one menu button.
 - Small icon-only buttons are at least 24px. Drilldown options sit 6 to 8px further right, workflow output labels about 8px.
 - Tool section link and filter icons sit at the right edge of the row.
-- Upload rows without parts no longer look clickable.
+- Upload rows without parts no longer look clickable, and clicking a file in an upload batch no longer collapses the batch.
+- Page proposal diffs show the last line of a page that doesn't end in a newline.
 - Diff colours are darker.
 - Screen readers announce a card by its title.
 
 ## Before a PR
 
-- Finish hardening and polishing.
+- Finish polishing.
+- Rebase the story branches on top.
 
 ## Found and left alone
 
@@ -54,6 +56,7 @@ Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check
 - `ActivityBar.vue` `onDragOver` never finds the drop position, because it reads an id its element doesn't have.
 - Rows of a `FormValueList` have no names of their own; the list is named by its title.
 - "Show full section" in tool search can list the wrong section: it matches `panel_section_name`, which is empty for a tool listed both inside and outside a section. Also on dev.
+- History cards share ids with the cards in the closed "switch to history" dialog (axe `duplicate-id-active`). Same on dev; excluded by name in the new E2E check.
 - `GCard` stands for itself with an overlay button, history items with a focusable group. Unifying them is a design question.
 
 ## Decisions
