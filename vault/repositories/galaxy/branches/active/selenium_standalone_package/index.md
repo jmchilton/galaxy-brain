@@ -13,7 +13,7 @@ Rebased onto `dev` `7a37cb6d63d` 2026-12-26: 8 commits, head `fd70665756a`, 59 f
 
 No PR.
 
-CI pending on `fd70665756a`.
+Fork CI on `fd70665756a` passes, Playwright included; macOS startup never got a runner.
 
 ## Scope
 
