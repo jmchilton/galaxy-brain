@@ -10,11 +10,11 @@ child_branches: vitest_story_foundation
 
 ## Status
 
-Implemented 2026-12-27 (gx_standing session) at `56acc51099e`; not hardened or polished yet.
+Being hardened, then polished (2026-12-27, gx_branches session), starting from `56acc51099e`.
 
 No PR.
 
-Fork CI on `56acc51099e` is queued.
+Fork CI on `56acc51099e` is green, Playwright and integration Selenium included; the macOS startup jobs were cancelled.
 
 ## What it fixes
 
@@ -30,7 +30,7 @@ The stories on [`vitest_story_play`](../vitest_story_play/index.md) failed 124 a
 
 ## Checks
 
-Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check (client and `packages/ui`), lint and prettier pass. Shift-click ranges were compared with the old cards using real mouse input in Chromium. Selenium has not been run.
+Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check (client and `packages/ui`), lint and prettier pass. Shift-click ranges were compared with the old cards using real mouse input in Chromium. The Playwright run in fork CI passes, including the edited `test_rendered_markup.py`.
 
 ## What people can notice
 
@@ -44,7 +44,6 @@ Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check
 
 ## Before a PR
 
-- Run Selenium: history items, cards, the upload wizards (`select_file` in `navigation.yml`) and library descriptions changed markup, and `test_rendered_markup.py` was edited but not run.
 - Decide whether to split it: the commits are independent by area.
 
 ## Found and left alone
@@ -59,4 +58,5 @@ Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check
 
 ## Decisions
 
+- 2026-12-27 John: harden first, then polish.
 - 2026-12-27 John: fixes that belong upstream get a branch ahead of the story work; the rest is fixed in the lane that owns it.
