@@ -60,9 +60,11 @@ A gxformat2 `type: collection` input, or a `.ga` step with no `collection_type`,
 
 </details>
 
-<details><summary>Two existing tests change their workflow</summary>
+<details><summary>Three existing tests change their workflow</summary>
 
 `test_metadata_copied_to_copied_outputs` and `test_run_workflow_from_url_with_implicit_conversion_on_collection` declared a collection input and gave it a single dataset. Both now declare a `data` input. What they assert is unchanged.
+
+The second case of the framework workflow test `nested_over_list_paired_or_unpaired` sent a `list:list:paired` to an input declared `list:list`. It now has its own workflow, which declares `list:list:paired`. Its data and assertions are unchanged.
 
 </details>
 

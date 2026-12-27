@@ -1,12 +1,13 @@
 ---
 upstream_base_branch: dev
 record: galaxy/branches/issue_20900_invocation_validation
+pr: 25546
 ---
 # Validate workflow invocation requests before side effects
 
-- No PR yet · [branch record](../../../../repositories/galaxy/branches/active/issue_20900_invocation_validation/index.md) · refs [#20900](https://github.com/galaxyproject/galaxy/issues/20900)
+- [#25546](https://github.com/galaxyproject/galaxy/pull/25546) (draft) · [branch record](../../../../repositories/galaxy/branches/active/issue_20900_invocation_validation/index.md) · refs [#20900](https://github.com/galaxyproject/galaxy/issues/20900)
 
-Reject bad workflow invocation requests at the API before creating histories or other side effects. Fork head `1f94349848d` (2026-12-26): 8 commits on dev `7a37cb6d63d`, rebased and polished as one PR, waiting for John's final review.
+Reject bad workflow invocation requests at the API before creating histories or other side effects. Fork head `986e42418a2` (2026-12-27): 9 commits on dev `7a37cb6d63d`, open as one draft PR.
 
 ## Children
 
@@ -31,6 +32,7 @@ All eight extracted PRs merged; every merge commit is in `dev` (checked 2026-11-
 - `bbe75c27ff4`: untyped collection inputs are no longer saved as `list` (new editor nodes still default to `list`).
 - `cc84804f6e8`: collection-type check on collection inputs.
 - `1f94349848d`: recorded and landing request values are converted, so reruns and landing links keep working.
+- `986e42418a2`: a framework workflow test declares the collection type it sends.
 
 ## Decisions
 

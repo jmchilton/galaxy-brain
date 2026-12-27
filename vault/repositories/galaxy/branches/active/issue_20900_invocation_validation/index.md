@@ -10,11 +10,11 @@ pr: 25546
 
 ## Status
 
-`author_work`: head `1f94349848d`; John approved opening the PR on 2026-12-26.
+`author_work`: head `986e42418a2`; John approved opening the PR on 2026-12-26.
 
 Draft [#25546](https://github.com/galaxyproject/galaxy/pull/25546) is open against `dev`.
 
-Fork CI on `1f94349848d` has a relevant red (`nested_over_list_paired_or_unpaired_1`), with some runs still pending.
+CI on `986e42418a2` has just started.
 
 Validates workflow run requests before creating histories (#20900). Standing branch: [standing record](../../../../../agents/gx_standing/standing_branches/issue_20900_invocation_validation/index.md).
 
@@ -22,6 +22,7 @@ Validates workflow run requests before creating histories (#20900). Standing bra
 
 - John, 2026-12-26: one PR against `dev`, no split and no separate baseline branch, with the scope as implemented. This replaces the 2026-10-16 "do not PR as-is" note.
 - John, 2026-12-26: a rerun that worked before must keep working. Recorded and landing request values are now converted ([rerun check](rerun_check.md)).
+- John, 2026-12-27: a `list:list:paired` sent to a `list:list` input is correctly rejected; fix the test that did it, not the check.
 - Left out, possible follow-ups: `requires_materialization` per batch entry, and replacing commits with flushes so that step state is computed once (decisions 3 and 4 in the [implementation debrief](implementation_debrief.md)).
 
 Questions for John:
@@ -29,10 +30,10 @@ Questions for John:
 1. A number for a text input, and `"yes"`, `"on"` or `1` for a boolean, run on dev and now get a 400. Is that the strictness you want, or should these be converted?
 2. A text input that takes its options from a connected tool accepts any string. Should it be checked too?
 
-## CI on `1f94349848d`
+## CI
 
-- Relevant: workflow framework `nested_over_list_paired_or_unpaired_1` gets a 400. A `list:list:paired` sent to a `list:list` input, mapped into a `list:paired_or_unpaired` tool input, is rejected by the collection type check. The description's "Mapping over still works" and "None would be rejected" framing should be revisited with the fix.
-- Unrelated: tool framework `select_from_url`, `collection_nested_default` and `cat_default` failed; the log shows 503 `Backend.max_conn` from raw.githubusercontent.com.
+- The workflow framework red on `1f94349848d` (`nested_over_list_paired_or_unpaired_1`) was a wrong test, not a bug in the check: it sent a `list:list:paired` to an input declared `list:list`. `986e42418a2` gives that case its own workflow. The suite passes locally (93).
+- Unrelated reds on `1f94349848d`: tool framework (fork and PR) and two `test_allow_uri_if_protocol_*` API tests (PR) got 503s from raw.githubusercontent.com; two BioBlend tool shed tests got 504s from the Tool Shed.
 
 ## Notes
 
