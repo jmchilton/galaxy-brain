@@ -13,7 +13,7 @@ Extracted from `galaxy_ui_driver` onto `release_26.2` 2026-12-26: 1 commit, head
 
 No PR.
 
-CI pending.
+Fork CI has three unrelated reds: tool framework (503s from raw.githubusercontent.com), integration (503 installing uv, before any test ran) and macOS startup (no runner).
 
 ## Scope
 

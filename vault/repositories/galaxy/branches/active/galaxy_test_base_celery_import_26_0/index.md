@@ -1,20 +1,21 @@
 ---
 upstream_base_branch: release_26.0
+pr: 25541
 related_records: galaxy/branches/selenium_stories_core
 pr_title: "[26.0] Fix `import galaxy_test.base.api` without galaxy-app installed"
 ---
 # Import galaxy.celery only where galaxy-test-base's celery fixture needs it
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_celery_import_26_0?expand=1)
+- [PR #25541](https://github.com/galaxyproject/galaxy/pull/25541)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/galaxy_test_base_celery_import_26_0)
 
 ## Status
 
-One commit, head `7c166e1b963`; hardened and polished 2026-12-26 with no code changes; ready for John's final review.
+One commit, head `7c166e1b963`; hardened and polished with no code changes; John signed off the diff at that SHA 2026-12-26.
 
-No PR.
+[#25541](https://github.com/galaxyproject/galaxy/pull/25541) opened as a draft 2026-12-26; mergeable, no reviews.
 
-Fork CI on `7c166e1b963` is all still queued as of 2026-12-26; nothing has failed.
+PR CI has no failures as of 2026-12-27, with two API test shards still running.
 
 ## Scope
 

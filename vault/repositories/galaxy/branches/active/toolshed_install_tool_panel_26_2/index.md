@@ -13,7 +13,7 @@ Extracted from `galaxy_ui_driver` onto `release_26.2` 2026-12-26: 1 commit, head
 
 No PR.
 
-CI pending.
+Fork CI has two unrelated reds: packages (3.15) lost its connection to an RO-Crate context server, and macOS startup never got a runner.
 
 ## Scope
 

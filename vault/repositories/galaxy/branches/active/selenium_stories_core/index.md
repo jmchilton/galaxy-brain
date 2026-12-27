@@ -16,7 +16,7 @@ Rebased onto `dev` `7a37cb6d63d` and re-reviewed 2026-12-26: 11 commits, head `f
 
 The PR is open, not a draft and mergeable, with no reviews; its live description predates the rebase.
 
-CI on `fbe5f753726` has two network-failure reds, packages (3.11) and integration host-services, with one integration shard still running.
+CI on `fbe5f753726` has two network-failure reds, packages (3.11) and integration host-services, and nothing pending.
 
 ## Decisions waiting on John
 

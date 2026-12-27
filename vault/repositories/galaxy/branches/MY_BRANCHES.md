@@ -39,6 +39,7 @@ None yet.
 
 ## Draft Galaxy PRs — waiting for CI (`ci_wait`)
 
+- [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. Base `release_26.0`. [#25541](https://github.com/galaxyproject/galaxy/pull/25541).
 - [`tool_help_relative_images`](active/tool_help_relative_images/index.md) — Relative tool help images (Markdown/RST, shed and local) via new `/api/tools/{id}/help_image`. [#25077](https://github.com/galaxyproject/galaxy/pull/25077).
 - [`wf_tool_state`](active/wf_tool_state/index.md) — Adds gxwf CLI tooling for validating and converting stateful workflows. [#22996](https://github.com/galaxyproject/galaxy/pull/22996). Rebased 2026-11-09 at `6c670761a20`.
 - [`reference_data_followups`](active/reference_data_followups/index.md) — #24798 review follow-ups: reference_data guard, authoring-model loading, tests; fixes YAML text defaults. [#24855](https://github.com/galaxyproject/galaxy/pull/24855).
@@ -107,7 +108,6 @@ None yet.
 
 - [`stacked_checkbox_target_size`](active/stacked_checkbox_target_size/index.md) — Stacked checkboxes, switches and radios sit 24px apart (WCAG 2.2 target size). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:stacked_checkbox_target_size?expand=1).
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
-- [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_celery_import_26_0?expand=1).
 - [`issue_20900_invocation_validation`](active/issue_20900_invocation_validation/index.md) — Rejects invalid workflow run requests, batch entries and landing requests before creating any history (#20900). [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:issue_20900_invocation_validation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).
