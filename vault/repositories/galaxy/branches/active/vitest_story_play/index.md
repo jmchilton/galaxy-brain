@@ -11,13 +11,24 @@ Renamed from `storybook_interactions` on 2026-10-09; the worktree directory keep
 
 ## Status
 
-Status: `ci_wait` (2026-12-27) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `ca8d8aa9f93`; head `fb876b0966c` pushed.
+Status: `ci_wait` (2026-12-27) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `cef313a3b55`; head `7220360fe83` pushed.
 
-Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the checkbox fix, foundation and readability layers.
+Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the two accessibility fix branches, foundation and readability layers.
 
-CI: new-head checks pending; the blocking browser step is expected red on the 131 stories described below.
+CI: new-head checks pending; every story passes locally.
 
 Worktree: `~/projects/worktrees/galaxy/branch/vitest_story_play`. Pushed to `jmchilton/vitest_story_play`. Parent: `vitest_readability`.
+
+## Rebased onto the accessibility fixes — 2026-12-27
+
+John (2026-12-27) asked for the failures below to be fixed where they belong. The client's own causes are in [`fix_client_a11y_warnings`](../fix_client_a11y_warnings/index.md); this lane fixed what is wrong in its stories. All 99 commits kept, with authors, dates and messages. Previous head `fb876b0966c` is at the local ref `refs/archive/restack-20261227/vitest_story_play`.
+
+- **Fixed here:** the FormText and FormUpload stories show the label their form supplies; plays follow the new names and markup.
+- **Exceptions gone:** all 119 `a11y: todo` markers and `.storybook/A11Y_AUDIT.md`. Checked that the audit still bites: with the old chart wrapper put back, four BarChart stories fail.
+- **New story:** UploadFileRow `Shows Composite Parts`.
+- **Moved:** `WorkflowInvocationStepsPolling.test.ts` is now `WorkflowInvocationStepsInteraction.test.ts`. The GTable spec moved from `packages/ui` to `src/components/Common`, beside its stories, because the package's own type-check in CI can't see the app's stories.
+- **Checks:** 592 of 592 stories pass; 818 unit files (7,620 passed, 1 skipped); type-check (client and `packages/ui`), lint and prettier.
+- **Watch:** CommandPalette `Searches Scope With No Results` and `Searches Scope From Scratch` ran past their 3-second wait once, while other jobs loaded the machine. They passed in the other full runs and in four repeats.
 
 ## Rebased onto the refreshed stack — 2026-12-27
 
@@ -27,17 +38,6 @@ John (2026-12-26) asked for this lane to follow the refreshed foundation and rea
 - **Followed dev and the foundation:** `modelValue`/`update:modelValue`, new toast and alert markup, the read-only `toolsById`, `StoryContext`, and `mountStory`'s `stubs`.
 - **Checks:** type-check, lint and prettier pass. The full unit run on the assembled lane had 7,563 passed, 1 skipped and 3 failed. The two specs behind those failures were then fixed and pass (15 tests); the full suite was not rerun. Individual commits were not tested one by one.
 - **Stories:** 460 of 591 pass, 124 fail on accessibility and 7 on console warnings. The shared setup now fails a story on any console warning.
-
-### Stories left red
-
-Nothing was hidden: no new `a11y: todo`, and no product changes in this lane.
-
-- **Accessibility, 124 stories in 33 files.** 121 were already failing in CI on the old head. New: ToolSourceDisplay `Xml Tool Source` (`color-contrast`), and ToolsList `Data Cleanup Tools` and `Collection Tools From Legacy Link` (`target-size`, `heading-order`). Most common rules, by stories: `target-size` 54, `label` 33, `nested-interactive` 27, `color-contrast` 21.
-- **DatasetAttributes, 4 stories.** `FormSelect` declares `modelValue` as `[String, Array]`, but its type allows numbers and dataset column metadata sends them. Suggested fix: accept `Number` and `Object` too.
-- **PairedOrUnpairedListCollectionCreator, 2 stories.** AG Grid's `setRowData` is deprecated, and the `datasets` column holds objects without a formatter. AG Grid seems to log each warning once per page, so another story may fail instead if the order changes.
-- **HistoryExport `Chooses Repository Destination`.** The file dialog is a separate Vue app, so Storybook's filter for expected warnings misses its `BFormInput`. Suggested fix: `GFormInput` in `DataDialogSearch.vue`.
-
-`a11y: todo` markers were not rechecked; some may be stale. `WorkflowInvocationStepsPolling.test.ts` now also holds dev's selection and search tests, so its name is too narrow.
 
 ## Combined stories + play lane — 2026-11-02
 

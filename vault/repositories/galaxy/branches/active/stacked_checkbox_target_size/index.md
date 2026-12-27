@@ -1,6 +1,6 @@
 ---
 upstream_base_branch: dev
-child_branches: vitest_story_foundation
+child_branches: fix_client_a11y_warnings
 pr: 25547
 pr_title: "Space stacked checkboxes, switches and radios for WCAG 2.2 target size"
 ---

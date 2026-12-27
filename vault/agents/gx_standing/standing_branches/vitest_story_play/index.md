@@ -11,8 +11,9 @@ Move client test setup into Storybook stories and user-visible assertions into b
 
 ## Children
 
-- [`stacked_checkbox_target_size`](../../../../repositories/galaxy/branches/active/stacked_checkbox_target_size/index.md) — `wip` · `prerequisite` — Keeps stacked checkboxes, switches and radios 24px apart, so the wizard stories need no a11y exception. Polished, awaiting John's final review.
-- [`vitest_story_foundation`](../../../../repositories/galaxy/branches/active/vitest_story_foundation/index.md) — `wip` · `extracted` — README guidance, six readability examples, Storybook/play/a11y infra, GDropdownItem and HistoryExportWizard stories, blocking browser CI. On the checkbox fix; polished, awaiting John's final review, no PR yet.
+- [`stacked_checkbox_target_size`](../../../../repositories/galaxy/branches/active/stacked_checkbox_target_size/index.md) — [#25547](https://github.com/galaxyproject/galaxy/pull/25547) · `draft` · `prerequisite` — Keeps stacked checkboxes, switches and radios 24px apart, so the wizard stories need no a11y exception.
+- [`fix_client_a11y_warnings`](../../../../repositories/galaxy/branches/active/fix_client_a11y_warnings/index.md) — `wip` · `prerequisite` — Fixes the client causes of the 124 accessibility failures and 7 console warnings the stories found. Not hardened or polished yet; needs a Selenium run.
+- [`vitest_story_foundation`](../../../../repositories/galaxy/branches/active/vitest_story_foundation/index.md) — `wip` · `extracted` — README guidance, six readability examples, Storybook/play/a11y infra, GDropdownItem and HistoryExportWizard stories, blocking browser CI. On the accessibility fixes; polished, awaiting John's final review, no PR yet.
 - [`vitest_readability`](../../../../repositories/galaxy/branches/active/vitest_readability/index.md) — [#24038](https://github.com/galaxyproject/galaxy/pull/24038) · `draft` · `stacked` — Client test readability rewrite. Rebased onto the refreshed `vitest_story_foundation` 2026-12-27.
 - [`vitest_stories`](../../../../repositories/galaxy/branches/active/vitest_stories/index.md) — `wip` · `related` — Superseded 2026-11-02: folded into this branch's combined stories + play lane; not restacked.
 - [`fix_story_a11y`](../../../../repositories/galaxy/branches/merged/fix_story_a11y/index.md) — [#24046](https://github.com/galaxyproject/galaxy/pull/24046) · `merged` · `extracted` — Accessibility repairs found by the story audit.
@@ -26,4 +27,6 @@ Move client test setup into Storybook stories and user-visible assertions into b
 - 2026-11-02 John: one round straight onto the foundation; collapse stories and play into one lane (one commit per component). Stack: dev → `vitest_story_foundation` → `vitest_readability` → `vitest_story_play` (also `vitest_real_api_calls`, `vitest_readability_with_churn` on readability).
 - 2026-12-26 John: refresh, harden and polish `vitest_story_foundation`, no PR yet. Then rebase `vitest_readability` onto it and `vitest_story_play` onto that; the lanes keep descending on each other.
 - 2026-12-27 John: the switch accessibility fix gets its own bug-fix branch, `stacked_checkbox_target_size`; the foundation is rebased onto it.
-- 2026-12-27: both rebases done. Stack: dev → `stacked_checkbox_target_size` → `vitest_story_foundation` → `vitest_readability` → `vitest_story_play`.
+- 2026-12-27 John: story failures that are the client's fault are fixed upstream, in a branch ahead of this work: `fix_client_a11y_warnings`. The rest is fixed in the lane that owns it.
+- 2026-12-27: all lanes rebased onto it. Stack: dev → `stacked_checkbox_target_size` → `fix_client_a11y_warnings` → `vitest_story_foundation` → `vitest_readability` → `vitest_story_play`.
+- 2026-12-27, earlier: both rebases done. Stack: dev → `stacked_checkbox_target_size` → `vitest_story_foundation` → `vitest_readability` → `vitest_story_play`.

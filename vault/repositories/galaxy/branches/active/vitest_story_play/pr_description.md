@@ -1,4 +1,4 @@
-This RFC includes the Storybook foundation (infrastructure, two migrated tests and a blocking browser CI step), the readability work in #24038, and the story catalog with browser plays and accessibility checks — one commit per component. It targets `dev` to show the complete proposal; the browser step is red on known strict accessibility failures.
+This RFC includes the Storybook foundation (infrastructure, two migrated tests and a blocking browser CI step), the readability work in #24038, and the story catalog with browser plays and accessibility checks — one commit per component. It targets `dev` to show the complete proposal, so its diff also holds the two fix branches it builds on: #25547 and 🌿[fix_client_a11y_warnings](https://github.com/jmchilton/galaxy/tree/fix_client_a11y_warnings), which repairs what the stories found in the client. All 592 stories pass, with no accessibility exceptions.
 
 [Presentation: client testing and review time](https://jmchilton.net/slides/client-testing/#/4)
 
@@ -56,7 +56,7 @@ A story names a state and owns its setup. A play performs an interaction and che
 
 For the dataset-edit bug, that could mean watching a save alert remain visible through a background refresh, with another scenario showing a failed refresh that preserves existing content. Request-order and race checks would stay in unit tests. Those dataset scenarios are proposed examples, not conversions already in this prototype.
 
-This builds on [#24038's readability work](https://github.com/galaxyproject/galaxy/pull/24038). The prototype spans 100 story files and already exposes behavior hidden by mocks. Adoption still needs browser CI and work on the accessibility findings. The case is for clearer, more inspectable tests; review-time savings have not been measured.
+This builds on [#24038's readability work](https://github.com/galaxyproject/galaxy/pull/24038). The prototype spans 100 story files and already exposes behavior hidden by mocks. CI runs every story in Chromium and fails on a broken play, an accessibility violation or a console warning. The case is for clearer, more inspectable tests; review-time savings have not been measured.
 
 ```mermaid
 flowchart LR
@@ -222,7 +222,7 @@ export const SelfDeletionNotAllowed: Story = {
 };
 ```
 
-The component checks `error.err_code === 403`, so users get the generic "An error occurred" message and never the one that explains why. This check remains in the October 20 prototype.
+The component checks `error.err_code === 403`, so users get the generic "An error occurred" message and never the one that explains why. That bug is still there ([#24532](https://github.com/galaxyproject/galaxy/issues/24532)); the story records what users see today.
 
 ### ScrollList: plays scroll the real list
 
@@ -234,9 +234,11 @@ The old test linted a detached copy of the workflow before filling the step stor
 
 ## Bugs found and what remains
 
-Role/name queries and realistic API responses exposed product problems as well as test problems. The early reports included storage badge HTML ([#24031](https://github.com/galaxyproject/galaxy/issues/24031)), tooltip names ([#24035](https://github.com/galaxyproject/galaxy/issues/24035)), unnamed collapse controls ([#24036](https://github.com/galaxyproject/galaxy/issues/24036)) and unnamed dialogs ([#24037](https://github.com/galaxyproject/galaxy/issues/24037)). These are discovery examples, not a current list of unfixed code: shared-control and form repairs landed in [#24046](https://github.com/galaxyproject/galaxy/pull/24046), although those issue records remain open at the October 20 check.
+Role/name queries and realistic API responses exposed product problems as well as test problems. Early finds included storage badge HTML ([#24031](https://github.com/galaxyproject/galaxy/issues/24031)), tooltip names ([#24035](https://github.com/galaxyproject/galaxy/issues/24035)), unnamed collapse controls ([#24036](https://github.com/galaxyproject/galaxy/issues/24036)) and unnamed dialogs ([#24037](https://github.com/galaxyproject/galaxy/issues/24037)). Repairs landed in [#24046](https://github.com/galaxyproject/galaxy/pull/24046) and [#24285](https://github.com/galaxyproject/galaxy/pull/24285).
 
-The current strict browser audit still exposes unnamed controls, label associations, nested interactive elements, contrast and target-size failures. Many stories share a control, so story failures must be grouped before treating them as separate defects. The UserDeletion error-code example above remains in the current prototype. Product fixes are kept separate from the test migration; the existing release accessibility follow-up branch also remains independent.
+After the last rebase, 124 stories failed an accessibility check and 7 logged a warning. Many shared a cause: buttons nested inside clickable cards and history items, unlabelled fields, small icon buttons, low contrast. 🌿[fix_client_a11y_warnings](https://github.com/jmchilton/galaxy/tree/fix_client_a11y_warnings) fixes them in the components. Product fixes stay out of the test migration's own commits.
+
+Still open: the UserDeletion error code above, and the contrast of green, yellow and orange buttons, which is a theme decision.
 
 ## Visual checks could protect future migrations
 
@@ -248,63 +250,52 @@ The same states used for interaction tests can expose inaccessible controls. A m
 
 The combined prototype checks rendered content, including body-level teleports, against automated accessibility rules including WCAG 2.2 AA. Desktop, narrow-panel and mobile presets also make it easier to inspect the UI at different sizes. These are useful checks, not a claim of complete accessibility or a screenshot matrix.
 
-Strict failures remain, and historical per-story exceptions need reassessment now that some fixes are upstream. Adopting this approach means dealing with those findings and adding browser CI. The current unit job does not run the plays or accessibility checks.
-
-<details>
-<summary>Accessibility configuration and existing exceptions</summary>
-
-The global setting is `parameters.a11y.test: "error"`. The 121 per-story `todo` annotations are retained historical exceptions, not a newly verified list of necessary workarounds. Some correspond to fixes now upstream; the current 150 known failing stories also include additional states and newer markup. These are not all new regressions or all leftovers from the initial audit.
-
-`todo` shows warnings in Storybook but produces no accessibility diagnostics in CLI/CI; it also stops future violations in that story from failing the command. Each exception needs review before it can be removed. No new TODOs or disabled rules were added to make this rebase pass. In Storybook's test widget, enable the Accessibility checkbox when running component tests. [Storybook accessibility testing](https://storybook.js.org/docs/writing-tests/accessibility-testing).
-
-</details>
+Every story is held to these checks. Earlier versions of this branch excused 121 stories; the fixes made those exceptions unnecessary, so they are gone. A story can still be marked `todo` while a fix is pending, but that hides every violation in it from CI, so the README asks for the rule to be named and the marker removed with the fix.
 
 ## Costs
 
-### CLI runtime
+### Runtime
 
-An earlier local comparison took about **8 seconds longer overall (12%)**. Moving checks out of units offsets much of the browser cost.
-
-That benchmark used a smaller catalog and excluded accessibility checks; it does not predict the current combined branch's runtime.
+All 592 stories take three to four minutes on a 4-core Linux machine, accessibility checks included. An earlier comparison, with a smaller catalog and no accessibility checks, took about 8 seconds longer than the unit tests it replaced (12%).
 
 ### Other costs
 
-- **A new CI job.** Stories and plays need a browser job (`pnpm test:browser`, Playwright Chromium). The existing `unit` job is unchanged.
+- **Longer CI.** The client unit job also installs Chromium and runs `pnpm test:browser`.
 - **More tooling to maintain.** Storybook, its testing and accessibility addons, API mocking and Playwright become part of the client development setup.
-- **Review size.** The catalog now spans 100 story files. Stories and combined play/accessibility remain separate review layers. Shared infrastructure comes first; per-test commits group the relevant stories, plays and annotations so a reviewer can take a smaller slice.
+- **Review size.** The catalog now spans 100 story files. Each commit holds one component's stories, plays and remaining unit tests, so a reviewer can take a smaller slice. The infrastructure is its own branch, 🌿[vitest_story_foundation](https://github.com/jmchilton/galaxy/tree/vitest_story_foundation).
 
 <details>
-<summary>Validation details and branch snapshot — October 20</summary>
+<summary>Branch layers and validation — December 27</summary>
 
-The published prototype is `jmchilton/vitest_story_play` at `a2acdefc35b`, above `vitest_stories` at `bf693b79ac9` and readability at `390b78fc122`. Play and accessibility are one maintained lane. Framework infrastructure comes first; consumer-specific helpers and fixtures arrive with their first consuming test, alongside its plays and accessibility annotations. This RFC is a work in progress; the strict browser gate is not all green.
+Each branch builds on the one above it:
 
-| Evidence | Current result |
+| Branch | Commits | What it holds |
+| --- | ---: | --- |
+| #25547 | 1 | Row spacing for checkboxes, switches and radios |
+| `fix_client_a11y_warnings` | 21 | Accessibility and warning fixes in the client |
+| `vitest_story_foundation` | 14 | Storybook, browser CI, guidance and first examples |
+| #24038 | 388 | Readability |
+| `vitest_story_play` | 99 | Stories and plays |
+
+| Check | Result |
 | --- | --- |
-| Story catalog exercised by the browser run | 100 files / 583 collected story tests |
-| Combined lane history above stories | 1 infrastructure commit, then 95 per-test commits (GDropdownItem first) |
-| Accessibility annotations folded into their test commits | 26 story files; 121 historical per-story TODO exceptions retained |
-| Full strict browser run | 432 passing / 151 failing stories |
-| Same-source reruns of the two interaction timeouts | Both interactions complete; one then fails axe contrast |
-| Known strict axe failures across those runs | 150 distinct stories, not 150 distinct bugs |
-| Affected composed-story unit checks for the accessibility layer | 9 files / 128 tests pass |
-| Full types, scoped style checks and static Storybook build | Pass |
+| Stories in Chromium, strict accessibility | 592 of 592 pass, no exceptions |
+| Unit tests | 7,620 pass, 1 skipped |
+| Type-check, lint, formatting | Pass |
 
-Some full-run interaction timeouts pass in isolated reruns, but strict accessibility failures remain. Consolidation added no exception or disabled rule.
-
-These counts describe collected cases and validation results, not line or branch coverage. Several old unit cases can become one multi-step play; a rendered story without a play is not an equivalent interaction test. Code moves into stories and helpers rather than simply vanishing, and upstream regression tests can still require a unit file after older cases move out.
-
+These counts are cases, not coverage. Several old unit tests can become one play, and a story without a play only checks that the state renders cleanly.
 
 </details>
 
 <details>
 <summary>How conversions preserve the checks</summary>
 
-Each component test goes through two passes, one commit each.
+Each component test goes through two passes, kept as one commit.
 
 - **Story pass.** Setup moves into a `.stories.ts` file beside the component. Each story is a state worth looking at, named for that state, and API requests are answered by typed MSW handlers. The test still runs in happy-dom, but it now mounts those composed stories, so the states a developer browses and the states the test checks are the same objects.
 - **Play pass.** Every check whose result a user can see moves into a play function on a story. It queries by role and label, in real Chromium. Checks about spies, request payloads or timing stay in vitest.
 
-The conversion process calls for deliberate-break checks: the play must fail at the step it claims. Claims of stronger coverage need an old-green/new-red comparison, and independent review checks that original assertions still have a home. These are verification requirements, not a guarantee that every rendered story has an interaction check. The latest consolidation only reorganized history and preserved the previously tested source tree exactly.
+The conversion process calls for deliberate-break checks: the play must fail at the step it claims. Claims of stronger coverage need an old-green/new-red comparison, and independent review checks that original assertions still have a home. These are verification requirements, not a guarantee that every rendered story has an interaction check.
 
 </details>
 

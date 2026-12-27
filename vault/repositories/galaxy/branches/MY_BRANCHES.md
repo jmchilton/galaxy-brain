@@ -61,6 +61,7 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
+- [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:fix_client_a11y_warnings?expand=1).
 - [`empty_collection_matching_26_2`](active/empty_collection_matching_26_2/index.md) — Refuse to link an empty collection with one of a different structure. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:empty_collection_matching_26_2?expand=1).
 - [`workflow_test_collection_types_26_2`](active/workflow_test_collection_types_26_2/index.md) — Tests declare the collection types they pass to workflow inputs. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workflow_test_collection_types_26_2?expand=1).
 - [`first_contribution_check`](active/first_contribution_check/index.md) — Asks first-time contributors how they use Galaxy; CI checks PRs for the license line and first PRs for the template. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:first_contribution_check?expand=1).

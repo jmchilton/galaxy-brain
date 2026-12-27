@@ -1,19 +1,19 @@
 ---
 upstream_base_branch: dev
-parent_branch: stacked_checkbox_target_size
+parent_branch: fix_client_a11y_warnings
 ---
 # Client test readability and Storybook foundation
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1) (includes the parent's commit)
+- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1) (includes its parents' commits)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/vitest_story_foundation)
 
 ## Status
 
-Polished (2026-12-27, gx_standing session) and waiting for John's final review at `8d3fbd1c46a`, on [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md).
+Polished (2026-12-27, gx_standing session) and waiting for John's final review at `3c853a07141`, on [`fix_client_a11y_warnings`](../fix_client_a11y_warnings/index.md).
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
-Fork CI on `8d3fbd1c46a` is queued.
+Fork CI on `3c853a07141` is queued.
 
 ## For review
 
@@ -37,6 +37,10 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 - 2026-12-26 John: rebase, harden and polish this branch without opening a PR; then rebase `vitest_readability` onto it and `vitest_story_play` onto that.
 
 - 2026-12-27 John: the switch accessibility fix goes into its own bug-fix branch, and this branch is rebased onto that.
+
+## Rebased onto the accessibility fixes — 2026-12-27
+
+Previous head `8d3fbd1c46a` is at `refs/archive/restack-20261227/vitest_story_foundation`. The 14 commits are unchanged except for the `vue-multiselect` patch hash in the lockfile. Browser tests 10 of 10, the 8 specs it touches (46 tests) and type-check pass; the full suite ran on the two lanes above.
 
 ## Rebased onto dev — 2026-12-26
 

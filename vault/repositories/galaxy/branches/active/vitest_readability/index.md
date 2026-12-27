@@ -7,9 +7,16 @@ child_branches:
 ---
 # vitest_readability
 
-Status: `ci_wait` (2026-12-27) — rebased onto the hardened [`vitest_story_foundation`](../vitest_story_foundation/index.md); head `ca8d8aa9f93` pushed, new-head CI pending. Base: `dev`, via the foundation. Draft [PR #24038 — Rewrite Client Tests toward Readability](https://github.com/galaxyproject/galaxy/pull/24038).
+Status: `ci_wait` (2026-12-27) — rebased onto the hardened [`vitest_story_foundation`](../vitest_story_foundation/index.md); head `cef313a3b55` pushed, new-head CI pending. Base: `dev`, via the foundation. Draft [PR #24038 — Rewrite Client Tests toward Readability](https://github.com/galaxyproject/galaxy/pull/24038).
 
 Rewrites client and Tool Shed frontend tests for readability, shared fixtures and stronger assertions.
+
+## Rebased onto the accessibility fixes — 2026-12-27
+
+Follows [`fix_client_a11y_warnings`](../fix_client_a11y_warnings/index.md), through the foundation (`3c853a07141`). All 388 commits kept. Previous head `ca8d8aa9f93` is at the local ref `refs/archive/restack-20261227/vitest_readability`.
+
+- **Conflicts:** 10 specs. Five more merged cleanly but called helpers this lane had renamed: DatasetCopy, FormDrilldown, InteractiveTools, GroupForm and LibraryEditField. The fix branch's new tests are all here, in this lane's style; LibraryEditField's is covered by the existing toggle test.
+- **Checks:** 821 unit files (7,818 passed, 1 skipped), type-check (client and `packages/ui`), lint and prettier.
 
 ## Rebased onto the hardened foundation — 2026-12-27
 

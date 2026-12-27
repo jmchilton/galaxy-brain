@@ -1,5 +1,7 @@
 # Make client tests easier to review with Storybook
 
+> Snapshot from October 20, 2026. The current text is the description of [#24300](https://github.com/galaxyproject/galaxy/pull/24300).
+
 [Presentation: client testing and review time](https://jmchilton.net/slides/client-testing/#/4)
 
 - **Review behavior directly.** Open a component state and watch its test run step by step.
