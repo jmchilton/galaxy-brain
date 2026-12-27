@@ -1,19 +1,21 @@
 ---
 upstream_base_branch: release_26.2
 related_records: galaxy/issues_incubator/gtn_webhook_proxy_probe_always_passes
+pr_title: "[26.2] Fix the GTN webhook's proxy check, which always passes since #22136"
+pr: 25549
 ---
 # Open the real GTN in tutorial mode when Galaxy doesn't proxy it
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:gtn_webhook_proxy_probe_26_2?expand=1)
+- [PR #25549](https://github.com/galaxyproject/galaxy/pull/25549)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/gtn_webhook_proxy_probe_26_2)
 
 ## Status
 
-Polished 2026-12-27 and ready for John's final review: 3 commits on `release_26.2`, head `bbc994e0150`; see the [polish debrief](polish_debrief.md).
+Head `bbc994e0150` on `release_26.2`: John reviewed `2aad4f84eab`, then had the admin doc change dropped before launching the PR open.
 
-No PR.
+Draft [#25549](https://github.com/galaxyproject/galaxy/pull/25549) opened 2026-12-27.
 
-Fork CI passes on this head, the three new browser tests included; only macOS startup is red.
+CI is pending; fork CI passed on `2aad4f84eab` apart from macOS startup.
 
 ## Scope
 

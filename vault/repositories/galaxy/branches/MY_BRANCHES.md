@@ -40,6 +40,7 @@ None yet.
 
 ## Draft Galaxy PRs — waiting for CI (`ci_wait`)
 
+- [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a nested Galaxy "Page not found", when the GTN isn't proxied. [#25549](https://github.com/galaxyproject/galaxy/pull/25549).
 - [`stacked_checkbox_target_size`](active/stacked_checkbox_target_size/index.md) — Stacked checkboxes, switches and radios sit 24px apart (WCAG 2.2 target size). [#25547](https://github.com/galaxyproject/galaxy/pull/25547).
 - [`tool_help_relative_images`](active/tool_help_relative_images/index.md) — Relative tool help images (Markdown/RST, shed and local) via new `/api/tools/{id}/help_image`. [#25077](https://github.com/galaxyproject/galaxy/pull/25077).
 - [`wf_tool_state`](active/wf_tool_state/index.md) — Adds gxwf CLI tooling for validating and converting stateful workflows. [#22996](https://github.com/galaxyproject/galaxy/pull/22996). Rebased 2026-11-09 at `6c670761a20`.
@@ -135,7 +136,6 @@ None yet.
 - [`issue_23521_conditional_case_resolution`](active/issue_23521_conditional_case_resolution/index.md) — Rejects conditional cases that resolve to nothing instead of running the last when-case (#23521). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:issue_23521_conditional_case_resolution?expand=1).
 - [`issue_24389_reject_duplicate_test_params_26.2`](active/issue_24389_reject_duplicate_test_params_26.2/index.md) — Conflicting duplicate tool-test params error at load from 26.2 (#24389). Stacked on the 26.1 lint branch. [Open PR](https://github.com/jmchilton/galaxy/compare/issue_24389_lint_duplicate_test_params_26.1...issue_24389_reject_duplicate_test_params_26.2?expand=1).
 - [`editor_subworkflow_map_over_tests`](active/editor_subworkflow_map_over_tests/index.md) — Editor honors a subworkflow input's declared collection type; tests pin how a subworkflow step maps over a list. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:editor_subworkflow_map_over_tests?expand=1)
-- [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a nested Galaxy "Page not found", when the GTN isn't proxied. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:gtn_webhook_proxy_probe_26_2?expand=1).
 
 ## Galaxy branches — approved, opens when green (`branches_need_pr`)
 
