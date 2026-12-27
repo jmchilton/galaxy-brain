@@ -9,7 +9,7 @@ Codex's sandbox cannot run commands on this host, so a first run saw no diff and
 ## Acted on
 
 - **An open tool panel stuck on "Loading Toolbox"** (P1, confirmed). The performance challenge had found and fixed this on its own in `af3b874066d`, after the reviewed range.
-- **A request sent before `invalidate()` could cache its stale answer** (P2, confirmed). Fixed in `1dbdbd8e557`: the store asks again when `invalidate()` ran while a tools, sections or tags request was out. The new store test fails without the fix.
+- **A request sent before `invalidate()` could cache its stale answer** (P2, confirmed). Fixed in `1dbdbd8e557`: the store asks again when `invalidate()` ran while a tools, sections or tags request was out. The new store test fails without the fix. My first version had a type error that vitest doesn't catch; the quality review found and fixed it.
 - **`install_button(index)` counted Install buttons, not revisions** (P2, confirmed). Fixed in `04aed93f947`: `install_button` and `uninstall_button` now take the revision's row. Both selectors match the right element at each step in DOM dumped from a vitest mount; they are unverified in a browser, like the rest of `test_admin_toolshed`.
 
 ## Not acted on
