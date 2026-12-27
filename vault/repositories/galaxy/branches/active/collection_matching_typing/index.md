@@ -17,7 +17,7 @@ Status: `branches_need_decision`: polished at `1fcd0d181c0` on `dev` `7a37cb6d63
 
 No PR.
 
-Fork CI is running on `1fcd0d181c0`; locally mypy, lint, 573 unit, 46 API and 26 framework workflow tests pass.
+Fork CI on `1fcd0d181c0` is green except macOS startup, which never got a runner, and one integration job (host-services) that stopped on an HTTP 503; local results are in the [polish debrief](polish_debrief.md).
 
 [Test challenges](test_challenges_debrief.md) · [Codex](codex_review.md) · [Thermo-nuclear](thermo_nuclear_review.md) · [Baseline refactor](baseline_refactor.md) · [Scope evaluation](scope_evaluation.md) · [Re-scope](implementation_rescope_debrief.md) · [Checklist](pr_checklist.md) · [Description](pr_description.md) · [Titles](pr_titles.md) · [Tags](pr_tags.md) · [Polish](polish_debrief.md) · Earlier: [earlier_drafts/1/](earlier_drafts/1/), [earlier_drafts/2/](earlier_drafts/2/), [earlier_drafts/3/](earlier_drafts/3/), [earlier_drafts/4/](earlier_drafts/4/)
 

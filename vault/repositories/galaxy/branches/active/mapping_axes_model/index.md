@@ -17,7 +17,7 @@ Status: `branches_need_decision`: rebased onto `collection_matching_typing` `1fc
 
 No PR.
 
-Fork CI is queued on `108d7acf0da`; locally 718 unit, 227 API and 24 framework workflow tests pass, including `test_invocation_double_map_over`.
+Fork CI on `108d7acf0da` is green, including `test_invocation_double_map_over`, except macOS startup, which never got a runner.
 
 [Implementation debrief](implementation_debrief.md)
 

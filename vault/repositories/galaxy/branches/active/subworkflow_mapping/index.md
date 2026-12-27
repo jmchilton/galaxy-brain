@@ -26,7 +26,7 @@ Status: `author_work`: rebased onto `mapping_axes_model` `108d7acf0da` as 7 comm
 
 PR #23676 is an open draft against `dev`, so it shows the parents' commits too, and its description hasn't been updated for the rebase.
 
-Fork CI hasn't been checked on `833b82695e3`; local test results are in the [debrief](implementation_debrief.md#tests).
+Fork CI on `833b82695e3` is green except macOS startup, which never got a runner.
 
 [Implementation debrief](implementation_debrief.md) · [branch review of the old version](subworkflow_mapping_branch_review.md) · [tracking history](tracking_history.md)
 
