@@ -1,6 +1,6 @@
 # Open PR and branch queue
 
-Snapshot: 2026-12-26 (CWL, its first two extractions and #23676; #25547 opened). Previous 2026-12-17.
+Snapshot: 2026-12-27 (two CWL extractions abandoned). Previous 2026-12-26.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
@@ -82,8 +82,6 @@ None yet.
 - [`issue_24176_rerun_full_form_prefill`](active/issue_24176_rerun_full_form_prefill/index.md) — Prefills the expanded rerun form from the original run (server-seeded steps, inputs incl. legacy input keys, workflow settings) (#24176). Stacked on `issue_24178_subworkflow_step_params_export`; re-scoped, head `ced412c6248`; fresh CI pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/issue_24178_subworkflow_step_params_export...jmchilton:galaxy:issue_24176_rerun_full_form_prefill?expand=1).
 - [`issue_24177_rerun_step_params_full_form`](active/issue_24177_rerun_step_params_full_form/index.md) — Keeps reruns with tool step params in the expanded form, prefills simple-form settings and fixes simple-form workflow params (`replacement_params`) (#24177). Stacked on `issue_24176_rerun_full_form_prefill`; re-scoped, head `46db8f9d5b6`; fresh CI pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/issue_24176_rerun_full_form_prefill...jmchilton:galaxy:issue_24177_rerun_step_params_full_form?expand=1).
 - [`cwl_fixes_5`](active/cwl_fixes_5/index.md) — Standing branch for CWL tool and workflow conformance. PR split pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:cwl_fixes_5?expand=1).
-- [`cwl_scatter_inputs`](active/cwl_scatter_inputs/index.md) — Apply the CWL scatter method only to inputs listed in scatter. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:cwl_scatter_inputs?expand=1).
-- [`cwl_output_collection_polling`](active/cwl_output_collection_polling/index.md) — Avoid waiting on the whole history for each completed CWL output element. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:cwl_output_collection_polling?expand=1).
 - [`wes_api_fixes_26_0`](active/wes_api_fixes_26_0/index.md) — WES fixes: boolean `use_cached_job`, anonymous 403, idempotent cancel, no leftovers, null outputs, spec paging. Hardened READY (re-scoped). Base `release_26.0`, head `67305c6d0a1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:wes_api_fixes_26_0?expand=1).
 - [`tes_task_state_polling`](active/tes_task_state_polling/index.md) — Pulsar TES runner fails jobs whose TES task dies before Pulsar reports; cancelling an ended task counts as done. Hardened READY; watches keyed by TES URL and task id. Base `release_26.2`, head `54d2aa613df`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:tes_task_state_polling?expand=1).
 

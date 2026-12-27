@@ -2,8 +2,6 @@
 upstream_base_branch: dev
 related_records:
   - galaxy/branches/subworkflow_mapping
-  - galaxy/branches/cwl_scatter_inputs
-  - galaxy/branches/cwl_output_collection_polling
 ---
 # cwl_fixes_5
 
@@ -22,4 +20,5 @@ Last recorded CI passed CWL conformance and Docker integration but failed API an
 ## Decisions
 
 - Choose the PR split after replaying subworkflow mapping and running conformance tests.
-- [Subworkflow mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md) supplies the generic behavior needed to replace CWL's local mapping code. Independent extractions target `dev`.
+- [Subworkflow mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md) supplies the generic behavior needed to replace CWL's local mapping code.
+- 2026-12-27 — John abandoned the two standalone extractions. Keep supporting parser and test harness changes with the workflow feature they enable. See the [execution baseline](../../../../../agents/gx_standing/standing_branches/cwl_fixes_5/scatter_baseline.md) before splitting.
