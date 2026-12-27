@@ -104,12 +104,12 @@ None yet.
 
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
-- [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:fix_client_a11y_warnings?expand=1).
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 - [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. Hardened with both scope additions, head `500976102fa`; polish not launched yet. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_standalone_package?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
+- [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:fix_client_a11y_warnings?expand=1).
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).

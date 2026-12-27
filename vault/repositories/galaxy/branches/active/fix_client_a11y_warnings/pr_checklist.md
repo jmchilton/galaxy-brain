@@ -3,7 +3,7 @@ Run via Claude Opus 5.6 at high effort.
 - [x] What does the user see when it fails? Nothing new: the branch adds no requests or error messages, and existing ones are unchanged.
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
 - [x] Are unit tests not just testing the literal implementation? Yes. They look for roles, names and labels, and run the real chart library and form fields.
-- [x] Are baseline tests in their own leading commits (if applicable)? Yes, in the first commit, `6e74c14cf11`.
+- [x] Are baseline tests in their own leading commits (if applicable)? Yes, in the first commit, `1dd798e1bd7`.
 - [x] Are the comments free of excess archeology? Yes.
 - [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? N/A
 - [x] Which existing workflows change behavior (if any)? None. Only labels, button tooltips, spacing and card focus change in the editor and the workflow list.

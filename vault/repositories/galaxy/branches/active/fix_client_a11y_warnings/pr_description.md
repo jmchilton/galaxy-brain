@@ -1,8 +1,8 @@
-Follow-up to 🔀 #25547 - fix the accessibility failures and console warnings that rendering Galaxy's client components one by one brought up.
+Follow-up to 🔀 #25547 - fix accessibility failures and console warnings found by rendering Galaxy's client components on their own.
 
-In Galaxy today, a history item is a button that contains other buttons: display, edit, delete, a checkbox and tags. So is every clickable card, and so are the tool panel's section titles. HTML doesn't allow that, and screen readers can flatten the whole item into one button, hiding the controls inside it. Other parts have no name at all: the checkbox that selects a history item is announced only as "button".
+In Galaxy today, a history item is a button that contains other buttons: display, edit, delete, a select box and tags. So are the cards in **My Histories** and **My Workflows**, and the section titles in tool search. Web standards don't allow controls inside a button: assistive technology may treat everything in it as plain text, so a screen reader can miss them. Other controls have no name at all: the select box on a history item is announced only as "button".
 
-Galaxy's E2E tests already run axe, but only on an empty history panel. With items in it, the same check fails before this change:
+Galaxy's E2E tests already run axe on the history panel, but only while it is empty. With items in it, the same check fails before this change:
 
 | axe check in E2E tests, "moderate" and up | Before | After |
 | --- | --- | --- |
@@ -11,37 +11,18 @@ Galaxy's E2E tests already run axe, but only on an empty history panel. With ite
 
 ❌ fails, ✅ passes, ⚠️ one known failure left. The history panel's closed "switch to history" dialog repeats the cards' ids. This PR doesn't change that dialog, so the new test excludes the rule by name.
 
-The component stories on 🌿[vitest_story_play](https://github.com/jmchilton/galaxy/tree/vitest_story_play) go further. They render components on their own in Chromium, run axe with contrast and target size switched on, and fail on console warnings. Run with and without this change:
+The component stories on 🌿[vitest_story_play](https://github.com/jmchilton/galaxy/tree/vitest_story_play) go further. They render components on their own in Chromium, add axe's check for WCAG 2.2 target sizes, and fail on console warnings. Run with and without this change:
 
 | 592 stories | Without | With |
 | --- | --- | --- |
-| Accessibility failures | 109 | 0 |
-| Console warnings | 7 | 0 |
-| Interactions that look for the new names and markup | 11 | 0 |
+| Stories that fail axe | 109 | 0 |
+| Stories with console warnings | 7 | 0 |
 
-<details><summary>Accessibility failures by axe rule</summary>
+The most common failures were small targets, nested controls, missing labels and low contrast. Small targets, low contrast and links marked only by colour affect sighted people too.
 
-| Rule | Stories failing without the change |
-| --- | --- |
-| `target-size` | 50 |
-| `nested-interactive` | 25 |
-| `label` | 23 |
-| `color-contrast` | 21 |
-| `link-in-text-block` | 7 |
-| `empty-heading`, `empty-table-header`, `button-name` | 6 each |
-| `list`, `listitem` | 5 each |
-| `summary-name` | 4 |
-| `scrollable-region-focusable` | 3 |
-| `aria-progressbar-name` | 2 |
-| `heading-order` | 1 |
+***The new E2E checks cover history items and history cards only.*** The 24px sizes have no automated check until the component stories land.
 
-A story can fail several rules, and a shared component fails in every story that uses it, so these aren't counts of separate defects. Both runs include #25547.
-
-</details>
-
-***Mouse, keyboard and drag-and-drop work as they did, apart from the bugs fixed below.*** New E2E tests cover keyboard use, shift-click ranges, deleting collections and the tool panel's section buttons. They are in the first commit and pass there too, before any of the fixes.
-
-![History panel while selecting, before and after: the icons sit slightly further apart and the rows are a few pixels taller](screenshots/history_items_before_after.png)
+***Mouse, keyboard and drag-and-drop work as before, apart from the bugs fixed below and a few tab stops that did nothing.*** New E2E tests cover keyboard use, shift-click ranges, deleting collections and the tool panel's section buttons. Their behaviour checks are in the first commit and pass there too, before any of the fixes.
 
 ## What changed
 
@@ -49,24 +30,28 @@ A story can fail several rules, and a shared component fails in every story that
 | --- | --- |
 | Cards, history items, activity settings, tool sections | Controls no longer sit inside a button |
 | Forms, tables, charts, progress bars, drilldowns | Missing names and labels; no empty headings |
-| Activity bar, job and dataset details, multiselect | Valid list markup |
-| Red buttons, page diffs, tool source, code rows | Text contrast of at least 4.5:1 |
+| Activity bar, job details, multiselect | Valid list markup |
+| Filled red buttons, page diffs, tool source, code rows | Text contrast of at least 4.5:1 |
 | Small icon-only buttons and links | At least 24 by 24px, or that much spacing |
 | `FormSelect`, the paired list builder, data dialog search | Console warnings gone |
 
-There is one commit per area, after a commit of baseline tests and three of refactoring, so it can be read commit by commit.
+There is one commit per area, after a commit of baseline tests and three of refactoring, so it can be read commit by commit. About a third of the files are tests. History items and cards need the closest look.
 
-***This doesn't make Galaxy fully accessible.*** It fixes what the component stories found. Known gaps left for later: green, yellow and orange buttons are still below 4.5:1, bar chart legends can't be reached with the keyboard, and the drag handle beside panels is 6px wide.
+***This doesn't make Galaxy fully accessible.*** It fixes what the component stories found. Known gaps left for later: green, yellow and orange buttons are still below 4.5:1, transparent red ones are just below it on grey (4.49:1), bar chart legends can't be reached with the keyboard, and the drag handle beside panels is 6px wide.
 
 ## What people will notice
 
-- **Links in rendered text are underlined**: tool help, notifications, citations, library descriptions. Until now only their colour set them apart.
+***Nothing is redesigned.*** Links in rendered text are underlined and some icons moved. The rest is a few pixels of spacing and slightly darker text.
+
+![History panel while selecting, before and after: the icons sit slightly further apart and the rows are a few pixels taller](screenshots/history_items_before_after.png)
+
+- **Links in rendered text are underlined**: pages, reports, tool help, notifications, library descriptions. In most places only their colour set them apart until now.
 
   ![Library description before and after: the link is underlined](screenshots/library_description_before_after.png)
-- **"Show full section" in tool search moved** to the right edge of the row.
+- **"Show full section" in tool search moved** to the right edge of the row, and so did a section's own links.
 
   ![Tool search before and after: the filter icon moved from beside the section name to the right edge](screenshots/tool_section_actions_before_after.png)
-- **Screen readers announce a card by its title**, and a history item by its number and name, with whether it is expanded or selected.
+- **Cards are named by their title** for screen readers, and history items by number and name, with whether they are expanded or selected.
 
 <details><summary>Smaller visible changes</summary>
 
@@ -74,11 +59,11 @@ There is one commit per area, after a commit of baseline tests and three of refa
 - Deleting a collection is one menu button, not a button inside a button. The two choices are the same.
 - Drilldown options sit 6 to 8px further right, and workflow output labels about 8px.
 - A focused card has a blue border instead of a grey one.
-- Diff colours are darker.
-
-![Collection delete menu before and after: one button instead of two nested ones](screenshots/delete_collection_menu_before_after.png)
-
-![Page diff before and after: slightly darker text](screenshots/page_diff_before_after.png)
+- Added and unchanged lines in diffs are darker.
+- Small icon-only buttons are at least 24px across the client.
+- There is a small gap beside the toolbox in the Markdown editor and beside the panel in the custom tool editor.
+- Upload rows without parts no longer look clickable.
+- "(more)" in library folders is darker, and the "view" link in dataset details is underlined.
 
 </details>
 
@@ -104,7 +89,11 @@ Risks are minimal - this change doesn't lock Galaxy into particular difficult to
 
 <details><summary>Risk Review Advice</summary>
 
-The markup of history items and cards changed the most, and they carry the most behaviour: focus, arrow keys, range selection and dragging. Existing E2E tests cover dragging history items into a page and into another history. External CSS or scripts that expect `role="button"` on a history item or card will need to change.
+The markup of history items and cards changed the most, and they carry the most behaviour: focus, arrow keys, range selection and dragging. Existing E2E tests cover dragging history items into a page and into another history.
+
+Three changes reach the whole client: the 24px minimum in `GButton`, which is in the shared UI package; the underline for links in rendered HTML; and the edited `vue-multiselect` patch, which moves the listbox role and id to the element that scrolls.
+
+External CSS or scripts that rely on `role="button"` or on the old nesting in history items, cards, the activity bar or tool sections may need to change.
 
 </details>
 
@@ -125,7 +114,7 @@ Builds on 🔀 #25547, whose commit is included here until it merges. Needed by 
 - [x] What does the user see when it fails? Nothing new: the branch adds no requests or error messages, and existing ones are unchanged.
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
 - [x] Are unit tests not just testing the literal implementation? Yes. They look for roles, names and labels, and run the real chart library and form fields.
-- [x] Are baseline tests in their own leading commits (if applicable)? Yes, in the first commit, `6e74c14cf11`.
+- [x] Are baseline tests in their own leading commits (if applicable)? Yes, in the first commit, `1dd798e1bd7`.
 - [x] Are the comments free of excess archeology? Yes.
 - [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? N/A
 - [x] Which existing workflows change behavior (if any)? None. Only labels, button tooltips, spacing and card focus change in the editor and the workflow list.
@@ -138,7 +127,7 @@ Builds on 🔀 #25547, whose commit is included here until it merges. Needed by 
 
 ### ✅ [Scope Evaluation](https://github.com/jmchilton/galaxy-brain/blob/main/vault/agents/_shared/GX_PROCESS_SCOPE_EVALUATION.md)
 
-<details><summary>Keep everything as one PR, with a few related fixes added.</summary>
+<details><summary>Keep everything, with a few related fixes added. John chose one PR over splitting it.</summary>
 
 Added after the evaluation: the remaining form labels, a wrong tooltip and an empty table header, the upload batch that collapsed when a file in it was clicked, and axe checks on a filled history panel and on history cards. Left out: the activity bar no longer adds a shortcut for a dataset dropped on it, which is an older bug and not about accessibility. Button colours, a shared 24px size and one pattern for cards and history items need design decisions.
 
@@ -160,7 +149,7 @@ Fixed, among others: three copies of the page diff markup, library column labels
 
 <details><summary>Unit tests that faked browser focus were replaced by E2E tests.</summary>
 
-Seven E2E tests were added for keyboard use, range selection, deleting collections and the tool panel. Unit tests that repeated a constant or passed without the change were dropped or rewritten. Not covered: starting a range from a card whose checkbox was used before.
+Seven E2E tests were added for keyboard use, range selection, deleting collections and the tool panel. Unit tests that repeated a constant or passed without the change were dropped or rewritten. Not covered here: contrast and 24px targets, which the component stories check, and starting a range from a card whose checkbox was used before.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/fix_client_a11y_warnings/test_challenges_debrief/). Run via Claude Opus 5.6 at medium effort.
 

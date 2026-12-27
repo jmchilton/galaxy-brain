@@ -10,15 +10,20 @@ child_branches: vitest_story_foundation
 
 ## Status
 
-Hardened (2026-12-27, gx_branches session) at `1792f2ea0ec`; being polished.
+Polished 2026-12-27 at `f8987288971`; waiting for John's final review.
 
 No PR.
 
-Fork CI on `1792f2ea0ec` is queued.
+Fork CI on `f8987288971` is running.
+
+## Final review
+
+- [Description](pr_description.md), [titles](pr_titles.md), [labels](pr_tags.md), [checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), with decisions left for John
 
 ## What it fixes
 
-The stories on [`vitest_story_play`](../vitest_story_play/index.md) failed 124 accessibility checks and raised 7 console warnings. These are the causes that lie in the client itself, one commit each:
+The stories on [`vitest_story_play`](../vitest_story_play/index.md) fail axe in 109 of 592 cases without this branch, and 7 raise console warnings. These are the causes that lie in the client itself, one commit each:
 
 - Cards, history items, activity settings, tool section titles: controls nested inside another button.
 - Activity bar, job and dataset details: invalid list markup.
@@ -30,7 +35,7 @@ The stories on [`vitest_story_play`](../vitest_story_play/index.md) failed 124 a
 
 ## Checks
 
-At `1792f2ea0ec`: type-check, lint, formatting and the specs of everything changed pass locally, and so do the new and related E2E tests with Playwright. The full unit and E2E suites run in fork CI. The history was rewritten, so the three story branches on top still sit on `56acc51099e` and need a rebase; interface changes for them are in [thermo_nuclear_review.md](thermo_nuclear_review.md).
+Type-check, lint, formatting and the specs of everything changed pass locally, and so do the new and related E2E tests with Playwright. The full unit and E2E suites run in fork CI. The history was rewritten, so the three story branches on top still sit on `56acc51099e` and need a rebase; interface changes for them are in [thermo_nuclear_review.md](thermo_nuclear_review.md).
 
 ## What people can notice
 
@@ -40,13 +45,13 @@ At `1792f2ea0ec`: type-check, lint, formatting and the specs of everything chang
 - Tool section link and filter icons sit at the right edge of the row.
 - Upload rows without parts no longer look clickable, and clicking a file in an upload batch no longer collapses the batch.
 - Page proposal diffs show the last line of a page that doesn't end in a newline.
-- Diff colours are darker.
+- Added and unchanged lines in diffs are darker.
 - Screen readers announce a card by its title.
 
 ## Before a PR
 
-- Finish polishing.
 - Rebase the story branches on top.
+- #25547 merges first, or its commit is reviewed here.
 
 ## Found and left alone
 
@@ -57,6 +62,7 @@ At `1792f2ea0ec`: type-check, lint, formatting and the specs of everything chang
 - Rows of a `FormValueList` have no names of their own; the list is named by its title.
 - "Show full section" in tool search can list the wrong section: it matches `panel_section_name`, which is empty for a tool listed both inside and outside a section. Also on dev.
 - History cards share ids with the cards in the closed "switch to history" dialog (axe `duplicate-id-active`). Same on dev; excluded by name in the new E2E check.
+- `GCollapse` never finishes closing when it is closed within a few milliseconds of opening: an 8px strip and the content stay. Older bug in galaxy-ui; tests should wait for `details_expanded` before closing a history item.
 - `GCard` stands for itself with an overlay button, history items with a focusable group. Unifying them is a design question.
 
 ## Decisions
