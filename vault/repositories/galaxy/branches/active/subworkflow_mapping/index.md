@@ -33,7 +33,7 @@ Fork CI on `833b82695e3` is green except macOS startup, which never got a runner
 
 ## Open questions
 
-1. Should Galaxy store the axes of step outputs in the database now, or plan earlier steps again in each scheduling round? The third commit does the latter without a schema change and passes the recovery tests. Recommended: leave the migration (`8a6fb892d58`) out of the first PR, if a test with a pause and one with inner lists of different lengths over several rounds pass without it.
+1. Should Galaxy store the axes of step outputs in the database now, or plan earlier steps again in each scheduling round? `1e1089cdfe9` does the latter without a schema change and passes the recovery tests. Recommended: leave the migration (`8a6fb892d58`) out of the first PR, if a test with a pause and one with inner lists of different lengths over several rounds pass without it.
 2. What should a job get when a `multiple="true"` input in a mapped subworkflow has two connections? Now it gets the datasets of every execution, like on the parent. Recommended: only those of its own execution, as a separate fix.
 3. Should a call be able to take one `list:list` both by dataset and by inner list? It fails in the outer workflow, on the parent too, but works for `list:paired`. Recommended: yes, as a fix to matching in the parents.
 4. What should a tool request record for a step whose inputs are on different axes? It now says that all of them are linked. Recommended: decide before anything reruns jobs from it; until then record the inputs of such steps as not captured.

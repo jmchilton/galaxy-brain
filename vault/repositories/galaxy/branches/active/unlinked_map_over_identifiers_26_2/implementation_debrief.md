@@ -19,7 +19,7 @@ A first version sorted all unlinked inputs outermost. A probe showed that it mis
 
 - `test_map_over_linked_and_unlinked_collections` fails on `release_26.2` in all three request formats, and passes here.
 - `test_tools.py` map-over, multirun, linked and batch tests: 29 passed.
-- `test_tool_execute.py` unlinked, multirun and map-over tests: 43 passed. The rest of the file is being rerun on the final code.
+- `test_tool_execute.py` unlinked, multirun and map-over tests: 43 passed. The rest of the file: 106 passed.
 - Unit, tools and dataset collections: 1286 passed, 1 skipped, 2 xpassed.
 - mypy on the changed modules: no errors in them; ruff, black and isort clean.
 - Run with a virtualenv borrowed from another worktree, slightly older than this base's pins.

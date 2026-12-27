@@ -9,9 +9,11 @@ related_records: galaxy/branches/mapping_axes_model
 
 ## Status
 
-Implemented: `f360a62d956`, one commit on `release_26.2` `6724495c325`; not pushed until its last test run passes. [Debrief](implementation_debrief.md).
+Implemented and pushed: `f360a62d956`, one commit on `release_26.2` `6724495c325`; not hardened or polished. [Debrief](implementation_debrief.md).
 
 No PR.
+
+Fork CI is running.
 
 ## Open question
 
