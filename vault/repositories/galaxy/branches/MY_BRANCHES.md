@@ -24,6 +24,7 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned). Previous 2026-12-26.
 - [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows instead of stopping at the first; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538).
 - [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [#25539](https://github.com/galaxyproject/galaxy/pull/25539).
 - [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read numbers, dates and booleans as text; typed columns match text files. [#25540](https://github.com/galaxyproject/galaxy/pull/25540).
+- [`selenium_workflow_preview_import_26.2`](active/selenium_workflow_preview_import_26.2/index.md) — Missing 26.2 tests: public workflow import from its preview and `run_form=true` TRS launch links. [#25551](https://github.com/galaxyproject/galaxy/pull/25551).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
@@ -109,7 +110,6 @@ None yet.
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
 - [`backport_24113_icon_listeners_26_2`](active/backport_24113_icon_listeners_26_2/index.md) — Backport #24113 to 26.2 (FontAwesome icon click handlers work again) and fix swapping a pair in the paired list builder. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:backport_24113_icon_listeners_26_2?expand=1).
-- [`selenium_workflow_preview_import_26.2`](active/selenium_workflow_preview_import_26.2/index.md) — Missing 26.2 tests: public workflow import from its preview and `run_form=true` TRS launch links. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:selenium_workflow_preview_import_26.2?expand=1).
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).

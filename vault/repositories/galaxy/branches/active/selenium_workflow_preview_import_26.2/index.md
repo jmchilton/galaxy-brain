@@ -1,18 +1,22 @@
 ---
 upstream_base_branch: release_26.2
+pr_title: "[26.2] Test public workflow import from the preview and TRS launch links that open the run form"
+pr: 25551
 ---
 # Public workflow preview/import and TRS run-form launch tests
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:selenium_workflow_preview_import_26.2?expand=1)
+- [PR #25551](https://github.com/galaxyproject/galaxy/pull/25551)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/selenium_workflow_preview_import_26.2)
 
 ## Status
 
-Polished and ready for John's final review at `d7af0650dd1`: tests and helpers only, no code change since hardening.
+Approved by John (PR-open launch, 2026-12-27) at `d7af0650dd1`.
 
-PR not opened.
+[#25551](https://github.com/galaxyproject/galaxy/pull/25551) is open, not draft, against `release_26.2`.
 
-Fork CI on `d7af0650dd1`: Playwright and Integration Selenium pass, the new published-workflow tests included; the Tool framework red is GitHub's raw file host answering 503, macOS startup got no runner, and Tool form harness is still queued.
+Fork CI greenish: Tool framework red is GitHub's raw file host answering 503 (3 deferred-data tool tests), macOS 3.11 startup never got a runner.
+
+The published Human Review cites `ef7bf72fdea`, a snapshot from before the re-scope onto #24618; `d7af0650dd1` was not in that review.
 
 ## Decisions
 
