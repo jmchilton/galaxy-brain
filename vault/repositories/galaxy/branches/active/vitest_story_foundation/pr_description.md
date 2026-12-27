@@ -1,10 +1,10 @@
-Groundwork for 🔀 #24300 - add Storybook to the client, so reviewers can open a component, watch its test run step by step, and have it checked for accessibility in a real browser.
+Groundwork for 🔀 #24300 - add Storybook to the client, so a reviewer can see what a component test does instead of picturing it from the code.
 
 ![Storybook playing a history export test: the wizard on its last step, with each click and check listed below it](screenshots/storybook-wizard-play.png)
 
-This is a client test. Each line under **Interactions** is a step you can click to see the wizard as it was at that point. CI runs the same story in Chromium.
+This is a client test in Storybook, a page you run locally that shows components on their own, with mocked API responses and no Galaxy server. Each entry on the left is a *story*: one component in one state, often with a test that clicks through it. Each line under **Interactions** is a step you can click to see the wizard as it was at that point. CI runs the same stories in Chromium and checks them for accessibility.
 
-Today a reviewer has to picture that screen from the test code. This is the history export wizard's Zenodo test before and after:
+Without it, a reviewer has to picture those screens from the code. Here is another of the wizard's tests, before and after:
 
 ```ts
 // before
@@ -37,25 +37,29 @@ export const PrefersUserZenodo: Story = {
 };
 ```
 
-The old test passed even if no Zenodo card was shown. The new one fails unless the name is visible on the page. The wizard's tests went from 474 lines to 194, stories included.
+The old test passed even if no Zenodo card was shown. The new one fails unless the name is visible on the page. Ten of the wizard's 14 old tests skipped a click or a check like this when an element was missing.
 
-***No product code changes, and nothing else has to be converted.*** Unit tests remain the place for logic, request details and timing.
+***Everything those 14 tests checked is still checked, except two markup details:*** an input's CSS class, and the attribute that the Selenium export tests use to pick a format. The tests went from 474 lines to 194, stories included.
+
+***No product code changes, and merging this doesn't commit Galaxy to the 600-file conversion in #24300.*** Existing tests can stay as they are.
+
+***Stories don't replace the Selenium and Playwright tests, which run against a real Galaxy server.*** Unit tests remain the place for logic and for anything a user can't see.
 
 ## What you get
 
 | Command, from `client/` | What it does |
 | --- | --- |
-| `pnpm storybook` | Browse the stories and replay their tests |
+| `pnpm storybook` | Browse the stories and replay their tests on your machine; there is no hosted copy |
 | `pnpm test:browser` | Run every story in Chromium, as CI does |
 | `pnpm test` | Unit tests only, as before |
 
-A story fails when a step fails, or when it breaks a WCAG 2.2 AA or axe best-practice rule, logs a console warning or error, or calls an API that it didn't mock. Two components are converted as examples: `GDropdownItem` and `HistoryExportWizard`.
+A story fails when it doesn't render, a step fails, or it makes a Galaxy API request that nothing mocks. It also fails on console warnings and errors, as unit tests do, and when axe finds a WCAG 2.2 AA or best-practice problem in its final state. No screenshots are compared. Two components are converted as examples: `GDropdownItem` and `HistoryExportWizard`.
 
-***The browser tests block CI from the start.*** They took about 20 seconds on my fork, including installing Chromium, next to 7.5 minutes for the unit tests.
+***The browser tests block CI from the start.*** In two runs on my fork they took 20 to 30 seconds, including installing Chromium, next to 6 to 8 minutes for the unit tests. The 585 stories in #24300 took 2.5 minutes. The step is six lines in `client-unit.yaml`, so it is easy to turn off if it proves flaky.
 
 <details><summary>How to read the commits</summary>
 
-Leaving out the lockfile and the copied msw worker, this is 36 files, +1056/−800. The commits read in order:
+Leaving out the lockfile and the copied msw worker, this is 36 files, +1061/−804. The commits read in order:
 
 1. **Readable tests, no Storybook (seven commits).** Guidance in the client README, then small cleanups that follow it: `parseBool`, `UserBeaconSettings`, `Register`, a shared file source factory and `GDropdownItem`.
 2. **Test support that a browser can load (three commits).** The Vue warning rules, test router and typed API mocks move out of files that only work inside a unit test run.
@@ -67,7 +71,7 @@ Leaving out the lockfile and the copied msw worker, this is 36 files, +1056/−8
 
 <details><summary>Why Storybook, and not only Vitest's browser mode?</summary>
 
-Browser mode alone would run the same checks in Chromium, but a reviewer would still have only the code to look at. With Storybook the setup has a name and can be opened, and unit tests can mount the same story instead of building their own.
+Browser mode alone could run the same steps in Chromium, but a reviewer would still have only the code to look at. A story can be opened by name, and unit tests can mount it instead of building their own setup.
 
 </details>
 
@@ -77,10 +81,11 @@ Risks are minimal while only two components use it, but going back gets harder a
 
 <details><summary>Risk Details</summary>
 
-- Eight new development dependencies, mostly Storybook, have to be kept up to date together with Vite and Vitest. None are shipped to users.
+- Eight new development dependencies, six of them for Storybook, have to be kept up to date together with Vite and Vitest. They aren't in the built client, but everyone who builds it installs them: about 80 MB more in `node_modules`.
 - Tests that moved into stories would have to be rewritten if Galaxy dropped Storybook.
 - Developers have to learn a second way to write client tests.
-- A new blocking CI step can turn a pull request red for an accessibility problem or a console warning. A story can be marked `todo` for accessibility while a component is being fixed.
+- A new blocking CI step can turn a pull request red for an accessibility problem or a console warning. Marking a story `todo` while its component is fixed hides every accessibility problem in that story, not only the known one.
+- Accessibility results can vary if a page is still changing when it is checked. Two CI runs of the same #24300 commit disagreed on three of 585 stories. This branch has since tightened the wait before the check.
 
 </details>
 
@@ -94,7 +99,7 @@ After that, look at what makes a story fail, in `client/.storybook/preview.ts`. 
 
 ## Context
 
-Needs 🌿[stacked_checkbox_target_size](https://github.com/jmchilton/galaxy/tree/stacked_checkbox_target_size), which fixes the accessibility failure these checks found in the export wizard. Part of 🔀 #24300, used to run its stories, and base for the wider test cleanup in 🔀 #24038. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
+Needs 🌿[stacked_checkbox_target_size](https://github.com/jmchilton/galaxy/tree/stacked_checkbox_target_size), without which three of the wizard's stories fail their accessibility check. Part of 🔀 #24300 and the base for the wider test cleanup in 🔀 #24038; both will be rebased onto this. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
 
 ## Human Review
 
@@ -121,7 +126,7 @@ Needs 🌿[stacked_checkbox_target_size](https://github.com/jmchilton/galaxy/tre
 
 <details><summary>Space the export switches and mention stories in the developer docs; both are done.</summary>
 
-The switch spacing became its own branch, so no story needs an accessibility exception. The report also lists ways to split this into smaller pull requests.
+The switch fix became its own branch, which also covers other stacked controls, so no story needs an accessibility exception. The report also lists ways to split this into smaller pull requests.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/vitest_story_foundation/scope_evaluation/). Run via claude-opus-5-6 at high effort.
 
@@ -149,9 +154,9 @@ Before, a story with a Vue warning passed. The wizard tests also gained a check 
 
 ### ✅ Second Frontier Model Review
 
-<details><summary>14 of 23 findings acted on, mostly about stories affecting each other.</summary>
+<details><summary>14 of 23 findings acted on, several about one story affecting the next.</summary>
 
-Each story now gets its own router, and requests made while a story loads are checked. Stories also load the design tokens, so accessibility checks see Galaxy's real colours. The report gives reasons for the nine left alone.
+Each story now gets its own router, and requests made while a story loads are checked. Stories also load the design tokens, so accessibility checks see Galaxy's real colours. Of the nine left, the duplicate configuration mock was removed in a later review; the report gives reasons for the rest.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/vitest_story_foundation/codex_review/). Run via gpt-6.3-astra at high effort.
 
