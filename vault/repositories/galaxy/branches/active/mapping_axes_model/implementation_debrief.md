@@ -94,6 +94,10 @@ With axes this comparison isn't needed. Both inputs follow the first level of th
 
 Running a tool with a linked and an unlinked collection puts outputs under the wrong identifiers. With `cat1` over a linked list a1, a2, a3 and an unlinked list x1, x2, the output at x1/a2 contains a1 and x2. 4 of the 6 outputs are wrong, and nothing reports it. Reproduced through the API on the parent. `build_combos` in `lib/galaxy/util/permutations.py` varies the unlinked input fastest, and the implicit collection varies the linked one fastest. By reading, two unlinked inputs whose order in the tool isn't alphabetical have the same problem.
 
+Confirmed on `release_26.2` `6724495c325` (2026-12-27) with [`probes/test_probe_unlinked.py`](probes/test_probe_unlinked.py): only x1/a1 and x2/a3 are right.
+
+The two `when` bugs that commits 1 and 2 fix are on `release_26.2` too: the three new framework workflows fail there, two with wrong outputs or skips and one with `IndexError: list index out of range`.
+
 ## Checks
 
 Parent results are for `1fcd0d181c0`.
