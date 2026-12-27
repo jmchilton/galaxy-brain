@@ -1,51 +1,67 @@
 # Implementation debrief
 
-**STATUS: BLOCKED on a scope decision.** Hardening stopped at the scope evaluation, which recommends a modest expansion. Nothing on the branch changed: head is still `3e8ca7e2c30`, one commit on `release_26.2`, pushed to `jmchilton`. Polish was not started.
+**STATUS: READY.** The approved expansion is implemented, re-hardened and pushed to `jmchilton`: three commits on `release_26.2`, head `08e7595a4a6`. The second scope evaluation says keep the scope as it is. A polish run has been started.
 
 ```
-created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/gtn_webhook_proxy_probe_26_2/differential-review/snapshots/20261227T052318Z-hardening-3e8ca7e2c30f.json
-  hardening @ 3e8ca7e2c30f vs origin/release_26.2 (merge-base 6724495c3252)
-  first snapshot: 1 commit, 1 file, 1 hunk
+created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/gtn_webhook_proxy_probe_26_2/differential-review/snapshots/20261227T081554Z-hardening-08e7595a4a62.json
+  hardening @ 08e7595a4a62 vs origin/release_26.2 (merge-base 6724495c3252)
+  since 20261227T074852Z-implementation-be1951d96ecd:
+    commits: 0 same, 0 rebased, 3 changed, 0 new, 0 dropped
+    hunks:   5 carried, 3 changed, 2 new, 0 dropped
+    changed b7287b8b84eb Baseline tests for tutorial mode with a proxied GTN (3 differing hunks)
+    changed 87d5f769aeae Open the real GTN in tutorial mode when Galaxy doesn't proxy it (3 differing hunks)
+    changed 08e7595a4a62 Fall back to the real GTN when the tutorial mode proxy check fails (1 differing hunk)
 ```
 
-## The decision
+## The branch
 
-Should the branch grow before polish? [scope_evaluation.md](scope_evaluation.md) recommends adding three things to the same PR:
+| Commit | What it does |
+| --- | --- |
+| `b7287b8b84e` Baseline tests | A proxied-GTN browser test under `test/integration_selenium`, a `tutorial_mode` component in `navigation.yml`, and `tutorial_mode_activate()` / `tutorial_mode_embed()` on `NavigatesGalaxy`, with the older Selenium-suite test moved onto them. Does not touch the webhook and passes on `release_26.2`. |
+| `87d5f769aea` The fix | `gtnIsProxied()` requests `/training-material/api/swagger.json` and requires a JSON content type, compared case-insensitively. Adds the unproxied test and updates `doc/source/admin/special_topics/gtn.md`. |
+| `08e7595a4a6` The fallback | A rejected probe counts as "not proxied", and a second click while the probe is running no longer throws. Adds a test that aborts the probe request. |
 
-1. **A test CI can fail.** A class under `test/integration_selenium`, where Galaxy is served at the root URL. One test for the unproxied case, which fails on the old webhook, and one that stubs `/training-material/**` with `page.route()` for the proxied case. The proxied test passes on the old webhook too, so it goes in a "Baseline tests" commit ahead of the fix.
-2. **A `.catch` on the probe**, so a rejected request also falls back to the public GTN. Codex reported the same gap independently.
-3. **Two sentences in `doc/source/admin/special_topics/gtn.md`**, which still describes the old check.
+## Decisions worth a look
 
-If the answer is yes, two one-line Codex findings go in with it: compare the content type case-insensitively, and give `showOverlay()` a null guard. See [codex_review.md](codex_review.md).
+- **The probe file changed from `api/topics.json` to `api/swagger.json`.** `topics.json` is only written by production GTN builds, so a locally built GTN would have lost click-to-run. `swagger.json` is a static file in the GTN repository that both kinds of build include, and it is smaller (20 KB against 86 KB). I read the GTN source for this and did not build the GTN.
+- **All three new tests are Playwright-only.** They stub both GTN sites with `page.route()`, so nothing waits on the network. The integration_selenium CI job runs under Playwright, so they run there.
+- **The probe is its own function.** `gtnIsProxied()` sits above `addIframe()`; the rest of `script.js` is untouched apart from the `showOverlay()` guard.
+- **Declined:** parsing the media type instead of looking for "json" in the content type (no known source of a misleading header); `data-` attributes on the webhook's markup for the tests (the current selectors are unambiguous); a test for the second-click guard (it only removes a console error, and the framework has no page-error assertion).
 
-The alternative is to ship the one commit as it is. The fix is correct for every server checked, but nothing in CI can tell it from the broken webhook.
+## What was verified
 
-## What the hardening run found
+Playwright, Galaxy at the root URL, final head, 2026-12-27:
 
-- **This is a 26.2 regression.** The client catch-all for unknown paths arrived with #22136, which is on `release_26.2` and `dev` only. On 26.1 and earlier `/training-material/` was a real 404, so `release_26.2` is the right target and no backport is needed. This belongs in the PR description.
-- **The new probe is no heavier than the old one.** `api/topics.json` is 85.7 KB; the page the old probe fetched is 103 KB. It runs once, when tutorial mode is first opened on a page.
-- **Public servers agree with the fix.** usegalaxy.org, usegalaxy.eu, test.galaxyproject.org and the GTN itself serve `api/topics.json` as `application/json`. usegalaxy.org.au and usegalaxy.fr answer 502 for everything under `/training-material/`, so the old and new probes both fall back there.
-- **The absolute `/training-material/` paths are right** under a URL prefix: the documented nginx location is at the host root.
+| `script.js` from | proxied | unproxied | failed probe | Selenium-suite `test_activate_tutorial_mode` |
+| --- | --- | --- | --- | --- |
+| head | pass | pass | pass | pass |
+| fix commit (no fallback) | pass | pass | fail | not run |
+| `release_26.2` | pass | fail | fail | not run on this head; failed on the previous one |
 
-## Steps run and skipped
+- The unproxied test fails on the old webhook at its own assertion (the frame's `src` is Galaxy's `/training-material/`, not the public GTN).
+- The `gtn` webhook loads under the integration_selenium driver: `test/functional/webhooks/gtn` is a symlink to the real webhook.
+- `ruff`, `black` and `isort` are clean on the changed Python. mypy reports nothing new on the added lines; the whole-file run is noisy on this branch's base as well. `script.js` is outside the client's lint and format setup.
+
+Not verified: fork CI on this head, and the tests under the Selenium backend (the new ones skip there; the older test's helper change was only run under Playwright).
+
+## Hardening steps
 
 | Step | Outcome |
 | --- | --- |
-| Test challenges, E2E polish | Skipped: the branch adds no tests. |
-| Performance challenge | Checked inline (payload sizes above); no subagent or debrief. |
-| Codex review | Done, three findings, none acted on yet. |
-| Thermo-nuclear review | Skipped: four changed lines. |
-| Baseline refactor | Nothing to split: one commit, no refactoring. No report written. |
-| Scope evaluation | Done; recommends expanding. Hardening stopped here. |
-| Check branch (`make format`, mypy) | Not run. The only changed file is a plain JS webhook script, which neither covers. |
-| Screenshots, browser check at the root URL | Not run. The worktree still has no `.venv` or `node_modules`, and another session's browser test was running. |
+| Brain research | [brain_research.md](brain_research.md); one research request queued on CI server setup and request interception in E2E tests. |
+| Normal review | [Nothing serious](subagents/normal_review_rescope.md); five small points fixed. |
+| Test challenges | [Tests held up](test_challenges_debrief.md); a shared helper and one screenshot added. |
+| E2E polish | [Already on components and waits](polish_e2e_tests_debrief.md). |
+| Performance | No debrief. The probe runs once per page when tutorial mode is first opened and now fetches 20 KB where `release_26.2` fetched 103 KB. |
+| Codex review | [Two findings fixed, one declined](codex_review.md). |
+| Thermo-nuclear review | [Three optional suggestions](thermo_nuclear_review.md), all applied. |
+| Baseline refactor | [No change](baseline_refactor.md): the leading baseline commit already holds the behavior-preserving work. |
+| Scope evaluation | [Keep as implemented](scope_evaluation.md). |
+| Screenshots | [Four recorded](screenshot_debrief.md). |
 
-## If the expansion is approved
+First-round debriefs are in `earlier_drafts/1/`; the re-scope itself is described in [implementation_rescope_debrief.md](implementation_rescope_debrief.md).
 
-The original commit stays as the fix. Still valid afterwards: the scope evaluation and the server checks above. To redo: the Codex review, on the new diff; test challenges and E2E polish, because tests will exist; the browser run of the new integration_selenium tests and of `test_activate_tutorial_mode` with Galaxy at the root URL; screenshots.
+## For the PR description
 
-Two things the scope evaluation did not verify and the implementer should: that the `gtn` webhook loads under the integration_selenium driver, and that a locally built GTN site includes `api/topics.json` before the doc promises it.
-
-## Fork CI
-
-Unchanged: three reds on `3e8ca7e2c30`, all diagnosed as unrelated (see the record).
+- This is a 26.2 regression: the client catch-all for unknown paths came in with #22136, which is not on `release_26.1`. No backport is needed.
+- CI's Selenium and Playwright suites serve Galaxy under `/galaxypf` and cannot show the bug; the new tests are in integration_selenium for that reason.

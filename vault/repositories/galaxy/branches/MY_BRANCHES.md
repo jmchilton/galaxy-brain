@@ -61,6 +61,7 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
+- [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a blank frame, when Galaxy doesn't proxy it; adds root-URL browser tests and a fallback when the proxy check fails. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:gtn_webhook_proxy_probe_26_2?expand=1).
 - [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:fix_client_a11y_warnings?expand=1).
 - [`workflow_test_collection_types_26_2`](active/workflow_test_collection_types_26_2/index.md) — Tests declare the collection types they pass to workflow inputs. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workflow_test_collection_types_26_2?expand=1).
 - [`first_contribution_check`](active/first_contribution_check/index.md) — Asks first-time contributors how they use Galaxy; CI checks PRs for the license line and first PRs for the template. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:first_contribution_check?expand=1).
@@ -141,7 +142,6 @@ None yet.
 
 
 - [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed from the Tool Shed show in the tool panel without a page reload. Hardened; browser test unverified while the main Tool Shed is down. Decide: also refresh when the install request finishes, so it survives leaving the repository's details? Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:toolshed_install_tool_panel_26_2?expand=1).
-- [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a blank frame, when Galaxy doesn't proxy it. Decide: add a CI-visible test, a `.catch` on the probe and a doc update before polish? [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:gtn_webhook_proxy_probe_26_2?expand=1).
 - [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types four collection modules, fixes two bugs. Decide: accept one empty nested subworkflow case failing? [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. Closed [#25112](https://github.com/galaxyproject/galaxy/pull/25112). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:harden_url_abstractions_25.1?expand=1).
 

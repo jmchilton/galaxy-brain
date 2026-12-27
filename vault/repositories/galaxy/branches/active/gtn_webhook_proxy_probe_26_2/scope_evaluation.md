@@ -1,95 +1,93 @@
 Run via claude-fable-5-2 at high effort.
 
-**Expand, modestly.** Keep the probe fix as it is and add three small things to the same PR: a browser test under `test/integration_selenium` that catches the bug in CI, a `.catch` so a failed probe also falls back to the public GTN, and a two-sentence update to `doc/source/admin/special_topics/gtn.md`. Don't change how Galaxy answers unknown paths, don't add URL-prefix handling to the script, and leave the probe as a GET.
+**Keep scope as implemented.** The three commits fix the 26.2 regression, cover both outcomes of the proxy check in CI, close the one other way the check could leave tutorial mode dead, and bring the admin doc in line. Every further item raised in review is either test-only convenience with no reliability gain, a fix for a problem nobody has shown to exist, or work on parts of `script.js` this regression fix doesn't otherwise touch. None of them is a related bug in the touched code, so there is nothing here for the usual lean toward expansion to pick up.
 
-The fix itself is three lines and correct in scope. The expansion is there because nothing in CI can currently tell the fixed webhook from the broken one, and the proxied (click-to-run) path has no test at all despite several recent fixes to it on `release_26.2` (#23950, #23952 and three follow-up commits).
+This is a second evaluation, after the expansion recommended by the [first](earlier_drafts/1/scope_evaluation.md) was approved and implemented. The scopes it rejected (URL-prefix handling in the script, having Galaxy 404 unknown paths, a `HEAD` probe) still stand as rejected. One of them changed in a helpful direction: the probe now fetches the 20 KB `api/swagger.json`, not the 86 KB `api/topics.json`, which weakens the case for `HEAD` further.
 
-One fact for the PR description: this is a 26.2 regression, not an old bug. `release_26.1` and earlier only serve the client for registered client routes, so `/training-material/` was a real 404 there. The catch-all arrived with #22136 (`ac6115b7f86`, then `1b8e21cfd81` and `5dd28f4224a`), which is only on `release_26.2` and `dev`. `release_26.2` is the right target and no backport is needed.
+## Possible Decompositions
 
-The branch is under 100 lines, so there is no decomposition section.
+The branch is 177 added and 13 removed lines over six files, in three commits that each stand alone. Ways it could land:
 
-## 1. As implemented
+1. **One PR, three commits** (as it stands). Baseline tests, then the fix with its test and doc, then the fallback with its test.
+2. **Two PRs, tests first.**
+   - PR A: the "Baseline tests" commit. It adds `test/integration_selenium/test_tutorial_mode.py` with the proxied test, the `tutorial_mode` component in `navigation.yml`, and the `tutorial_mode_activate` / `tutorial_mode_embed` helpers, and moves the older Selenium-suite test onto them. It changes no shipped behaviour and passes on `release_26.2` today.
+   - PR B: the fix and the fallback, with the unproxied and failed-probe tests and the doc. It depends on PR A for the test file and helpers.
+3. **Two PRs, regression first.**
+   - PR A: baseline tests plus the fix (commits 1 and 2). This is everything needed to close the regression with CI coverage.
+   - PR B: the fallback commit. It is hardening for a rare case, not part of the regression, and could be reviewed without urgency. It depends on PR A.
+4. **Three PRs**, one per commit, in commit order. Each later one depends on the one before for the test file.
 
-Probe `/training-material/api/topics.json` instead of `/training-material/` and require a JSON content type before treating the GTN as proxied.
+In every option the baseline commit has to land first or together with the rest: the two later tests live in the file it creates and use the component and helpers it adds.
+
+## 1. As implemented (recommended)
+
+Probe `/training-material/api/swagger.json` and require a JSON content type; treat a rejected probe as "not proxied"; don't throw on a second click while the probe is running. Three Playwright tests under `test/integration_selenium` cover proxied, unproxied and failed-probe, on a shared `tutorial_mode` navigation component, and the admin doc describes the new check.
 
 | Pros | Cons |
 | --- | --- |
-| <ul><li>Fixes the user-visible bug on every unproxied 26.2 server</li><li>Three lines, trivially reviewable</li><li>Checked against usegalaxy.org, .eu, test and the GTN itself</li></ul> | <ul><li>No CI run distinguishes it from the broken webhook, so the next change to the catch-all or the script can break it again unnoticed</li><li>The admin doc still describes the old check</li><li>A rejected probe still leaves tutorial mode dead (scope 3)</li></ul> |
+| <ul><li>Fixes the blank tutorial-mode frame on every unproxied 26.2 server</li><li>CI now tells the fixed webhook from the broken one: the unproxied test fails on the `release_26.2` webhook at its own assertion</li><li>First coverage of click-to-run through a proxied GTN, in a commit that can be split out</li><li>Works for development and production GTN builds, which the original `topics.json` probe did not</li><li>`script.js` changes are confined to the check and `showOverlay()`, about 20 lines</li></ul> | <ul><li>All three tests are Playwright-only</li><li>The second-click guard has no test (scope 4)</li><li>Two selectors lean on incidental markup (scope 2)</li></ul> |
 
-## 2. Add a test that fails in CI without the fix (recommended)
+## 2. DOM decoration in the webhook for tests (not recommended here)
 
-Add a test class in `test/integration_selenium` that opens tutorial mode and asserts on the iframe `src` and the "Click to run unavailable" message. One test uses the real server (unproxied case); a second stubs `/training-material/**` with `page.route()` to cover the proxied case.
+Add `data-description="gtn click to run unavailable"` to the message span and `data-proxied="true|false"` to `#gtn-container`, and point the tests at those in place of the docs-link `href` match and the iframe `src`.
 
 | Pros | Cons |
 | --- | --- |
-| <ul><li>`integration_selenium.yaml` sets no `GALAXY_CONFIG_GALAXY_URL_PREFIX`, so Galaxy is at the root URL there and the unproxied test fails on the old webhook</li><li>The stubbed test is the first coverage of the proxied branch (iframe URL, `galaxy-proxy-active`, a `data-tool` button)</li><li>`page.route()` and `@playwright_only` already have a precedent in `test_sse_reconnect.py`</li><li>Asserting on `src` needs no response from training.galaxyproject.org</li></ul> | <ul><li>The stubbed test is Playwright-only</li><li>Roughly 60-80 lines of test for a 3-line fix</li><li>One more integration_selenium class, so one more Galaxy start-up in that job</li></ul> |
+| <ul><li>Selectors would say what they mean; `click_to_run_unavailable` currently breaks if the docs link moves</li><li>`data-proxied` would let both modes be asserted the same way</li><li>A few characters each</li></ul> | <ul><li>No reliability gain: the E2E polish pass found the current selectors unambiguous</li><li>Asserting on the iframe `src` is the stronger check. It is the thing the user sees; `data-proxied` would only restate the webhook's own decision</li><li>`data-proxied` goes in the overlay template, outside the check this fix is about, and adds shipped markup that exists only for tests</li><li>If the docs link moves the test fails loudly at one selector, which is a cheap failure</li></ul> |
 
 <details>
 
-- Why not fix `lib/galaxy_test/selenium/test_tutorial_mode.py` instead: `selenium.yaml` and `playwright.yaml` both set the `/galaxypf` prefix, and the script's absolute `/training-material/` path lands outside the mounted app, a real 404. No assertion in that suite can see the bug. Keep that test as it is.
-- The stubbed proxied test passes on the old webhook too (the stub returns 200 for everything), so under the Baseline Tests rule it goes in its own "Baseline tests" commit ahead of the fix. The unproxied test fails before the fix and goes with it.
-- Stub the public GTN in the unproxied test as well (fulfil `https://training.galaxyproject.org/**` with an empty page) so the test does not depend on the network.
-- To verify when implementing: that the `gtn` webhook is loaded under the integration_selenium driver. `lib/galaxy_test/api/test_webhooks.py` expects it under the default test config, and both use `functional_test_webhooks_dir()`, so it should be.
-- A client-side unit test is not an option: webhook scripts live in `config/plugins/webhooks` and are outside vitest.
+The `data-description` half is the more defensible of the two, since the message text is assigned inside the check's own branch. It still buys nothing a reviewer would ask for, and it fits better in a follow-up that adds more tutorial-mode coverage (scope 7), where the selectors for the rest of the overlay would be settled together.
 
 </details>
 
-## 3. Fall back when the probe request fails (recommended)
+## 3. Retry in `tutorial_mode_activate` (not recommended)
 
-The `fetch(...)` chain has no `.catch`. If the request rejects, `gtnWebhookLoaded` is already `true` and no container was inserted, so every later click on the masthead button throws in `showOverlay()`. Treat a rejection as "not proxied".
-
-| Pros | Cons |
-| --- | --- |
-| <ul><li>Same decision the commit touches: one more way the probe can say no</li><li>A few lines; the fallback branch already exists</li></ul> | <ul><li>Rare in practice: a same-origin fetch seldom rejects, and 502s (usegalaxy.org.au, .fr) already resolve and fall back</li><li>Needs the not-proxied branch pulled into a small function or the check restructured</li></ul> |
-
-## 4. Update the admin doc (recommended)
-
-`doc/source/admin/special_topics/gtn.md` says the webhook checks whether `/training-material/` is accessible. Say instead that it looks for the GTN's `api/topics.json` there, and that the `location` block belongs at the host root even when Galaxy runs under a URL prefix.
+Have the helper click the masthead button again until `#gtn-screen` appears, in case a click lands before the webhook has replaced the masthead link.
 
 | Pros | Cons |
 | --- | --- |
-| <ul><li>The webhook's own "Click to run unavailable" message links to this page</li><li>Tells an admin with a partial or local GTN copy what must be served</li><li>Two sentences</li></ul> | <ul><li>None of note</li></ul> |
+| <ul><li>Four tests now go through the helper</li></ul> | <ul><li>The test review traced the ordering and found no race: the webhook script runs before Vue renders `#gtn`, and its `MutationObserver` swaps the link before a click can be dispatched</li><li>Nothing has flaked, here or in the older Selenium-suite test that has used the helper for years</li><li>A retry would hide the failed-probe bug's symptom, which is exactly an overlay that never opens</li></ul> |
 
-<details>
+The last point is the decisive one: on the fix commit without the fallback, the failed-probe test fails at this wait. A retry loop would only make that failure slower and less clear.
 
-Not verified: that a locally built GTN site includes `api/topics.json`. It is generated by the GTN's Jekyll build and the public site and all proxying servers have it, but worth one look before the doc promises it for local deployments.
+## 4. Test for the second-click guard (not recommended)
 
-</details>
-
-## 5. URL-prefix handling in the script (not recommended)
-
-Make the probe and iframe URLs relative to Galaxy's root (`Galaxy.root`) rather than absolute.
+Hold the probe request open with a delayed route, click the masthead button twice, and assert that no page error is raised and the overlay opens once.
 
 | Pros | Cons |
 | --- | --- |
-| <ul><li>Would look consistent with other webhooks, which build API URLs from `Galaxy.root`</li></ul> | <ul><li>It would be wrong: the documented nginx `location /training-material/` is at the host root, and GTN pages reference their own assets by absolute `/training-material/` paths, so a GTN under the prefix would not render</li><li>The tool and workflow buttons already go through `Galaxy.router.push`, which handles the prefix</li></ul> |
+| <ul><li>Would cover the one changed line with no test</li></ul> | <ul><li>The guard changes nothing a user sees: before it, the second click logged a `TypeError` and the overlay still opened when the probe finished</li><li>The framework has no page-error assertion for Playwright; `assert_no_error_message` checks Galaxy's UI alerts, and the console-log capture is Selenium-only. The test would need new infrastructure for a three-line guard</li><li>A fourth Galaxy-backed browser test and a timing-dependent route</li></ul> |
 
-The absolute paths are right as they are. The doc sentence in scope 4 covers the one thing an admin could get wrong.
+A one-off manual check (two quick clicks with the network throttled, console stays clean) is proportionate.
 
-## 6. Have Galaxy 404 for `/training-material/` or unknown paths (not recommended)
+## 5. Parse the media type instead of matching "json" (not recommended)
 
-Change the server so the old probe would have worked: either carve `/training-material/` out of the client fallback or stop serving the client for unknown paths.
-
-| Pros | Cons |
-| --- | --- |
-| <ul><li>Would also protect any other script that tests for a path by status code</li></ul> | <ul><li>Serving the client for unknown paths is the deliberate design of #22136; the server no longer knows the client's routes</li><li>A one-path carve-out in `lib/galaxy/web/framework/base.py` for a webhook is a hack in the wrong layer</li><li>Much riskier on a release branch than fixing the one consumer</li></ul> |
-
-No other in-tree consumer of this pattern turned up: the other webhooks only call `Galaxy.root + "api/..."`, and API paths are excluded from the fallback.
-
-## 7. HEAD request for the probe (not recommended, cheap either way)
-
-Send `HEAD` so proxied servers don't download the 85.7 KB `topics.json` each time tutorial mode is first opened on a page.
+Split the content type on `;`, trim, and accept only `application/json` or a `+json` suffix.
 
 | Pros | Cons |
 | --- | --- |
-| <ul><li>usegalaxy.org and .eu answer `HEAD` with `application/json` and no body</li><li>Galaxy's fallback also answers `HEAD` with HTML, so detection still works</li></ul> | <ul><li>Not a regression to fix: the old probe downloaded 103 KB of HTML, and the browser caches the JSON</li><li>A proxy or local server that mishandles `HEAD` would silently lose click-to-run</li></ul> |
+| <ul><li>Would reject `text/html; profile="json"` and the like</li></ul> | <ul><li>No known source of such a header: Galaxy's fallback answers `text/html; charset=utf-8`, and usegalaxy.org, test.galaxyproject.org and the GTN serve `application/json`</li><li>A stricter parse is a new way to lose click-to-run silently on a proxy that labels the file unusually (`text/json`, for instance)</li><li>More code in the check for no observed case</li></ul> |
 
-## 8. Other issues in the touched file (not recommended here)
+## 6. Contract: drop the fallback commit (not recommended)
 
-`clean = el.cloneNode(true)` assigns an undeclared global, and `getElementById("gtn-embed")` is repeated throughout the load handler.
+Land only the baseline tests and the fix, leaving a rejected probe to behave as on `release_26.2`.
 
 | Pros | Cons |
 | --- | --- |
-| <ul><li>One-word fix for the global</li></ul> | <ul><li>Neither affects behaviour; tidying an unrelated part of the file adds review noise to a regression fix</li></ul> |
+| <ul><li>The PR would be strictly the regression</li></ul> | <ul><li>The fallback is the same decision with one more way to say no, and it has a test that fails without it</li><li>John approved it as part of the expansion; nothing learned since argues against it</li><li>If a reviewer wants it apart, decomposition 3 above does that without dropping it</li></ul> |
 
-Adding `const` to `clean` is fine if the implementer is in the file anyway; nothing more.
+## 7. Wider tutorial-mode coverage and tidying of `script.js` (follow-up)
+
+Tests for the rest of tutorial mode (workflow buttons, the upload button, resuming at the stored location, external links opening in a new tab, Escape and click-outside to close), plus small tidying such as declaring `clean` and caching the `gtn-embed` lookups.
+
+| Pros | Cons |
+| --- | --- |
+| <ul><li>The stub and component added here make these tests cheap to write</li><li>Several of those behaviours were fixed recently on `release_26.2` (#23950, #23952) with no browser coverage</li></ul> | <ul><li>None of it bears on the proxy check; it would turn a regression fix into a general tutorial-mode PR</li><li>It reworks parts of `script.js` this branch otherwise leaves alone, which makes the fix harder to review and to merge forward</li><li>Nothing there is known to be broken</li></ul> |
+
+Worth a follow-up branch once this lands. The DOM decoration in scope 2 belongs with it.
+
+## Notes for the hand-off
+
+- `index.md` still describes the branch as one commit probing `api/topics.json` and blocked on the first scope decision.
+- Fact for the PR description, carried from the first evaluation: this is a 26.2 regression (#22136 introduced the client catch-all; `release_26.1` returns a real 404), so `release_26.2` is the right target and no backport is needed.
