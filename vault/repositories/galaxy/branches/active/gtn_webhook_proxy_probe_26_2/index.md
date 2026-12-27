@@ -9,7 +9,7 @@ related_records: galaxy/issues_incubator/gtn_webhook_proxy_probe_always_passes
 
 ## Status
 
-Polished 2026-12-27 and ready for John's final review: 3 commits on `release_26.2`, head `2aad4f84eab`; see the [polish debrief](polish_debrief.md).
+Polished 2026-12-27 and ready for John's final review: 3 commits on `release_26.2`, head `bbc994e0150`; see the [polish debrief](polish_debrief.md).
 
 No PR.
 

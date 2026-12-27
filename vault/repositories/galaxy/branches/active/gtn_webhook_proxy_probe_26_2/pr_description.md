@@ -9,7 +9,7 @@ Clicking the tutorial mode icon in the masthead of a Galaxy with no GTN proxy, w
 
 The webhook embeds the server's own copy of the GTN when one is proxied at `/training-material/`, and the public site otherwise. It decided by requesting `/training-material/` and accepting any 200. Since #22136 Galaxy answers unknown paths with its client page and a 200, so the check always passes. ***#22136's catch-all stays as it is; what changes is the webhook's assumption that a 200 means the GTN is there.*** It now requests `/training-material/api/swagger.json` and requires JSON back.
 
-***The shipped change is one function and a null guard in the webhook's `script.js`; the rest is tests and a paragraph of admin doc.***
+***The shipped change is one function and a null guard in the webhook's `script.js`; the rest is tests.***
 
 ***Servers that proxy the GTN keep click-to-run: usegalaxy.org, usegalaxy.eu and test.galaxyproject.org all serve that file as `application/json` today.***
 
@@ -34,7 +34,7 @@ It is a static file in the GTN repository, which the GTN's site configuration do
 <details><summary>Commits</summary>
 
 1. Baseline tests: `test_proxied_gtn_runs_tools` opens tutorial mode on a proxied GTN and runs a tool from it. This is the first browser coverage of click-to-run, and it passes on the `release_26.2` webhook. The commit also adds a `tutorial_mode` component to `navigation.yml` and moves the older Selenium test onto it.
-2. The fix, with `test_unproxied_gtn_opens_public_site`, which fails on the `release_26.2` webhook at its own assertion (the frame's address is Galaxy's `/training-material/`, not the public GTN), and the admin doc.
+2. The fix, with `test_unproxied_gtn_opens_public_site`, which fails on the `release_26.2` webhook at its own assertion (the frame's address is Galaxy's `/training-material/`, not the public GTN).
 3. The fallback, with `test_failed_proxy_check_opens_public_site`, which aborts the check's request. A second click on the icon while the check is still running no longer throws; with the check's request held open in a browser, the fix commit logs `Cannot read properties of null (reading 'style')` on that click and this one logs nothing.
 
 </details>
@@ -45,7 +45,7 @@ Risks are minimal - this change doesn't lock Galaxy into particular difficult to
 
 <details><summary>Risk Review Advice</summary>
 
-The one decision worth a second opinion is the file the check asks for. The documented nginx location forwards everything under `/training-material/`, so it passes; an admin who proxies a narrower set of paths would need to include `api/swagger.json`. The admin doc now names the file.
+The one decision worth a second opinion is the file the check asks for. The documented nginx location forwards everything under `/training-material/`, so it passes; an admin who proxies a narrower set of paths would need to include `api/swagger.json`.
 
 The three new tests run only under Playwright, since they use `page.route()`. The integration_selenium CI job runs under Playwright, so they are not skipped there.
 
@@ -53,7 +53,7 @@ The three new tests run only under Playwright, since they use `page.route()`. Th
 
 ## Context
 
-Builds on 🔀 #22136. Alternative kept on 🌿[`gtn_webhook_proxy_probe_26_2_alt_original_scope`](https://github.com/jmchilton/galaxy/tree/gtn_webhook_proxy_probe_26_2_alt_original_scope) - one commit that only changes the check, to `api/topics.json`, with no tests, fallback or doc change. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
+Builds on 🔀 #22136. Alternative kept on 🌿[`gtn_webhook_proxy_probe_26_2_alt_original_scope`](https://github.com/jmchilton/galaxy/tree/gtn_webhook_proxy_probe_26_2_alt_original_scope) - one commit that only changes the check, to `api/topics.json`, with no tests or fallback. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
 
 ## Human Review
 
@@ -63,8 +63,9 @@ Builds on 🔀 #22136. Alternative kept on 🌿[`gtn_webhook_proxy_probe_26_2_al
 
 ### ✅ [Scope Evaluation](https://github.com/jmchilton/galaxy-brain/blob/main/vault/agents/_shared/GX_PROCESS_SCOPE_EVALUATION.md)
 
-<details><summary>Keep the scope: the fix, tests for both outcomes of the check, the fallback and the admin doc.</summary>
+<details><summary>Keep the scope: the fix, tests for both outcomes of the check and the fallback.</summary>
 
+- The evaluation also covered an admin doc paragraph naming the file; it was dropped afterwards as detail admins don't need.
 - Not taken:
   - `data-` attributes on the webhook's markup for the tests. The current selectors are unambiguous, and the frame's address is the stronger assertion.
   - A retry in `tutorial_mode_activate`. No race was found, and a retry would hide the symptom the failed-check test looks for.

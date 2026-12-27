@@ -41,3 +41,16 @@ The checklist was not run again after the docstring change. Its baseline-commit 
 - A check that never settles still leaves the masthead icon doing nothing, as on `release_26.2`. A timeout on the request would close that, and it widens the scope, so it is John's call.
 - usegalaxy.org.au answers 502 for everything under `/training-material/`, the old probe path included, so it gets the public GTN before and after this change.
 - The live checks of usegalaxy.org, usegalaxy.eu and test.galaxyproject.org serving `api/swagger.json` as `application/json` were made on 2026-12-27.
+
+## Revision: admin doc change dropped
+
+John asked on 2026-12-27 for the change to `doc/source/admin/special_topics/gtn.md` to go, since the name of the file the check requests is not something admins need. It was removed from the fix commit; the head is now `bbc994e0150`. The description, tags and alt record no longer mention it. The existing doc text ("check if `/training-material/` is accessible") still describes the behaviour at the level admins need.
+
+```
+created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/gtn_webhook_proxy_probe_26_2/differential-review/snapshots/20261227T182859Z-revision-bbc994e01504.json
+  revision @ bbc994e01504 vs origin/release_26.2 (merge-base 6724495c3252)
+  since 20261227T084009Z-polishing-2aad4f84eabc:
+    commits: 1 same, 1 rebased, 1 changed, 0 new, 0 dropped
+    hunks:   8 carried, 0 changed, 0 new, 2 dropped
+    changed 1b33619257b4 Open the real GTN in tutorial mode when Galaxy doesn't proxy it (0 differing hunks)
+```
