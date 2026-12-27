@@ -7,9 +7,20 @@ child_branches:
 ---
 # vitest_readability
 
-Status: `ci_wait` (2026-11-02) — restacked onto [`vitest_story_foundation`](../vitest_story_foundation/index.md); head `a54dfb1b450` pushed, new-head CI pending. Base: `dev`, via the foundation. Draft [PR #24038 — Rewrite Client Tests toward Readability](https://github.com/galaxyproject/galaxy/pull/24038).
+Status: `ci_wait` (2026-12-27) — rebased onto the hardened [`vitest_story_foundation`](../vitest_story_foundation/index.md); head `ca8d8aa9f93` pushed, new-head CI pending. Base: `dev`, via the foundation. Draft [PR #24038 — Rewrite Client Tests toward Readability](https://github.com/galaxyproject/galaxy/pull/24038).
 
 Rewrites client and Tool Shed frontend tests for readability, shared fixtures and stronger assertions.
+
+## Rebased onto the hardened foundation — 2026-12-27
+
+John (2026-12-26) asked for this lane to follow the refreshed foundation. Now on `vitest_story_foundation` `8d3fbd1c46a`, on dev `7a37cb6d63d` (about 3,700 commits newer). 388 of 389 commits kept, with authors, dates, messages and trailers; `738e8dfcf60` (ToolEntryPoints) was already empty and is dropped. Previous head `a54dfb1b450` is at the local ref `refs/archive/restack-20261226/vitest_readability`.
+
+- **Conflicts:** 99, each in one file per commit. Four Opus agents resolved the 96 specs; the README and `tests/test-data/index.ts` were done by hand. A script compared test names with dev: tests dev added since the old base are all kept, some merged, split or renamed.
+- **Clean merges that were wrong:** DetailsLayout (six dev tests called a helper this lane removed), ToolsListCard, RefactorConfirmationModal, and `GalaxyAI/test-utils.ts`, which still had ChatInput's old `value`/`input` contract.
+- **Followed dev:** `modelValue`/`update:modelValue`, reworked notification cards, no email job actions, no mount options that Vue Test Utils ignores.
+- **Checks:** 820 unit files (7,763 passed, 1 skipped), type-check, lint and prettier on all changed client files, browser tests 10 of 10. Tool Shed frontend: 204 of 206 passed, and the two failures, in ShedToolbar, pass after its conflict was resolved. The individual commits were not tested one by one.
+
+`vitest_readability_with_churn` and `vitest_real_api_calls` still sit on the old head and were not touched.
 
 ## Restacked onto foundation — 2026-11-02
 
