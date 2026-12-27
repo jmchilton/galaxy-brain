@@ -14,7 +14,7 @@ Polished 2026-12-27 at `f8987288971`; waiting for John's final review.
 
 No PR.
 
-Fork CI on `f8987288971` is running.
+Fork CI on `f8987288971` is green, except one macOS startup job that never got a runner.
 
 ## Final review
 

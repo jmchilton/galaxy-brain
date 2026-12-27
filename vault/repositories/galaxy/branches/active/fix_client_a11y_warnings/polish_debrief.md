@@ -48,7 +48,7 @@ Both pass with CI's two tool configurations, the keyboard test three more times 
 
 | Step | Result |
 | --- | --- |
-| CI | Running on `f8987288971`. On `1792f2ea0ec` everything passed except the two tests above and macOS startup, which GitHub had no runners for |
+| CI | Green on `f8987288971`, except one macOS startup job that GitHub had no runner for. On `1792f2ea0ec` everything passed except the two tests above and macOS startup, which GitHub had no runners for |
 | Checklist | [pr_checklist.md](pr_checklist.md). A fresh check failed the unit test item on two tests, one that only looked for a class name and one that compared an id. Both now check the accessible name and fail without the fixes; the check was not run a third time |
 | Description | [pr_description.md](pr_description.md) |
 | Branch checks | eslint, prettier, client type-check, ruff, black and isort pass. `make mypy` was not run |
