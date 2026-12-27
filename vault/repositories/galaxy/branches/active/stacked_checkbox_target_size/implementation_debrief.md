@@ -1,6 +1,6 @@
 # Implementation debrief: stacked_checkbox_target_size
 
-STATUS: READY. One commit, `87b7e3e9448`, on dev `7a37cb6d63d`.
+STATUS: READY. One commit, `fb9c5c3aa8f`, on dev `7a37cb6d63d`.
 
 ## What it does
 
@@ -32,10 +32,10 @@ Checks on the final commit: type-check, prettier and eslint pass; 51 related uni
 - `GridList` headers grow by 8 px because the checkbox also has `m-2` margins.
 
 ```
-created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/stacked_checkbox_target_size/differential-review/snapshots/20261227T001756Z-hardening-87b7e3e94485.json
-  hardening @ 87b7e3e94485 vs origin/dev (merge-base 7a37cb6d63d3)
+created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/stacked_checkbox_target_size/differential-review/snapshots/20261227T001756Z-hardening-fb9c5c3aa8f5.json
+  hardening @ fb9c5c3aa8f5 vs origin/dev (merge-base 7a37cb6d63d3)
   since 20261227T000257Z-implementation-263cf4f51cc8:
     commits: 0 same, 0 rebased, 0 changed, 1 new, 1 dropped
     hunks:   0 carried, 2 changed, 3 new, 0 dropped
-    new     87b7e3e94485 Keep stacked checkboxes, switches and radios 24px apart
+    new     fb9c5c3aa8f5 Keep stacked checkboxes, switches and radios 24px apart
 ```

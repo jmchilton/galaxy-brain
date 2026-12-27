@@ -9,11 +9,15 @@ child_branches: vitest_story_foundation
 
 ## Status
 
-Polish in progress (2026-12-27, gx_standing session); hardened and pushed at `87b7e3e9448`, see [implementation_debrief.md](implementation_debrief.md).
+Polished (2026-12-27, gx_standing session) and waiting for John's final review at `fb9c5c3aa8f`.
 
 No PR yet.
 
-Fork CI is pending.
+Fork CI on `fb9c5c3aa8f` is queued.
+
+## For review
+
+[PR description](pr_description.md) · [titles](pr_titles.md) · [tags](pr_tags.md) · [polish debrief](polish_debrief.md) · [implementation debrief](implementation_debrief.md) · [screenshots](screenshot_debrief.md)
 
 ## The bug
 

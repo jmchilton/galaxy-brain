@@ -17,7 +17,7 @@ Fixup commit `c01bb09f578`.
 ## Not acted on
 
 - **Joined button radios with no visible label are under 24px.** True from the CSS, but it predates this branch and no caller does it: all three `buttons` groups have visible labels. Labelled buttons are about 28px tall at `small` and 31px at the default size.
-- **Switch moves down beside help text in workflow run forms** (`FormElement.vue`). Confirmed by calculation: the switch's centre goes from 1.2px above the first text line's centre to 1.8px below it. The error is 0.6px larger and in the other direction. Centring the row would misplace the switch beside multi-line help, so it stays as is.
+- **Switch moves down beside help text in workflow run forms** (`FormElement.vue`). Confirmed by calculation: the switch's centre goes from 1.2px above the first text line's centre to 1.8px below it. The error is 0.6px larger and in the other direction. Centring the row would misplace the switch beside multi-line help, so it stays as is. *Later:* the screenshots showed it, and the help text now has a small top margin instead.
 - **The 24px value and its comment appear in both components.** One declaration each; a shared mixin would add more than it removes. Other components in the client also write 24px directly.
 
 ## Checks
