@@ -14,7 +14,7 @@ Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalon
 
 No PR.
 
-Fork CI is running on `30b94c50c6d`, which fixes the three of this branch's own Playwright tests that failed on `5932b0a3a5b`; all three pass locally.
+Fork CI on `30b94c50c6d`: Playwright, Integration Selenium, linting and unit tests pass; macOS startup is red, and Integration and the docs build were still running when checked 2026-12-27.
 
 ## Standing instructions
 
