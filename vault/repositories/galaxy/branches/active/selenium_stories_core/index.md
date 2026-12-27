@@ -16,7 +16,7 @@ Rebased onto `dev` `7a37cb6d63d` and re-reviewed 2026-12-26: 11 commits, head `f
 
 The PR is open, not a draft and mergeable, with no reviews; its description was replaced 2026-12-27 with the post-rebase version, which leaves the human-read box for John to tick.
 
-CI on `fbe5f753726` had two network-failure reds, packages (3.11) and integration host-services, both rerun 2026-12-27.
+CI on `fbe5f753726` is green after rerunning two network failures on 2026-12-27.
 
 ## Decisions waiting on John
 

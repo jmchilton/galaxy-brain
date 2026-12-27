@@ -14,7 +14,7 @@ Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalon
 
 No PR.
 
-Fork CI on `5932b0a3a5b` passes except Playwright, rerun 2026-12-27: one shard died downloading Chrome, the other hit the `test_history_publish` timeout also seen upstream (run 51251362697); macOS startup has no runner.
+Fork CI on `5932b0a3a5b` fails three of this branch's own Playwright tests on the `dev` client: `test_run_from_preview_and_import` and `test_paste_content_spaces_to_tabs` are fixed locally but not yet run or pushed, and `test_tool_form_fill_multiple_datasets_runs_one_job_each` loses its first pick, cause unknown.
 
 ## Standing instructions
 
