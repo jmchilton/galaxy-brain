@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T18:48:47.335Z",
+  "hunks": {
+    "h1:ca40d92d5342cc8a": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/compat-config.js",
+      "reviewedAt": "2026-12-27T18:48:22.626Z"
+    },
+    "h1:29048561cf791b87": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/compat-config.js",
+      "reviewedAt": "2026-12-27T18:48:22.626Z"
+    },
+    "h1:a39a7809b9121000": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/compat-config.test.ts",
+      "reviewedAt": "2026-12-27T18:48:23.944Z"
+    },
+    "h1:462dfa4e5f519400": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/BuildFileSetWizard.test.ts",
+      "reviewedAt": "2026-12-27T18:48:24.948Z"
+    },
+    "h1:fb89b308b046de70": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/BuildFileSetWizard.vue",
+      "reviewedAt": "2026-12-27T18:48:25.890Z"
+    },
+    "h1:9a112d74dcbca39f": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/PairedOrUnpairedListCollectionCreator.test.ts",
+      "reviewedAt": "2026-12-27T18:48:29.524Z"
+    },
+    "h1:daebc707b5ee8100": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/PairedOrUnpairedListCollectionCreator.test.ts",
+      "reviewedAt": "2026-12-27T18:48:29.524Z"
+    },
+    "h1:6970cece04825169": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/PairedOrUnpairedListCollectionCreator.test.ts",
+      "reviewedAt": "2026-12-27T18:48:29.524Z"
+    },
+    "h1:827a4ab276589a81": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/PairedOrUnpairedListCollectionCreator.vue",
+      "reviewedAt": "2026-12-27T18:48:34.832Z"
+    },
+    "h1:cf87ed5afaac84c8": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/common/CellDiscardComponent.vue",
+      "reviewedAt": "2026-12-27T18:48:36.211Z"
+    },
+    "h1:0b167ad946533dff": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/common/CellDiscardComponent.vue",
+      "reviewedAt": "2026-12-27T18:48:36.211Z"
+    },
+    "h1:1a4d8c79540fae23": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/common/PairedDatasetCellComponent.test.ts",
+      "reviewedAt": "2026-12-27T18:48:37.033Z"
+    },
+    "h1:76c38a49847cd988": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Common/FilterObjectStoreLink.vue",
+      "reviewedAt": "2026-12-27T18:48:37.953Z"
+    },
+    "h1:2ef5310acdb15333": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Common/FilterObjectStoreLink.vue",
+      "reviewedAt": "2026-12-27T18:48:37.953Z"
+    },
+    "h1:0d7da57520470142": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/common/PairedDatasetCellComponent.vue",
+      "reviewedAt": "2026-12-27T18:48:38.649Z"
+    },
+    "h1:32be7169e255df27": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/common/PairedDatasetCellComponent.vue",
+      "reviewedAt": "2026-12-27T18:48:38.649Z"
+    },
+    "h1:7b9e1be763f731b7": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/Collections/common/PairedDatasetCellComponent.vue",
+      "reviewedAt": "2026-12-27T18:48:38.649Z"
+    },
+    "h1:059ff2c3a0b47232": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/DatasetInformation/DatasetSource.vue",
+      "reviewedAt": "2026-12-27T18:48:40.295Z"
+    },
+    "h1:63a6bb271ca27079": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/DatasetInformation/DatasetSource.vue",
+      "reviewedAt": "2026-12-27T18:48:40.295Z"
+    },
+    "h1:6f1dc2e047c37095": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/HistoryExport/ExportLink.test.ts",
+      "reviewedAt": "2026-12-27T18:48:41.315Z"
+    },
+    "h1:e6821c86a47bad95": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/HistoryExport/ExportLink.vue",
+      "reviewedAt": "2026-12-27T18:48:42.344Z"
+    },
+    "h1:941acbde46149bfa": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/HistoryExport/ExportLink.vue",
+      "reviewedAt": "2026-12-27T18:48:42.344Z"
+    },
+    "h1:100b8d94279316b0": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/SchemaOrg/OrganizationForm.vue",
+      "reviewedAt": "2026-12-27T18:48:43.058Z"
+    },
+    "h1:fdb106b1b4e9e0a3": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/components/SchemaOrg/PersonForm.vue",
+      "reviewedAt": "2026-12-27T18:48:45.318Z"
+    },
+    "h1:524c0eb2893fb145": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T18:48:46.482Z"
+    },
+    "h1:02481919c4855771": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-27T18:48:47.335Z"
+    },
+    "h1:e33855605fc9d241": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-27T18:48:47.335Z"
+    },
+    "h1:d74178b66407fdee": {
+      "snapshotId": "20261227T184818Z-revision-597ff8d53f73",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-27T18:48:47.335Z"
+    }
+  },
+  "commits": {}
+}
