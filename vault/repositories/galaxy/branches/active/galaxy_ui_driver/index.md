@@ -14,7 +14,7 @@ Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalon
 
 No PR.
 
-CI pending on `5932b0a3a5b`.
+Fork CI on `5932b0a3a5b` passes except Playwright, rerun 2026-12-27: one shard died downloading Chrome, the other hit the `test_history_publish` timeout also seen upstream (run 51251362697); macOS startup has no runner.
 
 ## Standing instructions
 

@@ -4,6 +4,7 @@ Snapshot: 2026-12-26 (CWL, its first two extractions and #23676). Previous 2026-
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
+- [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. Base `release_26.0`. [#25541](https://github.com/galaxyproject/galaxy/pull/25541).
 - [`tool_patches_block_unreadable_25_1`](active/tool_patches_block_unreadable_25_1/index.md) — Refuse tools with unreadable security patches; don't start on an unreadable collection. [#25512](https://github.com/galaxyproject/galaxy/pull/25512).
 - [`gform_input_swap_e2e_tests`](active/gform_input_swap_e2e_tests/index.md) — #24801 follow-up: Selenium tests for three swapped inputs; trims GFormInput Vitest assertions. [#25051](https://github.com/galaxyproject/galaxy/pull/25051).
 - [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786).
@@ -39,7 +40,6 @@ None yet.
 
 ## Draft Galaxy PRs — waiting for CI (`ci_wait`)
 
-- [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. Base `release_26.0`. [#25541](https://github.com/galaxyproject/galaxy/pull/25541).
 - [`tool_help_relative_images`](active/tool_help_relative_images/index.md) — Relative tool help images (Markdown/RST, shed and local) via new `/api/tools/{id}/help_image`. [#25077](https://github.com/galaxyproject/galaxy/pull/25077).
 - [`wf_tool_state`](active/wf_tool_state/index.md) — Adds gxwf CLI tooling for validating and converting stateful workflows. [#22996](https://github.com/galaxyproject/galaxy/pull/22996). Rebased 2026-11-09 at `6c670761a20`.
 - [`reference_data_followups`](active/reference_data_followups/index.md) — #24798 review follow-ups: reference_data guard, authoring-model loading, tests; fixes YAML text defaults. [#24855](https://github.com/galaxyproject/galaxy/pull/24855).
