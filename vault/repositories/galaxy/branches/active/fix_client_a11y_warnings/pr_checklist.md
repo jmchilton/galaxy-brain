@@ -7,5 +7,5 @@ Run via Claude Opus 5.6 at high effort.
 - [x] Are the comments free of excess archeology? Yes.
 - [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? N/A
 - [x] Which existing workflows change behavior (if any)? None. Only labels, button tooltips, spacing and card focus change in the editor and the workflow list.
-- [x] Who hits this in practice and what is the evidence? Keyboard and screen reader users: the component stories, which are in a later branch, failed 124 accessibility checks and raised 7 console warnings.
+- [x] Who hits this in practice and what is the evidence? Keyboard and screen reader users: without this change, 109 of 592 component stories (in a later branch) fail axe and 7 raise console warnings.
 - [x] Were simpler or existing approaches considered? If yes, describe which and why they weren't pursued. If no, why not? Yes: keeping cards and history items as buttons is simpler, but a button can't contain their other controls.

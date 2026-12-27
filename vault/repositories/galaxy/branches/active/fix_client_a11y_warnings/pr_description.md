@@ -11,9 +11,35 @@ Galaxy's E2E tests already run axe, but only on an empty history panel. With ite
 
 ❌ fails, ✅ passes, ⚠️ one known failure left. The history panel's closed "switch to history" dialog repeats the cards' ids. This PR doesn't change that dialog, so the new test excludes the rule by name.
 
-STORY_NUMBERS
+The component stories on 🌿[vitest_story_play](https://github.com/jmchilton/galaxy/tree/vitest_story_play) go further. They render components on their own in Chromium, run axe with contrast and target size switched on, and fail on console warnings. Run with and without this change:
 
-***Mouse, keyboard and drag-and-drop work as they did.*** New E2E tests cover keyboard use, shift-click ranges, deleting collections and the tool panel's section buttons. BASELINE_CLAIM
+| 592 stories | Without | With |
+| --- | --- | --- |
+| Accessibility failures | 109 | 0 |
+| Console warnings | 7 | 0 |
+| Interactions that look for the new names and markup | 11 | 0 |
+
+<details><summary>Accessibility failures by axe rule</summary>
+
+| Rule | Stories failing without the change |
+| --- | --- |
+| `target-size` | 50 |
+| `nested-interactive` | 25 |
+| `label` | 23 |
+| `color-contrast` | 21 |
+| `link-in-text-block` | 7 |
+| `empty-heading`, `empty-table-header`, `button-name` | 6 each |
+| `list`, `listitem` | 5 each |
+| `summary-name` | 4 |
+| `scrollable-region-focusable` | 3 |
+| `aria-progressbar-name` | 2 |
+| `heading-order` | 1 |
+
+A story can fail several rules, and a shared component fails in every story that uses it, so these aren't counts of separate defects. Both runs include #25547.
+
+</details>
+
+***Mouse, keyboard and drag-and-drop work as they did, apart from the bugs fixed below.*** New E2E tests cover keyboard use, shift-click ranges, deleting collections and the tool panel's section buttons. They are in the first commit and pass there too, before any of the fixes.
 
 ![History panel while selecting, before and after: the icons sit slightly further apart and the rows are a few pixels taller](screenshots/history_items_before_after.png)
 
@@ -103,7 +129,7 @@ Builds on 🔀 #25547, whose commit is included here until it merges. Needed by 
 - [x] Are the comments free of excess archeology? Yes.
 - [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? N/A
 - [x] Which existing workflows change behavior (if any)? None. Only labels, button tooltips, spacing and card focus change in the editor and the workflow list.
-- [x] Who hits this in practice and what is the evidence? Keyboard and screen reader users: the component stories, which are in a later branch, failed 124 accessibility checks and raised 7 console warnings.
+- [x] Who hits this in practice and what is the evidence? Keyboard and screen reader users: without this change, 109 of 592 component stories (in a later branch) fail axe and 7 raise console warnings.
 - [x] Were simpler or existing approaches considered? If yes, describe which and why they weren't pursued. If no, why not? Yes: keeping cards and history items as buttons is simpler, but a button can't contain their other controls.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/fix_client_a11y_warnings/pr_checklist/). Run via Claude Opus 5.6 at high effort.
