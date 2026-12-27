@@ -12,10 +12,12 @@ Map every step inside a mapped-over subworkflow over the subworkflow's input sha
 ## Children
 
 - `map_over_extraction` — [#23681](https://github.com/galaxyproject/galaxy/pull/23681) · `merged` · `prerequisite` — Extracts `galaxy.workflow.map_over` (`plan_map_over`) ahead of #23676.
-- [`mapping_axes_model`](../../../../repositories/galaxy/branches/active/mapping_axes_model/index.md) — `wip` · `stacked` — Map-over as ordered axes plus two `when` fixes, on `collection_matching_typing`. #23676 was rebased onto it on 2026-12-27.
+- [`mapping_axes_model`](../../../../repositories/galaxy/branches/active/mapping_axes_model/index.md) — `wip` · `stacked` — Map-over as ordered axes plus two `when` fixes, on `collection_matching_typing`. Axis identities moved to #23676 on 2026-12-27.
 - [`collection_matching_typing`](../../../../repositories/galaxy/branches/active/collection_matching_typing/index.md) — `wip` · `extracted` — Types `matching.py` and `structure.py` on `dev` and drops their mypy exemptions, without the axes model.
 - [`empty_collection_matching_26_2`](../../../../repositories/galaxy/branches/active/empty_collection_matching_26_2/index.md) — `wip` · `prerequisite` — Matching bug fix split from `collection_matching_typing`; targets `release_26.2`.
 - [`workflow_test_collection_types_26_2`](../../../../repositories/galaxy/branches/active/workflow_test_collection_types_26_2/index.md) — `wip` · `prerequisite` — Tests declare the collection types they use; ahead of the typing work, targets `release_26.2`.
+- [`conditional_subworkflow_map_over_26_2`](../../../../repositories/galaxy/branches/active/conditional_subworkflow_map_over_26_2/index.md) — `wip` · `prerequisite` — `mapping_axes_model`'s two `when` fixes on `release_26.2`.
+- [`unlinked_map_over_identifiers_26_2`](../../../../repositories/galaxy/branches/active/unlinked_map_over_identifiers_26_2/index.md) — `wip` · `related` — Files outputs of linked plus unlinked map-overs under the right identifiers; targets `release_26.2`.
 - [`editor_subworkflow_map_over_tests`](../../../../repositories/galaxy/branches/active/editor_subworkflow_map_over_tests/index.md) — `wip` · `extracted` — Editor honors a subworkflow input's declared collection type, plus tests pinning subworkflow map-over; targets `release_26.2`.
 - [`mapping_axes_clarity_correctness`](../../../../repositories/galaxy/branches/abandoned/mapping_axes_clarity_correctness/index.md) — `abandoned` · `related` — Typo-created name for `mapping_axes_model`'s review fixes; folded in.
 - [`workflow_test_timeouts`](../../../../repositories/galaxy/branches/abandoned/workflow_test_timeouts/index.md) — `abandoned` · `extracted` — `TestJob.timeout` schema field; replaced by a runner-side `SLOW_WORKFLOW_TIMEOUTS` map in #23676.

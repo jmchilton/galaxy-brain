@@ -119,4 +119,4 @@ Not run: the rest of the API and framework suites, integration, Selenium and cli
 
 ## After the handoff
 
-2026-12-27: fork CI's `test_validate_workflow_tests` failed because nested collections in new `-tests.yml` expectations lacked `class: Collection`. Fixed in the commit that added them, so every SHA here is from after that. The first pushed head was `2e1358e62a8`; only those lines differ. The format check and the 3 affected framework workflows pass; the other results above are from before it.
+2026-12-27: fork CI's `test_validate_workflow_tests` failed because nested collections in new `-tests.yml` expectations lacked `class: Collection`. Fixed in the commit that added them, so every SHA here is from after that. The first pushed head was `2e1358e62a8`; only those lines differ. Later that day `22dd5af308c` and `108d7acf0da` moved to `subworkflow_mapping`, so the head is `72ef0f663d0`; 575 unit tests pass on it. The format check and the 3 affected framework workflows pass; the other results above are from before it.

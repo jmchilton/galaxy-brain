@@ -25,11 +25,12 @@ The fix breaks an empty map-over that works on `release_26.2`: a subworkflow tak
 
 What should happen when two linked collections are both empty but have different types?
 
-1. Allow it (recommended here): compare only when either has elements. Reverses that part of John's 2026-12-26 ruling until the planner is fixed.
+1. Allow it: compare only when either has elements. Reverses that part of John's 2026-12-26 ruling until the planner is fixed.
 2. Refuse it, after fixing the planner. Not tried.
 3. Refuse it, and accept that failure.
 
 ## Decisions
 
+- John (2026-12-27): allowing it "seems like the wrong choice", and the branch is on hold for now, without a decision on timing. It already refuses such links. Leave it and `collection_matching_typing`'s copy as they are.
 - John (2026-12-26): treat this as a bug fix, on its own branch against `release_26.2`. Extracted from `collection_matching_typing`, which found it.
 - `workflow/map_over.py` has the same kind of check on `progress.subworkflow_structure`. It is left alone: changing it makes some empty subworkflow map-overs fail that work today ([results](../collection_matching_typing/polish_debrief.md)).
