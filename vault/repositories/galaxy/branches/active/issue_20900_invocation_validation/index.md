@@ -1,19 +1,20 @@
 ---
 upstream_base_branch: dev
 pr_title: "Check workflow inputs, batches and landing requests before invoking"
+pr: 25546
 ---
 # issue_20900_invocation_validation
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:issue_20900_invocation_validation?expand=1) · [View on GitHub](https://github.com/jmchilton/galaxy/tree/issue_20900_invocation_validation)
+- [#25546](https://github.com/galaxyproject/galaxy/pull/25546) · [View on GitHub](https://github.com/jmchilton/galaxy/tree/issue_20900_invocation_validation)
 - **PR draft:** [description](pr_description.md) · [titles](pr_titles.md) · [tags](pr_tags.md) · [checklist](pr_checklist.md)
 
 ## Status
 
-`branches_ready_for_final_review`: rebased onto dev `7a37cb6d63d` and polished on 2026-12-26; rerun fix added the same day, head `1f94349848d`.
+`author_work`: head `1f94349848d`; John approved opening the PR on 2026-12-26.
 
-No PR.
+Draft [#25546](https://github.com/galaxyproject/galaxy/pull/25546) is open against `dev`.
 
-Fork CI on `1f94349848d` is not assessed yet.
+Fork CI on `1f94349848d` has a relevant red (`nested_over_list_paired_or_unpaired_1`), with some runs still pending.
 
 Validates workflow run requests before creating histories (#20900). Standing branch: [standing record](../../../../../agents/gx_standing/standing_branches/issue_20900_invocation_validation/index.md).
 
@@ -27,6 +28,11 @@ Questions for John:
 
 1. A number for a text input, and `"yes"`, `"on"` or `1` for a boolean, run on dev and now get a 400. Is that the strictness you want, or should these be converted?
 2. A text input that takes its options from a connected tool accepts any string. Should it be checked too?
+
+## CI on `1f94349848d`
+
+- Relevant: workflow framework `nested_over_list_paired_or_unpaired_1` gets a 400. A `list:list:paired` sent to a `list:list` input, mapped into a `list:paired_or_unpaired` tool input, is rejected by the collection type check. The description's "Mapping over still works" and "None would be rejected" framing should be revisited with the fix.
+- Unrelated: tool framework `select_from_url`, `collection_nested_default` and `cat_default` failed; the log shows 503 `Backend.max_conn` from raw.githubusercontent.com.
 
 ## Notes
 
