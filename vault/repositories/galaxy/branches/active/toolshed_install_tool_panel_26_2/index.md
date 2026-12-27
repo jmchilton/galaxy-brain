@@ -1,19 +1,21 @@
 ---
 upstream_base_branch: release_26.2
+pr: 25550
 related_records: galaxy/issues_incubator/tool_panel_stale_after_toolshed_install
+pr_title: "[26.2] Fix tool panel staying stale after a Tool Shed install or uninstall"
 ---
 # Refresh the tool panel after Tool Shed installs
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:toolshed_install_tool_panel_26_2?expand=1)
+- [PR #25550](https://github.com/galaxyproject/galaxy/pull/25550)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/toolshed_install_tool_panel_26_2)
 
 ## Status
 
-Polished 2026-12-27 and ready for John's final review (10 commits, head `765a222f9df`). See [polish_debrief.md](polish_debrief.md).
+Head `765a222f9df`, approved by John, who had reviewed all diffs at that SHA ([human_review.md](human_review.md)).
 
-No PR: it stops at John's final review.
+Draft [#25550](https://github.com/galaxyproject/galaxy/pull/25550) opened 2026-12-27 against `release_26.2`; undraft once CI is green.
 
-Fork CI on `765a222f9df` was still running when polish ended; nothing had failed on `543629be80a` when it was last read.
+Fork CI on `765a222f9df` was still running when the PR opened; nothing had failed.
 
 ## Final review
 
