@@ -1,0 +1,4 @@
+- Fix nested buttons, missing names and low contrast across the client
+- Fix client accessibility failures and console warnings
+- Make history items, cards and forms work better with screen readers
+- Fix accessibility failures found by rendering client components on their own
