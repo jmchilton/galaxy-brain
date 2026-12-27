@@ -1,6 +1,6 @@
 Run via claude-opus-5-6 at high effort.
 
-Screenshots successfully obtained. One layout is slightly worse: the workflow run form boolean with help text (see "Worse").
+Screenshots successfully obtained. One layout was slightly worse, the workflow run form boolean with help text (see "Worse"); the suggested fix was then applied in `87b7e3e9448`.
 
 ## How this was run
 
@@ -26,7 +26,7 @@ All in `screenshots/` (gitignored). Each file shows before and after together.
 | [groups-wrapped-sizes](screenshots/groups-wrapped-sizes-before-after.png) | Checkbox, switch and radio groups wrapped, three sizes |
 | [filter-menu-compact-row](screenshots/filter-menu-compact-row-before-after.png) | Advanced search checkboxes: before, minimum height only, final |
 | [workflow-run-form-boolean](screenshots/workflow-run-form-boolean-before-after.png) | Run form boolean with short, long and no help. **Worse with help** |
-| [workflow-run-form-boolean-suggested-fix](screenshots/workflow-run-form-boolean-suggested-fix.png) | The same with the suggested fix (after only) |
+| [workflow-run-form-boolean-realigned](screenshots/workflow-run-form-boolean-realigned.png) | The same with the suggested fix (after only) |
 | [drilldown-tree-checkbox](screenshots/drilldown-tree-checkbox-before-after.png) | Drilldown tree, multiple |
 | [drilldown-tree-radio](screenshots/drilldown-tree-radio-before-after.png) | Drilldown tree, single |
 | [table-selectable-compact](screenshots/table-selectable-compact-before-after.png) | `GTable` selectable, compact |
@@ -47,7 +47,7 @@ All in `screenshots/` (gitignored). Each file shows before and after together.
 | The same, against the glyph box | -0.5 | +2.5 | +0.7 |
 | Row height, short help | 20.4 | 24 | 24 |
 
-It is noticeable with one line of help, where the switch looks low. With several lines it is hard to spot. Suggested fix, on the help text in that row only: `margin-top: calc((24px - 1lh) / 2)`. It was tried in a story and lines the switch up with the first line, for short and long help. It is not applied to the branch.
+It is noticeable with one line of help, where the switch looks low. With several lines it is hard to spot. Suggested fix, on the help text in that row only: `margin-top: calc((24px - 1lh) / 2)`. It was tried in a story and lines the switch up with the first line, for short and long help. Applied since, in `87b7e3e9448`; switch and help centres were measured within 0.6 px.
 
 ## Measurements
 

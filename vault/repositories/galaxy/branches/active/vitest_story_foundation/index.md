@@ -4,16 +4,16 @@ parent_branch: stacked_checkbox_target_size
 ---
 # Client test readability and Storybook foundation
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1)
+- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1) (includes the parent's commit)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/vitest_story_foundation)
 
 ## Status
 
-Waiting for its new parent (2026-12-27, gx_standing session): the accessibility fix goes into [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md) first, then this branch is rebased onto it, drops its three `a11y: todo` exceptions and is polished. Hardening reviews are done at `ad0f8d216dd`.
+Polish in progress (2026-12-27, gx_standing session); hardened, rebased onto [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md) and pushed at `841f20bf9e0`, see [implementation_debrief.md](implementation_debrief.md).
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
-Fork CI on `ad0f8d216dd` is queued.
+Fork CI on `841f20bf9e0` is pending.
 
 ## Scope
 
@@ -23,7 +23,7 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 2. Readability examples: parseBool, UserBeaconSettings, Register, RDMDestinationSelector (adds `fileSources` factory), HistoryExportWizard factory use, GDropdownItem.
 3. Storybook infra, stories, plays and a11y in one commit (`a77751a33d0` + `9784684e281`). Monaco `editor.main.js` type dropped (its consumer is the later ToolSource story). Lockfile regenerated against current dev.
 4. GDropdownItem story + play. Standalone item stories now render inside `role="menu"`, fixing axe `aria-required-parent` (red in the trial, green after).
-5. HistoryExportWizard story + play (`57a5f234753` + `8ff7257aa59`); keeps its existing `a11y: todo` button-name exceptions.
+5. HistoryExportWizard story + play (`57a5f234753` + `8ff7257aa59`); no `a11y: todo` exceptions left.
 6. `client-unit.yaml` installs Chromium and runs `pnpm test:browser` as a blocking step.
 
 ## Decisions

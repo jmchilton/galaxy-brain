@@ -1,0 +1,4 @@
+- Keep stacked checkboxes, switches and radios 24px apart
+- Meet WCAG 2.2 target size in stacked checkboxes, switches and radios
+- Fix cramped checkbox, switch and radio lists for touch and accessibility
+- Give GCheckbox and GRadio a 24px minimum row height
