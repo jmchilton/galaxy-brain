@@ -26,6 +26,7 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned). Previous 2026-12-26.
 - [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read numbers, dates and booleans as text; typed columns match text files. [#25540](https://github.com/galaxyproject/galaxy/pull/25540).
 - [`selenium_workflow_preview_import_26.2`](active/selenium_workflow_preview_import_26.2/index.md) — Missing 26.2 tests: public workflow import from its preview and `run_form=true` TRS launch links. [#25551](https://github.com/galaxyproject/galaxy/pull/25551).
 - [`backport_24113_icon_listeners_26_2`](active/backport_24113_icon_listeners_26_2/index.md) — Fixes dead FontAwesome icon click handlers (backports #24113) and Swap in the paired list builder. [#25552](https://github.com/galaxyproject/galaxy/pull/25552).
+- [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [#25554](https://github.com/galaxyproject/galaxy/pull/25554).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
@@ -109,7 +110,6 @@ None yet.
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
-- [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:fix_client_a11y_warnings?expand=1).
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).

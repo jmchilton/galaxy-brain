@@ -1,19 +1,20 @@
 ---
 upstream_base_branch: dev
 parent_branch: stacked_checkbox_target_size
+pr: 25554
 child_branches: vitest_story_foundation
 pr_title: "Fix client accessibility failures and console warnings"
 ---
 # Fix client accessibility failures and warnings found by the stories
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:fix_client_a11y_warnings?expand=1) (includes the parent's commit)
+- [PR #25554](https://github.com/galaxyproject/galaxy/pull/25554) (includes the parent's commit)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/fix_client_a11y_warnings)
 
 ## Status
 
-Polished 2026-12-27 at `f8987288971`; waiting for John's final review.
+Reviewed by John and approved to open (2026-12-27) at `f8987288971`.
 
-No PR.
+Open [#25554](https://github.com/galaxyproject/galaxy/pull/25554) into `dev`, not draft; upstream CI running.
 
 Fork CI on `f8987288971` is green, except one macOS startup job that never got a runner.
 
@@ -49,10 +50,12 @@ Type-check, lint, formatting and the specs of everything changed pass locally, a
 - Added and unchanged lines in diffs are darker.
 - Screen readers announce a card by its title.
 
-## Before a PR
+## Follow-ups
 
 - Rebase the story branches on top.
-- #25547 merges first, or its commit is reviewed here.
+- #25547's commit is in this PR until it merges.
+
+PR screenshots are hosted on the fork's `pr-assets-fix_client_a11y_warnings` branch.
 
 ## Found and left alone
 
