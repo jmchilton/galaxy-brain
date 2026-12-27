@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: dev
+parent_branch: stacked_checkbox_target_size
 ---
 # Client test readability and Storybook foundation
 
@@ -8,7 +9,7 @@ upstream_base_branch: dev
 
 ## Status
 
-BLOCKED on John's scope decision (2026-12-26, gx_standing session): hardening reviews are done and pushed at `ad0f8d216dd`; [scope_evaluation.md](scope_evaluation.md) recommends spacing the include-options switches here. Static checks, any re-hardening and polish follow the answer.
+Waiting for its new parent (2026-12-27, gx_standing session): the accessibility fix goes into [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md) first, then this branch is rebased onto it, drops its three `a11y: todo` exceptions and is polished. Hardening reviews are done at `ad0f8d216dd`.
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
@@ -30,6 +31,8 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 - 2026-11-02 John: story and play infra merge into one commit; browser CI blocking, in its own commit; add HistoryExportWizard; name `vitest_story_foundation`; make this the base of the other lanes.
 
 - 2026-12-26 John: rebase, harden and polish this branch without opening a PR; then rebase `vitest_readability` onto it and `vitest_story_play` onto that.
+
+- 2026-12-27 John: the switch accessibility fix goes into its own bug-fix branch, and this branch is rebased onto that.
 
 ## Rebased onto dev — 2026-12-26
 
