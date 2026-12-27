@@ -9,11 +9,15 @@ parent_branch: stacked_checkbox_target_size
 
 ## Status
 
-Polish in progress (2026-12-27, gx_standing session); hardened, rebased onto [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md) and pushed at `8d3fbd1c46a`, see [implementation_debrief.md](implementation_debrief.md).
+Polished (2026-12-27, gx_standing session) and waiting for John's final review at `8d3fbd1c46a`, on [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md).
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
 Fork CI on `8d3fbd1c46a` is queued.
+
+## For review
+
+[PR description](pr_description.md) · [titles](pr_titles.md) · [tags](pr_tags.md) · [polish debrief](polish_debrief.md) · [implementation debrief](implementation_debrief.md)
 
 ## Scope
 
