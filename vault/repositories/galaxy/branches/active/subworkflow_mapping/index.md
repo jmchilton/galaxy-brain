@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: dev
+parent_branch: mapping_axes_model
 pr: 23676
 related_records:
   - galaxy/branches/cwl_fixes_5
@@ -13,32 +14,32 @@ related_records:
 ---
 # subworkflow_mapping
 
-Status: `author_work`. Base: `dev`. [PR #23676](https://github.com/galaxyproject/galaxy/pull/23676) (open).
+- [PR #23676](https://github.com/galaxyproject/galaxy/pull/23676)
+- [View on GitHub](https://github.com/jmchilton/galaxy/tree/subworkflow_mapping)
+- [Compare with its parent](https://github.com/jmchilton/galaxy/compare/mapping_axes_model...subworkflow_mapping)
 
 Brings subworkflow mapping inline between the workflow editor and the backend.
 
-[subworkflow mapping branch review](subworkflow_mapping_branch_review.md) · [Tracking history](tracking_history.md)
+## Status
 
-## 2026-11-02
+Status: `author_work`: rebased onto `mapping_axes_model` `2e1358e62a8` as 7 commits, head `e999eddcd7a` (2026-12-27); not hardened or polished.
 
-- Head `16a961062b6`: ported `when_alignment`'s 2 conditional API scenarios (`test_conditional_subworkflow_independent_child_mapping` red on dev, green here; `test_invocation_conditional_map_over_inner_collection` green on both).
-- Worktree switched back to `subworkflow_mapping` (from `mapping_axes_clarity_correctness`, which is pushed) and bootstrapped.
-- Migration bug: `8d1f0c7a4b2e` has `down_revision = "e96dd6fd5863"`, but the branch base already has `a4c3f2e1b790` there, so alembic finds multiple heads and Galaxy won't start. Tests ran with a local re-point to `a4c3f2e1b790` (not committed); fix on the next rebase.
-- Head `4d38ff04a81`: `amend!` fixup of `485c68ba354` replaces the `TestJob.timeout` schema field with a `SLOW_WORKFLOW_TIMEOUTS` map in `test_framework_workflows.py` (John's call; `workflow_test_timeouts` abandoned). Autosquash on the next rebase.
-- Head `77807fafe07`: cherry-picked `174e74528bd` (validate inherited mapping axis prefix shapes) from `mapping_axes_model`'s review fixes; `a6bb814032f` not needed here. 229 matching/workflow unit tests, 9 conditional/inner-collection API tests and 3 `-k subworkflow` framework tests pass (framework run took 16.6 min). `tool_util_models` no longer conflicts with dev; merge-tree now lists `parameter_steps.json`, `modules.py`, `mypy.ini`, `test/unit/workflows/test_modules.py`.
+PR #23676 is an open draft against `dev`, so it shows the parents' commits too, and its description hasn't been updated for the rebase.
 
-## TICK — 2026-10-11
+Fork CI hasn't been checked on `e999eddcd7a`; local test results are in the [debrief](implementation_debrief.md#tests).
 
-Live PR #23676 is conflicting against dev. Read-only merge-tree found conflicts in workflow parameter fixture, tool_util_models, workflow/modules.py and mypy.ini; these involve workflow/schema semantics and are substantial. Left PR head `6ece27c39d8dbd3f72dd13ad208762f715095d08` intact. The local worktree instead follows mapping_axes_clarity_correctness at a6bb814032f, so it was not repurposed.
+[Implementation debrief](implementation_debrief.md) · [branch review of the old version](subworkflow_mapping_branch_review.md) · [tracking history](tracking_history.md)
 
-## TICK — 2026-10-12
+## Open questions
 
-Live draft remains conflicting with actual dev `6831f768a637d148d941a3477db0a14e21573c1d`. Read-only merge-tree confirms substantial conflicts in `client/src/components/Workflow/Editor/test-data/parameter_steps.json`, `lib/galaxy/tool_util_models/__init__.py`, `lib/galaxy/workflow/modules.py`, `mypy.ini`. These require design or behavior reconciliation beyond the automatic small/mechanical-conflict scope. No worktree files, branch refs or PR settings changed; remains author work.
+1. Should Galaxy store the axes of step outputs in the database now, or plan earlier steps again in each scheduling round? The third commit does the latter without a schema change and passes the recovery tests. Recommended: leave the migration (`c79b6a963f9`) out of the first PR, if a test with a pause and one with inner lists of different lengths over several rounds pass without it.
+2. What should a job get when a `multiple="true"` input in a mapped subworkflow has two connections? Now it gets the datasets of every execution, like on the parent. Recommended: only those of its own execution, as a separate fix.
+3. Should a call be able to take one `list:list` both by dataset and by inner list? It fails in the outer workflow, on the parent too, but works for `list:paired`. Recommended: yes, as a fix to matching in the parents.
+4. What should a tool request record for a step whose inputs are on different axes? It now says that all of them are linked. Recommended: decide before anything reruns jobs from it; until then record the inputs of such steps as not captured.
 
-## GOOD_MORNING — 2026-10-13
+## Decisions
 
-Current fork head `6ece27c39d8dbd3f72dd13ad208762f715095d08` conflicts with `origin/dev` in 4 paths. Overlapping behavior, schema or assertion changes require deliberate reconciliation beyond the standing mechanical/small-conflict authorization. Branch left intact. `client/src/components/Workflow/Editor/test-data/parameter_steps.json` · `lib/galaxy/tool_util_models/__init__.py` · `lib/galaxy/workflow/modules.py` · `mypy.ini`
-
-## Morning refresh — 2026-10-16
-
-Conflict preview against `origin/dev` at `6ece27c39d8dbd3f72dd13ad208762f715095d08` found overlapping changes in 4 paths (`client/src/components/Workflow/Editor/test-data/parameter_steps.json`, `lib/galaxy/tool_util_models/__init__.py`, `lib/galaxy/workflow/modules.py`, `mypy.ini`). These include behavior/schema/assertion changes beyond a small mechanical rebase; fork and development worktree left intact. Existing status/review holds remain.
+- Callable semantics: one child invocation, ordered axes, declared child input types don't change. They answer both cases that `mapping_axes_model` left to this branch ([details](implementation_debrief.md#the-two-cases-the-parent-deferred)).
+- `subworkflow_map_over_shorter_than_inner_list` expects a `list:list` here and a `list` on the parents, because this branch changes what that workflow does.
+- The head before the rebase, `77807fafe07`, is the fork ref `backup/subworkflow_mapping_pre_axes_rebase_20261227`.
+- Standing branch: [subworkflow_mapping](../../../../../agents/gx_standing/standing_branches/subworkflow_mapping/index.md).

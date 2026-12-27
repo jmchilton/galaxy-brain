@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: dev
 parent_branch: collection_matching_typing
+child_branches: subworkflow_mapping
 related_records:
   - galaxy/branches/subworkflow_mapping
   - galaxy/branches/mapping_axes_clarity_correctness
@@ -32,7 +33,7 @@ Fork CI is queued on `2e1358e62a8`; locally 718 unit, 227 API and 24 framework w
 
 - This is the slice meant to become a PR. It was cut from `subworkflow_mapping` on 2026-09-24. The clarity pass it was waiting for was done on 2026-12-27.
 - It is not a no-behavior-change slice. The first two commits fix `when` bugs that `dev` has.
-- The previous head `3be5917ecf9` is the fork ref `backup/mapping_axes_model_pre_typing_rebase_20261227`. `subworkflow_mapping` still builds on that version; the [debrief](implementation_debrief.md#for-the-subworkflow_mapping-rebase) lists what its rebase needs.
+- The previous head `3be5917ecf9` is the fork ref `backup/mapping_axes_model_pre_typing_rebase_20261227`. `subworkflow_mapping` was rebased onto the rewrite the same day ([debrief](../subworkflow_mapping/implementation_debrief.md)); it settles open questions 1 and 2 for steps in its model.
 - 2026-11-02: the review fixes from the typo-named `mapping_axes_clarity_correctness` were folded in. The rewrite replaces them.
 - Keep the truthiness checks on the enclosing structure in `map_over.py`, and leave the `matching.py` `is None` line to the parent's open question.
 - It is not the same as merged #23681 (`map_over_extraction`), which extracted `galaxy.workflow.map_over` and is on `dev`.

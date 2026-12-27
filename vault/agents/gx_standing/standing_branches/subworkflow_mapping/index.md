@@ -12,7 +12,7 @@ Map every step inside a mapped-over subworkflow over the subworkflow's input sha
 ## Children
 
 - `map_over_extraction` — [#23681](https://github.com/galaxyproject/galaxy/pull/23681) · `merged` · `prerequisite` — Extracts `galaxy.workflow.map_over` (`plan_map_over`) ahead of #23676.
-- [`mapping_axes_model`](../../../../repositories/galaxy/branches/active/mapping_axes_model/index.md) — `wip` · `stacked` — Map-over as ordered axes plus two `when` fixes, on `collection_matching_typing`; rewritten for clarity 2026-12-27, so #23676 needs a rebase onto it.
+- [`mapping_axes_model`](../../../../repositories/galaxy/branches/active/mapping_axes_model/index.md) — `wip` · `stacked` — Map-over as ordered axes plus two `when` fixes, on `collection_matching_typing`. #23676 was rebased onto it on 2026-12-27.
 - [`collection_matching_typing`](../../../../repositories/galaxy/branches/active/collection_matching_typing/index.md) — `wip` · `extracted` — Types `matching.py` and `structure.py` on `dev` and drops their mypy exemptions, without the axes model.
 - [`empty_collection_matching_26_2`](../../../../repositories/galaxy/branches/active/empty_collection_matching_26_2/index.md) — `wip` · `prerequisite` — Matching bug fix split from `collection_matching_typing`; targets `release_26.2`.
 - [`workflow_test_collection_types_26_2`](../../../../repositories/galaxy/branches/active/workflow_test_collection_types_26_2/index.md) — `wip` · `prerequisite` — Tests declare the collection types they use; ahead of the typing work, targets `release_26.2`.
@@ -30,14 +30,26 @@ Map every step inside a mapped-over subworkflow over the subworkflow's input sha
 - `mapping_axes_model` is not merged (only #23681 is); tracked as this branch's foundation slice.
 - The [CWL standing branch](../cwl_fixes_5/index.md) needs inherited mapping for scatter into subworkflows. Keep the generic fix independent. The fork experiment `cwl_fixes_5_subworkflow_mapping` (2026-09-03) adds only two early commits to CWL and remains outside this stack.
 
+- 2026-12-27: rebased onto the rewritten `mapping_axes_model`, new head `e999eddcd7a` ([debrief](../../../../repositories/galaxy/branches/active/subworkflow_mapping/implementation_debrief.md)). The commits are now cut along the likely split lines.
+
+## Ready to split
+
+As of `e999eddcd7a`. None has been split off.
+
+- `5c8de6a5604`, the editor tests: independent of the rest. Check for overlap with `editor_subworkflow_map_over_tests` first.
+- `7e60b7f6d72`, slow test timeouts: independent, apart from the workflow it names, which `4e2bca2328f` adds.
+- `4e2bca2328f`, pass-through outputs: a PR of its own on top of `2a6d5b8de22`.
+- `c79b6a963f9`, persistence and the migration: last, or not at all. The recovery tests pass without it (9 of 9); pauses and inner lists of different lengths over several rounds are untested.
+- `2a6d5b8de22`, the core, isn't smaller yet: about 1,700 added lines with tests. The refinement of axes for inner lists of different lengths is the part to consider deferring.
+
 ## Split ideas
 
 From the 2026-11-15 session. The typing and editor-test ideas became branches; John hasn't decided on the rest.
 
-- **Tree algebra**: move the planner's private shape helpers (prefix, suffix, same identifiers, "refines", rank) onto `structure.py` with table tests. Nothing on `dev` would call it, so make it the first commit of a re-cut `mapping_axes_model`, on top of `collection_matching_typing`.
-- **Spike: defer persistence**. `recover_mapping` falls back to `plan_map_over` when `output_mapping` is `None`. If that is enough, the column, migration and codec leave the core PR.
+- **Tree algebra**: "refines" and rank are on `structure.py` in `mapping_axes_model` now. Prefix, suffix and same identifiers are still private to the planner.
+- **Spike: defer persistence**. Partly done, see above.
 - **Spike: defer residual and refinement cases**. First support only inputs exactly covered by inherited axes and independent local inputs; raise "Cannot match" otherwise.
 - **Pass-through as a sibling PR**: `shape_passthrough_output` appears to depend on the foundation only.
 - **Spec first**: land "Callable workflow boundaries" in `collection_semantics` on its own.
 - **Test plumbing**: `SLOW_WORKFLOW_TIMEOUTS`, the populator tweak and `test_invocation_conditional_map_over_inner_collection`.
-- **On-branch cleanups**: separate classification from composition, name the 4-tuple, build matches once, Pydantic for persisted axis ids, a `MappingLineage` object.
+- **On-branch cleanups**: separate classification from composition, build matches once. The 4-tuple is named (`InheritedInput`) and persisted axis ids are Pydantic models since the rebase.
