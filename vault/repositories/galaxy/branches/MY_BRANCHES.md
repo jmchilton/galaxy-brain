@@ -142,7 +142,7 @@ None yet.
 
 
 - [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a blank frame, when Galaxy doesn't proxy it. Decide: add a CI-visible test, a `.catch` on the probe and a doc update before polish? [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:gtn_webhook_proxy_probe_26_2?expand=1).
-- [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types four collection modules, fixes two bugs. Decide: keep `is None` checks that change empty map-overs? [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
+- [`collection_matching_typing`](active/collection_matching_typing/index.md) — Types four collection modules, fixes two bugs. Decide: accept one empty nested subworkflow case failing? [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:collection_matching_typing?expand=1).
 - [`harden_url_abstractions_25.1`](active/harden_url_abstractions_25.1/index.md) — Checks each URL fetch hop (http source, TRS, remote ZIP, DRS) against `validate_non_local`. Closed [#25112](https://github.com/galaxyproject/galaxy/pull/25112). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:harden_url_abstractions_25.1?expand=1).
 
 - [`harden_url_abstractions_26.0`](active/harden_url_abstractions_26.0/index.md) — 26.0 port of `harden_url_abstractions_25.1`. Closed [#25113](https://github.com/galaxyproject/galaxy/pull/25113). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:harden_url_abstractions_26.0?expand=1).

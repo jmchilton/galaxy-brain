@@ -1,63 +1,91 @@
-Run via Claude Opus 5.6 (claude-opus-5-6) at high effort; review and checklist subagents Claude Opus at high effort, CI check Sonnet at low.
+Run via Claude Opus 5.6 (claude-opus-5-6) at high effort; checklist and strengthening subagents Claude Opus at high effort.
 
-# Rebase and re-polish debrief: collection_matching_typing (2026-12-26)
+# Polish debrief: collection_matching_typing (2026-12-27)
 
-Rebased and pushed at `cb69edc0b9d`. **Polishing stopped at the checklist (step 3)**: two items fail over a regression that needs John's decision, so the strengthening round wasn't run. The November polish is in [earlier_drafts/3/](earlier_drafts/3/).
+Pushed at `1fcd0d181c0`, on `dev` `7a37cb6d63d`. Every polishing step has run, but **one checklist item still fails and needs John's decision**, so the branch stays in `branches_need_decision`. The 2026-12-26 rebase is in [earlier_drafts/4/](earlier_drafts/4/).
 
 ## The open question
 
-The four `is None` checks in `workflow/map_over.py` (`9466bd8d462`) were approved because an empty subworkflow map-over was thought to schedule zero jobs either way. It doesn't. Measured through the API with [`probes/`](probes/):
+The `is None` check in `matching.py` breaks an empty map-over that works on `dev`. A subworkflow takes a `paired` input and is mapped over a `list:paired`. A nested subworkflow inside it uses each pair twice: a dataset input maps over it, and a `paired` input takes it whole. API results from [`probes/test_probe_nested_mixed.py`](probes/test_probe_nested_mixed.py):
 
-| Mapped-over collection is empty | `dev` | This branch | `dev`'s `map_over.py`, rest of the branch |
-| --- | --- | --- | --- |
-| Subworkflow over `list:list:paired`, inner `paired` input | scheduled | fails, no details | scheduled |
-| Subworkflow over `list:list`, inner `paired_or_unpaired` input | scheduled | fails, no details | scheduled |
-| Subworkflow over `list`, unmapped list of 3 into a `multiple="true"` input | 0 jobs | 3 jobs | 0 jobs |
-| Same, with the mapped input on the same tool | 0 jobs | fails, "Cannot match collection types." | 0 jobs |
-| Tool linking an empty `list` with an empty `list:paired` or `list:list` | 200 | 400, "Cannot match collection types." | 400 |
+| Code | Empty `list:paired` | With elements |
+| --- | --- | --- |
+| `dev` | completes, no jobs | completes, jobs run |
+| This branch | fails, "Cannot match collection types." | completes, jobs run |
+| `release_26.2` | completes, no jobs | completes, jobs run |
+| `release_26.2` plus `empty_collection_matching_26_2` | fails, same message | completes, jobs run |
+| This branch, comparing types only when a collection has elements | completes, no jobs | completes, jobs run |
 
-With elements in the mapped-over collection, `dev` already fails the first two and runs 3 jobs for the next two, so `dev`'s non-empty path has these bugs and the branch extends them to the empty case. The last row comes from the `matching.py` check, which fixes the empty-list-first bug.
+For an input with only `collection_type`, the planner's `_declared_collection_input_types` falls back to the outer structure's type, but an empty structure is falsy. So the empty run plans the whole-collection input as mapped too, and the two inputs get different structures. `dev` hid that by replacing the first empty structure.
 
-[`map_over_checks_option.patch`](map_over_checks_option.patch) (applies to `cb69edc0b9d`) puts `dev`'s four checks back and drops `test_map_over.py`, which pins the behavior behind the failures. It keeps the nameless-input skip and the `matching.py` fix. I recommend it, with a test for the empty map-over added.
+The last row is a one-line change, tried in a scratch worktree and not committed:
 
-## Rebase
+```python
+if self.linked_structure is None or (not self.linked_structure and not structure):
+```
 
-- Old head `7fc6c4d3317` on `dev` `7dd58b00674`, kept as `backup/collection_matching_typing_pre_dev_rebase_20261226`. The worktree's stale local `47d70d843f6` held nothing the hardened history lacks: its extra lines are earlier wordings of the same typing.
-- One conflict, in `type_description.py`: kept `dev`'s `split_collection_type` (already fully annotated, one caller, which passes a string) and the branch's annotated `can_map_over`.
-- One mypy error from a clean merge: `dev`'s `0d9fdc6f11a` added input-default branches to the `when` loop in `SubWorkflowModule.execute`. Fixed in the typing commit with `value: StepInputReplacement`.
-- Checked by review with no change needed: the new output planning and preview code (it now also gets the DCE identifier fix), `map_over_type`, filtered-out elements, the nameless-input skip beside `dev`'s new connection check.
+It still rejects an empty list linked with a non-empty one. It lets an empty `list` link with an empty `list:paired` again, which John ruled a bug on 2026-12-26 (4 unit cases pin that ruling and would change; the API test for it would too).
+
+## What changed since `cb69edc0b9d`
+
+- `map_over.py` has `dev`'s four truthiness checks back. Its only difference from `dev` is the nameless-input skip.
+- `test_map_over.py` now goes through `plan_map_over` and pins zero slices for an empty subworkflow map-over.
+- Two new framework workflows, `subworkflow_map_over_empty_list_unmapped_input` and `subworkflow_map_over_empty_nested_list`.
+- `Tree.compatible_shape` compares types before raising `NotImplementedError` for an unenumerated tree. The typing commit had lost `dev`'s "Cannot match collection types." there; a test pins it.
+- The `is None` commit is now the same patch as `f04ec3b6bfa` on `empty_collection_matching_26_2`, so it should drop out after the merge-forward.
+
+## Red/green
+
+| Test | `cb69edc0b9d`'s `map_over.py` | Restored checks |
+| --- | --- | --- |
+| `test_map_over.py` (2 tests) | 2 failed | 2 passed |
+| `subworkflow_map_over_empty_nested_list` | failed: invocation reached "failed" | passed |
+| `subworkflow_map_over_empty_list_unmapped_input` | failed: expected line "0", got "2" | passed |
+| `subworkflow_map_over_empty_list` | passed | passed |
+
+The two new workflows check the output's type and a counted value, because `verify_collection` skips `element_count: 0`.
+
+## Tests on `1fcd0d181c0`
+
+- Unit: 573 passed, 2 skipped. API: 46 passed. Framework workflows: 26 passed.
+- Full mypy: no errors in 2,759 files. ruff clean; `make format` changed nothing.
+- One framework run hung after 20 passes, when the machine's `/tmp` quota ran out during an upload. The rerun was clean.
+
+## Fork CI
+
+Both reds on `cb69edc0b9d` are unrelated to this branch:
+
+- **Test Galaxy release script** (run 52008316831): `test/release.sh` checks the fork's `master`, which is still at 19.05 with `VERSION_MINOR = None`. `dev`'s runs upstream pass. Updating the fork's `master` should fix it.
+- **macOS startup** (run 52008317044): no runner picked up the jobs.
+
+## Strengthening round
+
+One round. Applied: the `list:paired` example (mine used a shape whose nested invocation already fails on `dev` with elements), the test gap stated under Risks, the DCE fix's limited reach, and two highlighted sentences against likely misreadings.
+
+Not applied: a sentence saying tools and workflows need no changes, which depends on the open question; and the 24,720-case comparison in the description, which stays in the checklist ([script](probes/compare_generated_plans.py)).
 
 ## Snapshot
 
 ```
-created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/collection_matching_typing/differential-review/snapshots/20261226T205748Z-revision-cb69edc0b9de.json
-  revision @ cb69edc0b9de vs origin/dev (merge-base 7a37cb6d63d3)
-  first snapshot: 7 commits, 17 files, 62 hunks
+created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galaxy/branches/active/collection_matching_typing/differential-review/snapshots/20261227T065603Z-revision-1fcd0d181c0b.json
+  revision @ 1fcd0d181c0b vs origin/dev (merge-base 7a37cb6d63d3)
+  since 20261226T205748Z-revision-cb69edc0b9de:
+    commits: 0 same, 4 rebased, 2 changed, 1 new, 1 dropped
+    hunks:   53 carried, 2 changed, 11 new, 7 dropped
 ```
 
-It says "first snapshot" because earlier ones are on John's Mac. Compared in a scratch record against the polished `7fc6c4d3317`:
+Against November's polished `7fc6c4d3317`, compared in a scratch record:
 
 ```
-  since polishing-7fc6c4d3317e:
-    commits: 0 same, 4 rebased, 3 changed, 0 new, 0 dropped
-    hunks:   61 carried, 0 changed, 1 new, 0 dropped
+  since 20261227T065605Z-polishing-7fc6c4d3317e:
+    commits: 0 same, 3 rebased, 3 changed, 1 new, 1 dropped
+    hunks:   52 carried, 2 changed, 12 new, 7 dropped
 ```
 
-The new hunk is the `StepInputReplacement` annotation. The three `matching.py` hunks John marked reviewed keep their IDs.
-
-## Commits
-
-`0532fa6beb4` baseline tests · `9d7be009597` prep · `7fffbe82ac9` dead code · `8dc709b274a` typing · `9466bd8d462` `is None` fix · `79c65fb6d28` DCE fix · `cb69edc0b9d` neighbor typing
-
-## Tests
-
-- Unit, on `cb69edc0b9d`: 567 passed, 2 skipped (`test/unit/data/dataset_collections`, `test/unit/workflows`, `test_execution.py`, `test_meta_expansion.py`).
-- API: 43 passed (`default_identifier_source`, empty list, `paired_or_unpaired`, sample sheet and subworkflow map-over tests, including the branch's two). Framework workflows: 5 passed, including `subworkflow_map_over_empty_list`. Both ran one annotation before the final head.
-- ruff, black and isort clean on the changed files. Full `make mypy`: no errors in 2,759 files.
-- Fork CI on the old head: the only red, macOS startup, never got a runner.
+The three `matching.py` hunks John marked reviewed keep their IDs. The phase is `revision` because polishing isn't finished.
 
 ## Left over
 
 - `dev` bug: a subworkflow mapped over a non-empty `list:list:paired` into a `paired` input fails on a bare assert in `_consume_outer_structure`.
 - Optional follow-up: `ImplicitOutputPlan.structure` could be `BaseTree`, with return types on `_structure_for_output` and `_mapped_output_structure`.
-- The November debrief's question stands: backport the two user-visible fixes, or keep them on `dev`?
+- Backport the DCE identifier fix too, or keep it on `dev`? Open since November.

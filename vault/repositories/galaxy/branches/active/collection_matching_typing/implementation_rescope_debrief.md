@@ -1,5 +1,7 @@
 Run via Claude Opus at high effort.
 
+> Superseded in part (2026-12-27): the four `map_over.py` `is None` checks below were undone, because they broke some empty subworkflow map-overs, and `test_map_over.py` was rewritten to pin `dev`'s behavior. `subworkflow_mapping` shouldn't switch its planner checks to `is None` either. See the [polish debrief](polish_debrief.md).
+
 # Scope expansion: implementation debrief
 
 I added three commits on top of `78266137b64`, implementing the approved scope from the [scope evaluation](scope_evaluation.md). The new head is `f45e16e607d`, pushed to `jmchilton` as a fast-forward from `78266137b64`.
