@@ -1,0 +1,4 @@
+- [26.2] Fix tutorial mode embedding Galaxy's "Page not found" when the GTN isn't proxied
+- [26.2] Open the real GTN in tutorial mode when Galaxy doesn't proxy it
+- [26.2] Fix the GTN webhook's proxy check, which always passes since #22136
+- [26.2] Tutorial mode: detect a proxied GTN by its `api/swagger.json`, and fall back to the public site
