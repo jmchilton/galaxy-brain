@@ -1,6 +1,6 @@
 # selenium_standalone_package: hardening debrief
 
-**STATUS: READY.** Hardened, the scope expansion applied, and handed to polish.
+**STATUS: READY.** Hardened and the scope expansion applied. The polish launch was blocked in my session, so polish has not started.
 
 Head `500976102fa` on `jmchilton`, 16 commits on `dev` `7a37cb6d63d`, 63 files, +528/−266. The starting head `fd70665756a` is kept on `jmchilton` as `selenium_standalone_package_backup_2026_12_27`.
 

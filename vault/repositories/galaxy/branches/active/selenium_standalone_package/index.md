@@ -9,7 +9,7 @@ child_branches: galaxy_ui_driver
 
 ## Status
 
-Hardened 2026-12-27, scope expansion applied, handed to polish: 16 commits on `dev` `7a37cb6d63d`, head `500976102fa`, 63 files, +528/−266. See [the debrief](implementation_debrief.md).
+Hardened 2026-12-27, scope expansion applied, polish not started yet: 16 commits on `dev` `7a37cb6d63d`, head `500976102fa`, 63 files, +528/−266. See [the debrief](implementation_debrief.md).
 
 No PR.
 
