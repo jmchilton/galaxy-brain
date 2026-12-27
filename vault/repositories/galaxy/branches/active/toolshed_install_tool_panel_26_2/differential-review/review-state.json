@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T18:32:08.940Z",
+  "hunks": {
+    "h1:f9cada25d387c850": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/CommandPalette/CommandPalette.test.ts",
+      "reviewedAt": "2026-12-27T18:31:20.500Z"
+    },
+    "h1:acb0e91e769f4439": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/CommandPalette/CommandPalette.vue",
+      "reviewedAt": "2026-12-27T18:31:22.151Z"
+    },
+    "h1:10ec5ead5a981b35": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Panels/ToolPanel.test.ts",
+      "reviewedAt": "2026-12-27T18:31:25.422Z"
+    },
+    "h1:5c7e02f058aa841c": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Panels/ToolPanel.vue",
+      "reviewedAt": "2026-12-27T18:31:27.290Z"
+    },
+    "h1:07af04c71d86df69": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.test.ts",
+      "reviewedAt": "2026-12-27T18:31:33.362Z"
+    },
+    "h1:dbdc5a3e437e9510": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.test.ts",
+      "reviewedAt": "2026-12-27T18:31:33.362Z"
+    },
+    "h1:4a8d7c7e6ca64eb0": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:d16a1518d1f8db1a": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:9d69f3919d93cc24": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:83dfaf409378edbf": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:7ef85ba5c86671b0": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:3a3b30a2966819ec": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:b31adb2ec0b9ccc0": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:39f39cfd3121e9e5": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:9fb0d0f467aa96cb": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T18:31:37.708Z"
+    },
+    "h1:948397ac54bb90dc": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/InstallationSettings.test.js",
+      "reviewedAt": "2026-12-27T18:31:41.434Z"
+    },
+    "h1:a2dd89268fddedbd": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/InstallationSettings.test.js",
+      "reviewedAt": "2026-12-27T18:31:41.434Z"
+    },
+    "h1:ffeda2b1ae930d32": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/InstallationSettings.test.js",
+      "reviewedAt": "2026-12-27T18:31:41.434Z"
+    },
+    "h1:ab0aeb4c40a8ea4f": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/components/Toolshed/RepositoryDetails/InstallationSettings.vue",
+      "reviewedAt": "2026-12-27T18:31:42.434Z"
+    },
+    "h1:eeed69622694460a": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/stores/toolStore.test.ts",
+      "reviewedAt": "2026-12-27T18:31:47.978Z"
+    },
+    "h1:8819a3ba51174f59": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/stores/toolStore.test.ts",
+      "reviewedAt": "2026-12-27T18:31:47.978Z"
+    },
+    "h1:9a6dd7d5c32f1f90": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/stores/toolStore.ts",
+      "reviewedAt": "2026-12-27T18:31:52.294Z"
+    },
+    "h1:7285931a5d756608": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/stores/toolStore.ts",
+      "reviewedAt": "2026-12-27T18:31:52.294Z"
+    },
+    "h1:685a86cd685152e2": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/stores/toolStore.ts",
+      "reviewedAt": "2026-12-27T18:31:52.294Z"
+    },
+    "h1:f0f975607d300886": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/stores/toolStore.ts",
+      "reviewedAt": "2026-12-27T18:31:52.294Z"
+    },
+    "h1:f755b0ede5e46e2d": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/stores/toolStore.ts",
+      "reviewedAt": "2026-12-27T18:31:52.294Z"
+    },
+    "h1:03e1464caaf5eb42": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T18:31:58.348Z"
+    },
+    "h1:28200185778016a1": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T18:31:58.348Z"
+    },
+    "h1:1c5a9f6fb8ee309f": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-27T18:32:03.374Z"
+    },
+    "h1:6991111c1108397c": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-27T18:32:03.374Z"
+    },
+    "h1:6362c649e3c1ed90": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-27T18:32:03.374Z"
+    },
+    "h1:bf1a25b49abec74e": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "lib/galaxy_test/selenium/test_admin_app.py",
+      "reviewedAt": "2026-12-27T18:32:08.940Z"
+    },
+    "h1:134bd2d586b1fb63": {
+      "snapshotId": "20261227T183110Z-revision-765a222f9df5",
+      "path": "lib/galaxy_test/selenium/test_admin_app.py",
+      "reviewedAt": "2026-12-27T18:32:08.940Z"
+    }
+  },
+  "commits": {}
+}
