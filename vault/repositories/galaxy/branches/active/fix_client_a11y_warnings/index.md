@@ -54,6 +54,7 @@ Full unit suite at `56acc51099e`: 821 files, 7,289 passed, 1 skipped. Type-check
 - `ActivityBar.vue` `onDragOver` never finds the drop position, because it reads an id its element doesn't have.
 - `FormRecordFieldDefinitions`: "move up" has a "move down" tooltip. `FormValueList` rows, "Height" in the visualization settings and "Action Links" in the broadcast form have no connected label.
 - The select column in the root of `RemoteFileBrowserContent` has an empty header.
+- "Show full section" in tool search can list the wrong section: it matches `panel_section_name`, which is empty for a tool listed both inside and outside a section. Also on dev.
 - `GCard` stands for itself with an overlay button, history items with a focusable group. Unifying them is a design question.
 
 ## Decisions
