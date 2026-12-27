@@ -1,0 +1,4 @@
+- [26.2] Backport #24113 (clickable FontAwesome icons work again) and fix swapping a pair in the paired list builder
+- [26.2] Fix click and drop handlers on FontAwesome icons, and swapping a pair in the paired list builder
+- [26.2] Backport icon listener fix and icon buttons from #24113; fix Swap in the paired list builder
+- [26.2] Make icon-only controls clickable again (backport of #24113) and fix paired list Swap
