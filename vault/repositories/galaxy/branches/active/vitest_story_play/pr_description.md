@@ -13,6 +13,33 @@ https://github.com/user-attachments/assets/4f4e55c9-bc1e-4555-8a96-87fb65d47b4d
 
 Move component setup into Storybook stories and user-visible assertions into browser play functions. A reviewer should be able to open the scenario, see what changes and follow the checks. Keep unit tests for logic, request contracts and controlled timing.
 
+## Try it yourself
+
+It takes a minute or two from a Galaxy clone, and there is no Galaxy server to start:
+
+```sh
+git fetch https://github.com/jmchilton/galaxy.git vitest_story_play
+git worktree add --detach ../galaxy-stories FETCH_HEAD
+cd ../galaxy-stories/client
+pnpm install
+pnpm storybook
+```
+
+With that running, open a test and select its **Interactions** tab. Click any step to see the component as it was at that moment.
+
+- [History export wizard](http://localhost:6006/?path=/story/history-export-historyexportwizard--suggests-remote-file-name): choose a format and a remote destination, then see the file name it suggests.
+- [Command palette](http://localhost:6006/?path=/story/commandpalette--turns-scope-into-badge): type a scope and watch it turn into a badge.
+
+The first story takes a few seconds to load. The **Accessibility** tab shows what axe found, highlighted on the component.
+
+To run every story in Chromium as CI does, use `pnpm exec playwright install chromium` once, then `pnpm test:browser`.
+
+<details><summary>Or have your agent set it up</summary>
+
+> Create a worktree of galaxyproject/galaxy from the `vitest_story_play` branch on jmchilton's fork. Read https://github.com/galaxyproject/galaxy/pull/24300 for context, then start Storybook and open the HistoryExportWizard story in my browser.
+
+</details>
+
 ## Our tests are too much work to review
 
 Small client fixes routinely arrive with much larger tests. The [datatype request fix (#23995)](https://github.com/galaxyproject/galaxy/pull/23995) and [retry/count fix (#24141)](https://github.com/galaxyproject/galaxy/pull/24141) each carried roughly three times as much test diff as production diff. Before judging the fix, a reviewer has to reconstruct the screen from API fixtures, store setup, mocks and timing helpers. The intended behavior gets buried in the machinery used to test it.
@@ -283,11 +310,9 @@ The conversion process calls for deliberate-break checks: the play must fail at 
 
 ## How to test the changes?
 
-- `pnpm test`: the unit project, as today.
-- `pnpm test:browser`: render stories, run plays and enforce the configured axe checks in headless Chromium. The current full strict run fails as documented above.
-- `pnpm storybook`: browse the stories, and watch a play step by step in the Interactions panel.
-
-Use the pinned Node version from `client/.node_version` when installing and running these commands. Start from `jmchilton/vitest_story_play` for the combined prototype; the unit and browser projects are separate, so a passing `pnpm test` does not validate plays or accessibility.
+- [x] Instructions for manual testing are as follows:
+  1. Follow the steps in "Try it yourself" above.
+- [x] I've included appropriate automated tests. `pnpm test` runs the unit tests, and `pnpm test:browser` runs the stories.
 
 ## License
 

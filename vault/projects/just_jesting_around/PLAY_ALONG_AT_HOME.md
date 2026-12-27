@@ -1,1 +1,1 @@
-Yo agent - create a worktree locally with jmchilton's fork of galaxyproject/galaxy on the fork's vitest_story_play branch. Read https://github.com/jmchilton/galaxy-brain/blob/main/vault/projects/just_jesting_around/STORYBOOK_PITCH.md for context and then start the storybook server and open in my local browser.
+Yo agent - create a worktree of galaxyproject/galaxy from the `vitest_story_play` branch on jmchilton's fork. Read https://github.com/galaxyproject/galaxy/pull/24300 for context, then start Storybook and open the HistoryExportWizard story in my browser.

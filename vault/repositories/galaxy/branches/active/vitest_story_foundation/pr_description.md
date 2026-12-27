@@ -53,6 +53,18 @@ The old test passed even if no Zenodo card was shown. The new one fails unless t
 | `pnpm test:browser` | Run every story in Chromium, as CI does |
 | `pnpm test` | Unit tests only, as before |
 
+To try it from a Galaxy clone, with no Galaxy server to start:
+
+```sh
+git fetch https://github.com/jmchilton/galaxy.git vitest_story_foundation
+git worktree add --detach ../galaxy-stories FETCH_HEAD
+cd ../galaxy-stories/client
+pnpm install
+pnpm storybook
+```
+
+Then open [this wizard test](http://localhost:6006/?path=/story/history-export-historyexportwizard--suggests-remote-file-name), select the **Interactions** tab, and click any step to see the wizard at that moment.
+
 A story fails when it doesn't render, a step fails, or it makes a Galaxy API request that nothing mocks. It also fails on console warnings and errors, as unit tests do, and when axe finds a WCAG 2.2 AA or best-practice problem in its final state. No screenshots are compared. Two components are converted as examples: `GDropdownItem` and `HistoryExportWizard`.
 
 ***The browser tests block CI from the start.*** In two runs on my fork they took 20 to 30 seconds, including installing Chromium, next to 6 to 8 minutes for the unit tests. The 585 stories in #24300 took 2.5 minutes. The step is six lines in `client-unit.yaml`, so it is easy to turn off if it proves flaky.
