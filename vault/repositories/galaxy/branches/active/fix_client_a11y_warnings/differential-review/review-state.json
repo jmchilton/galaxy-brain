@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "differential-review-state",
-  "updatedAt": "2026-12-27T23:35:16.523Z",
+  "updatedAt": "2026-12-27T23:38:34.507Z",
   "hunks": {
     "h1:179cbdfb9aa86b85": {
       "snapshotId": "20261227T233443Z-revision-f89872889713",
@@ -287,6 +287,971 @@
       "snapshotId": "20261227T233443Z-revision-f89872889713",
       "path": "client/src/components/Common/VegaWrapper.vue",
       "reviewedAt": "2026-12-27T23:35:16.523Z"
+    },
+    "h1:c0ab58e51f3789b6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Dataset/DatasetCopy.test.js",
+      "reviewedAt": "2026-12-27T23:35:19.451Z"
+    },
+    "h1:cf27677fca12e935": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Dataset/DatasetCopy.vue",
+      "reviewedAt": "2026-12-27T23:35:20.606Z"
+    },
+    "h1:1a30c7094dd2a590": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/DatasetInformation/DatasetInformation.test.ts",
+      "reviewedAt": "2026-12-27T23:35:21.579Z"
+    },
+    "h1:4384ee419a9874dc": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/DatasetInformation/DatasetInformation.vue",
+      "reviewedAt": "2026-12-27T23:35:30.640Z"
+    },
+    "h1:f635d80776363948": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/DatasetInformation/DatasetInformation.vue",
+      "reviewedAt": "2026-12-27T23:35:30.640Z"
+    },
+    "h1:d9a6b4420e783efd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/FileBrowser/RemoteFileBrowserContent.vue",
+      "reviewedAt": "2026-12-27T23:35:37.616Z"
+    },
+    "h1:ab6a1548da08d50e": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/FileBrowser/RemoteFileBrowserContent.vue",
+      "reviewedAt": "2026-12-27T23:35:37.616Z"
+    },
+    "h1:f2566a565e780c55": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/FileBrowser/RemoteFileBrowserContent.vue",
+      "reviewedAt": "2026-12-27T23:35:37.616Z"
+    },
+    "h1:20c860eea6611d65": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/FileBrowser/browserFields.ts",
+      "reviewedAt": "2026-12-27T23:35:40.914Z"
+    },
+    "h1:9e59e1aa0204a831": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormDrilldown/FormDrilldown.test.js",
+      "reviewedAt": "2026-12-27T23:35:42.020Z"
+    },
+    "h1:23ecb0faee005990": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormDrilldown/FormDrilldown.test.js",
+      "reviewedAt": "2026-12-27T23:35:42.020Z"
+    },
+    "h1:36137dff92881383": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormDrilldown/FormDrilldownOption.vue",
+      "reviewedAt": "2026-12-27T23:35:42.720Z"
+    },
+    "h1:068d984038b5f6a0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormDrilldown/FormDrilldownOption.vue",
+      "reviewedAt": "2026-12-27T23:35:42.720Z"
+    },
+    "h1:703a3a007018defd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormDrilldown/FormDrilldownOption.vue",
+      "reviewedAt": "2026-12-27T23:35:42.720Z"
+    },
+    "h1:2cc5c25793153180": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormNumber.test.js",
+      "reviewedAt": "2026-12-27T23:35:43.668Z"
+    },
+    "h1:9efd929f0b56aec2": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormNumber.vue",
+      "reviewedAt": "2026-12-27T23:35:44.348Z"
+    },
+    "h1:6451b31bbc864e29": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormNumber.vue",
+      "reviewedAt": "2026-12-27T23:35:44.348Z"
+    },
+    "h1:7f0fddc3e8c9a0cd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormNumber.vue",
+      "reviewedAt": "2026-12-27T23:35:44.348Z"
+    },
+    "h1:2cc630d0d8d90312": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormNumber.vue",
+      "reviewedAt": "2026-12-27T23:35:44.348Z"
+    },
+    "h1:d7a4237dede45634": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormNumber.vue",
+      "reviewedAt": "2026-12-27T23:35:44.348Z"
+    },
+    "h1:2e9e58c8d3c2e5ff": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormSelect.test.js",
+      "reviewedAt": "2026-12-27T23:35:45.014Z"
+    },
+    "h1:cf5936b4a947538f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormSelect.vue",
+      "reviewedAt": "2026-12-27T23:35:45.618Z"
+    },
+    "h1:5d4ba5344c755435": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormSelectMany/FormSelectMany.test.ts",
+      "reviewedAt": "2026-12-27T23:35:46.360Z"
+    },
+    "h1:d3bc6a17f25bf3c5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormSelectMany/FormSelectMany.vue",
+      "reviewedAt": "2026-12-27T23:35:48.595Z"
+    },
+    "h1:fed3e2c4cae70867": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormUpload.test.js",
+      "reviewedAt": "2026-12-27T23:35:49.412Z"
+    },
+    "h1:ec3948e4f04bb3af": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormUpload.vue",
+      "reviewedAt": "2026-12-27T23:35:50.086Z"
+    },
+    "h1:5f15a9c5c633b419": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormUpload.vue",
+      "reviewedAt": "2026-12-27T23:35:50.086Z"
+    },
+    "h1:b39adb2e6f8a69fd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/FormValueList.vue",
+      "reviewedAt": "2026-12-27T23:35:50.707Z"
+    },
+    "h1:031188ed4d23afad": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/Elements/MultiselectAccessibility.test.ts",
+      "reviewedAt": "2026-12-27T23:35:51.313Z"
+    },
+    "h1:a8bf1189f99c26b9": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/FormElement.test.js",
+      "reviewedAt": "2026-12-27T23:35:51.932Z"
+    },
+    "h1:c7219eceabaa73e7": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/FormElement.test.js",
+      "reviewedAt": "2026-12-27T23:35:51.932Z"
+    },
+    "h1:6dab2d1eb1fc01ff": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/FormElement.vue",
+      "reviewedAt": "2026-12-27T23:35:52.187Z"
+    },
+    "h1:7d7914bbb6abd529": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Form/FormElement.vue",
+      "reviewedAt": "2026-12-27T23:35:52.187Z"
+    },
+    "h1:ba7dacab2d1d9299": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/GDateTime.test.ts",
+      "reviewedAt": "2026-12-27T23:35:52.422Z"
+    },
+    "h1:8b8bc671a4230dba": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/GDateTime.vue",
+      "reviewedAt": "2026-12-27T23:35:52.654Z"
+    },
+    "h1:a9e9cde294d1caaf": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/GDateTime.vue",
+      "reviewedAt": "2026-12-27T23:35:52.654Z"
+    },
+    "h1:c64731e05e4fce68": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentItem.test.js",
+      "reviewedAt": "2026-12-27T23:35:53.192Z"
+    },
+    "h1:25b51ef917b20b0a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentItem.vue",
+      "reviewedAt": "2026-12-27T23:35:53.500Z"
+    },
+    "h1:07ac153021885f84": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentItem.vue",
+      "reviewedAt": "2026-12-27T23:35:53.500Z"
+    },
+    "h1:67979d8746e27487": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentItem.vue",
+      "reviewedAt": "2026-12-27T23:35:53.500Z"
+    },
+    "h1:070195f721104cac": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentItem.vue",
+      "reviewedAt": "2026-12-27T23:35:53.500Z"
+    },
+    "h1:c932e1eff527246a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentItem.vue",
+      "reviewedAt": "2026-12-27T23:35:53.500Z"
+    },
+    "h1:f97a7e3cb1a46f7f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentItem.vue",
+      "reviewedAt": "2026-12-27T23:35:53.500Z"
+    },
+    "h1:5416258b4cf8022a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:033389123590b7ae": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:52ec85dd7d49fa50": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:a66a32210f8bb2ca": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:621d6c2f52f3b2fd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:cf1ff8c4c386bad2": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:6a1d61148d6574b4": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:60922660d8fa05ec": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:367f8e8db712e165": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/Content/ContentOptions.vue",
+      "reviewedAt": "2026-12-27T23:35:53.875Z"
+    },
+    "h1:8d5538eca1375a31": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/History/HistoryCardList.vue",
+      "reviewedAt": "2026-12-27T23:35:54.712Z"
+    },
+    "h1:1d420d45a6fd26ac": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/HistoryImport.test.js",
+      "reviewedAt": "2026-12-27T23:35:55.619Z"
+    },
+    "h1:05e5aa73366ea5b4": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/HistoryImport.vue",
+      "reviewedAt": "2026-12-27T23:35:59.950Z"
+    },
+    "h1:12c696353dafaa8c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/HistoryImport.vue",
+      "reviewedAt": "2026-12-27T23:35:59.950Z"
+    },
+    "h1:86e5ccdc7c8bf95e": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/InteractiveTools/InteractiveTools.test.js",
+      "reviewedAt": "2026-12-27T23:36:00.570Z"
+    },
+    "h1:622766e9877557a1": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/InteractiveTools/InteractiveTools.vue",
+      "reviewedAt": "2026-12-27T23:36:01.017Z"
+    },
+    "h1:dde405956596961e": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/InteractiveTools/InteractiveTools.vue",
+      "reviewedAt": "2026-12-27T23:36:01.017Z"
+    },
+    "h1:af37993418d75f4b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/JobInformation/CodeRow.vue",
+      "reviewedAt": "2026-12-27T23:36:01.649Z"
+    },
+    "h1:139a84d1e68e1417": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/JobInformation/JobInformation.test.js",
+      "reviewedAt": "2026-12-27T23:36:02.263Z"
+    },
+    "h1:5da92ac8c61c2b32": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/JobInformation/JobInformation.vue",
+      "reviewedAt": "2026-12-27T23:36:02.885Z"
+    },
+    "h1:0f6937c0107307d8": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/JobInformation/JobInformation.vue",
+      "reviewedAt": "2026-12-27T23:36:02.885Z"
+    },
+    "h1:6a9b87d754024a36": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibrariesList.vue",
+      "reviewedAt": "2026-12-27T23:36:03.532Z"
+    },
+    "h1:a8c5fc73b7c82a78": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibrariesList.vue",
+      "reviewedAt": "2026-12-27T23:36:03.532Z"
+    },
+    "h1:c14eddad3f54615f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibrariesList.vue",
+      "reviewedAt": "2026-12-27T23:36:03.532Z"
+    },
+    "h1:2b486b428b69df9b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryEditField.test.js",
+      "reviewedAt": "2026-12-27T23:36:04.113Z"
+    },
+    "h1:6e68e56b1c383d54": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryEditField.vue",
+      "reviewedAt": "2026-12-27T23:36:04.745Z"
+    },
+    "h1:7a036529b8476af5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryEditField.vue",
+      "reviewedAt": "2026-12-27T23:36:04.745Z"
+    },
+    "h1:3fd4968cb1d63b3f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryFolder/LibraryFolder.test.ts",
+      "reviewedAt": "2026-12-27T23:36:05.372Z"
+    },
+    "h1:d2af8a4a04e2c81e": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryFolder/LibraryFolder.test.ts",
+      "reviewedAt": "2026-12-27T23:36:05.372Z"
+    },
+    "h1:d98b0a5c9586f459": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryFolder/LibraryFolder.vue",
+      "reviewedAt": "2026-12-27T23:36:05.951Z"
+    },
+    "h1:69c66f55067d14e0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryFolder/LibraryFolder.vue",
+      "reviewedAt": "2026-12-27T23:36:05.951Z"
+    },
+    "h1:8a8130a5897a301f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryFolder/LibraryFolder.vue",
+      "reviewedAt": "2026-12-27T23:36:05.951Z"
+    },
+    "h1:3344a09dbeeeaf5d": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryFolder/LibraryFolder.vue",
+      "reviewedAt": "2026-12-27T23:36:05.951Z"
+    },
+    "h1:a39b9a9cfd4df601": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/LibraryFolder/table-fields.js",
+      "reviewedAt": "2026-12-27T23:36:06.560Z"
+    },
+    "h1:37a52dbec5ad9435": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Libraries/table-fields.js",
+      "reviewedAt": "2026-12-27T23:36:07.304Z"
+    },
+    "h1:4ebc029f22f80c88": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Markdown/Editor/Configurations/ConfigureVisualization.vue",
+      "reviewedAt": "2026-12-27T23:36:08.435Z"
+    },
+    "h1:9bdcb5a43b32629e": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Markdown/Editor/Configurations/ConfigureVitessce.test.js",
+      "reviewedAt": "2026-12-27T23:36:09.400Z"
+    },
+    "h1:7bcc6b4fa5320204": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Markdown/Editor/Configurations/ConfigureVitessce.vue",
+      "reviewedAt": "2026-12-27T23:36:10.234Z"
+    },
+    "h1:775aa6ce807e8722": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Markdown/Editor/TextEditor.vue",
+      "reviewedAt": "2026-12-27T23:36:11.263Z"
+    },
+    "h1:417dc1f0f508e075": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Markdown/Editor/TextEditor.vue",
+      "reviewedAt": "2026-12-27T23:36:11.263Z"
+    },
+    "h1:ce8095042132a118": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Notifications/Broadcasts/BroadcastContainer.vue",
+      "reviewedAt": "2026-12-27T23:36:12.022Z"
+    },
+    "h1:d7d55e8526282a9a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Notifications/Broadcasts/BroadcastsOverlay.test.ts",
+      "reviewedAt": "2026-12-27T23:36:18.236Z"
+    },
+    "h1:bd205dcd4d5af432": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ObjectStore/ConfigurationMarkdown.vue",
+      "reviewedAt": "2026-12-27T23:36:18.992Z"
+    },
+    "h1:f5e270064c2fc072": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/LineDiff.vue",
+      "reviewedAt": "2026-12-27T23:36:19.752Z"
+    },
+    "h1:a6c04af21ee05b2c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/LineDiffStats.vue",
+      "reviewedAt": "2026-12-27T23:36:20.404Z"
+    },
+    "h1:fdca27b0252e5195": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/PageRevisionView.test.ts",
+      "reviewedAt": "2026-12-27T23:36:21.066Z"
+    },
+    "h1:8121d802cf4f9e89": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/PageRevisionView.vue",
+      "reviewedAt": "2026-12-27T23:36:21.747Z"
+    },
+    "h1:bbdca8b0bc1bfd74": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/PageRevisionView.vue",
+      "reviewedAt": "2026-12-27T23:36:21.747Z"
+    },
+    "h1:84ec0255d76c5ab6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/PageRevisionView.vue",
+      "reviewedAt": "2026-12-27T23:36:21.747Z"
+    },
+    "h1:1373b1c823eaa9f9": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/PageRevisionView.vue",
+      "reviewedAt": "2026-12-27T23:36:21.747Z"
+    },
+    "h1:995e8e089894f6bf": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/PageRevisionView.vue",
+      "reviewedAt": "2026-12-27T23:36:21.747Z"
+    },
+    "h1:df1ce7ba5e653322": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/ProposalDiffView.test.ts",
+      "reviewedAt": "2026-12-27T23:36:22.244Z"
+    },
+    "h1:61e60a4ca944dd15": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/ProposalDiffView.vue",
+      "reviewedAt": "2026-12-27T23:36:22.877Z"
+    },
+    "h1:2fd5efda59de97c4": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/ProposalDiffView.vue",
+      "reviewedAt": "2026-12-27T23:36:22.877Z"
+    },
+    "h1:6fcf5abddaa42f0d": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/ProposalDiffView.vue",
+      "reviewedAt": "2026-12-27T23:36:22.877Z"
+    },
+    "h1:128475b4e0d38c02": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/ProposalDiffView.vue",
+      "reviewedAt": "2026-12-27T23:36:22.877Z"
+    },
+    "h1:a4b1d0dd83ca8011": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/SectionPatchView.vue",
+      "reviewedAt": "2026-12-27T23:36:23.158Z"
+    },
+    "h1:7e63d64a60d3f6b5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/SectionPatchView.vue",
+      "reviewedAt": "2026-12-27T23:36:23.158Z"
+    },
+    "h1:3e3f24564cc35b39": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/PageEditor/SectionPatchView.vue",
+      "reviewedAt": "2026-12-27T23:36:23.158Z"
+    },
+    "h1:f5aafe8c0dc2d14b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolPanelLabel.vue",
+      "reviewedAt": "2026-12-27T23:36:23.546Z"
+    },
+    "h1:04f1894283697c03": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolPanelLabel.vue",
+      "reviewedAt": "2026-12-27T23:36:23.546Z"
+    },
+    "h1:f80afacf47c55238": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolPanelLabel.vue",
+      "reviewedAt": "2026-12-27T23:36:23.546Z"
+    },
+    "h1:7ae15c5d1defdb96": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolSection.test.ts",
+      "reviewedAt": "2026-12-27T23:36:23.924Z"
+    },
+    "h1:d5df49cfcafec57c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolSection.vue",
+      "reviewedAt": "2026-12-27T23:36:24.284Z"
+    },
+    "h1:a2f60e0ea21db7c6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolSection.vue",
+      "reviewedAt": "2026-12-27T23:36:24.284Z"
+    },
+    "h1:c4d42b24aa86de89": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolSection.vue",
+      "reviewedAt": "2026-12-27T23:36:24.284Z"
+    },
+    "h1:c62a9db8c86af671": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolSection.vue",
+      "reviewedAt": "2026-12-27T23:36:24.284Z"
+    },
+    "h1:200c01fbb919966c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Common/ToolSection.vue",
+      "reviewedAt": "2026-12-27T23:36:24.284Z"
+    },
+    "h1:a7521c9411fa50d9": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/ToolBox.vue",
+      "reviewedAt": "2026-12-27T23:36:24.684Z"
+    },
+    "h1:7950c66482199622": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/ToolBoxSearch.test.ts",
+      "reviewedAt": "2026-12-27T23:36:25.563Z"
+    },
+    "h1:e8a3110cd96cd28c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/ToolBoxSearch.test.ts",
+      "reviewedAt": "2026-12-27T23:36:25.563Z"
+    },
+    "h1:3ce6fcfe50b767a2": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/ToolBoxSearch.test.ts",
+      "reviewedAt": "2026-12-27T23:36:25.563Z"
+    },
+    "h1:f8e029c6f677c6e0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/ToolBoxSearch.test.ts",
+      "reviewedAt": "2026-12-27T23:36:25.563Z"
+    },
+    "h1:4498394cac545bc7": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/BatchUploadGroup.test.ts",
+      "reviewedAt": "2026-12-27T23:36:26.208Z"
+    },
+    "h1:00365a6739693e44": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/BatchUploadGroup.vue",
+      "reviewedAt": "2026-12-27T23:36:41.837Z"
+    },
+    "h1:928eb237d7e43261": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/BatchUploadGroup.vue",
+      "reviewedAt": "2026-12-27T23:36:41.837Z"
+    },
+    "h1:456c6ec0b3a0ddb6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/BatchUploadGroup.vue",
+      "reviewedAt": "2026-12-27T23:36:41.837Z"
+    },
+    "h1:2564b6806be3b800": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/UploadFileRow.test.ts",
+      "reviewedAt": "2026-12-27T23:36:45.757Z"
+    },
+    "h1:723f4e43706661d5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/UploadFileRow.vue",
+      "reviewedAt": "2026-12-27T23:36:46.844Z"
+    },
+    "h1:6208778cb8fd1f98": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/UploadFileRow.vue",
+      "reviewedAt": "2026-12-27T23:36:46.844Z"
+    },
+    "h1:fabb57fcac539c2c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/UploadFileRow.vue",
+      "reviewedAt": "2026-12-27T23:36:46.844Z"
+    },
+    "h1:b3a3ebd9bd6029da": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/UploadFileRow.vue",
+      "reviewedAt": "2026-12-27T23:36:46.844Z"
+    },
+    "h1:3bdb183b8c13bfe1": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/DataLibraryUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:49.918Z"
+    },
+    "h1:a8f686cbd62196d6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/DataLibraryUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:49.918Z"
+    },
+    "h1:0539efbb0889a1cd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/DataLibraryUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:49.918Z"
+    },
+    "h1:42dc495a65413837": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/LocalFileUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:50.956Z"
+    },
+    "h1:517a151f3314b47d": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/LocalFileUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:50.956Z"
+    },
+    "h1:8bcf10def0f5aa9d": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/PasteContentUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:51.557Z"
+    },
+    "h1:127852b2153397ab": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/PasteContentUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:51.557Z"
+    },
+    "h1:f688db2c90a7ec4b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/PasteLinksUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:52.140Z"
+    },
+    "h1:978921307727ba28": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/PasteLinksUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:52.140Z"
+    },
+    "h1:46a427afaabd02f4": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/RemoteFilesUpload.listing.test.ts",
+      "reviewedAt": "2026-12-27T23:36:52.910Z"
+    },
+    "h1:500a1496d28ee5a0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/RemoteFilesUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:53.707Z"
+    },
+    "h1:cb391fe28a26bb67": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/RemoteFilesUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:53.707Z"
+    },
+    "h1:885c5d34a65ca35d": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/RemoteFilesUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:53.707Z"
+    },
+    "h1:a884a97789ebd929": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/RemoteFilesUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:53.707Z"
+    },
+    "h1:db8581db703f50bb": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Panels/Upload/methods/RemoteFilesUpload.vue",
+      "reviewedAt": "2026-12-27T23:36:53.707Z"
+    },
+    "h1:46c144ea439d31e3": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/SelectionDialog/DataDialogSearch.test.ts",
+      "reviewedAt": "2026-12-27T23:36:55.357Z"
+    },
+    "h1:665a01a5f880b2d5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/SelectionDialog/DataDialogSearch.vue",
+      "reviewedAt": "2026-12-27T23:37:02.923Z"
+    },
+    "h1:8dfeed0ac4013189": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/SelectionDialog/DataDialogSearch.vue",
+      "reviewedAt": "2026-12-27T23:37:02.923Z"
+    },
+    "h1:0f8c5ed1701c6951": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Tool/CustomToolEditorWorkspace.vue",
+      "reviewedAt": "2026-12-27T23:37:03.531Z"
+    },
+    "h1:e4e7d70855efeb65": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Tool/ToolSourceDisplay.test.ts",
+      "reviewedAt": "2026-12-27T23:37:04.147Z"
+    },
+    "h1:adaa8db0ea468e70": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Tool/ToolSourceDisplay.vue",
+      "reviewedAt": "2026-12-27T23:37:21.611Z"
+    },
+    "h1:2854e972e7a1a1c3": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Tool/ToolSourceDisplay.vue",
+      "reviewedAt": "2026-12-27T23:37:21.611Z"
+    },
+    "h1:fbc82dc32733cf2a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Tool/ToolSourceDisplay.vue",
+      "reviewedAt": "2026-12-27T23:37:21.611Z"
+    },
+    "h1:6c4124a890e6da99": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ToolsList/ToolsListCard.test.ts",
+      "reviewedAt": "2026-12-27T23:37:22.419Z"
+    },
+    "h1:d4d93dc6868d7757": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ToolsList/ToolsListCard.vue",
+      "reviewedAt": "2026-12-27T23:37:23.187Z"
+    },
+    "h1:dc5992e5e0765ac1": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/ToolsList/ToolsListCard.vue",
+      "reviewedAt": "2026-12-27T23:37:23.187Z"
+    },
+    "h1:875ebb2bbe613282": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T23:37:24.028Z"
+    },
+    "h1:5778b6ecf3040f96": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Toolshed/RepositoryDetails/Index.vue",
+      "reviewedAt": "2026-12-27T23:37:24.028Z"
+    },
+    "h1:6a173853b23e969c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/User/CustomBuilds.vue",
+      "reviewedAt": "2026-12-27T23:37:24.755Z"
+    },
+    "h1:eeacd5a3a3f40c8d": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/User/CustomBuilds.vue",
+      "reviewedAt": "2026-12-27T23:37:24.755Z"
+    },
+    "h1:65917d777a183b16": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/User/UserBeaconSettings.vue",
+      "reviewedAt": "2026-12-27T23:37:25.513Z"
+    },
+    "h1:6e9cde9966078637": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/User/UserBeaconSettings.vue",
+      "reviewedAt": "2026-12-27T23:37:25.513Z"
+    },
+    "h1:2a4b46589a9d6caa": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Workflow/Editor/Forms/FormColumnDefinition.test.ts",
+      "reviewedAt": "2026-12-27T23:37:26.221Z"
+    },
+    "h1:ad1d30423e604af0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Workflow/Editor/Forms/FormColumnDefinition.vue",
+      "reviewedAt": "2026-12-27T23:37:27.107Z"
+    },
+    "h1:0c7380d23393fa40": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Workflow/Editor/Forms/FormRecordFieldDefinitions.vue",
+      "reviewedAt": "2026-12-27T23:37:27.763Z"
+    },
+    "h1:a52fe98f1958b88a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Workflow/Editor/NodeOutput.vue",
+      "reviewedAt": "2026-12-27T23:37:28.623Z"
+    },
+    "h1:b770b3b038b536d8": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/Workflow/List/WorkflowCardList.vue",
+      "reviewedAt": "2026-12-27T23:37:29.331Z"
+    },
+    "h1:6f42c358e36ecc1e": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Dependencies/UnusedIndex.vue",
+      "reviewedAt": "2026-12-27T23:37:29.961Z"
+    },
+    "h1:38a7dadf51261e4c": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Dependencies/UnusedIndex.vue",
+      "reviewedAt": "2026-12-27T23:37:29.961Z"
+    },
+    "h1:ac55e91feadf0612": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/GroupForm.test.ts",
+      "reviewedAt": "2026-12-27T23:37:30.623Z"
+    },
+    "h1:8f17a3066d436716": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/GroupForm.vue",
+      "reviewedAt": "2026-12-27T23:37:31.321Z"
+    },
+    "h1:09b3e26addc1575f": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/GroupForm.vue",
+      "reviewedAt": "2026-12-27T23:37:31.321Z"
+    },
+    "h1:a6383509d403f9fb": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Notifications/BroadcastForm.test.ts",
+      "reviewedAt": "2026-12-27T23:37:31.991Z"
+    },
+    "h1:77dcf8292ed986e9": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Notifications/BroadcastForm.vue",
+      "reviewedAt": "2026-12-27T23:37:32.600Z"
+    },
+    "h1:8d0775490b345873": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Notifications/BroadcastForm.vue",
+      "reviewedAt": "2026-12-27T23:37:32.600Z"
+    },
+    "h1:966ba8fe6aa4c39b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Notifications/BroadcastForm.vue",
+      "reviewedAt": "2026-12-27T23:37:32.600Z"
+    },
+    "h1:7602da7c84d5fadf": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Notifications/NotificationForm.vue",
+      "reviewedAt": "2026-12-27T23:37:33.214Z"
+    },
+    "h1:77707b30bce22276": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/components/admin/Notifications/NotificationForm.vue",
+      "reviewedAt": "2026-12-27T23:37:33.214Z"
+    },
+    "h1:b666a30c4306bb1b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/composables/selectedItems/selectedItems.ts",
+      "reviewedAt": "2026-12-27T23:37:33.826Z"
+    },
+    "h1:eb57fa54734112d0": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/composables/selectedItems/selectedItems.ts",
+      "reviewedAt": "2026-12-27T23:37:33.826Z"
+    },
+    "h1:2b4258767a378d8a": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/composables/selectedItems/selectedItems.ts",
+      "reviewedAt": "2026-12-27T23:37:33.826Z"
+    },
+    "h1:3b75cab989b85f30": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/style/scss/overrides.scss",
+      "reviewedAt": "2026-12-27T23:37:34.817Z"
+    },
+    "h1:7fa8a2034fe87876": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/style/scss/ui.scss",
+      "reviewedAt": "2026-12-27T23:37:35.577Z"
+    },
+    "h1:60a8426009f35e44": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:d65d3692c80eb7d6": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:87bceade59e89d30": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:03e6244acf11452b": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:7ae8cbb990e076ac": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:55ef31548ce32ff5": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:445ba284137f0f69": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:4a1e8ac41820ff91": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:b0d4eecb374ad1ac": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-27T23:37:39.167Z"
+    },
+    "h1:73cc2c0e7e8daa83": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "lib/galaxy_test/selenium/test_histories_list.py",
+      "reviewedAt": "2026-12-27T23:37:39.854Z"
+    },
+    "h1:b93a353be581c966": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "lib/galaxy_test/selenium/test_histories_list.py",
+      "reviewedAt": "2026-12-27T23:37:39.854Z"
+    },
+    "h1:0b30f77821669514": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "lib/galaxy_test/selenium/test_histories_list.py",
+      "reviewedAt": "2026-12-27T23:37:39.854Z"
+    },
+    "h1:de86153ae31107e1": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "lib/galaxy_test/selenium/test_history_panel.py",
+      "reviewedAt": "2026-12-27T23:38:17.415Z"
+    },
+    "h1:6d2b2a80ba94fe80": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "lib/galaxy_test/selenium/test_history_panel.py",
+      "reviewedAt": "2026-12-27T23:38:17.415Z"
+    },
+    "h1:dc20fbca7da22bd1": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "lib/galaxy_test/selenium/test_rendered_markup.py",
+      "reviewedAt": "2026-12-27T23:38:28.400Z"
+    },
+    "h1:e4840fe613299cbd": {
+      "snapshotId": "20261227T233443Z-revision-f89872889713",
+      "path": "lib/galaxy_test/selenium/test_tool_panel_search.py",
+      "reviewedAt": "2026-12-27T23:38:34.507Z"
     }
   },
   "commits": {}
