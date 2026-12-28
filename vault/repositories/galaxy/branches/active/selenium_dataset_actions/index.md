@@ -8,11 +8,11 @@ upstream_base_branch: dev
 
 ## Status
 
-Hardened 2026-12-28 and ready for review: 11 commits on `dev` `395f2e4ecab`, head `7ee9099e5df`; see the [implementation debrief](implementation_debrief.md).
+Polished 2026-12-28 and waiting for John's final review: 11 commits on `dev` `395f2e4ecab`, head `2ac490f9801`; see the [polish debrief](polish_debrief.md).
 
-No PR.
+No PR. The [description](pr_description.md), [titles](pr_titles.md) and [tags](pr_tags.md) are ready.
 
-Fork CI is running on `7ee9099e5df`; all the branch's tests pass locally under Playwright.
+Fork CI is running on `2ac490f9801`; the tests in the commits polishing changed pass locally under Playwright.
 
 ## Scope
 

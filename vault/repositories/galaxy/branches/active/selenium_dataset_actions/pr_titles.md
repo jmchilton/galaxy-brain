@@ -1,0 +1,4 @@
+- Add E2E tests for the Datasets list, dataset error reports and datatype changes
+- Test the Datasets list and its bulk actions, error reports and dataset datatype changes
+- E2E tests for dataset actions that had none: Datasets list, error report, convert, Copy Link
+- Cover the Datasets list, error reporting and the Datatypes tab with Selenium tests
