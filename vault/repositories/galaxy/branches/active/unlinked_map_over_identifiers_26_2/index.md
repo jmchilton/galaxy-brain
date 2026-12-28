@@ -9,11 +9,18 @@ related_records: galaxy/branches/mapping_axes_model
 
 ## Status
 
-Polishing in progress. One commit, `f360a62d956`, on `release_26.2` `6724495c325`; not hardened. [Debrief](implementation_debrief.md).
+Polished and waiting for John's final review: `10d97cf325e`, one commit on `release_26.2` `6724495c325`; not hardened.
 
 No PR.
 
-Fork CI is green except macOS startup.
+Fork CI is running on `10d97cf325e`; on `f360a62d956` it was green except macOS startup, which got no runner.
+
+## Final review
+
+- [Description](pr_description.md), [titles](pr_titles.md), [labels](pr_tags.md), [checklist](pr_checklist.md) (one item open, see below)
+- [Polish debrief](polish_debrief.md), [implementation debrief](implementation_debrief.md)
+- John's [recorded review](human_review.md) is of `f360a62d956`. Polishing then changed a comment, two tests and the commit message, not the behaviour.
+- The bug is only reachable through the API: the tool form has no "Unlinked" option.
 
 ## Open question
 
