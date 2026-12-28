@@ -13,7 +13,7 @@ Polished 2026-12-28 and waiting for John's final review: one commit, `9e38c06f41
 
 No PR.
 
-Fork CI on `9e38c06f418` was still running at hand-off, with nothing failed.
+Fork CI on `9e38c06f418` passed, `Test Galaxy packages` included, except macOS startup, which never got a runner (unrelated).
 
 ## Polish
 
