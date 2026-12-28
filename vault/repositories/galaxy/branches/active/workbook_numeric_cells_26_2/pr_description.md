@@ -27,7 +27,7 @@ Sample sheet workbooks don't fail on a sample named `1`, but they hand back the 
 
 ***Typed columns stay typed: an `int` column still gives integers, because the conversion is not done in the shared Excel reader.***
 
-***A text file is read as before, with one fix: a text workbook for an existing collection now gets typed values like any other sample sheet.*** It used to keep `3` in an `int` column as the text `"3"`, which is then rejected when the sample sheet is created.
+***A text file is read as before, with two fixes. A text workbook for an existing collection now gets typed values like any other sample sheet.*** It used to keep `3` in an `int` column as the text `"3"`, which is then rejected when the sample sheet is created. ***`NaN`, `inf` or an overflowing number such as `1e999` in a `float` column is now rejected by validation***, where it used to become an empty value without a message.
 
 Last, the workbooks Galaxy generates now give their text columns the Text format, which is what tells a spreadsheet program to keep `001` as typed and not store the number 1. ***The read fix works on any `.xlsx` and doesn't depend on a new template. Leading zeros that Excel already dropped can't be restored: a cell typed as `001` in a sheet without that format arrives as `1`.***
 
@@ -39,6 +39,7 @@ Last, the workbooks Galaxy generates now give their text columns the Text format
 | --- | --- |
 | `1`, or `1.0` | `1` |
 | `1.5` | `1.5` |
+| a computed `1.2000000000000002` | `1.2`, the 15 digits Excel shows |
 | a whole number stored as a float, such as `1E+15` | its digits, with no decimal point |
 | `TRUE`, `FALSE` | `TRUE`, `FALSE`, as Excel shows them |
 | a date | `2026-01-15` |
@@ -76,6 +77,7 @@ Risks are small and mostly a two-way door, with one part that sticks: the text c
 - `TRUE` in an `int` or `float` column of an Excel sample sheet used to be accepted as 1 and is now rejected.
 - Generated templates change: text columns carry the Text format. In such a column a typed formula stays literal text, and Excel may mark numbers as "stored as text". No spreadsheet program opened a generated template while this was developed; the format is asserted on the written workbook only. If a program ignores a column-level format, the result is today's behavior.
 - A text workbook for an existing collection now returns numbers and booleans in typed columns where it returned text.
+- A text file with `NaN` in an optional `float` column used to load with an empty value and is now rejected when the collection is created.
 - This is a release branch. Each part makes an Excel file give what the same sheet gives as a text file; nothing is added to the API or the file formats. The parsers changed here are the ones 🌿`workbook_blank_rows_26_2` also changes, in different functions.
 
 </details>

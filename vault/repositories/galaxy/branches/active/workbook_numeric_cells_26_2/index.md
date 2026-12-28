@@ -13,13 +13,11 @@ pr_title: "[26.2] Fix Excel workbook imports failing on numeric sample names"
 
 ## Status
 
-Status: `ready`. Head `1da1c333ef8`, hardened and polished.
+Status: `attention`. Head `3d0c02c5d27`; three of mvdbeek's four review points are fixed, the fourth waits for merge order, and replies are drafted and not posted ([review 1](review_pushback_mvdbeek_1.md)).
 
-PR [#25540](https://github.com/galaxyproject/galaxy/pull/25540) open against `release_26.2`, not draft; John approved opening it on 2026-12-26 at `1da1c333ef840ba3b98e35578695e316b4d4f722`.
+PR [#25540](https://github.com/galaxyproject/galaxy/pull/25540) open against `release_26.2`, not draft; mvdbeek approved it on 2026-12-28 at `1da1c333ef8`, two commits before this head.
 
-CI (fork push runs on `jmchilton/galaxy`) on `1da1c333ef8`: 19 runs pass after one rerun; "macOS startup" is still red because no macOS runner was acquired on either attempt, so its startup test has not run on this branch.
-
-PR CI: two reds, both failed fetches from `raw.githubusercontent.com`; failed jobs rerun once on 2026-12-26.
+CI has not been checked at `3d0c02c5d27` yet; at `1da1c333ef8` every red was diagnosed as unrelated, below.
 
 ## CI reds on `1da1c333ef8`
 
@@ -30,6 +28,7 @@ PR CI: two reds, both failed fetches from `raw.githubusercontent.com`; failed jo
 
 ## Open for John
 
+- **The live PR description is stale on two points**: `NaN` and infinite numbers in text files, and 15-digit floats. The edits are in [pr_description.md](pr_description.md), not on GitHub.
 - **Should an empty optional `int`, `float` or `boolean` cell in a text file read as empty?** The [scope evaluation](scope_evaluation.md) recommends it (one line in `_typed_column_value`, a docstring sentence and a test). It is not on the branch. Today such a cell is `""` and is rejected when the collection is created, the same as on `release_26.2`; the description says so.
 - **Nobody has opened a generated template in Excel, LibreOffice or Google Sheets.** The Text format is asserted on the written workbook only. The PR is open without that check; decide whether the template commit stays if it can't be done before merge.
 - **No GitHub issue exists**, so the description opens with a plain "Fix ..." line and no issue number.
@@ -39,7 +38,7 @@ PR CI: two reds, both failed fetches from `raw.githubusercontent.com`; failed jo
 
 Implements [workbook_numeric_names](../../../../../projects/galaxy_field_guides/blockers/workbook_numeric_names.md), a blocker for the workbook import field guide.
 
-Sibling branch `workbook_blank_rows_26_2` fixes rows dropped after a blank row from the same base commit, and `workbook_wide_sheets_26_2` is its child. The sibling owns the row loops in both `_load_row_data` functions; this branch owns cell value conversion and does not edit inside those loops. The two are independent PRs on `release_26.2` and merge cleanly in either order. A `0` in the first cell of a row (the identifier of an existing-collection workbook) still ends the sheet until the sibling lands.
+Sibling branch `workbook_blank_rows_26_2` fixes rows dropped after a blank row from the same base commit, and `workbook_wide_sheets_26_2` is its child. The sibling owns the row loops in both `_load_row_data` functions; this branch owns cell value conversion and does not edit inside those loops. The two are independent PRs on `release_26.2` and merge in either order, with one conflict on a `typing` import line in `lib/galaxy/tools/fetch/workbooks.py` (keep both names). Whichever merges last also corrects the `_load_row_data` annotation there ([review 1](review_pushback_mvdbeek_1.md), point 4). A `0` in the first cell of a row (the identifier of an existing-collection workbook) still ends the sheet until the sibling lands.
 
 Alt: `workbook_numeric_cells_26_2_alt_original_scope` at `ef5e3212105`, described in [alts/original_scope.md](alts/original_scope.md).
 
