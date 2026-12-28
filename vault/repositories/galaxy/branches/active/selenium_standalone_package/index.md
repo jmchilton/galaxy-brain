@@ -12,7 +12,7 @@ pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the
 
 Polished 2026-12-28 and waiting for John's final review: 16 commits on `dev` `7a37cb6d63d`, head `6cb54696d8d`, 63 files, +542/−268. See [the polish debrief](polish_debrief.md), which has three questions for John, and [the hardening debrief](implementation_debrief.md).
 
-No PR.
+No PR. John asked for one 2026-12-28, but his recorded review covers the pre-hardening head `bb1add2eeba`; 54 of the 146 hunks at `6cb54696d8d` are still unreviewed.
 
 Fork CI on `500976102fa` passed except macOS startup, which never got a runner (unrelated); fork CI on `6cb54696d8d` has not reported yet. The pre-hardening head `fd70665756a` is kept as `selenium_standalone_package_backup_2026_12_27`.
 
