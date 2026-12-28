@@ -9,7 +9,7 @@ related_records: galaxy/branches/galaxy_test_base_celery_import_26_0
 
 ## Status
 
-Implemented 2026-12-28, not hardened: one commit on `release_26.0` `b375db4677e`, head `66994016600`.
+Hardening stopped 2026-12-28 on a scope recommendation to expand slightly, for John to decide: one unchanged commit on `release_26.0` `b375db4677e`, head `66994016600`.
 
 No PR.
 
@@ -33,11 +33,19 @@ Clean Python 3.12 installs from source, 2026-12-28, both with [#25541](https://g
 
 Without #25541, `api` and `populators` still fail on `galaxy.celery`, so a working clean install needs both.
 
+Rechecked while hardening, same day, with the `galaxy-*` dependencies also installed from the branch's source: the table holds, and all 15 `galaxy_test.base` modules import. `galaxy-test-base` alone also imports on Python 3.10 with `gxformat2==0.23.0`. Each added line is needed: before the change, limiting `gxformat2` by hand leaves `populators` failing on `rocrate`, then on `galaxy.schema`.
+
 ## Merge forward
 
-Both files conflict on `release_26.1`, which needs `gxformat2>=0.28.0` and no longer uses the removed function. Keep 26.1's `gxformat2` line and take the `rocrate` and `galaxy-schema` lines; every branch through `dev` lacks them.
+Both files conflict on `release_26.1`, which needs `gxformat2>=0.28.0` and no longer uses the removed function. Keep 26.1's `gxformat2` line and take the `rocrate` and `galaxy-schema` lines; every branch through `dev` lacks them. `release_26.2` and `dev` have no `setup.cfg` for these packages, so there the two lines go into `packages/test_base/pyproject.toml` by hand.
 
 ## Decisions
 
 - 2026-12-28, John: make this its own branch.
 - `rocrate` is declared rather than imported lazily.
+
+## Open scope question
+
+[scope_evaluation.md](scope_evaluation.md) recommends also declaring `galaxy-tool-util-models`, `pydantic>=2.7.4`, `typing-extensions` and `referencing` in `packages/test_base`. `galaxy_test.base` imports them directly, and they install through other dependencies today, so no install result changes. It also found `galaxy-test-api` fails a clean install the same way, as work for another branch.
+
+Hardening so far: [codex_review.md](codex_review.md) (nothing changed), [baseline_refactor.md](baseline_refactor.md) (nothing to split).
