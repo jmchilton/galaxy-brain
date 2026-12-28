@@ -13,7 +13,7 @@ Polished and waiting for John's final review: `10d97cf325e`, one commit on `rele
 
 No PR.
 
-Fork CI is running on `10d97cf325e`; on `f360a62d956` it was green except macOS startup, which got no runner.
+Fork CI on `10d97cf325e` is green except macOS startup, which got no runner.
 
 ## Final review
 
