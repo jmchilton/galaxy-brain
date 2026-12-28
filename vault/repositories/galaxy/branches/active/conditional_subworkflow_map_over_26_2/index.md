@@ -16,7 +16,7 @@ Status: `branches_ready_for_final_review`: polished but not hardened, with two o
 
 No PR.
 
-Fork CI on `6d75b15e341` is pending.
+Fork CI on `6d75b15e341` is green except macOS startup, which got no runner.
 
 ## Open questions
 
