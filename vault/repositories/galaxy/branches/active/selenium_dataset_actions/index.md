@@ -12,7 +12,7 @@ Polished 2026-12-28 and waiting for John's final review: 11 commits on `dev` `39
 
 No PR. The [description](pr_description.md), [titles](pr_titles.md) and [tags](pr_tags.md) are ready.
 
-Fork CI is running on `2ac490f9801`; the tests in the commits polishing changed pass locally under Playwright.
+Fork CI on `2ac490f9801` passed, Playwright and Integration Selenium included, except three unrelated reds: two tool framework tests and one mulled test got 503s from raw.githubusercontent.com, and one macOS startup job never got a runner.
 
 ## Scope
 
