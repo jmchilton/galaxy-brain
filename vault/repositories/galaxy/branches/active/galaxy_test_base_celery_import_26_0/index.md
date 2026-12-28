@@ -1,7 +1,9 @@
 ---
 upstream_base_branch: release_26.0
 pr: 25541
-related_records: galaxy/branches/selenium_stories_core
+related_records:
+  - galaxy/branches/selenium_stories_core
+  - galaxy/branches/galaxy_test_base_clean_install_26_0
 pr_title: "[26.0] Fix `import galaxy_test.base.api` without galaxy-app installed"
 ---
 # Import galaxy.celery only where galaxy-test-base's celery fixture needs it
@@ -21,7 +23,7 @@ PR CI is green on `7c166e1b963` (2026-12-27).
 
 `galaxy_test.base.api` imports `galaxy.celery` at module level, but `galaxy-test-base` doesn't depend on `galaxy-app`. On a clean install of the published 26.0.2 package, `import galaxy_test.base.api` raises `ModuleNotFoundError`; 25.1.3 and 26.1.2 carry the same import but weren't install-tested. #23525 introduced it on `release_25.1`. The import now happens inside the `celery_parameters` fixture.
 
-With this fix `galaxy_test.base.populators` still doesn't import from a clean install: `gxformat2` is unbounded, and `rocrate` and `galaxy-schema` aren't declared. That's a recommended follow-up branch, not part of this one.
+With this fix `galaxy_test.base.populators` still doesn't import from a clean install: `gxformat2` is unbounded, and `rocrate` and `galaxy-schema` aren't declared. [`galaxy_test_base_clean_install_26_0`](../galaxy_test_base_clean_install_26_0/index.md) fixes that.
 
 ## Decisions
 

@@ -66,6 +66,8 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
+- [`selenium_dataset_actions`](active/selenium_dataset_actions/index.md) — Tests dataset datatype changes, Copy Link, error reports, tool logs and the Datasets list. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_dataset_actions?expand=1).
+- [`galaxy_test_base_clean_install_26_0`](active/galaxy_test_base_clean_install_26_0/index.md) — `galaxy-test-base` and `galaxy-test-selenium` import from a clean install. Base `release_26.0`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_clean_install_26_0?expand=1).
 - [`mapping_axes_model`](active/mapping_axes_model/index.md) — Models map-over as ordered axes, fixes two `when` bugs. [Open PR](https://github.com/jmchilton/galaxy/compare/collection_matching_typing...mapping_axes_model?expand=1).
 - [`workflow_test_collection_types_26_2`](active/workflow_test_collection_types_26_2/index.md) — Tests declare the collection types they pass to workflow inputs. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workflow_test_collection_types_26_2?expand=1).
 - [`first_contribution_check`](active/first_contribution_check/index.md) — Asks first-time contributors how they use Galaxy; CI checks PRs for the license line and first PRs for the template. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:first_contribution_check?expand=1).
