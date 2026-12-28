@@ -1,0 +1,2 @@
+- `kind/bug` — jobs are started for a run that has already failed.
+- `area/workflows/subworkflows` — the same steps outside a subworkflow are not started.

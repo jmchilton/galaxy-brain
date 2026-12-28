@@ -1,0 +1,3 @@
+- `kind/bug` — wrong output without an error.
+- `area/dataset-collections` — only nested collections are affected.
+- `area/jobs` — only happens when jobs are reused.
