@@ -1,20 +1,21 @@
 ---
 upstream_base_branch: dev
 child_branches: galaxy_ui_driver
+pr: 25559
 pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the test framework"
 ---
 # selenium_standalone_package
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_standalone_package?expand=1)
+- [PR #25559](https://github.com/galaxyproject/galaxy/pull/25559)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/selenium_standalone_package)
 
 ## Status
 
-Polished 2026-12-28 and waiting for John's final review: 16 commits on `dev` `7a37cb6d63d`, head `6cb54696d8d`, 63 files, +542/−268. See [the polish debrief](polish_debrief.md), which has three questions for John, and [the hardening debrief](implementation_debrief.md).
+Head `6cb54696d8d` on `dev`, approved by John 2026-12-27; see [the polish debrief](polish_debrief.md), which has three open questions, and [the hardening debrief](implementation_debrief.md).
 
-No PR. John asked for one 2026-12-28, but his recorded review covers the pre-hardening head `bb1add2eeba`; 54 of the 146 hunks at `6cb54696d8d` are still unreviewed.
+[#25559](https://github.com/galaxyproject/galaxy/pull/25559) opened 2026-12-27, not draft, on John's launch approval. Its Human Review section names the pre-hardening head `bb1add2eeba`; an earlier check found 54 of the 146 hunks at `6cb54696d8d` not in John's recorded review.
 
-Fork CI on `6cb54696d8d` passed except macOS startup, which never got a runner (unrelated). The pre-hardening head `fd70665756a` is kept as `selenium_standalone_package_backup_2026_12_27`.
+Fork CI on `6cb54696d8d` passed except macOS startup, where neither test job got a runner (unrelated). The pre-hardening head `fd70665756a` is kept as `selenium_standalone_package_backup_2026_12_27`.
 
 ## Pull request
 
