@@ -10,11 +10,11 @@ parent_branch: selenium_standalone_package
 
 ## Status
 
-Restacked onto `dev` `7a37cb6d63d` 2026-12-26: 36 commits on `selenium_standalone_package`, head `30b94c50c6d`.
+Restacked 2026-12-28 onto the polished `selenium_standalone_package` `6cb54696d8d`: 35 commits, head `ec90f2b63b3`. The collection-upload hid commit is dropped because the base has it.
 
 No PR.
 
-Fork CI on `30b94c50c6d`: Playwright, Integration Selenium, linting and unit tests pass; macOS startup is red, and Integration and the docs build were still running when checked 2026-12-27.
+Fork CI is running on `ec90f2b63b3`. Locally, lint, mypy and the gxui, context and navigation unit tests pass; no E2E run yet on this head.
 
 ## Standing instructions
 
@@ -24,4 +24,4 @@ Fork CI on `30b94c50c6d`: Playwright, Integration Selenium, linting and unit tes
 - Based on `dev` since 2026-12-26 (John). It sat on `release_26.2` from 2026-10-20 for 26.2 QA.
 - Commits only gxui motivates (CDP port, saved storage state) go up with gxui.
 
-The pre-restack tip is `jmchilton/galaxy_ui_driver_backup_20261226` (`cdbfecd0b71`).
+Earlier tips on `jmchilton`: `galaxy_ui_driver_backup_20261226` (`cdbfecd0b71`) and `galaxy_ui_driver_backup_20261228` (`30b94c50c6d`).
