@@ -2,7 +2,7 @@
 
 When a mapped subworkflow contains an optional nested subworkflow, skipping the nested one can also skip later steps that have no condition and don't depend on it.
 
-In this workflow, `per_sample` is mapped over two samples. It copies each sample twice, one copy after the other. In between, a nested subworkflow, `optional_notes`, copies a notes file if the user asks for it. Here they didn't (`copy_the_notes: false`):
+In this workflow, the subworkflow `per_sample` is mapped over two samples. The table lists its three steps in the order they are scheduled. Only `optional_notes`, a nested subworkflow that copies a notes file, has a condition: it runs if the user sets `copy_the_notes` to `true`. Here it is `false`:
 
 | Step in `per_sample` | Input | Expected | Actual |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ In this workflow, `per_sample` is mapped over two samples. It copies each sample
 | `optional_notes` | the notes file | skipped | skipped ✅ |
 | `second_copy` | output of `first_copy` | runs for both samples | skipped for both samples ❌ |
 
-The invocation is scheduled normally and reports no error. The user turned off the notes and lost the results for every sample.
+The invocation reports no error. The user only turned off the notes, but got no results for any sample.
 
 `second_copy` runs correctly if any one of these changes:
 
@@ -74,7 +74,7 @@ steps:
       copy_the_notes: copy_the_notes
 ```
 
-Reproduced on `release_26.2` (6724495c325). The code responsible is in every release branch since 23.0 and on `dev`, but I only ran it on `release_26.2`.
+Reproduced on `release_26.2` (6724495c325). The same code is in every release branch since 23.0 and on `dev`, but I only ran it on `release_26.2`.
 
 <details><summary>Cause</summary>
 

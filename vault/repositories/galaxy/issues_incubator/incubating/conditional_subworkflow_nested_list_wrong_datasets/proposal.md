@@ -1,17 +1,17 @@
 # Conditional subworkflow mapped over a nested list runs for the wrong datasets
 
-When a subworkflow with a `when` condition is mapped over a `list:list`, some datasets whose condition is false are run, others whose condition is true are skipped, and Galaxy reports no error.
+When a subworkflow with a `when` condition is mapped over a `list:list`, it can run for datasets whose condition is false and skip datasets whose condition is true, without an error.
 
-Here four small files are in a `list:list`. Each contains `true` or `false`. The subworkflow copies one file and should run only when that file contains `true`:
+Here the input is a `list:list` of four small files, two in each inner list. The subworkflow copies one file, and its condition is that the file contains `true`:
 
-| Dataset | Contains (`when` value) | Expected | Actual |
+| Dataset | File contains | Expected | Actual |
 | --- | --- | --- | --- |
 | `group1` / `a` | `true` | copied | copied ✅ |
 | `group1` / `b` | `false` | skipped | copied ❌ |
 | `group2` / `c` | `false` | skipped | skipped ✅ |
 | `group2` / `d` | `true` | copied | skipped ❌ |
 
-The invocation is scheduled normally and the output has the right shape, so nothing shows that `b` was run and `d` was dropped. In a real workflow, `d` would be a sample that passed its check and got no results.
+The invocation reports no error, and the output has the right shape, with a placeholder dataset containing `null` for each skipped file. The one for `d` looks just like one for a file that was meant to be skipped. In a real workflow, `d` would be a sample that passed its check and got no results.
 
 The condition works in the two closest cases, with the same four files:
 
@@ -56,9 +56,9 @@ steps:
     when: $(inputs.flag)
 ```
 
-The four `read_flag` jobs read the right values. The `copy` step then runs for `a` and `b`, and skips `c` and `d`.
+`read_flag` is not the problem: with the same `read_flag` step, a conditional tool step runs for the right files.
 
-Reproduced on `release_26.2` (6724495c325). The lookup responsible is in every release branch since 23.0 and on `dev`, but I only ran it on `release_26.2`.
+Reproduced on `release_26.2` (6724495c325). The same code is in every release branch since 23.0 and on `dev`, but I only ran it on `release_26.2`.
 
 <details><summary>Cause</summary>
 
