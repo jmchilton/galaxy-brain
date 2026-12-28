@@ -35,7 +35,7 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 and #25574 alone on
 - [`issue_24093_batch_element_labels_26.1`](active/issue_24093_batch_element_labels_26.1/index.md) — Labels every tool-form batch value, including dropped hidden collection elements (#24093). Base `release_26.1`. [#24211](https://github.com/galaxyproject/galaxy/pull/24211). CI reds undiagnosed (stale 2026-10-23 run).
 - [`issue_24173_invocation_selection_urls`](active/issue_24173_invocation_selection_urls/index.md) — Makes invocation step, job and output selections shareable through URLs (#24173). [#24307](https://github.com/galaxyproject/galaxy/pull/24307). Opened by accident; final read-through still pending.
 - [`issue_24722_unversioned_tool_preflight_26_2`](active/issue_24722_unversioned_tool_preflight_26_2/index.md) — Exact-version workflow tool lookups resolve unversioned/short ids at the named version only; safe updates run. [#24742](https://github.com/galaxyproject/galaxy/pull/24742). Took mvdbeek's #98; description stale.
-- [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538). Review point 1 needs a decision.
+- [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538). Review replies drafted, not posted.
 
 ## Draft Galaxy PRs — ready to undraft (`draft_ready`)
 
