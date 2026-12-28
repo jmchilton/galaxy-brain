@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-28T17:30:58.975Z",
+  "hunks": {
+    "h1:858a5e992922ddc8": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/components/Common/EmailReportForm.vue",
+      "reviewedAt": "2026-12-28T17:30:11.104Z"
+    },
+    "h1:6ce0e215f8b82c09": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/components/Dataset/DatasetView.vue",
+      "reviewedAt": "2026-12-28T17:30:12.443Z"
+    },
+    "h1:34bfb2cc804fa7be": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/components/DatasetInformation/DatasetAttributes.vue",
+      "reviewedAt": "2026-12-28T17:30:14.304Z"
+    },
+    "h1:a7a012e15ed04046": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/components/DatasetInformation/DatasetAttributes.vue",
+      "reviewedAt": "2026-12-28T17:30:14.304Z"
+    },
+    "h1:feadd239384bd550": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/components/History/Content/Dataset/DatasetActions.vue",
+      "reviewedAt": "2026-12-28T17:30:16.640Z"
+    },
+    "h1:f97ce5e001fa8aa9": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/components/History/Content/Dataset/DatasetActions.vue",
+      "reviewedAt": "2026-12-28T17:30:16.640Z"
+    },
+    "h1:de245550b6461227": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/components/History/SwitchToHistoryLink.vue",
+      "reviewedAt": "2026-12-28T17:30:18.191Z"
+    },
+    "h1:02897af48de37410": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-28T17:30:26.721Z"
+    },
+    "h1:b75b990f6af03269": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-28T17:30:26.721Z"
+    },
+    "h1:95550f8945f690b7": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-28T17:30:26.721Z"
+    },
+    "h1:53f480d6f764b079": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-28T17:30:26.721Z"
+    },
+    "h1:b6e88e8e1e09a4f4": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-28T17:30:26.721Z"
+    },
+    "h1:1695be068c288f4d": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-28T17:30:30.790Z"
+    },
+    "h1:1b5bcca142d927eb": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-28T17:30:30.790Z"
+    },
+    "h1:0af109478a822825": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-28T17:30:30.790Z"
+    },
+    "h1:b9bef71702740ced": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-28T17:30:30.790Z"
+    },
+    "h1:be07b9bd377f7cf9": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-28T17:30:30.790Z"
+    },
+    "h1:be7c78dd525830c5": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/test_dataset.py",
+      "reviewedAt": "2026-12-28T17:30:37.696Z"
+    },
+    "h1:9ca656d636a659f8": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/test_dataset.py",
+      "reviewedAt": "2026-12-28T17:30:37.696Z"
+    },
+    "h1:fb15f4a1966d1a5c": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/test_dataset.py",
+      "reviewedAt": "2026-12-28T17:30:37.696Z"
+    },
+    "h1:9a44a1b8939eba9e": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/test_datasets_list.py",
+      "reviewedAt": "2026-12-28T17:30:38.495Z"
+    },
+    "h1:41622dea4b3475a1": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/test_history_dataset_state.py",
+      "reviewedAt": "2026-12-28T17:30:42.151Z"
+    },
+    "h1:9c52ee871a84cd62": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/test_history_related_filter.py",
+      "reviewedAt": "2026-12-28T17:30:45.321Z"
+    },
+    "h1:c32e6af69553d4e6": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/test_history_related_filter.py",
+      "reviewedAt": "2026-12-28T17:30:45.321Z"
+    },
+    "h1:56facaa8ee354d34": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "lib/galaxy_test/selenium/upload_activity_helpers.py",
+      "reviewedAt": "2026-12-28T17:30:47.187Z"
+    },
+    "h1:5ef3dff3aba41812": {
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "path": "test/integration_selenium/test_dataset_error_report.py",
+      "reviewedAt": "2026-12-28T17:30:53.173Z"
+    }
+  },
+  "commits": {
+    "a42c6a31ff940fea1bd2b49168af17c112b0cf29": {
+      "sha": "90473251efa196eb47e0c104d05c6a8aa0cc49f5",
+      "subject": "Test reporting a dataset error from the history item's bug icon",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:54.357Z"
+    },
+    "a32a76df6214c9ea9ef6cd898f482b6253064aab": {
+      "sha": "1a9e0c162cec85689ed71b880c489e773a072b58",
+      "subject": "Test changing a dataset's datatype from its Datatypes tab",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:54.575Z"
+    },
+    "606cea6aa7b7badd567bf8e62d1e392eee59d53c": {
+      "sha": "6d1242d31b388a85a54a31e33cbaaa72dc6fa8fe",
+      "subject": "Test converting a dataset from its Datatypes tab",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:55.487Z"
+    },
+    "8d32038e2514165eace786dd517ac8b173102c49": {
+      "sha": "99ac4fd6a111addea95a2cb7e8bd117ff053fbd4",
+      "subject": "Test a dataset's Copy Link button",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:56.045Z"
+    },
+    "eb05df8a3c3befacedaa06e62f4a1d86b8793224": {
+      "sha": "1f5f45736d378e9f4f47da8da969ff513bc29b96",
+      "subject": "Test tool stdout and stderr on Dataset Details",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:56.429Z"
+    },
+    "724d5d69ad8b71516413280e9d016d6eb2ec2b33": {
+      "sha": "3c56c5f7fc6fee5e46d5edfe764de253051f5b2a",
+      "subject": "Test that Show Related Items toggles off",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:56.859Z"
+    },
+    "06efd00f3b6b9d382ef4170a0c22875bda227cab": {
+      "sha": "16cf5e85f4d17ca689523f30cf95593eec5f63dc",
+      "subject": "Test the Datasets list",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:57.048Z"
+    },
+    "c46f704db9775d9ef67aaca0f6ea1d1228a6218f": {
+      "sha": "0fde1c2f362e685f1ca0d21705b79fe702e85c3f",
+      "subject": "Test deleting datasets from the Datasets list",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:57.432Z"
+    },
+    "5b64e039a0ee6311f9c59e01c835bd027a4f5317": {
+      "sha": "73174839f41400134c149eacf7a57f7f07f00c01",
+      "subject": "Add history_selector_modal_select",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:57.910Z"
+    },
+    "f00e84a9e57cedb5ddc0ef6d40bcebd31f492504": {
+      "sha": "63f62ba95a1a555de9bd5875a2797485893833ed",
+      "subject": "Test copying datasets from the Datasets list",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:58.281Z"
+    },
+    "67617df8fa5108a4533df6ead384a63229b33870": {
+      "sha": "2ac490f9801032bde5a656c9065bf6239f8c56d2",
+      "subject": "Test the Datasets list's history link",
+      "snapshotId": "20261228T172959Z-revision-2ac490f98010",
+      "signedOffAt": "2026-12-28T17:30:58.975Z"
+    }
+  }
+}

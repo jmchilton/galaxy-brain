@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: dev
+pr_title: "Add E2E tests for the Datasets list, dataset error reports and datatype changes"
 ---
 # Dataset UI tests
 
