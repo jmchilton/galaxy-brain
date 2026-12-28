@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: dev
 child_branches: galaxy_ui_driver
+pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the test framework"
 ---
 # selenium_standalone_package
 
