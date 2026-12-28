@@ -1,0 +1,3 @@
+- `kind/bug` — the invocation fails or works depending on the number of datasets.
+- `area/workflows/subworkflows` — the step fails only inside a mapped subworkflow.
+- `area/dataset-collections` — triggered by mapping over two lists of different lengths.

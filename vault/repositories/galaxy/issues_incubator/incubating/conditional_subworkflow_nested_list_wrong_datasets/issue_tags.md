@@ -1,0 +1,3 @@
+- `kind/bug` — datasets are processed or skipped against their condition.
+- `area/workflows/subworkflows` — only conditional subworkflows are affected; a conditional tool step works.
+- `area/dataset-collections` — only nested collections are affected; a flat list works.

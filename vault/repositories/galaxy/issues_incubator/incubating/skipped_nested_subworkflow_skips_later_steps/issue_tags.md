@@ -1,0 +1,2 @@
+- `kind/bug` — steps without a condition are skipped.
+- `area/workflows/subworkflows` — needs a nested subworkflow inside a mapped one; a conditional tool step works.
