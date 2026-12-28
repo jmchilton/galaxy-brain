@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-28T00:25:06.960Z",
+  "hunks": {
+    "h1:a31da9c8b1b57783": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "client/src/components/History/WorkflowExtractionForm.vue",
+      "reviewedAt": "2026-12-28T00:24:44.835Z"
+    },
+    "h1:d1082d2f54d87697": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-28T00:24:47.722Z"
+    },
+    "h1:3e664fd2357f5910": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "doc/source/dev/writing_tests.md",
+      "reviewedAt": "2026-12-28T00:24:52.418Z"
+    },
+    "h1:20962df332d67efe": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "doc/source/dev/writing_tests.md",
+      "reviewedAt": "2026-12-28T00:24:52.418Z"
+    },
+    "h1:643fb9cc05290248": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "doc/source/dev/writing_tests.md",
+      "reviewedAt": "2026-12-28T00:24:52.418Z"
+    },
+    "h1:dd113924a807c6be": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/navigation/components.py",
+      "reviewedAt": "2026-12-28T00:25:01.474Z"
+    },
+    "h1:d406d47a765ebf8c": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/navigation/components.py",
+      "reviewedAt": "2026-12-28T00:25:01.474Z"
+    },
+    "h1:ee4be946159cf7ee": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/navigation/components.py",
+      "reviewedAt": "2026-12-28T00:25:01.474Z"
+    },
+    "h1:c0cad3e5cdb11b9c": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/navigation/components.py",
+      "reviewedAt": "2026-12-28T00:25:01.474Z"
+    },
+    "h1:38ee8bf74979e844": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/selenium/cli.py",
+      "reviewedAt": "2026-12-28T00:25:03.903Z"
+    },
+    "h1:10e7c7199d1fd295": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/selenium/cli.py",
+      "reviewedAt": "2026-12-28T00:25:03.903Z"
+    },
+    "h1:bb96dfd35331bdb4": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/selenium/cli.py",
+      "reviewedAt": "2026-12-28T00:25:03.903Z"
+    },
+    "h1:89613483611dcff7": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/selenium/context.py",
+      "reviewedAt": "2026-12-28T00:25:06.960Z"
+    },
+    "h1:54ab2f212a9a9008": {
+      "snapshotId": "20261228T002437Z-revision-bb1add2eeba0",
+      "path": "lib/galaxy/selenium/context.py",
+      "reviewedAt": "2026-12-28T00:25:06.960Z"
+    }
+  },
+  "commits": {}
+}
