@@ -2,7 +2,7 @@
 
 ## The bug
 
-`cat1` over a linked list a1-a3 and an unlinked list x1, x2 gives a `list:list`, but only 2 of the 6 outputs were under the right identifiers. Nothing reported it. The tool form offers "Unlinked", so this isn't only an API problem. Two unlinked collections had the same problem when their input names aren't in alphabetical order.
+`cat1` over a linked list a1-a3 and an unlinked list x1, x2 gives a `list:list`, but only 2 of the 6 outputs were under the right identifiers. Nothing reported it. Only API requests with `"linked": false` are affected. (Corrected while polishing: this said the tool form offers "Unlinked". Only the workflow run form does, and that uses other code.) Two unlinked collections had the same problem when their input names aren't in alphabetical order.
 
 `MatchingCollections.structure` nests unlinked collections, sorted by input name, around the linked ones. `build_combos` made the jobs with the linked inputs outermost and the unlinked ones in tool order. The nth job fills the nth output element.
 

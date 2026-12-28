@@ -1,0 +1,4 @@
+- [26.2] Fix wrong identifiers on outputs of tools mapped over unlinked collections
+- [26.2] File outputs of unlinked map-overs under the right identifiers
+- [26.2] Fix mislabeled outputs when mapping over linked and unlinked collections
+- [26.2] Run unlinked map-over jobs in the order of their output collection

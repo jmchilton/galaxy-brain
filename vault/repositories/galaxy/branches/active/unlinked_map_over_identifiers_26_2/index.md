@@ -17,7 +17,9 @@ Fork CI is green except macOS startup.
 
 ## Open question
 
-What should Galaxy do when a collection is mapped against an unlinked batch of individually selected datasets? A list of 3 and 2 datasets are 6 jobs; Galaxy runs 3 and reports nothing, here and on the base. The output collection only has a level for the list. Recommended: refuse the request with a message, since the output has no place for the other jobs. Not part of this branch.
+What should Galaxy do when a collection is mapped together with a batch of individually selected datasets, and one of the two is unlinked? A list of 3 and 2 datasets are 6 jobs; Galaxy runs 3 and reports nothing, here and on the base. The output collection only has a level for the list. Recommended: refuse the request with a message, since the output has no place for the other jobs. Not part of this branch.
+
+If the datasets are the unlinked ones, the nested request formats (`21.01` and `request`) usually fail on the base. With this branch they run the 3 jobs without a message too, so the refusal is worth landing soon after it.
 
 ## Decisions
 
