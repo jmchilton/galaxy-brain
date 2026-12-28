@@ -1,0 +1,4 @@
+- [26.0] Declare the packages galaxy-test-base and galaxy-test-selenium import
+- [26.0] Fix clean installs of galaxy-test-base and galaxy-test-selenium
+- [26.0] Fix `import galaxy_test.base.populators` after a clean install
+- [26.0] Limit gxformat2 and declare missing dependencies in the test packages

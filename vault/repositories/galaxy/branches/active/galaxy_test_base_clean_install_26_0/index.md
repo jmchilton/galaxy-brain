@@ -9,15 +9,20 @@ related_records: galaxy/branches/galaxy_test_base_celery_import_26_0
 
 ## Status
 
-Re-scoped and hardened 2026-12-28, READY for review: one commit on `release_26.0` `b375db4677e`, head `72d6fe79828`.
+Polished 2026-12-28 and waiting for John's final review: one commit, `9e38c06f418`, on `release_26.0` `69b4e6e6df5`.
 
 No PR.
 
-Fork CI passed on the original scope, `66994016600`, and was still running on `72d6fe79828` at hand-off.
+Fork CI on `9e38c06f418` was still running at hand-off, with nothing failed.
+
+## Polish
+
+- [PR description](pr_description.md), [titles](pr_titles.md), [labels](pr_tags.md)
+- [Checklist](pr_checklist.md), [clean-install evidence](clean_install_evidence.md), [polish debrief](polish_debrief.md)
 
 ## Scope
 
-Both packages declare every package they import directly, except `galaxy.celery`, which #25541 handles.
+Both packages declare every package they import directly. #25541, now merged, moved the `galaxy.celery` import into the fixture that needs it.
 
 - `gxformat2>=0.23.0,<0.25.0` in `packages/test_base` and `packages/test_selenium`. Both import `convert_and_import_workflow`, which 0.25.0 removed.
 - `rocrate<0.15.0` (the limit `galaxy-data` uses) and `galaxy-schema` in `packages/test_base`. A clean install fails without these and the `gxformat2` limit.
@@ -29,16 +34,14 @@ The original scope is kept as [alts/original_scope.md](alts/original_scope.md).
 
 ## Evidence
 
-Clean Python 3.12 installs from source, 2026-12-28, both with [#25541](https://github.com/galaxyproject/galaxy/pull/25541) applied:
+[clean_install_evidence.md](clean_install_evidence.md): clean Python 3.12 installs of `9e38c06f418` and its base, which contains [#25541](https://github.com/galaxyproject/galaxy/pull/25541).
 
-| | gxformat2 | `galaxy_test.base.*` | `galaxy_test.selenium.framework` |
+| | gxformat2 | `galaxy_test.base` | with `galaxy_test.selenium` |
 |---|---|---|---|
-| before | 0.30.0 | `populators` fails | fails |
-| after | 0.24.0 | all import | imports |
+| before | 0.30.0 | 13 of 14 modules import | 14 of 70 |
+| after | 0.24.0 | 14 of 14 | 70 of 70 |
 
-Without #25541, `api` and `populators` still fail on `galaxy.celery`, so a working clean install needs both.
-
-Rechecked on `72d6fe79828` while hardening, with the `galaxy-*` dependencies also installed from the branch's source: the table holds, and all 15 `galaxy_test.base` modules import. `galaxy-test-base` alone also imports on Python 3.10 with `gxformat2==0.23.0`. Before the change, limiting `gxformat2` by hand leaves `populators` failing on `rocrate`, then on `galaxy.schema`.
+`galaxy-test-base` alone also imports on Python 3.10 with `gxformat2==0.23.0`. Before the change, limiting `gxformat2` by hand leaves `populators` failing on `rocrate`, then on `galaxy.schema`.
 
 ## Merge forward
 

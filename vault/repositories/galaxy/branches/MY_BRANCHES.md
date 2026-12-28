@@ -88,7 +88,6 @@ None yet.
 - [`cwl_fixes_5`](active/cwl_fixes_5/index.md) — Standing branch for CWL tool and workflow conformance. PR split pending. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:cwl_fixes_5?expand=1).
 - [`wes_api_fixes_26_0`](active/wes_api_fixes_26_0/index.md) — WES fixes: boolean `use_cached_job`, anonymous 403, idempotent cancel, no leftovers, null outputs, spec paging. Hardened READY (re-scoped). Base `release_26.0`, head `67305c6d0a1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:wes_api_fixes_26_0?expand=1).
 - [`tes_task_state_polling`](active/tes_task_state_polling/index.md) — Pulsar TES runner fails jobs whose TES task dies before Pulsar reports; cancelling an ended task counts as done. Hardened READY; watches keyed by TES URL and task id. Base `release_26.2`, head `54d2aa613df`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:tes_task_state_polling?expand=1).
-- [`galaxy_test_base_clean_install_26_0`](active/galaxy_test_base_clean_install_26_0/index.md) — `galaxy-test-base` and `galaxy-test-selenium` declare every package they import, and import from a clean install. Hardened READY (re-scoped). Base `release_26.0`, head `72d6fe79828`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_clean_install_26_0?expand=1).
 
 ## Galaxy branches — implemented, work left, green (`branches_implemented`)
 
@@ -138,6 +137,7 @@ None yet.
 - [`issue_23521_conditional_case_resolution`](active/issue_23521_conditional_case_resolution/index.md) — Rejects conditional cases that resolve to nothing instead of running the last when-case (#23521). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:issue_23521_conditional_case_resolution?expand=1).
 - [`issue_24389_reject_duplicate_test_params_26.2`](active/issue_24389_reject_duplicate_test_params_26.2/index.md) — Conflicting duplicate tool-test params error at load from 26.2 (#24389). Stacked on the 26.1 lint branch. [Open PR](https://github.com/jmchilton/galaxy/compare/issue_24389_lint_duplicate_test_params_26.1...issue_24389_reject_duplicate_test_params_26.2?expand=1).
 - [`editor_subworkflow_map_over_tests`](active/editor_subworkflow_map_over_tests/index.md) — Editor honors a subworkflow input's declared collection type; tests pin how a subworkflow step maps over a list. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:editor_subworkflow_map_over_tests?expand=1)
+- [`galaxy_test_base_clean_install_26_0`](active/galaxy_test_base_clean_install_26_0/index.md) — `galaxy-test-base` and `galaxy-test-selenium` declare every package they import. Base `release_26.0`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_clean_install_26_0?expand=1).
 
 ## Galaxy branches — approved, opens when green (`branches_need_pr`)
 
