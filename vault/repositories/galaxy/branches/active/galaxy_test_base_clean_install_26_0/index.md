@@ -9,18 +9,23 @@ related_records: galaxy/branches/galaxy_test_base_celery_import_26_0
 
 ## Status
 
-Hardening stopped 2026-12-28 on a scope recommendation to expand slightly, for John to decide: one unchanged commit on `release_26.0` `b375db4677e`, head `66994016600`.
+Re-scoped and hardened 2026-12-28, READY for review: one commit on `release_26.0` `b375db4677e`, head `72d6fe79828`.
 
 No PR.
 
-Fork CI passed on `66994016600`.
+Fork CI passed on the original scope, `66994016600`, and was still running on `72d6fe79828` at hand-off.
 
 ## Scope
 
-- `gxformat2>=0.23.0,<0.25.0` in `packages/test_base` and `packages/test_selenium`. Both import `convert_and_import_workflow`, which 0.25.0 removed.
-- `rocrate<0.15.0` (the limit `galaxy-data` uses) and `galaxy-schema` in `packages/test_base`.
+Both packages declare every package they import directly, except `galaxy.celery`, which #25541 handles.
 
-`galaxy-app` and `galaxy-web-apps` don't need the limit: they don't use that function, and `ImporterGalaxyInterface`, missing from 0.25.0, is back in 0.26.0. Published `galaxy-app` 26.0.2 imports `galaxy.managers.workflows` with gxformat2 0.30.0.
+- `gxformat2>=0.23.0,<0.25.0` in `packages/test_base` and `packages/test_selenium`. Both import `convert_and_import_workflow`, which 0.25.0 removed.
+- `rocrate<0.15.0` (the limit `galaxy-data` uses) and `galaxy-schema` in `packages/test_base`. A clean install fails without these and the `gxformat2` limit.
+- `galaxy-tool-util-models>=26.0`, `pydantic>=2.7.4`, `referencing` and `typing-extensions` in `packages/test_base`, and `galaxy-schema` and `seletools` in `packages/test_selenium`. These were installed only through other dependencies.
+
+`galaxy-app` and `galaxy-web-apps` don't need the `gxformat2` limit: they don't use that function, and `ImporterGalaxyInterface`, missing from 0.25.0, is back in 0.26.0. Published `galaxy-app` 26.0.2 imports `galaxy.managers.workflows` with gxformat2 0.30.0.
+
+The original scope is kept as [alts/original_scope.md](alts/original_scope.md).
 
 ## Evidence
 
@@ -33,19 +38,24 @@ Clean Python 3.12 installs from source, 2026-12-28, both with [#25541](https://g
 
 Without #25541, `api` and `populators` still fail on `galaxy.celery`, so a working clean install needs both.
 
-Rechecked while hardening, same day, with the `galaxy-*` dependencies also installed from the branch's source: the table holds, and all 15 `galaxy_test.base` modules import. `galaxy-test-base` alone also imports on Python 3.10 with `gxformat2==0.23.0`. Each added line is needed: before the change, limiting `gxformat2` by hand leaves `populators` failing on `rocrate`, then on `galaxy.schema`.
+Rechecked on `72d6fe79828` while hardening, with the `galaxy-*` dependencies also installed from the branch's source: the table holds, and all 15 `galaxy_test.base` modules import. `galaxy-test-base` alone also imports on Python 3.10 with `gxformat2==0.23.0`. Before the change, limiting `gxformat2` by hand leaves `populators` failing on `rocrate`, then on `galaxy.schema`.
 
 ## Merge forward
 
-Both files conflict on `release_26.1`, which needs `gxformat2>=0.28.0` and no longer uses the removed function. Keep 26.1's `gxformat2` line and take the `rocrate` and `galaxy-schema` lines; every branch through `dev` lacks them. `release_26.2` and `dev` have no `setup.cfg` for these packages, so there the two lines go into `packages/test_base/pyproject.toml` by hand.
+- **`release_26.1`**: each file conflicts once, on the `gxformat2` line. Keep 26.1's `gxformat2>=0.28.0`; it no longer uses the removed function. Every other line merges cleanly and is still needed.
+- **`release_26.2` and `dev`**: these have no `setup.cfg` for the two packages, so the merge drops the change and the lines go into `pyproject.toml` by hand. `packages/test_base/pyproject.toml` needs all six non-`gxformat2` lines. `packages/test_selenium/pyproject.toml` needs only `galaxy-schema`, because the `seletools` import is gone there. Those branches write `galaxy-tool-util-models` without a bound.
 
 ## Decisions
 
 - 2026-12-28, John: make this its own branch.
 - `rocrate` is declared rather than imported lazily.
+- 2026-12-28, John: a package importing something it doesn't declare is a bug; fix it here.
 
-## Open scope question
+## Follow-ups
 
-[scope_evaluation.md](scope_evaluation.md) recommends also declaring `galaxy-tool-util-models`, `pydantic>=2.7.4`, `typing-extensions` and `referencing` in `packages/test_base`. `galaxy_test.base` imports them directly, and they install through other dependencies today, so no install result changes. It also found `galaxy-test-api` fails a clean install the same way, as work for another branch.
+From [scope_evaluation.md](scope_evaluation.md), each for its own branch:
 
-Hardening so far: [codex_review.md](codex_review.md) (nothing changed), [baseline_refactor.md](baseline_refactor.md) (nothing to split).
+- `galaxy-test-api` fails a clean install, on every branch from 26.0 to `dev`.
+- `galaxy-test-selenium` on `release_26.1` and later imports `galaxy.tools` from `galaxy-app` without declaring it.
+- Other packages import without declaring, e.g. `galaxy-selenium` and `seletools`.
+- `galaxy-schema` and most other `galaxy-*` requirements have no lower bound.
