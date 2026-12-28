@@ -27,7 +27,7 @@ The pre-rebase head is `jmchilton/selenium_stories_core_backup_20261226` (`c9cbd
 
 ## Decisions
 
-- 2026-12-26, John: the `galaxy.celery` import fix gets its own PR against `release_26.0`, [`galaxy_test_base_celery_import_26_0`](../galaxy_test_base_celery_import_26_0/index.md). Drop it here once that merges forward.
+- 2026-12-26, John: the `galaxy.celery` import fix gets its own PR against `release_26.0`, [`galaxy_test_base_celery_import_26_0`](../../merged/galaxy_test_base_celery_import_26_0/index.md). Drop it here once that merges forward.
 
 ## Notes
 

@@ -12,7 +12,7 @@ pr: 25551
 
 Approved by John (PR-open launch, 2026-12-27) at `d7af0650dd1`.
 
-[#25551](https://github.com/galaxyproject/galaxy/pull/25551) is open, not draft, against `release_26.2`.
+[#25551](https://github.com/galaxyproject/galaxy/pull/25551) merged into `release_26.2` 2026-12-28 as `6ef9add46e4`.
 
 Fork CI greenish: Tool framework red is GitHub's raw file host answering 503 (3 deferred-data tool tests), macOS 3.11 startup never got a runner.
 

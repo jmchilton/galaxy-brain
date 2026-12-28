@@ -5,7 +5,6 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 and #25574 alone on
 ## Open Galaxy PRs — ready from our side (`ready`)
 
 - [`selenium_dataset_actions`](active/selenium_dataset_actions/index.md) — Tests dataset datatype changes, Copy Link, error reports, tool logs and the Datasets list with its bulk actions. [#25574](https://github.com/galaxyproject/galaxy/pull/25574).
-- [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. Base `release_26.0`. [#25541](https://github.com/galaxyproject/galaxy/pull/25541).
 - [`tool_patches_block_unreadable_25_1`](active/tool_patches_block_unreadable_25_1/index.md) — Refuse tools with unreadable security patches; don't start on an unreadable collection. [#25512](https://github.com/galaxyproject/galaxy/pull/25512).
 - [`gform_input_swap_e2e_tests`](active/gform_input_swap_e2e_tests/index.md) — #24801 follow-up: Selenium tests for three swapped inputs; trims GFormInput Vitest assertions. [#25051](https://github.com/galaxyproject/galaxy/pull/25051).
 - [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786).
@@ -24,7 +23,6 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 and #25574 alone on
 - [`issue_25004_mapped_job_outputs_26_1`](active/issue_25004_mapped_job_outputs_26_1/index.md) — Job Outputs on Dataset Details no longer lists the map-over HDCA as each mapped job's output. [#25067](https://github.com/galaxyproject/galaxy/pull/25067).
 - [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [#25539](https://github.com/galaxyproject/galaxy/pull/25539).
 - [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read numbers, dates and booleans as text; typed columns match text files. [#25540](https://github.com/galaxyproject/galaxy/pull/25540).
-- [`selenium_workflow_preview_import_26.2`](active/selenium_workflow_preview_import_26.2/index.md) — Missing 26.2 tests: public workflow import from its preview and `run_form=true` TRS launch links. [#25551](https://github.com/galaxyproject/galaxy/pull/25551).
 - [`backport_24113_icon_listeners_26_2`](active/backport_24113_icon_listeners_26_2/index.md) — Fixes dead FontAwesome icon click handlers (backports #24113) and Swap in the paired list builder. [#25552](https://github.com/galaxyproject/galaxy/pull/25552).
 - [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [#25554](https://github.com/galaxyproject/galaxy/pull/25554).
 - [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. [#25559](https://github.com/galaxyproject/galaxy/pull/25559).

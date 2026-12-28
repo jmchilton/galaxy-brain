@@ -15,9 +15,9 @@ pr_title: "[26.0] Fix `import galaxy_test.base.api` without galaxy-app installed
 
 One commit, head `7c166e1b963`; hardened and polished with no code changes; John signed off the diff at that SHA 2026-12-26.
 
-[#25541](https://github.com/galaxyproject/galaxy/pull/25541) is open against `release_26.0`, not draft; mergeable, no reviews yet.
+[#25541](https://github.com/galaxyproject/galaxy/pull/25541) merged into `release_26.0` 2026-12-28 as `69b4e6e6df5`.
 
-PR CI is green on `7c166e1b963` (2026-12-27).
+PR CI was green on `7c166e1b963`.
 
 ## Scope
 

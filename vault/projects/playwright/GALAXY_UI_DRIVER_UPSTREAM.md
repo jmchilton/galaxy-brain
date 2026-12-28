@@ -314,7 +314,7 @@ FAQ-loop commits ([HARDEN_AGAINST_FAQ.md](HARDEN_AGAINST_FAQ.md)) land below gxu
   `test_dataset_details_tool_logs`. Standalone.
 
 The workflow launch/preview FAQ batch reported at `c48fe3d7d5a` was extracted into
-[`selenium_workflow_preview_import_26.2`](../../repositories/galaxy/branches/active/selenium_workflow_preview_import_26.2/index.md)
+[`selenium_workflow_preview_import_26.2`](../../repositories/galaxy/branches/merged/selenium_workflow_preview_import_26.2/index.md)
 (2026-10-26). John chose one combined branch targeting `release_26.2`:
 - `57169998d11` ("Accept trs_version in TRS import links again") and `98da06986fb`
   ("Import TRS URL launch links again"): restore both launch-link forms; auto-import integration
