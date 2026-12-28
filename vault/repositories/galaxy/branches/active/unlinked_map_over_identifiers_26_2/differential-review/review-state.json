@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-27T23:51:10.781Z",
+  "hunks": {
+    "h1:33ce6e4c78ae051f": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "lib/galaxy/model/dataset_collections/matching.py",
+      "reviewedAt": "2026-12-27T23:51:09.636Z"
+    },
+    "h1:702a69ddfb9cfcd3": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "lib/galaxy/tools/parameters/meta.py",
+      "reviewedAt": "2026-12-27T23:51:10.020Z"
+    },
+    "h1:a320ac364450c77f": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "lib/galaxy/tools/parameters/meta.py",
+      "reviewedAt": "2026-12-27T23:51:10.020Z"
+    },
+    "h1:ed60a0c58799965c": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "lib/galaxy/tools/parameters/meta.py",
+      "reviewedAt": "2026-12-27T23:51:10.020Z"
+    },
+    "h1:83dba137644efe8a": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "lib/galaxy/util/permutations.py",
+      "reviewedAt": "2026-12-27T23:51:10.234Z"
+    },
+    "h1:6f20741c26152923": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "lib/galaxy/util/permutations.py",
+      "reviewedAt": "2026-12-27T23:51:10.234Z"
+    },
+    "h1:561e311d77a71bf1": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "lib/galaxy_test/api/test_tool_execute.py",
+      "reviewedAt": "2026-12-27T23:51:10.416Z"
+    },
+    "h1:42dd5fb715e15a43": {
+      "snapshotId": "20261227T235107Z-revision-f360a62d9563",
+      "path": "test/unit/app/tools/test_multi_input_loops.py",
+      "reviewedAt": "2026-12-27T23:51:10.781Z"
+    }
+  },
+  "commits": {}
+}
