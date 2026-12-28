@@ -9,17 +9,24 @@ child_branches: galaxy_ui_driver
 
 ## Status
 
-Hardened 2026-12-27 with the scope expansion applied, polishing in progress: 16 commits on `dev` `7a37cb6d63d`, head `500976102fa`, 63 files, +528/−266. See [the debrief](implementation_debrief.md).
+Polished 2026-12-28 and waiting for John's final review: 16 commits on `dev` `7a37cb6d63d`, head `6cb54696d8d`, 63 files, +542/−268. See [the polish debrief](polish_debrief.md), which has three questions for John, and [the hardening debrief](implementation_debrief.md).
 
 No PR.
 
-Fork CI on the first hardened head `397e9950a31` failed `test_run_apply_rules_tutorial` under Playwright (a `SmartTarget` reaching `playwright_locator()`); fixed in `a3489ae37d5`. Fork CI has not reported on `500976102fa` yet. The pre-hardening head `fd70665756a` is kept as `selenium_standalone_package_backup_2026_12_27`.
+Fork CI on `500976102fa` passed except macOS startup, which never got a runner (unrelated); fork CI on `6cb54696d8d` has not reported yet. The pre-hardening head `fd70665756a` is kept as `selenium_standalone_package_backup_2026_12_27`.
+
+## Pull request
+
+- [Description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
 
 ## Decisions
 
 John accepted both additions [the scope evaluation](scope_evaluation.md) recommended (relayed by `gx_standing`, 2026-12-27):
-- `a6445b2c82d`, the collection-upload hid fix from `galaxy_ui_driver` (`9ba1f01da04` there);
-- `500976102fa`, a "Using it outside the test suite" section in `packages/selenium/README.rst`.
+- `c84c52f831c`, the collection-upload hid fix from `galaxy_ui_driver` (`9ba1f01da04` there);
+- `6cb54696d8d`, a "Using it outside the test suite" section in `packages/selenium/README.rst`.
 
 ## Scope
 
@@ -33,6 +40,6 @@ Makes `galaxy.selenium` usable outside the test suite:
 - docstrings on methods used outside the tests;
 - `galaxy_url` keeps a path prefix.
 
-Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). `galaxy_ui_driver` is stacked on this branch and needs a restack onto `500976102fa`, dropping its `9ba1f01da04`; the debrief lists what changed under it.
+Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). `galaxy_ui_driver` is stacked on this branch and needs a restack onto `6cb54696d8d`, dropping its `9ba1f01da04`; the debriefs list what changed under it.
 
-[#24137](https://github.com/galaxyproject/galaxy/pull/24137) will conflict in `lib/galaxy/selenium/cli.py`, `context.py` and `test/unit/selenium/test_context.py`.
+[#24137](https://github.com/galaxyproject/galaxy/pull/24137) conflicts in `lib/galaxy/selenium/cli.py`, `context.py`, `test/unit/selenium/test_context.py` and `test_has_driver.py`.

@@ -1,0 +1,4 @@
+- Make `galaxy.selenium` drive Galaxy's UI from outside the test suite
+- Move the Upload Activity and workflow extraction UI helpers into `galaxy.selenium`
+- Let scripts upload and navigate through `galaxy.selenium` without the test framework
+- Give every Galaxy UI context the Upload Activity helpers
