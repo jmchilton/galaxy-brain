@@ -87,7 +87,8 @@ async function launch(request: object, label: string, prompt: string): Promise<b
 	}
 }
 
-function button(t: any, id: string, label: El, action: (cx: Cx) => void): El {
+/** A label that says it all needs no tooltip. */
+function button(t: any, id: string, label: El, tooltip: string | null, action: (cx: Cx) => void): El {
 	return div()
 		.id(id)
 		.px(4)
@@ -95,7 +96,9 @@ function button(t: any, id: string, label: El, action: (cx: Cx) => void): El {
 		.rounded(4)
 		.flex_none()
 		.text_color(t.dim)
+		.cursor_pointer()
 		.hover((s: El) => s.bg(t.hover).text_color(t.foreground))
+		.when(Boolean(tooltip), (el: El) => el.tooltip(tooltip))
 		.on_click((_e: unknown, cx: Cx) => {
 			cx.stop_propagation();
 			action(cx);
@@ -191,7 +194,7 @@ export default class GbPane extends View {
 		const refs = recordRefs(terminals().find((one: any) => one.address === terminal)?.labels);
 		const quick = terminal ? this.prompts.flatMap((one: SuggestedPrompt, i: number) => {
 			const emoji = quickEmoji(one.label);
-			return emoji ? [button(t, `gb-q-${pane}-${i}`, emoji, (cx) => cx.spawn(async () => send(terminal, pane, one.text)))] : [];
+			return emoji ? [button(t, `gb-q-${pane}-${i}`, emoji, `Send: ${one.label.slice(emoji.length).trim()}`, (cx) => cx.spawn(async () => send(terminal, pane, one.text)))] : [];
 		}) : [];
 		return h_flex()
 			.id(`gb-head-${pane}`)
@@ -216,13 +219,13 @@ export default class GbPane extends View {
 			.when(p.status === "done", (el: El) => el.child(div().size(7).flex_none().rounded(4).bg(t.done)))
 			.children(quick)
 			.when(Boolean(terminal && this.prompts.length), (el: El) =>
-				el.child(button(t, `gb-p-${pane}`, `📋 ${this.prompts.length}`, (cx) => this.openPrompts(cx, terminal, pane, p.cwd, machine))),
+				el.child(button(t, `gb-p-${pane}`, `📋 ${this.prompts.length}`, "Suggested prompts: send or draft", (cx) => this.openPrompts(cx, terminal, pane, p.cwd, machine))),
 			)
 			.when(Boolean(terminal && this.actions.length), (el: El) =>
-				el.child(button(t, `gb-a-${pane}`, "🚀", () => openOverlay({ mod: MOD, kind: "popup", width: 460, props: { view: "actions", terminal, pane, prompts: this.actions } }))),
+				el.child(button(t, `gb-a-${pane}`, "🚀", "Run an action on this record", () => openOverlay({ mod: MOD, kind: "popup", width: 460, props: { view: "actions", terminal, pane, prompts: this.actions } }))),
 			)
-			.when(refs.length > 0, (el: El) => el.child(button(t, `gb-r-${pane}`, `📎 ${refs.length}`, () => openOverlay({ mod: MOD, kind: "popup", width: 560, props: { view: "records", refs, machine } }))))
-			.child(button(t, `gb-x-${pane}`, svg("mods/pane/close.svg").size(14), () => run("pane.close", { pane })));
+			.when(refs.length > 0, (el: El) => el.child(button(t, `gb-r-${pane}`, `📎 ${refs.length}`, "This session's records", () => openOverlay({ mod: MOD, kind: "popup", width: 560, props: { view: "records", refs, machine } }))))
+			.child(button(t, `gb-x-${pane}`, svg("mods/pane/close.svg").size(14), "Close pane", () => run("pane.close", { pane })));
 	}
 
 	/** Reads the prompt files and record actions when the pane's folder or machine changes. */
@@ -323,7 +326,7 @@ export default class GbPane extends View {
 					.children(placeholders.map((width, n) => div().id(`gb-rec-w-${i}-${n}`).w(width).h(18).rounded(4).bg(t.hover).loop("opacity", { from: 0.4, to: 1, period: 1200 })))
 					.children(
 						(record?.launchers ?? []).map((one, n) =>
-							button(t, `gb-rec-l-${i}-${n}`, one.label, () => {
+							button(t, `gb-rec-l-${i}-${n}`, one.label, null, () => {
 								close();
 								const launch = { record: record!.key, launcher: n, profile: one.profile, environment: this.environment };
 								openOverlay({ mod: MOD, kind: "dialog", width: 640, props: { view: "draft", label: `${one.label} · ${record!.name}`, text: one.prompt, launch, choices: this.choices } });
