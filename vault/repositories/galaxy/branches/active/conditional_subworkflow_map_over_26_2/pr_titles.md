@@ -1,0 +1,4 @@
+- [26.2] Fix conditional subworkflows running and skipping the wrong datasets of a nested list
+- [26.2] Fix which steps are skipped in conditional subworkflows mapped over collections
+- [26.2] Give each execution of a mapped conditional subworkflow its own `when` value
+- [26.2] Fix wrong skips and an IndexError in subworkflows mapped over collections
