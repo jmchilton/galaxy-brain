@@ -13,7 +13,7 @@ Implemented 2026-12-28, not hardened: one commit on `release_26.0` `b375db4677e`
 
 No PR.
 
-Fork CI is running on `66994016600`.
+Fork CI passed on `66994016600`.
 
 ## Scope
 
