@@ -4,6 +4,10 @@
 
 ## Status
 
+**Merged 2026-12-09 by jmchilton (`c161bb72473`); round 0 review never posted. Backported to 26.0 in #25338. Archived 2026-12-28.**
+
+Before that:
+
 Round 0 review on `915d7ef6265e40a8a0d21d2eba16093f519b6e0c` ready, unposted (2026-12-02): two P2s + two P3s, all fixed on `pr_25177_round_0_rev_0` @ `d2bd9adacee` (fork only, not pushed into PR); three filtered.
 
 Open, not draft; supersedes closed [#25080](https://github.com/galaxyproject/galaxy/pull/25080) (26.0 version), slimmed per mvdbeek's feedback there — stored `source_uri`, `request_json` and exports intentionally unchanged.

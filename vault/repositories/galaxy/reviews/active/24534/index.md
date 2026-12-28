@@ -2,7 +2,7 @@
 
 [PR #24534](https://github.com/galaxyproject/galaxy/pull/24534) · author bernt-matthias · base `dev` · +76/−6
 
-**Status — 2026-10-28:** review comment posted + `pr_24534_review_0` (`04dad6322cf`) pushed into PR; awaiting author.
+**Status — 2026-10-28:** review comment posted + `pr_24534_review_0` (`04dad6322cf`) pushed into PR; awaiting author. New head `d33f8b7ff83` (mvdbeek, 2026-12-07), CI green; re-review (synced 2026-12-28).
 
 Worktree: `~/projects/worktrees/galaxy/pr/24534`. Related: #24509, #24516, #19766.
 

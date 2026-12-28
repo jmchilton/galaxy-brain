@@ -2,7 +2,7 @@
 
 - [View on GitHub](https://github.com/galaxyproject/galaxy/pull/25247)
 - [Review](initial_review.md)
-- Conflicted with [#25258](../../active/25258/index.md)
+- Conflicted with [#25258](../25258/index.md)
 
 ## Status
 

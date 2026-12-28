@@ -35,14 +35,6 @@
   status: recommended
   priority: low
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25008
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25008
-  description: |
-    🔎 pauldg: drop pgcrypto requirement from purge_deleted_users_gdpr, redact old private role names; ready, backend/migrations, +57/-10.
-  status: idea
-  priority: low
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
 - prompt: Follow up on galaxyproject/galaxy#24818 (vault/repositories/galaxy/reviews/active/24818/).
   agent_dir: gx_reviews
   link: https://github.com/galaxyproject/galaxy/pull/24818
@@ -73,75 +65,11 @@
   status: recommended
   priority: high
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
-- prompt: Launch a review of galaxyproject/galaxy#25168
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25168
-  description: |
-    🔎 bernt-matthias: honor <infer_from> suffixes on upload; ready, datatypes, +175/-2.
-  status: recommended
-  priority: low
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25132
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25132
-  description: |
-    🔎 bernt-matthias: a missing data table conf source no longer aborts the whole reload; ready, tool framework, +56/-3.
-  status: recommended
-  priority: low
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25200
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25200
-  description: |
-    🔎 Direct ask. mvdbeek: open all tool data tables to user-defined tools by default (follow-up to #24798); +348/-53.
-  status: recommended
-  priority: high
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25178
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25178
-  description: |
-    🔎 Direct ask. mvdbeek [25.1]: render Markdown as plain text in notification emails; +253/-19.
-  status: recommended
-  priority: high
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#24710
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/24710
-  description: |
-    🔎 Direct ask. mvdbeek: let from_url selects use other parameter values; +627/-11.
-  status: recommended
-  priority: high
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
 - prompt: Launch a review of galaxyproject/galaxy#25246
   agent_dir: gx_reviews
   link: https://github.com/galaxyproject/galaxy/pull/25246
   description: |
     🔎 nuwang: upload Pulsar job outputs without storage credentials in the job; jobs, large +2825/-28; has temporary test commit.
-  status: recommended
-  priority: low
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25245
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25245
-  description: |
-    🔎 nuwang: follow-ups to mvdbeek's #24484 review (Pulsar object store staging); +505/-30.
-  status: recommended
-  priority: low
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25255
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25255
-  description: |
-    🔎 mvdbeek [26.2]: leave required restricted workflow parameters unset on the run form; +133/-2.
-  status: recommended
-  priority: low
-  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
-- prompt: Launch a review of galaxyproject/galaxy#25215
-  agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25215
-  description: |
-    🔎 IViol: remove sessions, chats, API keys and credentials of purged users; backend, +234/-5.
   status: recommended
   priority: low
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
@@ -163,13 +91,109 @@
   status: recommended
   priority: high
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
-- prompt: Follow up on galaxyproject/galaxy#25177 (vault/repositories/galaxy/reviews/active/25177/).
+- prompt: Launch a review of galaxyproject/galaxy#25494
   agent_dir: gx_reviews
-  link: https://github.com/galaxyproject/galaxy/pull/25177
-  record: galaxy/reviews/25177
+  link: https://github.com/galaxyproject/galaxy/pull/25494
+  description: |
+    🔎 Direct ask 2026-12-28. guerler: tool_execution table for direct and workflow tool runs, building on your EXEC_STATE idea; asks if it fits your plans; early draft, +1251/-623.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25501
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25501
+  description: |
+    🔎 Direct ask: review re-requested 2026-12-23, after your 12-22 approval. davelopez [26.2]: discard outputs of jobs deleted by cancelling an invocation; mvdbeek still worried about lock time; draft, +237/-21.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25557
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25557
+  description: |
+    🔎 mvdbeek [26.2]: stopped interactive tool jobs no longer race into error state; jobs, ready, +206/-33.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25520
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25520
+  description: |
+    🔎 afgane [26.2]: submit jobs in the container recorded for them instead of resolving it twice; job runners, ready, +12/-13.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25570
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25570
+  description: |
+    🔎 mvdbeek: script the custom tool agent's models in its tests instead of patching them; testing refactor, ready, +265/-505.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25461
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25461
+  description: |
+    🔎 zerafachris [26.0]: keep resubmit rules of generated destinations across restarts; jobs, ready, +110/-21.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Launch a review of galaxyproject/galaxy#25489
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25489
+  description: |
+    🔎 dannon: fix collection data landings, show sample sheet landings as a table; collections, ready, +1030/-87.
+  status: recommended
+  priority: low
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Review New PRs
+- prompt: Follow up on galaxyproject/galaxy#24996 (vault/repositories/galaxy/reviews/active/24996/).
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/24996
+  record: galaxy/reviews/24996
   kind: human
   description: |
-    👀 Round 0 review (2 P2, 2 P3) ready, unposted, no actions checked.
+    👀 You approved 2026-12-17, not merged; no author response since. Two Test (3.10) jobs not green, rest pass.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
+- prompt: Follow up on galaxyproject/galaxy#25469 (vault/repositories/galaxy/reviews/active/25469/).
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25469
+  record: galaxy/reviews/25469
+  kind: human
+  description: |
+    👀 Round 0 review (1 P2) ready, unposted, nothing checked. mvdbeek asked 2026-12-28 to drop the scheme argument instead of fixing it.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
+- prompt: Follow up on galaxyproject/galaxy#25497 (vault/repositories/galaxy/reviews/active/25497/).
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25497
+  record: galaxy/reviews/25497
+  kind: human
+  description: |
+    👀 Round 0 review (3 P1, 4 P2, 4 P3) ready, unposted, nothing checked. mvdbeek posted an overlapping review; bgruening would fix quay.io manifests, not Galaxy.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
+- prompt: Follow up on galaxyproject/galaxy#25498 (vault/repositories/galaxy/reviews/active/25498/).
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/25498
+  record: galaxy/reviews/25498
+  kind: human
+  description: |
+    👀 Round 0 review (8 P2, 12 P3) ready, unposted, nothing checked; new commits since the reviewed head.
+  status: recommended
+  priority: high
+  suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups
+- prompt: Follow up on galaxyproject/galaxy#23986 (vault/repositories/galaxy/reviews/active/23986/).
+  agent_dir: gx_reviews
+  link: https://github.com/galaxyproject/galaxy/pull/23986
+  record: galaxy/reviews/23986
+  kind: human
+  description: |
+    👀 sveinugu addressed you 2026-12-18: threat model needs major design changes; not urgent, input for next year.
   status: recommended
   priority: high
   suggested_by: gx_reviews/SUGGESTED_TASKS.md#Needs Follow Ups

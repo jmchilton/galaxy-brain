@@ -6,4 +6,4 @@
 
 Round 0 review on `97a262bf679` ready, not delivered: one P2, fixed on `pr_25469_round_0_rev_0` (`1779a4d18a8`, fork only).
 
-PR open against `dev`; main CI workflows await maintainer approval to run.
+PR open against `dev`; CI green. 2026-12-28: mvdbeek asked the author to remove the unused `scheme` argument rather than fix it, keeping only the https base-URL test. Check our P2 against that before posting.

@@ -17,6 +17,8 @@ related_records:
 
 Review: round 0 on `ae37e517ebc`; not posted via actions, John commented by hand 2026-11-22 and davelopez will address (2026-11-24). New head `16f3b1d9f45`, conflicting — re-review (synced 2026-11-25). 11 P2s + 21 P3s; 20 fixed on `pr_23986_round_0_rev_0` (head `f4c1a518d0c`, pushed to jmchilton fork, not pushed into PR). One filtered (F1, disproved).
 
+2026-12-28 sync: head `51e08c7e245`, conflicting. On 2026-12-18 sveinugu addressed John, davelopez and wm75 about the threat model and the major design changes it needs; not urgent, input for next year.
+
 PR: open against `dev`, by davelopez; draft. Supersedes #23277; builds on merged #23984, #23985, #24517.
 
 Worktree: `~/projects/worktrees/galaxy/pr/23986` (on review branch; bootstrapped `.venv` + `config/galaxy.yml`).

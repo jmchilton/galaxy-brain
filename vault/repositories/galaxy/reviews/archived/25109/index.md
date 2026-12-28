@@ -4,6 +4,10 @@
 
 ## Status
 
+**Merged 2026-12-17 by jmchilton (`6de34c13087`), with our fixes; round 0 comment never posted. Archived 2026-12-28.**
+
+Before that:
+
 Round 0 review of `4a36c006ddd` (P1 1, combined vega 6.4 / vega-lite 6.5 / vega-embed 7.4 bump); fixes from `pr_25109_round_0_rev_0` plus a fresh `dev` merge pushed onto the PR head (`6de34c13087`) 2026-12-17; comment unposted.
 
 PR open against `dev` (Dependabot), mergeable; CI pending on `6de34c13087` (Playwright storage test to confirm).

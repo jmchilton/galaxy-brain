@@ -5,6 +5,10 @@
 
 ## Status
 
+**Merged 2026-12-09 by mvdbeek (`960ea8d0cbb`); round 0 review never posted. Archived 2026-12-28.**
+
+Before that:
+
 Round 0 review of `c44f6e8617d` ready, unposted.
 
 PR open against `release_26.2`; merge commit resolving test-only conflicts pushed to the author's branch 2026-12-08.

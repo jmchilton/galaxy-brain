@@ -12,7 +12,7 @@ related_records:
 
 Round 0 review on `399a4617d866fc1c0ceb8b70ddb69c8d08c6407f` ready, unposted (2026-12-07): three P2s + eight P3s, nine fixed on `pr_25260_round_0_rev_0` @ `7388b2bbe13` (fork only, not pushed into PR); one filtered.
 
-Open, not draft.
+Now a draft, approved (synced 2026-12-28). New head `2920c747ec5` since the review. 2026-12-16: John commented, leaving the merge to mvdbeek; mvdbeek is happy to let it simmer.
 
 Found 2026-12-17 while working on [issue_25451_runtime_output_filters](../../../branches/active/issue_25451_runtime_output_filters/index.md), not yet in the review: the placeholder loop over `planner.excluded_outputs()` in `actions/__init__.py` (at `2920c747ec5`) names each null placeholder with `planner.name`, which renders the output's label through Cheetah with no guard. It also builds dropped collection outputs with `known_element_identifiers`. Both read state that the output's filter guards. Take a `label="${cond.txt}"` on an output filtered to `cond['sel'] == 'b'`, and an element where the job runs `a`: `NameMapper.NotFound`. A `structured_like` an unset optional collection gives `AttributeError`. Either way the mapped run fails to create jobs. The issue_25451 branches hit this more often, since they plan collections when the first element drops the output.
 

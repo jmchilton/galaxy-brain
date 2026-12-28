@@ -6,4 +6,6 @@
 
 Round 0 review on `0825f041a56` ready, not delivered: eight P2s + twelve P3s, twelve fixed on `pr_25498_round_0_rev_0` (`0d9c60723b8`, fork only; tests written but not run — worktree not bootstrapped).
 
+New head `1ba3d60718f` (2026-12-28) since the review, including fixes for dannon's 2026-12-23 review; re-review.
+
 PR open against `dev` (mvdbeek, `phone-ui-2`); one unrelated failing CI job (RO-Crate network error).

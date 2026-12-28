@@ -4,6 +4,10 @@
 
 ## Status
 
+**Merged 2026-12-28 by mvdbeek (`25485ac7312`), after the author merged our fixes (martenson/galaxy#34). Archived 2026-12-28.**
+
+Before that:
+
 Round 0 review of `74f698a401d` delivered 2026-12-17: approved, with fixes for one P1, two P2s and two P3s offered as [martenson/galaxy#34](https://github.com/martenson/galaxy/pull/34) from `pr_25347_round_0_rev_0`.
 
 PR open against `release_26.2`; no failing CI checks. Review branch CI green, including the new Keycloak test, apart from fork-only failures (release script on stale fork `master`; macOS startup cancelled).

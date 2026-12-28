@@ -4,6 +4,10 @@
 
 ## Status
 
+**Closed unmerged 2026-12-09 by the author in favour of merged #25270 (same race); round 0 review never posted. Archived 2026-12-28.**
+
+Before that:
+
 Round 0 review of `46187b7220c` ready, unposted (three P2s + two P3s; all addressed on `pr_25288_round_0_rev_0`, P2 3 partly).
 
 PR open against `dev`; `Test (3.11, 1)` failing, looks unrelated.
