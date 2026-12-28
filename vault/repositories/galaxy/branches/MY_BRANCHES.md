@@ -66,7 +66,6 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
-- [`conditional_subworkflow_map_over_26_2`](active/conditional_subworkflow_map_over_26_2/index.md) — Conditional subworkflows mapped over collections run and skip the right datasets. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:conditional_subworkflow_map_over_26_2?expand=1).
 - [`mapping_axes_model`](active/mapping_axes_model/index.md) — Models map-over as ordered axes, fixes two `when` bugs. [Open PR](https://github.com/jmchilton/galaxy/compare/collection_matching_typing...mapping_axes_model?expand=1).
 - [`workflow_test_collection_types_26_2`](active/workflow_test_collection_types_26_2/index.md) — Tests declare the collection types they pass to workflow inputs. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workflow_test_collection_types_26_2?expand=1).
 - [`first_contribution_check`](active/first_contribution_check/index.md) — Asks first-time contributors how they use Galaxy; CI checks PRs for the license line and first PRs for the template. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:first_contribution_check?expand=1).
@@ -107,6 +106,7 @@ None yet.
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 - [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. Polishing in progress. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_standalone_package?expand=1).
 - [`unlinked_map_over_identifiers_26_2`](active/unlinked_map_over_identifiers_26_2/index.md) — Files outputs of linked plus unlinked map-overs under the right identifiers. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:unlinked_map_over_identifiers_26_2?expand=1).
+- [`conditional_subworkflow_map_over_26_2`](active/conditional_subworkflow_map_over_26_2/index.md) — Conditional subworkflows mapped over collections run and skip the right datasets. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:conditional_subworkflow_map_over_26_2?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 

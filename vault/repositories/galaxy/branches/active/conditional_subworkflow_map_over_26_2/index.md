@@ -11,7 +11,7 @@ related_records:
 
 ## Status
 
-Implemented and pushed: `5bdf40e77b6`, two commits on `release_26.2` `6724495c325`; not hardened or polished. [Debrief](implementation_debrief.md).
+Status: `branches_need_polish`: polishing in progress on `5bdf40e77b6`, two commits on `release_26.2` `6724495c325`; not hardened. [Debrief](implementation_debrief.md).
 
 No PR.
 
