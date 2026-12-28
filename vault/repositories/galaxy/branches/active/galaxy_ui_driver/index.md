@@ -14,7 +14,7 @@ Restacked 2026-12-28 onto the polished `selenium_standalone_package` `6cb54696d8
 
 No PR.
 
-Fork CI is running on `ec90f2b63b3`. Locally, lint, mypy and the gxui, context and navigation unit tests pass; no E2E run yet on this head.
+Fork CI on `ec90f2b63b3` passed, Playwright and Integration Selenium included, except one of two macOS startup jobs, which never got a runner (unrelated).
 
 ## Standing instructions
 
