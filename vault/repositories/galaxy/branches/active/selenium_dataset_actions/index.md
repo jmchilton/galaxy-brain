@@ -1,17 +1,18 @@
 ---
 upstream_base_branch: dev
 pr_title: "Add E2E tests for the Datasets list, dataset error reports and datatype changes"
+pr: 25574
 ---
 # Dataset UI tests
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_dataset_actions?expand=1)
+- [Open PR](https://github.com/galaxyproject/galaxy/pull/25574)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/selenium_dataset_actions)
 
 ## Status
 
-Polished 2026-12-28 and waiting for John's final review: 11 commits on `dev` `395f2e4ecab`, head `2ac490f9801`; see the [polish debrief](polish_debrief.md).
+John reviewed `2ac490f9801` and approved opening the PR on 2026-12-28; see the [human review](human_review.md).
 
-No PR. The [description](pr_description.md), [titles](pr_titles.md) and [tags](pr_tags.md) are ready.
+[#25574](https://github.com/galaxyproject/galaxy/pull/25574) is open, not draft, against `dev`.
 
 Fork CI on `2ac490f9801` passed, Playwright and Integration Selenium included, except three unrelated reds: two tool framework tests and one mulled test got 503s from raw.githubusercontent.com, and one macOS startup job never got a runner.
 

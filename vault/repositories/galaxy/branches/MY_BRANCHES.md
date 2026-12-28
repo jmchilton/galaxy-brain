@@ -1,9 +1,10 @@
 # Open PR and branch queue
 
-Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 alone on 2026-12-28. Previous 2026-12-26.
+Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 and #25574 alone on 2026-12-28. Previous 2026-12-26.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
+- [`selenium_dataset_actions`](active/selenium_dataset_actions/index.md) — Tests dataset datatype changes, Copy Link, error reports, tool logs and the Datasets list with its bulk actions. [#25574](https://github.com/galaxyproject/galaxy/pull/25574).
 - [`galaxy_test_base_celery_import_26_0`](active/galaxy_test_base_celery_import_26_0/index.md) — `galaxy_test.base.api` imports from the published package without `galaxy-app`. Base `release_26.0`. [#25541](https://github.com/galaxyproject/galaxy/pull/25541).
 - [`tool_patches_block_unreadable_25_1`](active/tool_patches_block_unreadable_25_1/index.md) — Refuse tools with unreadable security patches; don't start on an unreadable collection. [#25512](https://github.com/galaxyproject/galaxy/pull/25512).
 - [`gform_input_swap_e2e_tests`](active/gform_input_swap_e2e_tests/index.md) — #24801 follow-up: Selenium tests for three swapped inputs; trims GFormInput Vitest assertions. [#25051](https://github.com/galaxyproject/galaxy/pull/25051).
@@ -109,7 +110,6 @@ None yet.
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
-- [`selenium_dataset_actions`](active/selenium_dataset_actions/index.md) — Tests dataset datatype changes, Copy Link, error reports, tool logs and the Datasets list with its bulk actions. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_dataset_actions?expand=1).
 - [`conditional_subworkflow_map_over_26_2`](active/conditional_subworkflow_map_over_26_2/index.md) — Conditional subworkflows mapped over collections run and skip the right datasets. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:conditional_subworkflow_map_over_26_2?expand=1).
 - [`unlinked_map_over_identifiers_26_2`](active/unlinked_map_over_identifiers_26_2/index.md) — Files outputs of unlinked map-overs (tool API) under the right identifiers. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:unlinked_map_over_identifiers_26_2?expand=1).
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
