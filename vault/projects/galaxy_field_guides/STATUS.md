@@ -1,6 +1,6 @@
 # Galaxy Field Guides status
 
-Updated 2026-12-29. This summary covers progress, the implementation, the tutorials and the open questions. The [preview](https://jmchilton.github.io/galaxy-field-guides/) lists six drafts. The project is at [jmchilton/galaxy-field-guides](https://github.com/jmchilton/galaxy-field-guides).
+Updated 2026-12-29. This summary covers progress, the implementation, the tutorials and the open questions. The [preview](https://jmchilton.github.io/galaxy-field-guides/) lists the current field-guide drafts. The project is at [jmchilton/galaxy-field-guides](https://github.com/jmchilton/galaxy-field-guides).
 
 ## Model tuning pathway
 
@@ -8,7 +8,7 @@ The [live draft pathway](https://jmchilton.github.io/galaxy-field-guides/pathway
 
 John selected an isolated Brev-hosted Galaxy for development. The corrected [Evo2 draft](https://jmchilton.github.io/galaxy-field-guides/guides/evo2-finetuning/) completed four Galaxy jobs with two training steps and micro-batch size one. A separate probe restored the model state from the exact trained archive, as confirmed by an independently matched digest. The exact Planemo workflow test passed. Both guarded browser replays stopped before submission. Clean replay and literal reader verification remain open. The [Evo2 Orbit draft](https://jmchilton.github.io/galaxy-field-guides/guides/evo2-finetuning/orbit/) shows 34 answer checks and 16 Galaxy checks regraded on the identical saved state.
 
-The fixed 84-variant BRCA1 Galaxy pilot completed one invocation and returned signed LOF AUROC of 0.7761 starting and 0.7681 tuned. The balanced retrospective sample checks the scoring pipeline. An independent biological comparison remains open. On 215 fixed avGFP measurements, ESM-2 masked-marginal Spearman ρ was −0.0035 and BLOSUM62 was 0.2366 on the same rows. The AIDA five-fold donor-separated CPU baseline was 0.7580 accuracy and 0.5542 macro F1. Geneformer inference awaits pinned tokenizer vocabulary and medians.
+The fixed 84-variant BRCA1 Galaxy pilot completed one invocation and returned signed LOF AUROC of 0.7761 starting and 0.7681 tuned. The balanced retrospective sample checks the scoring pipeline. An independent biological comparison remains open. The private BRCA1 Orbit rehearsal passed 31 of 32 checks initially. An independently reviewed wording-only regrade of the unchanged answers passed 32 of 32. A live Galaxy reader route remains unverified. On 215 fixed avGFP measurements, ESM-2 masked-marginal Spearman ρ was −0.0035 and BLOSUM62 was 0.2366 on the same rows. The AIDA five-fold donor-separated CPU baseline was 0.7580 accuracy and 0.5542 macro F1. Geneformer inference awaits pinned tokenizer vocabulary and medians.
 
 Both named project GPUs were independently confirmed stopped at 23:26 UTC. Total estimated compute was $13.13. The first-month disk forecast and other reserve bring the working total to $93.06 against the $500 cap. Actual billing and credits are unavailable. Participant deployment, a maintainer and BRCA1 data redistribution remain open. Keep the workbook source-linked and every new page draft. [Project board](https://github.com/jmchilton/galaxy-field-guides/blob/main/planning/model-tuning/BOARD.md) · [Cost ledger](https://github.com/jmchilton/galaxy-field-guides/blob/main/planning/model-tuning/BREV.md)
 
