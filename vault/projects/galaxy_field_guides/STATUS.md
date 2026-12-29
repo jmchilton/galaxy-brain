@@ -89,13 +89,15 @@ Marius proposes a layout of Galaxy for phones in [#25498](https://github.com/gal
 
 ## Videos
 
-**A 70-second test clip of the CHD1 guide's section 3 is done, and nothing is published.** It shows real Galaxy with a computer's voice, captions, a pointer and zooms, for John to judge before a full video of about 10 minutes. It needs no account, key or graphics card: the guide's replay drives Galaxy, Kokoro speaks and HyperFrames renders.
+**The first full video, of the CHD1 guide, is ready for John to watch, and nothing is published.** It takes 8 and a half minutes, in five parts: the question, uploading, the sample sheet, the run with the check of the samples, and the list of genes. It shows real Galaxy with a computer's voice, captions, a pointer, zooms and small animations. It leaves out the final task, using your own data and most recoveries. It needs no account, key or graphics card: the guide's replay drives Galaxy, Kokoro speaks and HyperFrames renders.
 
-- **The code is on the local branch `video`** in `~/projects/gfg-video` on `chickenstraws`, not pushed. `docs/VIDEO.md` there explains the format.
-- **A changed sentence needs no new run in Galaxy**, because the film is made of pictures around each click and key. Smooth scrolling is lost.
-- **Time for the clip:** two and a half minutes to film, more than half of it waiting for downloads, and two and a half to render. Two earlier tries didn't finish: a download failed, and our own time limit was too short.
-- **Only guides with a replay can be filmed**, which are the original three.
+- **The code and the script are on the local branch `video`** in `~/projects/gfg-video` on `chickenstraws`, not pushed. `docs/VIDEO.md` there explains the format. The scripts have no tests, and `pnpm test` hasn't been run on the branch.
+- **A changed sentence needs no new run in Galaxy**, because the film is made of pictures around each click and key. It takes a new line of speech and one part rendered again, a few minutes.
+- **Time:** about 11 minutes to film on a busy machine, and 10 to render.
+- **One mismatch on the screen:** the run took 6 minutes, and the finished page says "invoked 38 minutes ago". The end of the run and the report were filmed later, in the same history, after our recorder was stopped by mistake.
+- **Only guides with a replay can be filmed.**
 - **Nobody has listened to it for mistakes yet**, and agents can't.
+- **Before it is published** it needs a channel, a person who approves the guide and the video, and a line in the description that the voice is made by a computer.
 
 ## Found in Galaxy along the way
 
