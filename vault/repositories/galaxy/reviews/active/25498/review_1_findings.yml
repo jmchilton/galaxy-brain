@@ -43,6 +43,53 @@ branches:
         subject: Scroll the history panel to the top for a new query on a phone
         detail: '`ListingLayout` scrolls its nearest scrolling element, which on a desktop is still the listing itself, and a new unit test covers the phone case.'
         findings: [P3 1]
+  - name: pr_25498_round_1_rev_1
+    revision: 1
+    head: 503f74884eb
+    pr_title: Phone layout review fixes - E2E coverage, shell structure, shared scroll styles
+    description: |
+      `pr_25498_round_1_rev_1` builds on `1ba3d60718f`. It keeps the seven commits of `pr_25498_round_1_rev_0` (phone E2E tests for the connection sheet, step action bar, run form and invocation; selectors in `navigation.yml`; transition-safe asserts; `validOutputTerminals()` in `terminals.ts`; a `CompactLabel` component; `ListingLayout` scrolling the element that actually scrolls) and adds three structural commits: `useCompactShell` owns the one-panel-at-a-time rule and the editor's phone step mode moves into `useCompactStepEditing`, `ActivityBar` and `FlexPanel` get their own compact and overlay modes in place of global overrides, and shared SCSS mixins replace the copied page-scroll and sticky-footer styles. None of the tests were run, and the SCSS and types weren't compiled: the worktree has no Python or client environment. Prettier passes.
+    commits:
+      - sha: a24b755fe1a
+        subject: Move the phone layout test's selectors into navigation.yml
+        detail: adds components for the step action bar, the step form, the Markdown insert sheet, the workflow list search toggle, the published history, the tool run outputs and the invocation list's headers and search, and a `history_panel_open_compact` helper.
+        findings: [P3 3]
+      - sha: 5f061d65e75
+        subject: Test the connection sheet and step action bar on a phone
+        detail: a new phone test disconnects and reconnects an input through the sheet, checks the saved workflow, then duplicates and deletes the step from the action bar.
+        findings: [P2 1]
+      - sha: 7c156fd8c5d
+        subject: Test running a workflow and viewing its invocation on a phone
+        detail: a new phone test opens the run form directly, checks the form and Run are on screen, submits, and checks the invocation view fills the screen.
+        findings: [P2 2]
+      - sha: 9794ea0c5b1
+        subject: Retry the phone layout asserts that follow a transition
+        detail: the step form coverage and search toggle `data-active` checks retry during transitions, and the coverage ratios are compared with a tolerance.
+        findings: [P3 5]
+      - sha: b26fd4aa87b
+        subject: Move the outputs an input can take into terminals.ts
+        detail: adds `BaseInputTerminal.validOutputTerminals()` and maps over it in `ConnectionMenu.outputChoices`.
+        findings: [P3 2]
+      - sha: 37b7f957732
+        subject: Give short compact labels one component with a real accessible name
+        detail: adds `Common/CompactLabel.vue` and uses it for the eight short labels of the history and workflow lists.
+        findings: [P3 4]
+      - sha: c4f3ca9ef51
+        subject: Scroll the history panel to the top for a new query on a phone
+        detail: '`ListingLayout` scrolls its nearest scrolling element, which on a desktop is still the listing itself, and a new unit test covers the phone case.'
+        findings: [P3 1]
+      - sha: d9a352f4792
+        subject: Let the compact shell own the one-panel-at-a-time rule
+        detail: shells hand `useCompactShell` their panels as `{ shows, close, keep? }` and it enforces the rule, replacing the cross-shell watchers and `sideBarJustOpened`, and the editor's phone step mode moves into `useCompactStepEditing`.
+        findings: [P2 3]
+      - sha: f499a936f39
+        subject: Give ActivityBar and FlexPanel their own compact modes
+        detail: adds a `compact` prop and `pinned` slot to `ActivityBar` and an `overlay` prop to `FlexPanel`, so `compactShell.scss` drops its overrides of their private classes (123 to 27 lines).
+        findings: [P2 4]
+      - sha: 503f74884eb
+        subject: Share the phone page-scroll and sticky list footer styles
+        detail: adds `scroll-with-page`, `compact-sticky-list-footer` and `short-viewport-unpinned-footer` mixins, uses them in eleven components, and lets `ListingLayout` grow with its rows on a phone by itself.
+        findings: [P2 5]
 actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
 findings:
   - id: P2 1
@@ -69,33 +116,37 @@ findings:
   - id: P2 3
     include: true
     title: The one-panel-at-a-time rule is spread across watchers, and Index.vue takes the phone step mode inline
-    summary: "Round 0 P2 4: the docked-chat and router-push fixes added more cross-watchers and a microtask flag; still no single overlay state. Not fixed (restructures shell state)."
+    summary: "Round 0 P2 4: the docked-chat and router-push fixes added more cross-watchers and a microtask flag. Fixed on rev_1: useCompactShell owns the rule; editor step mode in useCompactStepEditing. Not run."
     issue: |
-      The phone rule that one panel at a time covers the centre panel is not a piece of state; it is enforced by watchers that react to each other's side effects, and the fixes for the last review added more of them. `useCompactShell.ts` closes panels on viewport change, on `route.fullPath` and on `router-push`, and now needs a `sideBarJustOpened` flag, set by a sync watcher on `toggledSideBar` and cleared on the next microtask, so that an activity that opens its panel and pushes its own route doesn't close itself. `Analysis.vue` has six top-level watchers: one closes history and the docked chat when the side bar opens, one uncovers the centre when the docked chat opens, one reopens and uncovers on bottom-chat toggles while covered, and two track whether history should be shown once the window is wide again. `toggleCompactHistory()` and `closeCompactPanels(fromPath)` close the others by hand (the latter with a `/galaxyai` path exception), and "history open" is still read back from `historyPanel.value?.show` through a component ref. Each new panel or exception means another cross-watcher in every shell.
+      The phone rule that one panel at a time covers the centre panel has no single owner; it is enforced by watchers that react to each other's side effects, and the fixes for the last review added more of them. `useCompactShell.ts` closes panels on viewport change, on `route.fullPath` and on `router-push`, and now needs a `sideBarJustOpened` flag, set by a sync watcher on `toggledSideBar` and cleared on the next microtask, so that an activity that opens its panel and pushes its own route doesn't close itself. `Analysis.vue` has six top-level watchers: one closes history and the docked chat when the side bar opens, one uncovers the centre when the docked chat opens, one reopens and uncovers on bottom-chat toggles while covered, and two track whether history should be shown once the window is wide again. `toggleCompactHistory()` and `closeCompactPanels(fromPath)` close the others by hand (the latter with a `/galaxyai` path exception), and "history open" is still read back from `historyPanel.value?.show` through a component ref. Each new panel or exception means another cross-watcher in every shell.
 
       `Workflow/Editor/Index.vue` repeats the pattern for the editor (a watcher on `isSideBarOpen` that clears `activeNodeId`, one on `activeNodeId` that resets `stepFormOpen` and calls `showCanvas()`, `showCanvas()` in four handlers) and is now 1869 lines; about 120 of them (`stepFormOpen`, `showStepForm`, `showStepActionBar`, `openStepForm`, `closeStepForm`, `revealBesideStepForm`, `showCanvas`) are the phone step mode written inline.
     fix: |
-      Have `useCompactShell` own one piece of state, `overlay: Ref<null | "activity" | "history" | "chat">` with `open(kind)` and `close()`, so opening one overlay closes the others by construction, route changes and `router-push` become `close()`, and the shells read and write that state instead of watching each other. Move the editor's phone mode into `Workflow/Editor/composables/useCompactStepEditing.ts`, taking `activeStep`, `transform` and the graph element and returning `showStepForm`, `showStepActionBar`, `openStepForm` and `closeStepForm`. Not fixed on the review branch: it restructures shell state across three components.
+      Moved the rule into `useCompactShell`: a shell now passes its panels as `{ shows, close, keep? }`, and the side bar is registered automatically. The composable closes the other panels when one opens, closes them all on viewport change, route change and `router-push` (keeping a panel that opened in the same tick, which replaces `sideBarJustOpened`), and honours each panel's `keep`, which is where the `/galaxyai` docked-chat exception and the editor's "navigation keeps the selection" now live. `Analysis.vue` drops its side-bar, docked-chat and close-by-hand logic (five added watchers down to three, none watching another shell's panels). `Workflow/Editor/Index.vue` drops both overlay watchers and moves the phone step mode into `composables/useCompactStepEditing.ts` (1869 → 1801 lines). `Analysis.test.ts` gains a step for switching activities along with a push.
+    fix_details: |
+      The open/closed state itself still lives in `activityStore`, `chatStore` and `FlexPanel`, because `ActivityBar`, `GalaxyAI` and the chat controls write those directly; the composable owns the rule, not one piece of state. Two small behaviour changes to check on a device: when two panels open in the same tick the last one wins, and in the editor switching the side bar away from the report now deselects a step selected under it. Nothing was run: not `vue-tsc`, `Analysis.test.ts` or `test_phone_layout.py`.
     discovered_by:
       - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
   - id: P2 4
     include: true
     title: compactShell.scss styles ActivityBar and FlexPanel internals from a global stylesheet
-    summary: "Round 0 P2 7: still applies, and a2b051aaa72 already had to chase an ActivityBar markup change from dev. Not fixed (component API change)."
+    summary: "Round 0 P2 7: a2b051aaa72 already had to chase an ActivityBar markup change. Fixed on rev_1: ActivityBar compact prop + pinned slot, FlexPanel overlay prop; compactShell.scss 123 to 27 lines. Not run."
     issue: |
       `style/scss/compactShell.scss` targets internal selectors of other components (`.activity-bar .nav`, `.activity-bar-header`, `.popper-element`, `.activity-item`, `.nav-title`, `.flex-panel::after`, `.drag-handle`, `.collapse-button`, `.flex-panel-closed`) and uses `!important` to win against their own styles. Renaming one of those private classes breaks the phone layout without an error, and that has already happened once: after the rebase onto `dev`, a2b051aaa72 had to drop the `.nav > div` rule because the activity bar's list markup changed underneath it. The overlay is then rebuilt elsewhere: `TextEditor.vue` reproduces the `.flex-panel` overlay with `bottom: 0 !important` to undo the shell's inset, and `Analysis.vue` places the History button with `position: absolute` over the activity bar and makes room through `:deep` padding on `.activity-bar-container`.
     fix: |
-      Make the layout modes properties of the components that own the markup: `ActivityBar` gets an `orientation` (or compact mode) and a trailing slot for pinned items, so History becomes a pinned item; `FlexPanel` gets an `overlay` mode (cover the container, no drag handle, nothing rendered when closed) that `TextEditor` and the shells turn on. `compactShell.scss` then shrinks to the shell's own grid and inset custom properties. Not fixed on the review branch: it changes the API of two shared components.
+      `ActivityBar` now has a `compact` prop: a bottom bar, or a rail on a short viewport, with no header or tooltips and its side panel as an overlay. It also has a `pinned` slot for items that stay in view at the end of the bar, which now holds the History toggle in place of the absolutely positioned button. `FlexPanel` has an `overlay` prop: it covers its positioned container less `--flex-panel-overlay-inset`, without drag handle or collapse button, and renders nothing while closed. The shells and `TextEditor` pass these props, so the copied overlay rules and the `:deep` overrides are gone, and `compactShell.scss` keeps only the shell's own layout and the overlay inset (123 lines down to 27, no `!important`). Every new prop defaults to today's desktop behaviour.
+    fix_details: |
+      Needs a check on a phone or in screenshots: the History toggle is now `position: sticky` inside the scrolling bar, bar and rail spacing come from CSS rather than `p-1`, the Markdown toolbox overlay's z-index goes from 10 to 100, and the overlay insets in both orientations. Nothing was run.
     discovered_by:
       - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
   - id: P2 5
     include: true
-    title: The page-scroll override and the sticky list footer are copied into ten components
-    summary: "Round 0 P2 8: now ten components with the override (InvocationList added), and 1ba3d60718f made the same footer fix twice. Not fixed (touches ten components' styles)."
+    title: The page-scroll override and the sticky list footer are copied into eleven components
+    summary: "Round 0 P2 8: now eleven components (InvocationList added, CuratedWorkflowList missed before), and 1ba3d60718f made the same footer fix twice. Fixed on rev_1 with shared mixins. Not run."
     issue: |
-      The same block, `height: auto !important`, `overflow: visible !important`, `flex: none`, usually with a `:deep` into a child's scroller, repeats in `HistoryPanel.vue`, `CollectionPanel.vue` (both override `:deep(.listing-layout)`), `HistoryView.vue`, `HistoryList.vue`, `WorkflowList.vue`, `DatasetList.vue`, `DatasetView.vue`, `WorkflowInvocationState.vue`, `WorkflowRunFormSimple.vue` and, new in this round, `InvocationList.vue`. The sticky footer is about 40 lines duplicated between `HistoryList.vue` and `WorkflowList.vue`, including the `short-viewport` variant; the latest commit, 1ba3d60718f, had to make the identical `bottom: -0.25rem` change in both. `GridList.vue` has a third version of that rule. `--center-scroll-padding` is an unstated contract between `Analysis.vue` and the `HistoryPanel` sticky offset. Overriding `ListingLayout`'s scroller from its parents is also what broke its own scroll handling (P3 1).
+      The same block, `height: auto !important`, `overflow: visible !important`, `flex: none`, usually with a `:deep` into a child's scroller, repeats in `HistoryPanel.vue`, `CollectionPanel.vue` (both override `:deep(.listing-layout)`), `HistoryView.vue`, `HistoryList.vue`, `WorkflowList.vue`, `DatasetList.vue`, `DatasetView.vue`, `WorkflowInvocationState.vue`, `WorkflowRunFormSimple.vue`, `CuratedWorkflowList.vue` and, new since the last review, `InvocationList.vue`. The sticky footer is about 40 lines duplicated between `HistoryList.vue` and `WorkflowList.vue`, including the `short-viewport` variant; the latest commit, 1ba3d60718f, had to make the identical `bottom: -0.25rem` change in both. `GridList.vue` has a third version of that rule. Overriding `ListingLayout`'s scroller from its parents is also what broke its own scroll handling (P3 1).
     fix: |
-      Add shared SCSS mixins next to the breakpoint mixins, e.g. `compact-page-scroll` and `compact-sticky-list-footer($bulk-actions-selector)`, and let `ListingLayout.vue` own a "scroll with the page" mode instead of having its parents override `.listing-layout`. Not fixed on the review branch: it touches the styles of ten components.
+      Added `scroll-with-page`, `compact-sticky-list-footer($actions, $background)` and `short-viewport-unpinned-footer($actions)` next to the breakpoint mixins in `_breakpoints.scss`. The eleven components that wrote out the page-scroll override now include the first. `HistoryList.vue` and `WorkflowList.vue` include the footer mixin in place of their copies, and `GridList.vue` uses the landscape footer rule, so a change like `1ba3d60718f` now touches one place. `ListingLayout.vue` now grows with its rows on a phone by itself, next to its nearest-scroller lookup, so the history and collection panels no longer override `:deep(.listing-layout)`. No behaviour change is intended; the SCSS wasn't compiled and the phone tests weren't run.
     discovered_by:
       - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
   - id: P3 1
