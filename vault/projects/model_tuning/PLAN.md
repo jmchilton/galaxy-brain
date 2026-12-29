@@ -1,6 +1,6 @@
 # Model tuning in Galaxy: hackathon plan
 
-Updated 2026-12-29. Build status: [tools lab draft PR #19](https://github.com/galaxyproject/tools-iwc-lab/pull/19), [IWC lab draft PR #45](https://github.com/galaxyproject/iwc-lab/pull/45), and a field-guide outline in isolated checkouts under `work/`. Preprocessing and conversion each passed Galaxy 26.1 Planemo tool tests; the four-step GPU workflow passed its Planemo smoke test, including a second GPU job that reopens the trained checkpoint. A reader-facing guide run remains open; biological evaluation is planned as a follow-on application; see [[RUN_LOG]].
+Updated 2026-12-29. Build status: [tools lab draft PR #19](https://github.com/galaxyproject/tools-iwc-lab/pull/19), [IWC lab draft PR #45](https://github.com/galaxyproject/iwc-lab/pull/45), and a field-guide outline in isolated checkouts under `work/`. Preprocessing and conversion each passed Galaxy 26.1 Planemo tool tests; the four-step GPU workflow passed its Planemo smoke test, including a second GPU job that stages the trained archive. An independent review found its `--disable-checkpointing` path does not restore trained weights; a positive restoration test is pending. Biological evaluation is planned as a follow-on application; see [[RUN_LOG]].
 
 The wrapper granularity and EC2 deployment route are reviewed in
 [[GRANULARITY_REVIEW]] and [[GPU_DEPLOYMENT]].
@@ -21,7 +21,7 @@ The [Galaxy Training Network machine-learning pathway](https://training.galaxypr
 ## Deliverables and homes
 
 1. Tested Galaxy wrappers in [galaxyproject/tools-iwc-lab](https://github.com/galaxyproject/tools-iwc-lab): start with Evo2 FASTA preprocessing, checkpoint conversion, and training. A scoring/evaluation wrapper is a candidate for the follow-on BRCA1 application. Pin BioNeMo/container versions and record model and data sources.
-2. A runnable workflow and tests in [galaxyproject/iwc-lab](https://github.com/galaxyproject/iwc-lab). Keep inputs explicit and outputs portable: processed data, run metrics, checkpoint, and a checkpoint reuse check. Biological evaluation belongs to a subsequent application workflow. The lab's README says this repository's merged workflows deploy to an experimental catalog; that is not a public-server installation.
+2. A runnable workflow and tests in [galaxyproject/iwc-lab](https://github.com/galaxyproject/iwc-lab). Keep inputs explicit and outputs portable: processed data, run metrics, checkpoint, and a positive checkpoint restoration check. Biological evaluation belongs to a subsequent application workflow. The lab's README says this repository's merged workflows deploy to an experimental catalog; that is not a public-server installation.
 3. A draft field guide in [galaxy-field-guides](https://github.com/jmchilton/galaxy-field-guides), with an outline, real Galaxy run, checks against Galaxy history, independent reader run, and reviews. Its repository requires a human approver before a guide can be marked finished.
 4. A concise deployment recipe for the GPU-backed Galaxy destination used at the hackathon, including container access, storage for large checkpoints, and a compute budget. Keep cloud account identifiers and credentials out of public files.
 
@@ -64,7 +64,7 @@ The project-named `galaxy-evo2-dev` L40S is now in use. Its measured memory is 4
 
 ## Immediate next actions
 
-- Finish the NVIDIA-shaped Evo2 guide on a reader-facing GPU Galaxy from local tools: a bounded run, inspected loss, and a saved checkpoint that another job can open. Explain the short run's biological limits.
+- Finish the NVIDIA-shaped Evo2 guide on a reader-facing GPU Galaxy from local tools: a bounded run, inspected loss, and a saved checkpoint whose trained weights are positively restored in another job. Explain the short run's biological limits.
 - Revise and execute the field-guide outline in `work/galaxy-field-guides/planning/guides/evo2-finetuning/`. Add the Orbit route after stable steps and a passing state check.
 - Build Evo2 BRCA1 scoring as the next pathway tutorial. Compare starting and tuned checkpoints on the same held-out assay only in that application guide, then consider a guide for the learner's own variant data.
 - Decide whether repeated Evo2 use warrants Tool Shed publication after the first guide is tested; keep the lab PRs as drafts in the meantime. Replace local tool IDs with exact Tool Shed revisions only if the tools are published.

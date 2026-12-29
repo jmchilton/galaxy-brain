@@ -49,8 +49,10 @@ planemo test evo2-finetuning.gxwf.yml \
 ```
 
 The test file uses synthetic FASTA, two training steps, and a second GPU
-job that reloads the trained archive for one update. It checks portable
-archives and metrics, not biological accuracy. The public hackathon server
+job that stages and extracts the trained archive and completes an update.
+BioNeMo 2.7.1 bypasses model-state restoration under the probe's
+`--disable-checkpointing` flag, so trained-weight reuse remains unverified.
+The test checks archive transport and metrics, not biological accuracy. The public hackathon server
 still needs a GPU job destination, container policy, checkpoint storage
 quota, and the four tools installed from their eventual Tool Shed revisions.
 Keep the workflow unpublished until that deployment and a reader-facing run

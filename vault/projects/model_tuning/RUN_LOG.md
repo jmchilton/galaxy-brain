@@ -88,8 +88,11 @@
   or output problems, and four green Galaxy jobs. It ran from 04:02:18 to
   04:08:49 UTC (6 minutes 31 seconds). The probe's command and metrics
   outputs passed assertions, including `--disable-checkpointing` in its
-  command. This verifies that the saved archive was staged and loaded in
-  a second GPU job. It still does not establish biological accuracy.
+  command. A later independent source review found that BioNeMo 2.7.1 skips
+  AutoResume and model-state restoration when checkpointing is disabled.
+  This run verifies archive staging/extraction and a completed GPU step, but
+  **does not verify that trained weights were loaded**. A positive restoration
+  test remains open. It also does not establish biological accuracy.
 - Stopped `galaxy-evo2-dev` after the tests and verified Brev reports
   `STOPPED`. The unrelated `nfm-test` still reports `STOPPED`. The Brev
   CLI did not expose a remaining credit balance.
