@@ -256,7 +256,7 @@ Every story is held to these checks. Earlier versions of this branch excused 121
 
 ### Runtime
 
-All 593 stories take three to four minutes on a 4-core Linux machine, accessibility checks included. An earlier comparison, with a smaller catalog and no accessibility checks, took about 8 seconds longer than the unit tests it replaced (12%).
+All 593 stories take under two minutes in GitHub CI and three to four on a busy 4-core Linux machine, accessibility checks included. An earlier comparison, with a smaller catalog and no accessibility checks, took about 8 seconds longer than the unit tests it replaced (12%).
 
 ### Other costs
 
@@ -277,8 +277,8 @@ Each branch builds on the one above it:
 
 | Check | Result |
 | --- | --- |
-| Stories in Chromium, strict accessibility | @@S@@ |
-| Unit tests | @@U@@ |
+| Stories in Chromium, strict accessibility | 593 of 593 pass, no exceptions |
+| Unit tests | 7,684 pass, 1 skipped |
 | Type-check, lint, formatting | Pass |
 
 These counts are cases, not coverage. Several old unit tests can become one play, and a story without a play only checks that the state renders cleanly.

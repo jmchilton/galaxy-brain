@@ -12,7 +12,7 @@ Polished (2026-12-27) and rebased onto `dev` at `cc3e7d0f266` (2026-12-29), read
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
-Fork CI on `cc3e7d0f266` is running.
+Fork CI on `cc3e7d0f266`: client jobs pass; the reds are unrelated (bio.tools lookup, default data location, the fork's old `master`, cancelled macOS).
 
 ## For review
 

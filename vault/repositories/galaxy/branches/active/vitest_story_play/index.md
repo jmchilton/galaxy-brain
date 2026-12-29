@@ -11,11 +11,11 @@ Renamed from `storybook_interactions` on 2026-10-09; the worktree directory keep
 
 ## Status
 
-Status: `ci_wait` (2026-12-29) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `462d199a56d`; head `92ef78fa7d3` pushed.
+Status: `ci_wait` (2026-12-29) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `462d199a56d`; head `376ba33437c` pushed.
 
 Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the foundation and readability layers.
 
-CI: new-head checks pending.
+CI: client jobs pass; CodeQL's `Math.random()` alert is code already in dev; Python jobs still running.
 
 Worktree: `~/projects/worktrees/galaxy/branch/vitest_story_play`. Pushed to `jmchilton/vitest_story_play`. Parent: `vitest_readability`.
 
@@ -26,8 +26,9 @@ Worktree: `~/projects/worktrees/galaxy/branch/vitest_story_play`. Pushed to `jmc
 - **Conflicts:** five specs: the paired list creator, FormSelect, PageRevisionView, UploadFileRow and ToolCard. Dev's new tests are ported onto the stories.
 - **Dev fixed two noted bugs:** the pair's unlink icon and the upload row's copy icon now work, so their `BUGS_FOUND` comments are gone. New story `Swaps Then Unpairs Pair` clicks both of the pair's buttons.
 - **Job ID moved:** dev shows it in the job details table, no longer in the header, so `ToolSuccess` stories look for it there.
+- **Order-dependent failure:** `ToolForm`'s stories leave a recent tool in the browser's storage, which made `PageView › Published` request an unmocked tool when it ran after them. PageView now clears recent tools first. Browser storage is still shared between story files.
 - **CodeQL:** the incomplete-escaping alert in `WorkflowInvocationShare.stories.ts` is fixed. The one for `Math.random()` in `Workflow/testUtils.ts` is code already in dev.
-- **Checks:** type-check (client and `packages/ui`), lint, prettier, and the specs and stories touched here. CI runs the full suites.
+- **Checks:** type-check (client and `packages/ui`), lint, prettier, and the specs and stories touched here. In CI: 593 of 593 stories, 7,684 unit tests.
 
 ## Rebased onto the accessibility fixes — 2026-12-27
 
