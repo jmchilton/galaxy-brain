@@ -27,7 +27,7 @@ Should a copy or create that finishes after the user has moved to another page s
 | What | Result |
 | --- | --- |
 | Page editor, store, history counter and page form client tests | 264 passed |
-| Full client type check, ESLint, Prettier, `make format`, mypy on two of the three changed Python files | clean |
+| Full client type check, ESLint, Prettier, `make format`, mypy on the changed Python files | clean |
 | Page API tests | 92 passed, 2 skipped |
 | Notebook, page and report browser tests (Playwright) | 37 passed, 2 need Selenium and were left to CI |
 | Opening, creating and copying in a browser, with requests counted | as intended; the base client showed the double load |
