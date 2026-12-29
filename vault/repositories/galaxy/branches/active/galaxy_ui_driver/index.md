@@ -10,11 +10,11 @@ parent_branch: selenium_standalone_package
 
 ## Status
 
-Restacked 2026-12-28 onto the polished `selenium_standalone_package` `6cb54696d8d`: 35 commits, head `ec90f2b63b3`. The collection-upload hid commit is dropped because the base has it.
+Restacked 2026-12-29 onto `selenium_standalone_package` `961cb7cc937`: 27 commits, head `1bc89beb59f`. The seven dataset test commits (#25574) and the workflow preview commit (#25551) are dropped because `dev` has them.
 
 No PR.
 
-Fork CI on `ec90f2b63b3` passed, Playwright and Integration Selenium included, except one of two macOS startup jobs, which never got a runner (unrelated).
+Fork CI is running on `1bc89beb59f`; the last head, `ec90f2b63b3`, passed.
 
 ## Standing instructions
 
@@ -24,4 +24,4 @@ Fork CI on `ec90f2b63b3` passed, Playwright and Integration Selenium included, e
 - Based on `dev` since 2026-12-26 (John). It sat on `release_26.2` from 2026-10-20 for 26.2 QA.
 - Commits only gxui motivates (CDP port, saved storage state) go up with gxui.
 
-Earlier tips on `jmchilton`: `galaxy_ui_driver_backup_20261226` (`cdbfecd0b71`) and `galaxy_ui_driver_backup_20261228` (`30b94c50c6d`).
+Earlier tips on `jmchilton`: `galaxy_ui_driver_backup_20261226` (`cdbfecd0b71`), `galaxy_ui_driver_backup_20261228` (`30b94c50c6d`) and `galaxy_ui_driver_backup_20261229` (`ec90f2b63b3`).
