@@ -45,10 +45,11 @@ The [comparison of five datasets](https://github.com/jmchilton/galaxy-field-guid
 
 | Guide | Results in Galaxy | Orbit's answers |
 |---|---|---|
-| `sample-sheet-rnaseq` | 34 of 34 | 36 of 36 |
+| `sample-sheet-rnaseq` | 34 of 34, twice | 36 of 36, then 41 of 41 with the messages on the page |
 | `notebook-to-workflow` | 79 of 79 | 32 of 32 |
 | `workbook-import` | 35 of 35, then 29 of 35 | 25 of 29, then 29 of 29 |
 
+- **On the preview since 2026-12-29, as drafts:** [Do a guide with Orbit](https://jmchilton.github.io/galaxy-field-guides/orbit/) and [the yeast guide with Orbit](https://jmchilton.github.io/galaxy-field-guides/guides/sample-sheet-rnaseq/orbit/). The front page, the guide's card and the guide link to them. The other two guides have tested messages but no page yet. Nobody has tried a page on a public server or in Orbit's desktop app.
 - **No phage run passed everything.** In the first, our server froze and the script had a gap. In the second, Zenodo timed out twice, and Orbit noticed that the green imports were empty.
 - **It half noticed swapped labels.** Orbit said that no gene is significant and that the CHD1 check didn't fit, but not that samples look swapped. This was one run.
 - **It can miscopy.** It once wrote a wrong gene ID while retyping a right table.
@@ -87,7 +88,7 @@ The upload icon beside "Rule Based Data Import" does nothing in 26.2. Galaxy PR 
 
 Ranked by how much an answer would help. Work continues on the default in each case.
 
-1. **Should we report the two gaps to the Orbit project, and who should try a route first?** The tool ID with a space looks like a one-line fix. Reading a transcript, or doing one guide with `pnpm orbit try <guide>`, would show whether it teaches. Default: nothing is reported, and the routes stay an experiment that the site doesn't mention.
+1. **Should we report the two gaps to the Orbit project, and can you try the yeast page?** The tool ID with a space looks like a one-line fix. Going through [the yeast page](https://jmchilton.github.io/galaxy-field-guides/guides/sample-sheet-rnaseq/orbit/) with `pnpm orbit try sample-sheet-rnaseq` would show whether it teaches. Default: nothing is reported, and the other two guides wait for your verdict on this one.
 2. **Who will be the named maintainer of the first guide?** Goal 2 requires a person who approves the page and answers for it. The original three guides are ready and wait only for this and the next question. The workbook guide is the best one to start with. Default: every guide stays a draft with no name on it.
 3. **Is `jmchilton.net` with the date of the decision all right as the feeds' permanent ID?** Readers don't see it, and the site can move later, but the ID can't change once the first guide is published. Default: the preview stays at its GitHub address, and publishing is blocked.
 4. **Is plain Markdown with one plugin acceptable instead of components (goal 9)?** Changing later means rewriting guides. Codex also recommends plain Markdown. Default: plain Markdown.
