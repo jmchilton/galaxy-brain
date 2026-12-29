@@ -1,20 +1,19 @@
 ---
 upstream_base_branch: dev
-parent_branch: selenium_standalone_package
 ---
 # galaxy_ui_driver
 
-- [Compare](https://github.com/galaxyproject/galaxy/compare/selenium_standalone_package...jmchilton:galaxy:galaxy_ui_driver?expand=1)
+- [Compare](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:galaxy_ui_driver?expand=1)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/galaxy_ui_driver)
 - [Standing record](../../../../../agents/gx_standing/standing_branches/galaxy_ui_driver/index.md) · [tracking history](tracking_history.md)
 
 ## Status
 
-Restacked 2026-12-29 onto `selenium_standalone_package` `961cb7cc937`: 27 commits, head `1bc89beb59f`. The seven dataset test commits (#25574) and the workflow preview commit (#25551) are dropped because `dev` has them.
+Rebased 2026-12-29 onto `dev` `bdcf3575aba`: 27 commits, head `63d098f39bd`. Commits that landed through #25559, #25574 and #25551 are dropped.
 
 No PR.
 
-Fork CI is running on `1bc89beb59f`; the last head, `ec90f2b63b3`, passed.
+Fork CI is running on `63d098f39bd`; on `1bc89beb59f` the one red from this branch was `test_hide_and_show_activity`, whose selectors needed #25414's new Activity Bar markup and are fixed.
 
 ## Standing instructions
 

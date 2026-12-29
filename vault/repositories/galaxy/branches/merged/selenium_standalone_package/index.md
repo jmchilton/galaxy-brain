@@ -1,8 +1,6 @@
 ---
 upstream_base_branch: dev
-child_branches:
-  - galaxy_ui_driver
-  - selenium_upload_history_tests
+child_branches: selenium_upload_history_tests
 pr: 25559
 pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the test framework"
 ---
@@ -13,11 +11,11 @@ pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the
 
 ## Status
 
-Head `961cb7cc937`, rebased on `dev` 2026-12-29 with four review-response commits on top of the 16 John approved 2026-12-27 at `6cb54696d8d`; see [the polish debrief](polish_debrief.md), whose `DriverWrapper` question is now settled, and [the hardening debrief](implementation_debrief.md).
+Merged to `dev` 2026-12-29 as `bdcf3575aba`, head `961cb7cc937`.
 
-[#25559](https://github.com/galaxyproject/galaxy/pull/25559) is open and mergeable, and every point of mvdbeek's 2026-12-28 review is fixed and answered; its Human Review section still names `bb1add2eeba`.
+[#25559](https://github.com/galaxyproject/galaxy/pull/25559) is merged; every point of mvdbeek's 2026-12-28 review was fixed and answered first.
 
-CI on `961cb7cc937` started with the push on 2026-12-29 and has not been checked.
+CI on `961cb7cc937` passed except `test_build_data_input_with_default_location`, which was broken on `dev` and is fixed there by #25592.
 
 ## Pull request
 
@@ -50,6 +48,4 @@ Makes `galaxy.selenium` usable outside the test suite:
 - docstrings on methods used outside the tests;
 - `galaxy_url` keeps a path prefix.
 
-Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). `galaxy_ui_driver` is stacked on this branch and needs a restack onto `961cb7cc937`, dropping its `9ba1f01da04`; the debriefs list what changed under it.
-
-[#24137](https://github.com/galaxyproject/galaxy/pull/24137) conflicts in `lib/galaxy/selenium/cli.py`, `context.py`, `test/unit/selenium/test_context.py` and `test_has_driver.py`.
+Pulled out of [`galaxy_ui_driver`](../../active/galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). `galaxy_ui_driver` was restacked onto it and now sits on `dev`.

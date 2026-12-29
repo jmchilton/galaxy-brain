@@ -8,4 +8,4 @@ Work that moves helpers from `galaxy_test.selenium` into `galaxy.selenium` needs
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/selenium_standalone_package/brain_research.md: needs which contexts and dependencies a lifted helper must work with, and how package CI tests it.
+- vault/repositories/galaxy/branches/merged/selenium_standalone_package/brain_research.md: needs which contexts and dependencies a lifted helper must work with, and how package CI tests it.

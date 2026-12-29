@@ -12,22 +12,22 @@ Writes Selenium and Playwright test screenshots, and tours, as Markdown, HTML an
 
 ## Status
 
-Rebased onto `dev` `7a37cb6d63d` and re-reviewed 2026-12-26: 11 commits, head `fbe5f753726`.
+Rebased onto `dev` `bdcf3575aba` 2026-12-29 after #25559 merged: 10 commits, head `4dd9b2a12fb`, with the celery commit dropped.
 
-The PR is open, not a draft and has no reviews, but conflicts with `dev` as of 2026-12-29; its description was replaced 2026-12-27 with the post-rebase version, which leaves the human-read box for John to tick.
+The PR is open, mergeable, not a draft and has no reviews; the human-read box is John's to tick.
 
-CI on `fbe5f753726` is green after rerunning two network failures on 2026-12-27.
+CI on `4dd9b2a12fb` started with the push on 2026-12-29.
 
 ## Decisions waiting on John
 
 - Keep the Selenium stale-highlight fix here? Recommended: yes.
-- Re-read the tests and comments changed by the rebase, then tick the human-read box in the PR.
+- Re-read the tests and comments changed by the two December rebases, then tick the human-read box in the PR.
 
-The pre-rebase head is `jmchilton/selenium_stories_core_backup_20261226` (`c9cbdb03895`).
+Earlier heads on `jmchilton`: `selenium_stories_core_backup_20261226` (`c9cbdb03895`) and `selenium_stories_core_backup_20261229` (`fbe5f753726`).
 
 ## Decisions
 
-- 2026-12-26, John: the `galaxy.celery` import fix gets its own PR against `release_26.0`, [`galaxy_test_base_celery_import_26_0`](../../merged/galaxy_test_base_celery_import_26_0/index.md). Drop it here once that merges forward.
+- 2026-12-26, John: the `galaxy.celery` import fix gets its own PR against `release_26.0`, [`galaxy_test_base_celery_import_26_0`](../../merged/galaxy_test_base_celery_import_26_0/index.md). It merged forward, and the commit was dropped here 2026-12-29.
 
 ## Notes
 

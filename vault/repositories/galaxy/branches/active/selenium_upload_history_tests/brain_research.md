@@ -9,7 +9,7 @@ documents:
   - path: vault/repositories/galaxy/branches/merged/selenium_dataset_actions/polish_e2e_tests_debrief.md
     why: Selector choices made on the sibling branch, including using GCheckbox's data-test-id hook and waiting out reload overlays before screenshots.
     load_when: Hardening selectors and tests.
-  - path: vault/repositories/galaxy/branches/active/selenium_standalone_package/implementation_debrief.md
+  - path: vault/repositories/galaxy/branches/merged/selenium_standalone_package/implementation_debrief.md
     why: What the parent changed under gxui's copies, including that UsesUploadActivity now comes with every GalaxySeleniumContext.
     load_when: Resolving cherry-pick conflicts, especially in test_user_activation.py and the upload helpers.
   - path: vault/repositories/galaxy/branches/merged/user_activation_register_masthead/implementation_debrief.md
