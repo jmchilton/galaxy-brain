@@ -1,18 +1,19 @@
 ---
 upstream_base_branch: release_26.0
 related_records: galaxy/branches/galaxy_test_base_celery_import_26_0
+pr: 25615
 pr_title: "[26.0] Declare the packages galaxy-test-base and galaxy-test-selenium import"
 ---
 # Declare the packages galaxy-test-base and galaxy-test-selenium import
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_clean_install_26_0?expand=1)
+- [PR #25615](https://github.com/galaxyproject/galaxy/pull/25615)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/galaxy_test_base_clean_install_26_0)
 
 ## Status
 
-Polished 2026-12-28 and waiting for John's final review: one commit, `9e38c06f418`, on `release_26.0` `69b4e6e6df5`.
+One commit, `9e38c06f418`, on `release_26.0`; John reviewed it and approved opening the PR on 2026-12-29.
 
-No PR.
+[#25615](https://github.com/galaxyproject/galaxy/pull/25615) is open, not draft.
 
 Fork CI on `9e38c06f418` passed, `Test Galaxy packages` included, except macOS startup, which never got a runner (unrelated).
 

@@ -1,9 +1,10 @@
 # Open PR and branch queue
 
-Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 (merged), #25539, #25540 and #25574 alone on 2026-12-28. Previous 2026-12-26.
+Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 (merged), #25539, #25540 and #25574 alone on 2026-12-28; #25615 (opened) alone on 2026-12-29. Previous 2026-12-26.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
+- [`galaxy_test_base_clean_install_26_0`](active/galaxy_test_base_clean_install_26_0/index.md) — `galaxy-test-base` and `galaxy-test-selenium` declare every package they import. Base `release_26.0`. [#25615](https://github.com/galaxyproject/galaxy/pull/25615).
 - [`selenium_dataset_actions`](active/selenium_dataset_actions/index.md) — Tests dataset datatype changes, Copy Link, error reports, tool logs and the Datasets list with its bulk actions. [#25574](https://github.com/galaxyproject/galaxy/pull/25574).
 - [`tool_patches_block_unreadable_25_1`](active/tool_patches_block_unreadable_25_1/index.md) — Refuse tools with unreadable security patches; don't start on an unreadable collection. [#25512](https://github.com/galaxyproject/galaxy/pull/25512).
 - [`gform_input_swap_e2e_tests`](active/gform_input_swap_e2e_tests/index.md) — #24801 follow-up: Selenium tests for three swapped inputs; trims GFormInput Vitest assertions. [#25051](https://github.com/galaxyproject/galaxy/pull/25051).
@@ -134,7 +135,6 @@ None yet.
 - [`issue_23521_conditional_case_resolution`](active/issue_23521_conditional_case_resolution/index.md) — Rejects conditional cases that resolve to nothing instead of running the last when-case (#23521). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:issue_23521_conditional_case_resolution?expand=1).
 - [`issue_24389_reject_duplicate_test_params_26.2`](active/issue_24389_reject_duplicate_test_params_26.2/index.md) — Conflicting duplicate tool-test params error at load from 26.2 (#24389). Stacked on the 26.1 lint branch. [Open PR](https://github.com/jmchilton/galaxy/compare/issue_24389_lint_duplicate_test_params_26.1...issue_24389_reject_duplicate_test_params_26.2?expand=1).
 - [`editor_subworkflow_map_over_tests`](active/editor_subworkflow_map_over_tests/index.md) — Editor honors a subworkflow input's declared collection type; tests pin how a subworkflow step maps over a list. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:editor_subworkflow_map_over_tests?expand=1)
-- [`galaxy_test_base_clean_install_26_0`](active/galaxy_test_base_clean_install_26_0/index.md) — `galaxy-test-base` and `galaxy-test-selenium` declare every package they import. Base `release_26.0`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:galaxy_test_base_clean_install_26_0?expand=1).
 
 ## Galaxy branches — approved, opens when green (`branches_need_pr`)
 
