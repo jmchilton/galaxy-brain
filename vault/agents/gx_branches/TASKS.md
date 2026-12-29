@@ -8,6 +8,13 @@
   record: galaxy/branches/workbook_blank_rows_26_2
   description: |
     🙇 mvdbeek's review of #25538: all four points fixed and pushed, replies posted.
+- prompt: Review the rebase and test removals on workbook_wide_sheets_26_2 in the differential review.
+  agent_dir: gx_branches
+  kind: human
+  link: https://github.com/galaxyproject/galaxy/pull/25539
+  record: galaxy/branches/workbook_wide_sheets_26_2
+  description: |
+    🙇 mvdbeek's review of #25539: memory test and overlapping tests dropped, rebased on the merged #25538, reply posted.
 - prompt: Review the three review-response commits on workbook_numeric_cells_26_2 in the differential review.
   agent_dir: gx_branches
   kind: human

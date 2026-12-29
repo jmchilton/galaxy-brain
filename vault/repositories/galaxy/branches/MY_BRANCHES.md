@@ -1,6 +1,6 @@
 # Open PR and branch queue
 
-Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538, #25540 and #25574 alone on 2026-12-28. Previous 2026-12-26.
+Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 (merged), #25539, #25540 and #25574 alone on 2026-12-28. Previous 2026-12-26.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
@@ -21,7 +21,6 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538, #25540 and #25574 
 - [`job_cache_own_metadata_files_25_1`](active/job_cache_own_metadata_files_25_1/index.md) — Job cache and copied outputs own their metadata files, so pgcleanup purging the source keeps them. Base `release_25.1`. [#24902](https://github.com/galaxyproject/galaxy/pull/24902).
 - [`issue_25040_collection_paths_rewrite_26_2`](active/issue_25040_collection_paths_rewrite_26_2/index.md) — Collection and metadata file accessors give tools compute-side paths; nested export layout fix (#25040). [#25049](https://github.com/galaxyproject/galaxy/pull/25049).
 - [`issue_25004_mapped_job_outputs_26_1`](active/issue_25004_mapped_job_outputs_26_1/index.md) — Job Outputs on Dataset Details no longer lists the map-over HDCA as each mapped job's output. [#25067](https://github.com/galaxyproject/galaxy/pull/25067).
-- [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538).
 - [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [#25539](https://github.com/galaxyproject/galaxy/pull/25539).
 - [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read numbers, dates and booleans as text; typed columns match text files. [#25540](https://github.com/galaxyproject/galaxy/pull/25540).
 - [`backport_24113_icon_listeners_26_2`](active/backport_24113_icon_listeners_26_2/index.md) — Fixes dead FontAwesome icon click handlers (backports #24113) and Swap in the paired list builder. [#25552](https://github.com/galaxyproject/galaxy/pull/25552).
