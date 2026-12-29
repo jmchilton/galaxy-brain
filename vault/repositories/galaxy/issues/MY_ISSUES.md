@@ -15,6 +15,7 @@ GitHub state last refreshed: 2026-10-27. Every open issue below is assigned to j
 
 ## In motion (`wip`)
 
+- [#25616](https://github.com/galaxyproject/galaxy/issues/25616) — text typed right after opening a notebook or report editor is erased; branch `issue_25616_page_editor_double_load_26_1`. [notes](wip/25616/index.md)
 - [#25451](https://github.com/galaxyproject/galaxy/issues/25451) — editor and map-over decide runtime-dependent output filters too early; branch `issue_25451_runtime_output_filters`, stacked on #25260. [notes](wip/25451/index.md)
 - [#24601](https://github.com/galaxyproject/galaxy/issues/24601) — list wizard open cleared history selection, lost on leave; folded into PR #24487 (`issue_24469_collection_build_reset_selection_25.1`). [notes](wip/24601/index.md)
 - [#24457](https://github.com/galaxyproject/galaxy/issues/24457) — after password reset, client keeps stale CSRF token; login fails "Wrong session token"; fix on `galaxy_ui_driver` (76c58d2fb7f). [notes](wip/24457/index.md)
@@ -39,6 +40,7 @@ GitHub state last refreshed: 2026-10-27. Every open issue below is assigned to j
 - [#24411](https://github.com/galaxyproject/galaxy/issues/24411) — job cache reuses a job with another `element_identifier` (plain↔mapped, list↔list); branch `issue_24411_job_cache_identifier_25.1`. [notes](wip/24411/index.md)
 - (large) [#24441](https://github.com/galaxyproject/galaxy/issues/24441) — Tool Shed upload API `dry_run` half-built; report new installable revision vs in-place overwrite; branch `issue_24441_tool_shed_upload_dry_run`. [notes](wip/24441/index.md)
 - [#24531](https://github.com/galaxyproject/galaxy/issues/24531) — disabled history item edit button never shows "not yet editable" tooltip; branch `issue_24531_edit_disabled_tooltip_26.2`. [notes](wip/24531/index.md)
+- [#25617](https://github.com/galaxyproject/galaxy/issues/25617) — pasted sample sheet form cut off, columns ~54 px in narrow windows; branch `issue_25617_sample_sheet_narrow_26_0`. [notes](wip/25617/index.md)
 
 ## Queued (`queued`)
 
