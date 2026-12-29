@@ -13,7 +13,7 @@ Rebased 2026-12-29 onto `dev` `bdcf3575aba`: 27 commits, head `63d098f39bd`. Com
 
 No PR.
 
-Fork CI is running on `63d098f39bd`; on `1bc89beb59f` the one red from this branch was `test_hide_and_show_activity`, whose selectors needed #25414's new Activity Bar markup and are fixed.
+Fork CI on `63d098f39bd` passed, except the macOS startup job, which gets no runner on the fork.
 
 ## Standing instructions
 
