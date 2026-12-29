@@ -16,7 +16,7 @@ Rebased onto `dev` `bdcf3575aba` 2026-12-29 after #25559 merged: 10 commits, hea
 
 The PR is open, mergeable, not a draft and has no reviews; the human-read box is John's to tick.
 
-CI on `4dd9b2a12fb` passed except `test_unsharing` under Playwright, a race already on `dev` that also failed on `perf/export-jobs-eager-load`; that job was rerun 2026-12-29.
+CI on `4dd9b2a12fb` is green after rerunning one Playwright job for `test_unsharing`, a race already on `dev`.
 
 ## Decisions waiting on John
 
