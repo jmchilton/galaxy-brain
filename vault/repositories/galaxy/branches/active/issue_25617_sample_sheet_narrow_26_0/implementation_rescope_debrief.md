@@ -1,6 +1,6 @@
 # Re-scope debrief
 
-The scope evaluation recommended a modest expansion, and I followed it: every step of the sample sheet wizard now fits an 800 px window, not just the paste box and the table. The original scope is kept in [alts/original_scope.md](alts/original_scope.md).
+The scope evaluation recommended a modest expansion, and I followed it: every step of the sample sheet wizard now fits an 800 px window with the history panel open, not just the paste box and the table. The original scope is kept in [alts/original_scope.md](alts/original_scope.md).
 
 ## Added
 
@@ -8,9 +8,11 @@ The scope evaluation recommended a modest expansion, and I followed it: every st
 | --- | --- | --- |
 | Numbered steps, `GenericWizard.vue` | ran to 559 | wrap, end at 405 |
 | Source cards, `SampleSheetWizard.vue` | 84 to 505, visible from 105 to 484 | one column, 179 to 410 |
+| Workbook cards, `UploadSampleSheet.vue` (found later, by Codex) | 52 px wide, 1,789 px tall | stacked, 231 px wide |
 | Type and Reference menus, `SampleSheetGrid.vue` | overlapped by 68 px | each on its own row |
 
 - PR #25498 touches none of these, and they show on desktop, not only on a phone as the issue says.
+- The remote folder, dataset and collection steps were measured too, and already fit.
 - The SCSS fix for the collection wizards' style blocks is a cherry-pick of 88b9a2a44e8, already on 26.1 and `dev`. The paste box gets its intended border color and corner radius at every width.
 
 ## Left out
