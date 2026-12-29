@@ -13,7 +13,7 @@ pr_title: "[26.2] Fix Excel workbook imports failing on numeric sample names"
 
 ## Status
 
-Status: `attention`. Head `60240a743ce`, rebased on the merged #25538; all four of mvdbeek's review points are fixed, and replies are drafted and not posted ([review 1](review_pushback_mvdbeek_1.md)).
+Status: `ready`. Head `60240a743ce`, rebased on the merged #25538; all four of mvdbeek's review points are fixed, and the replies are posted ([review 1](review_pushback_mvdbeek_1.md)).
 
 PR [#25540](https://github.com/galaxyproject/galaxy/pull/25540) open against `release_26.2`, not draft; mvdbeek approved it on 2026-12-28 at `1da1c333ef8` and the approval stands after the rebase.
 
@@ -32,7 +32,6 @@ CI is running on `60240a743ce`; the one red at `3d0c02c5d27` was unrelated, belo
 
 ## Open for John
 
-- **The live PR description is stale**: `NaN` and infinite numbers in text files, 15-digit floats, a leading `0`, #25538 being merged, and the baseline commit's SHA. The edits are in [pr_description.md](pr_description.md), not on GitHub.
 - **Should an empty optional `int`, `float` or `boolean` cell in a text file read as empty?** The [scope evaluation](scope_evaluation.md) recommends it (one line in `_typed_column_value`, a docstring sentence and a test). It is not on the branch. Today such a cell is `""` and is rejected when the collection is created, the same as on `release_26.2`; the description says so.
 - **Nobody has opened a generated template in Excel, LibreOffice or Google Sheets.** The Text format is asserted on the written workbook only. The PR is open without that check; decide whether the template commit stays if it can't be done before merge.
 - **No GitHub issue exists**, so the description opens with a plain "Fix ..." line and no issue number.
