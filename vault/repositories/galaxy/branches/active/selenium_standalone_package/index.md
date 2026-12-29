@@ -31,7 +31,7 @@ John accepted both additions [the scope evaluation](scope_evaluation.md) recomme
 - `6cb54696d8d`, a "Using it outside the test suite" section in `packages/selenium/README.rst`.
 
 mvdbeek's review (2026-12-28), nothing pushed back on:
-- `08b13d68158`: hids are predicted from the history's `hid_counter`. It comes from `history/current_history_json`; the `api/histories/{id}?keys=hid_counter` he suggested returns `{}`.
+- `08b13d68158`: hids are predicted from the history's `hid_counter`. It comes from `history/current_history_json`; the `api/histories/{id}?keys=hid_counter` route from the review returns `{}`.
 - `bf55fefe4d9`: deferred links are waited on as `deferred`.
 - `bf0181de2d4`: `galaxy_url` keeps the prefix for a path with a leading slash.
 - `961cb7cc937`: `cli.DriverWrapper` has the upload helpers.
