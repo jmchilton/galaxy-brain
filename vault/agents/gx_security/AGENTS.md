@@ -28,10 +28,12 @@ Fix when John asks, in the security repo's clone, never in the everyday Galaxy c
 
 Target the oldest affected supported release. Add a branch per release only when the fix doesn't merge forward cleanly or admins need patches. Keep branch names, commit messages and PR titles plain.
 
+Once the fix is hardened, push the branch and open its PR in the security repo without asking: being asked to fix an issue covers the PR. Then point the issue's **Fix** field at it.
+
 Use `../_shared/GX_DEVELOPMENT.md` for running Python, local checks and reviews, and `../_shared/GX_PROCESS_HARDEN_BRANCH.md` to harden, both with BRANCH_DIRECTORY set to CASE_DIRECTORY. Skip their galaxy-brain steps: records, brain research requests, snapshots and the handoff to `gx_branches`.
 
 ## What needs John
 
-Ask each time before filing or commenting on an issue, opening a PR, or changing or replying to an advisory. Pushing fix branches to the security repo is fine.
+Ask each time before filing or commenting on an issue, or changing or replying to an advisory. Fix branches and their PRs in the security repo don't need asking; a PR anywhere else does.
 
 John does the disclosure: merging or pushing upstream, publishing advisories, requesting CVEs, and emailing admins or reporters. Draft what's needed in CASE_DIRECTORY.
