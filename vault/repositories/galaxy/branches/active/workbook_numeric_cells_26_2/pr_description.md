@@ -31,7 +31,7 @@ Sample sheet workbooks don't fail on a sample named `1`, but they hand back the 
 
 Last, the workbooks Galaxy generates now give their text columns the Text format, which is what tells a spreadsheet program to keep `001` as typed and not store the number 1. ***The read fix works on any `.xlsx` and doesn't depend on a new template. Leading zeros that Excel already dropped can't be restored: a cell typed as `001` in a sheet without that format arrives as `1`.***
 
-***A sample named `0` is read as `"0"` in fetch workbooks and new sample sheets. Only as the first cell of a row does a `0` still end the sheet***, which is the identifier in a workbook for an existing collection. Which rows are read is decided before any cell is converted, and that is fixed by 🌿[`workbook_blank_rows_26_2`](https://github.com/jmchilton/galaxy/tree/workbook_blank_rows_26_2). The two are independent and merge in either order.
+***A sample named `0` is read as `"0"` everywhere***, including as the first cell of a row in a workbook for an existing collection. #25538, now merged, reads such a row instead of ending the sheet there.
 
 <details><summary>The text each kind of cell becomes</summary>
 
@@ -78,7 +78,7 @@ Risks are small and mostly a two-way door, with one part that sticks: the text c
 - Generated templates change: text columns carry the Text format. In such a column a typed formula stays literal text, and Excel may mark numbers as "stored as text". No spreadsheet program opened a generated template while this was developed; the format is asserted on the written workbook only. If a program ignores a column-level format, the result is today's behavior.
 - A text workbook for an existing collection now returns numbers and booleans in typed columns where it returned text.
 - A text file with `NaN` in an optional `float` column used to load with an empty value and is now rejected when the collection is created.
-- This is a release branch. Each part makes an Excel file give what the same sheet gives as a text file; nothing is added to the API or the file formats. The parsers changed here are the ones 🌿`workbook_blank_rows_26_2` also changes, in different functions.
+- This is a release branch. Each part makes an Excel file give what the same sheet gives as a text file; nothing is added to the API or the file formats. The parsers changed here are the ones #25538 changed, in different functions.
 
 </details>
 
@@ -92,7 +92,7 @@ Before merging, open one generated fetch template and one sample sheet template 
 
 ## Context
 
-Lands alongside 🌿[`workbook_blank_rows_26_2`](https://github.com/jmchilton/galaxy/tree/workbook_blank_rows_26_2), which decides which rows of a workbook are read, including a row whose first cell is `0`; this decides what each cell's value becomes. They are independent PRs on `release_26.2` and merge in either order. 🌿[`workbook_wide_sheets_26_2`](https://github.com/jmchilton/galaxy/tree/workbook_wide_sheets_26_2) follows that branch and is unaffected by this one. Alternative kept on 🌿[`workbook_numeric_cells_26_2_alt_original_scope`](https://github.com/jmchilton/galaxy/tree/workbook_numeric_cells_26_2_alt_original_scope) - text columns only, without making typed sample sheet columns agree and without the template format. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
+Rebased on the merged #25538, which decides which rows of a workbook are read, including a row whose first cell is `0`; this decides what each cell's value becomes. 🌿[`workbook_wide_sheets_26_2`](https://github.com/jmchilton/galaxy/tree/workbook_wide_sheets_26_2) follows that branch and is unaffected by this one. Alternative kept on 🌿[`workbook_numeric_cells_26_2_alt_original_scope`](https://github.com/jmchilton/galaxy/tree/workbook_numeric_cells_26_2_alt_original_scope) - text columns only, without making typed sample sheet columns agree and without the template format. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
 
 ## Human Review
 
@@ -114,7 +114,7 @@ Fifteen scopes were considered. The evaluation recommends also reading an empty 
 
 <details><summary>One structural problem, fixed: sample sheet rows were matched to their column types in two passes joined by a flag.</summary>
 
-They are now read in one pass, one cell at a time, and the "is this a text column" rule that three places spelled out has one name. Five smaller comments were left: three need the row loops that 🌿`workbook_blank_rows_26_2` changes, and two were judged not worth it.
+They are now read in one pass, one cell at a time, and the "is this a text column" rule that three places spelled out has one name. Five smaller comments were left: three need the row loops that #25538 changed, and two were judged not worth it.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/workbook_numeric_cells_26_2/thermo_nuclear_review/). Run via Claude Fable 5.2.
 
@@ -134,7 +134,7 @@ The tests build real workbooks and call the public parse functions, with no mock
 
 <details><summary>Eight findings: two fixed, two fixed by the blank-rows branch, four left with reasons.</summary>
 
-Fixed: a whole number Excel stored as a float is an integer in an `int` column, and prefilled number and boolean cells of a template keep the General format. The two findings about a `0` in the first cell of a row ending the sheet are in the row loops and are fixed by 🌿`workbook_blank_rows_26_2`. Left: Excel boolean text is read more strictly than a text file's, which is deliberate; the URI validation of sample sheet templates references one cell for every prefix column, which is older than this change; two column definitions sharing a name; a duplicated test helper. The reviewer read the diff and source it was given and ran nothing.
+Fixed: a whole number Excel stored as a float is an integer in an `int` column, and prefilled number and boolean cells of a template keep the General format. The two findings about a `0` in the first cell of a row ending the sheet are in the row loops and are fixed by #25538. Left: Excel boolean text is read more strictly than a text file's, which is deliberate; the URI validation of sample sheet templates references one cell for every prefix column, which is older than this change; two column definitions sharing a name; a duplicated test helper. The reviewer read the diff and source it was given and ran nothing.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/workbook_numeric_cells_26_2/codex_review/). Run via gpt-6.3-astra at none effort.
 
@@ -157,7 +157,7 @@ That commit gives the same rows and the same errors as `release_26.2` for CSV, T
 - [x] What does the user see when it fails? Parsing no longer fails on a typed Excel cell; a cell left for validation loads as it is and is rejected when the collection is created, e.g. `2026-01-15 was not an integer as expected`.
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
 - [x] Are unit tests not just testing the literal implementation? Yes, they write real `.xlsx` and text workbooks and assert the rows the public parse functions return, without mocks.
-- [x] Are baseline tests in their own leading commits (if applicable)? Yes, the first commit, `dbc9cb5f173`, is tests only and holds all seven tests in the diff that hold on `release_26.2`.
+- [x] Are baseline tests in their own leading commits (if applicable)? Yes, the first commit, `5dee71388ab`, is tests only and holds all seven tests in the diff that hold on `release_26.2`.
 - [x] Are the comments free of excess archeology? Yes.
 - [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? One docstring says the looser boolean reading of text files is kept so sheets that load keep loading, which stops a later reader aligning it with the stricter Excel reader.
 
