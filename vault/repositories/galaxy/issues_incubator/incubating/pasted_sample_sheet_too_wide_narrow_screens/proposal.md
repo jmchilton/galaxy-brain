@@ -27,7 +27,7 @@ Chromium. Left and right edges in CSS pixels. "Visible" is the nearest ancestor 
 
 The paste box needs about 580 px of visible width: it fits with a few pixels to spare at 579 px and is cut off at 379 px. Nothing in between was measured, and neither was the width at which the table becomes unreadable.
 
-At 54 px a header has 0 px left for its text ("Element identifiers" needs 109 px), and a sample name needs 106 px of a 52 px cell. If the window is narrowed while the table is already open, the columns keep their widths and the table scrolls sideways, which is easier to use than the freshly fitted table.
+At 54 px a header has 0 px left for its text ("Element identifier" needs 109 px), and a sample name needs 106 px of a 52 px cell. If the window is narrowed while the table is already open, the columns keep their widths and the table scrolls sideways, which is easier to use than the freshly fitted table.
 
 </details>
 
@@ -61,14 +61,14 @@ const resize = forceGridSize ?? (() => gridApi.value?.sizeColumnsToFit());
 
 - One tap on a cell doesn't bring up the keyboard, a second one does.
 - The wizard's numbered steps (`GenericWizard.vue`) run off the right edge.
-- The handle for widening a column is 8 px wide, and dragging it is the only way to read the names.
+- The handle for widening a column is 8 px wide, and dragging it is the only way we found to read the names.
 - "Type", "Reference" and "Collection Name" below the table overlap (see the phone table picture).
 
 </details>
 
 ## Context
 
-Bug found while replaying a [Galaxy Field Guides](https://github.com/jmchilton/galaxy-field-guides) tutorial on an emulated phone (412 x 839, touch; not a real device). Related to 🔀 #25498, the open PR for a phone layout: everything was run on `dev` at `45e37b0e79c1` plus that PR. The PR doesn't cause this. Its phone layout only applies below 768 px, the 800 px window has the normal desktop layout and shows the same problem, and the PR doesn't touch `PasteData.vue`, `useAgGrid.ts`, `SampleSheetGrid.vue` or `GenericWizard.vue`. The `min-width` came with 🔀 #19377 (25.0) and the fitted sample sheet grid with 🔀 #19305 (25.1); `release_26.2` has both. Not run on plain `dev` or on a release branch; those four files are the same on current `dev` as on the commit tested.
+Bug found while replaying a [Galaxy Field Guides](https://github.com/jmchilton/galaxy-field-guides) tutorial on an emulated phone (412 x 839, touch; not a real device). Related to 🔀 #25498, the open PR for a phone layout: everything was run on `dev` at `45e37b0e79c1` plus that PR. The PR doesn't cause this. Its phone layout only applies below 768 px, the 800 px window has the normal desktop layout and shows the same problem, and the PR doesn't touch `PasteData.vue`, `useAgGrid.ts`, `SampleSheetGrid.vue` or `GenericWizard.vue`. It does touch two ancestors of the wizard, `WorkflowRunFormSimple.vue` and `FormData.vue`, but above 768 px it only adds class names there: every new style rule for them sits inside its phone media query (`max-width: 767.98px`). The `min-width` came with 🔀 #19377 (25.0) and the fitted sample sheet grid with 🔀 #19305 (25.1); `release_26.2` has both. Not run on plain `dev` or on a release branch; those four files are the same on current `dev` as on the commit tested.
 
 `PasteData` is also used by `BuildFileSetWizard.vue`, and the default `useAgGrid` sizing, without a minimum width, by `DisplayCollectionAsSheet.vue` and `PairedOrUnpairedListCollectionCreator.vue`. Those were not checked in a browser.
 

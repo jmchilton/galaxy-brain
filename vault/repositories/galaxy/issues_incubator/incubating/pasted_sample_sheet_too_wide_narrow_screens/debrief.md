@@ -16,15 +16,15 @@
 - **Fixed the list of other users.** `FetchGrid.vue` already has `minWidth: 100`, added for this same problem by #25489 (merged 2026-12-29, 27.0). It is now cited as the precedent and as the per-grid option.
 - Dropped my `max-width: 100%` suggestion as stated: the wrapper is sized by its content, so it may not work alone, and in `BuildFileSetWizard.vue` the `min-width` probably gives the box its width. Marked "Not tried".
 - Confirmed AG Grid 31.3.4 has `sizeColumnsToFit({ defaultMinWidth })`, `autoSizeStrategy: { type: "fitCellContents" }` and `autoSizeAllColumns()`.
-- #25498: touches none of the four files, and they are unchanged between the tested base and current `dev`. It does touch ancestors of the wizard (`WorkflowRunFormSimple.vue`, `FormData.vue`); the parts read are scoped to the phone layout, but not all of that diff was read.
+- #25498: touches none of the four files, and they are unchanged between the tested base and current `dev`. It does touch ancestors of the wizard (`WorkflowRunFormSimple.vue`, `FormData.vue`); the parts read are scoped to the phone layout, but not all of that diff was read. Settled after the review: `field_guides` and I each read the diff of both files. Outside `@include compact-viewport` (`max-width: 767.98px`) they gain only class names, and the Context now says so.
 - Duplicates: none, and no open PR fixes it. About 20 phrasings (sample sheet narrow/mobile/responsive/small screen/column width, `sizeColumnsToFit`, ag grid width, wizard overflow/narrow/mobile, `PasteData`, paste box cut off) plus open-PR searches for the component names. Related and merged: #24050, #25489, #20232, #23208.
 
 ## Leftover
 
-- Not seen on plain `dev` or a release. One run on plain `dev` at 800 px would remove the last doubt about #25498.
-- `raw.md` quotes the header "Element identifiers" needing 109 px; the built-in column is "Element identifier". Either a workflow-defined column or a typo. `field_guides` should confirm.
+- Not seen on plain `dev` or a release. `field_guides` didn't build a plain `dev` client (machine under load); the diff reading above stands in for it.
 - The "Paste box" edges in the measurements look like the textarea (562 px wide), not the 576 px `.paste-data` element. It doesn't change the conclusion.
 - Nothing between 379 and 579 px of visible width was measured, nor the width at which the table becomes unreadable.
 - `BuildFileSetWizard.vue`, `DisplayCollectionAsSheet.vue` and `PairedOrUnpairedListCollectionCreator.vue` weren't checked for the same problem.
 - The phone-only items come from an emulated phone and weren't verified from code.
+- Fixed after the review, on `field_guides`' word: the header is "Element identifier" (a typo in `raw.md`, measured on that header), and "the only way to read the names" became "the only way we found".
 - The fix is small (a CSS line and a minimum width). It could also go PR-first, with this record kept internal.
