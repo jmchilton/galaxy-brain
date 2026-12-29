@@ -43,3 +43,30 @@ Each new test was run with what it exercises broken, and failed at its own asser
 - after the review fixes: `test_deferred_upload`, `test_paste_links_toggle_all_deferred`, `test_multiple_paste_links`, `test_archive_current_history`, `test_upload_deferred`: 5 passed.
 
 The [re-scope review](subagents/rescope_review.md) found nothing blocking.
+
+## Snapshot
+
+```
+created .../differential-review/snapshots/20261229T223508Z-implementation-4818339b5515.json
+  implementation @ 4818339b5515 vs origin/dev (merge-base bdcf3575aba4)
+  since 20261229T193027Z-implementation-cbc4f1de7ed8:
+    commits: 0 same, 0 rebased, 3 changed, 14 new, 1 dropped
+    hunks:   6 carried, 10 changed, 30 new, 5 dropped
+    new     32e43f4a63b8 Apply upload metadata in one place, on the upload item
+    new     bdbe131e3bca Select upload row options by a row test id, not table position
+    new     b44999ffddb8 Find the local file input through its navigation target
+    new     b95e984ef809 Give remote file upload rows the row test ids of the other upload methods
+    new     db0fa165b1cf Add test ids and a helper for the upload table's toggle-all checkboxes
+    new     33f34d3455ad Open the Histories activity through one navigation helper
+    changed a6ab3e1d8273 Test that an inactive user's upload fails with the activation error (1 differing hunk)
+    new     d171ef8cfc21 Test pasting content with Spaces→Tabs from the Upload panel
+    changed 3120ed6335c7 Test uploading several local files picked in one selection (2 differing hunks)
+    changed a5df24e3141e Test archiving the current history from History options (2 differing hunks)
+    new     308b12864648 Test pasting content with POSIX line conversion turned off
+    new     905ea221e1b3 Test uploading a gzipped file with Auto-decompress turned off
+    new     1a31cf8aa2db Test Spaces→Tabs on one of several pasted links
+    new     14c994acb54e Test deferring every pasted link from the upload table header
+    new     ed89223df886 Test uploading from a remote file source with row metadata
+    new     282226bbce3c Test unarchiving a history from Archived Histories
+    new     4818339b5515 Test that an archived history set as current shows the archived notice
+```
