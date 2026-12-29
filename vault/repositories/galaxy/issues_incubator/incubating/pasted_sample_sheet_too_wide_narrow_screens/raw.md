@@ -25,7 +25,7 @@ Browser: Chromium. Left and right edges in CSS pixels. "Visible" is the nearest 
 | 1000 | normal, history open | 114 to 676 | 105 to 684, fits | not opened fresh at this width |
 | 1400 | normal, history open | 171 to 1018 | 105 to 1084, fits | 203, 204, 204, 204 |
 
-At 54 px, a header has 0 px left for its text ("Element identifiers" needs 109), and a sample name needs 106 px of a 52 px cell. If the window is narrowed while the table is open, the columns keep their widths and the table scrolls sideways, which is easier to use than the refitted table.
+At 54 px, a header has 0 px left for its text ("Element identifier" needs 109), and a sample name needs 106 px of a 52 px cell. If the window is narrowed while the table is open, the columns keep their widths and the table scrolls sideways, which is easier to use than the refitted table.
 
 Smaller, phone only, same form:
 
