@@ -10,11 +10,10 @@ Land gxui, a CLI that drives a live Galaxy through Galaxy's own UI test abstract
 
 ## Children
 
-- [`selenium_standalone_package`](../../../../repositories/galaxy/branches/active/selenium_standalone_package/index.md) — [#25559](https://github.com/galaxyproject/galaxy/pull/25559) · `open` · `stacked` — Makes `galaxy.selenium` usable outside the test suite. Hardened and polished with both approved expansions, head `6cb54696d8d`. mvdbeek reviewed 2026-12-28: nothing blocking, three helper edge cases to answer. Everything else sits on it, and `galaxy_ui_driver` is restacked onto it.
-- [`toolshed_install_tool_panel_26_2`](../../../../repositories/galaxy/branches/active/toolshed_install_tool_panel_26_2/index.md) — [#25550](https://github.com/galaxyproject/galaxy/pull/25550) · `draft` · `extracted` — Tool panel shows newly installed Tool Shed tools without a reload; targets `release_26.2`. Polished; `test_admin_toolshed` passes on 26.2 under Playwright and Selenium, which clears the Tool Shed hold.
-- [`gtn_webhook_proxy_probe_26_2`](../../../../repositories/galaxy/branches/active/gtn_webhook_proxy_probe_26_2/index.md) — [#25549](https://github.com/galaxyproject/galaxy/pull/25549) · `draft` · `extracted` — Tutorial mode opens the real GTN when Galaxy doesn't proxy it; targets `release_26.2`. Polished with root-URL tests, a fallback and a doc update.
-- [`selenium_dataset_actions`](../../../../repositories/galaxy/branches/merged/selenium_dataset_actions/index.md) — [#25574](https://github.com/galaxyproject/galaxy/pull/25574) · `open` · `extracted` — Datatype change and convert, Copy Link, error report, tool logs, Show Related Items, Datasets list and its bulk actions.
-- [`galaxy_test_base_clean_install_26_0`](../../../../repositories/galaxy/branches/active/galaxy_test_base_clean_install_26_0/index.md) — `wip` · `related` — Declares every package `galaxy-test-base` and `galaxy-test-selenium` import; targets `release_26.0`. Polished 2026-12-28, waiting for final review.
+- [`selenium_standalone_package`](../../../../repositories/galaxy/branches/active/selenium_standalone_package/index.md) — [#25559](https://github.com/galaxyproject/galaxy/pull/25559) · `open` · `stacked` — Makes `galaxy.selenium` usable outside the test suite. Hardened and polished with both approved expansions, then rebased with mvdbeek's review points fixed, head `961cb7cc937`. Everything else sits on it, and `galaxy_ui_driver` still sits on `6cb54696d8d`.
+- [`toolshed_install_tool_panel_26_2`](../../../../repositories/galaxy/branches/active/toolshed_install_tool_panel_26_2/index.md) — [#25550](https://github.com/galaxyproject/galaxy/pull/25550) · `open` · `extracted` — Tool panel shows newly installed Tool Shed tools without a reload; targets `release_26.2`. Polished; `test_admin_toolshed` passes on 26.2 under Playwright and Selenium, which clears the Tool Shed hold.
+- [`gtn_webhook_proxy_probe_26_2`](../../../../repositories/galaxy/branches/active/gtn_webhook_proxy_probe_26_2/index.md) — [#25549](https://github.com/galaxyproject/galaxy/pull/25549) · `open` · `extracted` — Tutorial mode opens the real GTN when Galaxy doesn't proxy it; targets `release_26.2`. Polished with root-URL tests, a fallback and a doc update.
+- [`galaxy_test_base_clean_install_26_0`](../../../../repositories/galaxy/branches/active/galaxy_test_base_clean_install_26_0/index.md) — [#25615](https://github.com/galaxyproject/galaxy/pull/25615) · `open` · `related` — Declares every package `galaxy-test-base` and `galaxy-test-selenium` import; targets `release_26.0`.
 - Upload and history tests — `proposed` · `extracted` — Spaces→Tabs paste, several local files, collection upload counts, inactive user's upload, archive.
 - Workflow tests — `proposed` · `extracted` — Publish, report tab, Download button, hidden output and runtime parameter.
 - Interactive tool tests — `proposed` · `extracted` — Running status and stop; a second tool shows without a reload.
@@ -24,6 +23,7 @@ Land gxui, a CLI that drives a live Galaxy through Galaxy's own UI test abstract
 
 ### Merged
 
+- [`selenium_dataset_actions`](../../../../repositories/galaxy/branches/merged/selenium_dataset_actions/index.md) — [#25574](https://github.com/galaxyproject/galaxy/pull/25574) · `merged` · `extracted` — Datatype change and convert, Copy Link, error report, tool logs, Show Related Items, Datasets list and its bulk actions.
 - [`selenium_workflow_preview_import_26.2`](../../../../repositories/galaxy/branches/merged/selenium_workflow_preview_import_26.2/index.md) — [#25551](https://github.com/galaxyproject/galaxy/pull/25551) · `merged` · `extracted` — Public workflow preview and import; TRS launch links that open the run form.
 - [`galaxy_test_base_celery_import_26_0`](../../../../repositories/galaxy/branches/merged/galaxy_test_base_celery_import_26_0/index.md) — [#25541](https://github.com/galaxyproject/galaxy/pull/25541) · `merged` · `related` — `galaxy_test.base.api` imports without `galaxy-app`; targets `release_26.0`.
 - [`tool_open_tool_shed_ids`](../../../../repositories/galaxy/branches/merged/tool_open_tool_shed_ids/index.md) — [#24142](https://github.com/galaxyproject/galaxy/pull/24142) · `merged` · `extracted` — Tool panel search by a Tool Shed id.
@@ -58,4 +58,5 @@ Land gxui, a CLI that drives a live Galaxy through Galaxy's own UI test abstract
 - 2026-10-06, John: never PR this branch as is, and don't polish it.
 - 2026-10-09, John: break it into PRs that each add E2E coverage. The breakdown is in [the upstreaming plan](../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md).
 - 2026-12-26, John: track it here as a standing branch and restack onto `dev`. Remaining tests target `dev`; only the two client fixes target `release_26.2`.
+- 2026-12-29, John: merge #25559 once its CI is greenish. Clean up worktrees of merged branches.
 - Commits only gxui motivates (CDP port, saved storage state) go up with gxui.
