@@ -12,7 +12,7 @@ pr: 24786
 
 Backend-only (`attention`): `9b43d056a24` drops `is_rerun` and documents the payload field, pushed 2026-12-22; [PR description](pr_description.md) synced to GitHub (Human Review section kept from the live body, which lists post-review commits).
 
-PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) approved by mvdbeek 2026-12-18 (approval still standing on `9b43d056a24`); John replied to his motivation question 2026-12-22; PR body updated and both schema nits answered 2026-12-22; mvdbeek's 2026-12-23 comment is unanswered: they don't mind it merging but think the column shouldn't be used.
+PR [#24786](https://github.com/galaxyproject/galaxy/pull/24786) approved by mvdbeek 2026-12-18 (approval still standing on `9b43d056a24`); John replied to his motivation question 2026-12-22; PR body updated and both schema nits answered 2026-12-22; John answered mvdbeek's 2026-12-23 objection on 2026-12-29 and won't merge it; to be closed on or after 2027-01-05.
 
 CI on `9b43d056a24`: two unrelated reds, failed jobs rerun 2026-12-23 (API `test_referenced_output_seeds_collection_producing_tool` metadata race, "Failed to find HDA with id"; packages `test_export_simple_invocation_to_ro_crate` validator network drop). Green otherwise; green on `57be5b4f594`.
 
@@ -27,6 +27,7 @@ CI on `9b43d056a24`: two unrelated reds, failed jobs rerun 2026-12-23 (API `test
 - 2026-11-21: after mvdbeek and ahmedhamidawan found the display too prominent, John had all client display (banners, card badge, grid line, their vitests, lineage E2E and selectors) stripped; run forms still submit `rerun_of_invocation_id`, and `schema.ts` stays. History rewritten via filter-branch (backend byte-identical to `683e2f05365`; backup `issue_24174_pre_ui_strip_backup_683e2f05365`); new E2E `test_workflow_rerun_records_source` checks run-form submission via the API (red with the simple-form submit removed). Display left for a follow-up with the #22590 list rework.
 - 2026-12-17: per mvdbeek's review, dropped `latest_rerun_invocation_id` (reverse link and its deleted-history semantics go to the display PR), moved the SQL access rule to `WorkflowsManager.accessible_invocation_ids`, compared sources by `stored_workflow_id`, and typed the payload field `DecodedDatabaseIdField`.
 - 2026-12-22: per mvdbeek's "redundant" nit, John dropped `is_rerun` (no consumer; a list-view flag ships with the display PR) and the payload field's description now says what it does, who sets it and why (`9b43d056a24`).
+- 2026-12-29: John won't merge this in the abstract despite the approval; leave the PR open a week, then close it. The branch is kept until a feature that needs rerun lineage picks it up. Don't merge.
 - Worktree: `~/projects/worktrees/galaxy/branch/issue_24174_invocation_rerun_lineage`.
 
 ## Notes
