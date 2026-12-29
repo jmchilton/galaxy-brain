@@ -71,6 +71,29 @@ The [comparison of five datasets](https://github.com/jmchilton/galaxy-field-guid
 
 [How it works, and the transcripts](https://github.com/jmchilton/galaxy-field-guides/blob/main/docs/ORBIT.md).
 
+## The guides on a phone
+
+Marius proposes a layout of Galaxy for phones in [#25498](https://github.com/galaxyproject/galaxy/pull/25498). It isn't merged, so nobody can follow these pages yet. Both are drafts and say so.
+
+- **Two guides have a page for phones:** [notebook to workflow](https://jmchilton.github.io/galaxy-field-guides/guides/notebook-to-workflow/phone/) and [CHD1 yeast](https://jmchilton.github.io/galaxy-field-guides/guides/sample-sheet-rnaseq/phone/). Our script followed each from start to end on an emulated phone, final task included, and passed all 79 and all 34 checks. Nobody has tried a real phone.
+- **A page is the guide's own text with a short list of changes.** If somebody edits a sentence that a change belongs to, the tests fail, so the two can't drift apart. The replays and checks are the same as for a computer, with `--phone`.
+- **They have a Galaxy of their own**, on another port and with its own database, built from the pull request. The shared server isn't touched.
+- **Some steps need another way on a phone.** In a notebook, the list of datasets is cut off, so the reader types the name. An edited report is empty until the phone is turned sideways, and on a small phone it stays empty. In CHD1, the pasted sheet and its table have too little room.
+- **Not tried on a phone:** the sections about the reader's own data, and most recoveries.
+- **Two of the problems come from the pull request itself**, and we know the lines (question 14). They are in section 43 of the findings.
+
+[How it works](https://github.com/jmchilton/galaxy-field-guides/blob/main/docs/PHONE.md).
+
+## Videos
+
+**A 70-second test clip of the CHD1 guide's section 3 is done, and nothing is published.** It shows real Galaxy with a computer's voice, captions, a pointer and zooms, for John to judge before a full video of about 10 minutes. It needs no account, key or graphics card: the guide's replay drives Galaxy, Kokoro speaks and HyperFrames renders.
+
+- **The code is on the local branch `video`** in `~/projects/gfg-video` on `chickenstraws`, not pushed. `docs/VIDEO.md` there explains the format.
+- **A changed sentence needs no new run in Galaxy**, because the film is made of pictures around each click and key. Smooth scrolling is lost.
+- **Time for the clip:** two and a half minutes to film, more than half of it waiting for downloads, and two and a half to render. Two earlier tries didn't finish: a download failed, and our own time limit was too short.
+- **Only guides with a replay can be filmed**, which are the original three.
+- **Nobody has listened to it for mistakes yet**, and agents can't.
+
 ## Found in Galaxy along the way
 
 The project's [list of findings](https://github.com/jmchilton/galaxy-field-guides/blob/main/docs/galaxy-findings.md) has more than 30. These seem most worth reporting, and none of them has been:
@@ -86,6 +109,7 @@ The project's [list of findings](https://github.com/jmchilton/galaxy-field-guide
 - **Files from a computer can be paired wrongly without a warning**, and the finished collection doesn't show it.
 - **The sample sheet form says "successfully created!" when a download failed.** The sheet in the history is red and empty, and the form still holds it.
 - **A failed download changes a workflow input's name even after it's deleted.** When a workflow is made from the history, the good file's input gets "(2)" at the end of its name.
+- **Text typed into a new report can disappear.** Galaxy loads a new report twice, and a slow answer replaces what was typed, without a message. We made it happen on `dev`. The code in 26.2 is the same.
 - **An empty cell in an optional number column stops the import of a pasted sample sheet** with "Unknown error".
 - **A keyboard route in the workflow editor removes a connection.** Enter on **Connect output** cuts the line to the next tool, and Escape doesn't bring it back.
 - **In the sample sheet form, Tab after the last column jumps to the next sample's name**, and typing on overwrites it. A table without a header row also goes wrong without a message: an uploaded one loses its first sample, and a pasted one loses its conditions and replicates.
@@ -113,3 +137,4 @@ Ranked by how much an answer would help. Work continues on the default in each c
 11. **Should the guides be repeated on a schedule?** That needs a machine that's always on and somebody who looks at failures. Default: not yet.
 12. **Can somebody with an account on usegalaxy.org follow the workbook guide there?** All runs so far were on our own server. Default: the page says so.
 13. **Does somebody have an Excel that uses decimal commas, such as a German or French one?** The test takes five minutes: save a small sheet with numbers like 0,01 as tab-separated text, open it in a text editor, and see whether the numbers have quotation marks. If they do, the notebook guide needs one more sentence. Default: the advice stays as it is, and the records say that it wasn't tried in Excel.
+14. **Should Marius hear about the two phone problems that his pull request causes?** They are the cut-off list of datasets and the empty edited reports. Both have a known cause. Default: nothing is posted, and they stay in our findings.
