@@ -4,9 +4,9 @@ Updated 2026-12-29. This summary covers progress, the implementation, the tutori
 
 ## Model tuning pathway
 
-The first draft pathway combines field guides about checking data and reusing workflows with the Galaxy Training Network’s Basics of machine learning lesson. Its local Orbit adaptation preserves the classifier training and prediction steps using a small teaching dataset with separate test labels. Shared Galaxy has the exact classifier version installed. Browser checks and a complete Orbit run are pending.
+The first draft pathway combines field guides about checking data and reusing workflows with the Galaxy Training Network’s Basics of machine learning lesson. The local Orbit adaptation uses a small teaching dataset with separate test labels. A complete Orbit run passed 24 answer checks and 22 Galaxy checks. The generated draft preview passed checks for navigation, draft indexing and accessibility, and showed the complete run and its conversation link. A script played the learner. Nobody has followed the adaptation yet.
 
-John selected an isolated Brev-hosted Galaxy for developing the Evo2 1B guide and deferred the choice of a server for participants. The first biological comparison will use NVIDIA’s human BRCA1 benchmark. The earlier four-job test reopened the checkpoint successfully. Reader-facing steps and biological results are still unverified. The laptop’s Brev CLI is logged out, so current instance status and billing are unverified. The pathway and guides remain drafts while John chooses a maintainer.
+John selected an isolated Brev-hosted Galaxy for developing the Evo2 1B guide and deferred the choice of a server for participants. The project L40S now runs the first bounded boot session. SSH and the GPU inside the pinned BioNeMo container have been verified. Setup is retrying with the pinned Galaxy 26.2 release candidate because the older release requires a package version that PyPI no longer offers. The earlier four-job smoke test reopened the checkpoint successfully. Reader-facing Evo2 steps and biological results are still unverified. The first biological comparison will use NVIDIA’s human BRCA1 benchmark. Until John answers the distribution question, use a source link to the pinned assay workbook. The pathway and guides remain drafts while John chooses a maintainer.
 
 ## What has been done
 
