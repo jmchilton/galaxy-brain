@@ -11,13 +11,23 @@ Renamed from `storybook_interactions` on 2026-10-09; the worktree directory keep
 
 ## Status
 
-Status: `ci_wait` (2026-12-27) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `cef313a3b55`; head `7220360fe83` pushed.
+Status: `ci_wait` (2026-12-29) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `462d199a56d`; head `92ef78fa7d3` pushed.
 
-Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the two accessibility fix branches, foundation and readability layers.
+Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the foundation and readability layers.
 
-CI: new-head checks pending; every story passes locally.
+CI: new-head checks pending.
 
 Worktree: `~/projects/worktrees/galaxy/branch/vitest_story_play`. Pushed to `jmchilton/vitest_story_play`. Parent: `vitest_readability`.
+
+## Rebased onto dev — 2026-12-29
+
+#25547 and #25554 merged, so their commits left this diff. All 99 commits kept, with authors, dates and messages. Previous head `7220360fe83` is at `refs/archive/restack-20261229/vitest_story_play`.
+
+- **Conflicts:** five specs: the paired list creator, FormSelect, PageRevisionView, UploadFileRow and ToolCard. Dev's new tests are ported onto the stories.
+- **Dev fixed two noted bugs:** the pair's unlink icon and the upload row's copy icon now work, so their `BUGS_FOUND` comments are gone. New story `Swaps Then Unpairs Pair` clicks both of the pair's buttons.
+- **Job ID moved:** dev shows it in the job details table, no longer in the header, so `ToolSuccess` stories look for it there.
+- **CodeQL:** the incomplete-escaping alert in `WorkflowInvocationShare.stories.ts` is fixed. The one for `Math.random()` in `Workflow/testUtils.ts` is code already in dev.
+- **Checks:** type-check (client and `packages/ui`), lint, prettier, and the specs and stories touched here. CI runs the full suites.
 
 ## Rebased onto the accessibility fixes — 2026-12-27
 

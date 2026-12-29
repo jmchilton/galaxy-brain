@@ -3,16 +3,16 @@ upstream_base_branch: dev
 ---
 # Client test readability and Storybook foundation
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1) (includes its parents' commits)
+- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1) 
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/vitest_story_foundation)
 
 ## Status
 
-Polished (2026-12-27, gx_standing session) and waiting for John's final review at `3c853a07141`, on [`fix_client_a11y_warnings`](../../merged/fix_client_a11y_warnings/index.md).
+Polished (2026-12-27) and rebased onto `dev` at `cc3e7d0f266` (2026-12-29), ready for John's final review; his recorded review covers the November head `e27f0e5bdf1`.
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 
-Fork CI on `3c853a07141` is queued.
+Fork CI on `cc3e7d0f266` is running.
 
 ## For review
 
@@ -36,6 +36,12 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 - 2026-12-26 John: rebase, harden and polish this branch without opening a PR; then rebase `vitest_readability` onto it and `vitest_story_play` onto that.
 
 - 2026-12-27 John: the switch accessibility fix goes into its own bug-fix branch, and this branch is rebased onto that.
+
+## Rebased onto dev — 2026-12-29
+
+Both prerequisites merged (#25547, #25554), so this sits directly on `dev` `cf8586b5346`. Previous head `3c853a07141` is at `refs/archive/restack-20261229/vitest_story_foundation`. All 14 commits kept; no conflicts, but the merged `pnpm-lock.yaml` had a dangling `lru-cache` entry, now repaired without changing any version this branch adds. Browser tests 10 of 10, its 8 specs (47 tests) pass.
+
+Against the reviewed `e27f0e5bdf1`: 26 of 38 files changed (lockfile aside), mostly in `.storybook/`, `tests/vitest/` and the HistoryExportWizard story, and three commits are new.
 
 ## Rebased onto the accessibility fixes — 2026-12-27
 

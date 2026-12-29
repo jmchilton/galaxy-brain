@@ -7,9 +7,16 @@ child_branches:
 ---
 # vitest_readability
 
-Status: `ci_wait` (2026-12-27) — rebased onto the hardened [`vitest_story_foundation`](../vitest_story_foundation/index.md); head `cef313a3b55` pushed, new-head CI pending. Base: `dev`, via the foundation. Draft [PR #24038 — Rewrite Client Tests toward Readability](https://github.com/galaxyproject/galaxy/pull/24038).
+Status: `ci_wait` (2026-12-29) — rebased onto the hardened [`vitest_story_foundation`](../vitest_story_foundation/index.md); head `462d199a56d` pushed, new-head CI pending. Base: `dev`, via the foundation. Draft [PR #24038 — Rewrite Client Tests toward Readability](https://github.com/galaxyproject/galaxy/pull/24038).
 
 Rewrites client and Tool Shed frontend tests for readability, shared fixtures and stronger assertions.
+
+## Rebased onto dev — 2026-12-29
+
+Follows the foundation (`cc3e7d0f266`) now that #25547 and #25554 merged. All 388 commits kept. Previous head `cef313a3b55` is at `refs/archive/restack-20261229/vitest_readability`.
+
+- **Conflicts:** seven specs; `FormElement` merged cleanly but needed adapting. New dev tests in them are ported to this lane's style. The card range tests left `selectedItems.test.ts`, as in dev.
+- **Checks:** type-check (client and `packages/ui`), lint and prettier. The full unit run was stopped partway on an overloaded machine; the seven files that failed in it pass alone (136 tests). CI runs the whole suite.
 
 ## Rebased onto the accessibility fixes — 2026-12-27
 

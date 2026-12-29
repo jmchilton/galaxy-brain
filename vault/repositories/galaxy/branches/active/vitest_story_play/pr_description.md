@@ -1,4 +1,4 @@
-This RFC includes the Storybook foundation (infrastructure, two migrated tests and a blocking browser CI step), the readability work in #24038, and the story catalog with browser plays and accessibility checks — one commit per component. It targets `dev` to show the complete proposal, so its diff also holds the two fix branches it builds on: #25547 and 🌿[fix_client_a11y_warnings](https://github.com/jmchilton/galaxy/tree/fix_client_a11y_warnings), which repairs what the stories found in the client. All 592 stories pass, with no accessibility exceptions.
+This RFC includes the Storybook foundation (infrastructure, two migrated tests and a blocking browser CI step), the readability work in #24038, and the story catalog with browser plays and accessibility checks — one commit per component. It targets `dev` to show the complete proposal, so its diff also holds the two branches below it. The client problems the stories found are fixed in #25547 and #25554, both merged. All 593 stories pass, with no accessibility exceptions.
 
 [Presentation: client testing and review time](https://jmchilton.net/slides/client-testing/#/4)
 
@@ -236,7 +236,7 @@ The old test linted a detached copy of the workflow before filling the step stor
 
 Role/name queries and realistic API responses exposed product problems as well as test problems. Early finds included storage badge HTML ([#24031](https://github.com/galaxyproject/galaxy/issues/24031)), tooltip names ([#24035](https://github.com/galaxyproject/galaxy/issues/24035)), unnamed collapse controls ([#24036](https://github.com/galaxyproject/galaxy/issues/24036)) and unnamed dialogs ([#24037](https://github.com/galaxyproject/galaxy/issues/24037)). Repairs landed in [#24046](https://github.com/galaxyproject/galaxy/pull/24046) and [#24285](https://github.com/galaxyproject/galaxy/pull/24285).
 
-After the last rebase, 124 stories failed an accessibility check and 7 logged a warning. Many shared a cause: buttons nested inside clickable cards and history items, unlabelled fields, small icon buttons, low contrast. 🌿[fix_client_a11y_warnings](https://github.com/jmchilton/galaxy/tree/fix_client_a11y_warnings) fixes them in the components. Product fixes stay out of the test migration's own commits.
+After the December rebase, 124 stories failed an accessibility check and 7 logged a warning. Many shared a cause: buttons nested inside clickable cards and history items, unlabelled fields, small icon buttons, low contrast. [#25547](https://github.com/galaxyproject/galaxy/pull/25547) and [#25554](https://github.com/galaxyproject/galaxy/pull/25554) fixed them in the components. Product fixes stay out of the test migration's own commits.
 
 Still open: the UserDeletion error code above, and the contrast of green, yellow and orange buttons, which is a theme decision.
 
@@ -256,7 +256,7 @@ Every story is held to these checks. Earlier versions of this branch excused 121
 
 ### Runtime
 
-All 592 stories take three to four minutes on a 4-core Linux machine, accessibility checks included. An earlier comparison, with a smaller catalog and no accessibility checks, took about 8 seconds longer than the unit tests it replaced (12%).
+All 593 stories take three to four minutes on a 4-core Linux machine, accessibility checks included. An earlier comparison, with a smaller catalog and no accessibility checks, took about 8 seconds longer than the unit tests it replaced (12%).
 
 ### Other costs
 
@@ -265,22 +265,20 @@ All 592 stories take three to four minutes on a 4-core Linux machine, accessibil
 - **Review size.** The catalog now spans 100 story files. Each commit holds one component's stories, plays and remaining unit tests, so a reviewer can take a smaller slice. The infrastructure is its own branch, 🌿[vitest_story_foundation](https://github.com/jmchilton/galaxy/tree/vitest_story_foundation).
 
 <details>
-<summary>Branch layers and validation — December 27</summary>
+<summary>Branch layers and validation — December 29</summary>
 
 Each branch builds on the one above it:
 
 | Branch | Commits | What it holds |
 | --- | ---: | --- |
-| #25547 | 1 | Row spacing for checkboxes, switches and radios |
-| `fix_client_a11y_warnings` | 21 | Accessibility and warning fixes in the client |
 | `vitest_story_foundation` | 14 | Storybook, browser CI, guidance and first examples |
 | #24038 | 388 | Readability |
 | `vitest_story_play` | 99 | Stories and plays |
 
 | Check | Result |
 | --- | --- |
-| Stories in Chromium, strict accessibility | 592 of 592 pass, no exceptions |
-| Unit tests | 7,620 pass, 1 skipped |
+| Stories in Chromium, strict accessibility | @@S@@ |
+| Unit tests | @@U@@ |
 | Type-check, lint, formatting | Pass |
 
 These counts are cases, not coverage. Several old unit tests can become one play, and a story without a play only checks that the state renders cleanly.

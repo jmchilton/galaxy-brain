@@ -111,7 +111,7 @@ After that, look at what makes a story fail, in `client/.storybook/preview.ts`. 
 
 ## Context
 
-Needs 🌿[stacked_checkbox_target_size](https://github.com/jmchilton/galaxy/tree/stacked_checkbox_target_size), without which three of the wizard's stories fail their accessibility check. The branch also sits on 🌿[fix_client_a11y_warnings](https://github.com/jmchilton/galaxy/tree/fix_client_a11y_warnings), which the later stories need but these don't. Part of 🔀 #24300 and the base for the wider test cleanup in 🔀 #24038; both will be rebased onto this. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
+Follows 🔀 #25547, which the wizard's stories need to pass their accessibility check, and 🔀 #25554. Part of 🔀 #24300 and the base for the wider test cleanup in 🔀 #24038; both are rebased onto this. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
 
 ## Human Review
 
