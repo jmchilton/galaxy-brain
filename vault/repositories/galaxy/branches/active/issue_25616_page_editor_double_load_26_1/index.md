@@ -11,7 +11,7 @@ Loads a notebook or report once when its editor opens, so a late answer no longe
 
 ## Status
 
-Implementation in progress.
+Implemented and pushed at `247d956db01`; hardening in progress. See [initial_implementation_debrief.md](initial_implementation_debrief.md).
 
 No PR.
 
