@@ -8,6 +8,10 @@ In general PRs to Galaxy should be of the structure:
 
 For the main body - use best judgement.
 
+## Merge Forward Advice
+
+(see below)
+
 ## Risks
 
 (see below)
@@ -80,6 +84,11 @@ The following should be read as a pretty controlled list but variations on this 
 - Toward 🎯 #<issue_number> - single, simple line describing the partial fix (when the change addresses the issue's mechanism but isn't shown to fix the reported case).
 - Groundwork for 🎯 #<issue_number> - single, simple line describing what this prepares (docs, refactors or surveys the issue's work needs).
 - Follow-up to 🔀 #<pr_number> - single, simple line describing what this adds on top of that PR (e.g. a response to its review).
+
+## Merge Forward Advice
+
+If this branch isn't targeting dev - provide advice around merging it forward into dev. Keep it short and human readable. Marius' merge bot uses a very competent frontier model to do the merge - so "We don't predict any conflicts." or "This will conflict but the conflict will be fairly mechanically and easily resolvable by merging agent.". If there are real design decisions in the conflict - these are worth highlighting and providing advice for reviewers to review on.
+
 ## DO: Place PR in Context
 
 Combine sentences into one short paragraphs in a "## Context" section above the check lists.
