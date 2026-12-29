@@ -1,0 +1,253 @@
+round: 1
+reviewed_commit: 1ba3d60718f3cd6bd085dc16e286b47184fa29c1
+agents:
+  - {profile: default, path: _shared/reviewers/default.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: thermo_review, path: _shared/reviewers/thermo_review.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_test_challenger, path: _shared/reviewers/gx_test_challenger.md, model: Claude Opus 5.5, effort: medium}
+  - {profile: gx_risk_assessment, path: _shared/reviewers/gx_risk_assessment.md, model: Claude Opus 5.5, effort: low}
+  - {profile: learning_galaxy, path: gx_reviews/reviewers/learning_galaxy.md, model: Claude Opus 5.5, effort: medium}
+verification: {model: Claude Opus 5.5, effort: medium}
+branches:
+  - name: pr_25498_round_1_rev_0
+    revision: 0
+    head: c4f3ca9ef51
+    pr_title: Phone layout review fixes - E2E coverage, terminal and label helpers, panel scrolling
+    description: |
+      `pr_25498_round_1_rev_0` builds on `1ba3d60718f`. It adds phone E2E tests for the connection sheet and step action bar and for the workflow run form and invocation, moves the phone test selectors into `navigation.yml` and retries its transition-sensitive asserts. It moves the outputs an input can take into `terminals.ts`, adds a `CompactLabel` component for the short phone labels, and makes `ListingLayout` scroll the element that actually scrolls on a phone. None of the tests were run: the worktree has no Python or client environment.
+    commits:
+      - sha: a24b755fe1a
+        subject: Move the phone layout test's selectors into navigation.yml
+        detail: adds components for the step action bar, the step form, the Markdown insert sheet, the workflow list search toggle, the published history, the tool run outputs and the invocation list's headers and search, and a `history_panel_open_compact` helper.
+        findings: [P3 3]
+      - sha: 5f061d65e75
+        subject: Test the connection sheet and step action bar on a phone
+        detail: a new phone test disconnects and reconnects an input through the sheet, checks the saved workflow, then duplicates and deletes the step from the action bar.
+        findings: [P2 1]
+      - sha: 7c156fd8c5d
+        subject: Test running a workflow and viewing its invocation on a phone
+        detail: a new phone test opens the run form directly, checks the form and Run are on screen, submits, and checks the invocation view fills the screen.
+        findings: [P2 2]
+      - sha: 9794ea0c5b1
+        subject: Retry the phone layout asserts that follow a transition
+        detail: the step form coverage and search toggle `data-active` checks retry during transitions, and the coverage ratios are compared with a tolerance.
+        findings: [P3 5]
+      - sha: b26fd4aa87b
+        subject: Move the outputs an input can take into terminals.ts
+        detail: adds `BaseInputTerminal.validOutputTerminals()` and maps over it in `ConnectionMenu.outputChoices`.
+        findings: [P3 2]
+      - sha: 37b7f957732
+        subject: Give short compact labels one component with a real accessible name
+        detail: adds `Common/CompactLabel.vue` and uses it for the eight short labels of the history and workflow lists.
+        findings: [P3 4]
+      - sha: c4f3ca9ef51
+        subject: Scroll the history panel to the top for a new query on a phone
+        detail: '`ListingLayout` scrolls its nearest scrolling element, which on a desktop is still the listing itself, and a new unit test covers the phone case.'
+        findings: [P3 1]
+actions: {approve: false, approve_and_merge: false, comment: false, review_comment: false, request_changes: false, pull_request: false, push: false, issue_refactor: false, issue_galaxy_brain: false}
+findings:
+  - id: P2 1
+    include: true
+    title: No phone E2E test uses the connection sheet or the step action bar
+    summary: "Round 0 P2 1: still applies at 1ba3d60718f (test_workflow_editor only selects, opens and closes a step); added a phone test, not run."
+    issue: |
+      `test_phone_layout.py::test_workflow_editor` selects a step, opens and expands its form and deselects it. It never makes or removes a connection and never uses Duplicate or Delete. A tap on an input or output row of the selected step opening a sheet of connections is the main new editor interaction, and it is the only place `Node.connectByTap`, `useRowTap`, `NodeInput`'s menu, the `<Teleport to="body" :disabled="!isCompact">` and the close-after-toggle behaviour run together. `ConnectionMenu.test.ts` covers the menu on its own, not the row tap -> sheet -> store -> canvas path. These are click-only flows (`useRowTap` does not filter on pointer type), so they run on both backends.
+    fix: |
+      Added `test_workflow_editor_connection_sheet`. It selects `first_cat`, taps its `input1` row, disconnects `input1` through the sheet and checks the connector is gone, reconnects through the sheet, saves and checks the connection in the downloaded workflow. It then duplicates the step and deletes it from the action bar, checking the step count and that the selected step is removed. New components: `workflow_editor.node.input_row`, `connection_sheet`, `connection_sheet_choice`, `duplicate_selected_step` and `delete_selected_step`. The test was written but not run.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P2 2
+    include: true
+    title: No phone E2E test for the workflow run form or the invocation view
+    summary: "Round 0 P2 3: the new test_invocation_list covers the list, not the run form or a single invocation; added a phone test, not run."
+    issue: |
+      Step 3 of the manual testing instructions runs a workflow and opens the invocation, and the PR description lists the run form (the whole form scrolls under a title bar with Run) and the invocation view as changed for phones. The new `test_invocation_list` covers the invocations list, but no test opens the run form or an invocation. The usual `workflow_run_open_workflow` helper wouldn't work on a phone as is: it finds the workflow through the list search, which is behind a toggle there.
+    fix: |
+      Added `test_run_workflow_and_view_invocation`. It uploads the workflow, opens `workflows/run?id=…` directly, checks the form fills the screen and nothing covers Run, selects the input and submits, then checks the invocation view fills the screen and the invocation is scheduled. The test was written but not run.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P2 3
+    include: true
+    title: The one-panel-at-a-time rule is spread across watchers, and Index.vue takes the phone step mode inline
+    summary: "Round 0 P2 4: the docked-chat and router-push fixes added more cross-watchers and a microtask flag; still no single overlay state. Not fixed (restructures shell state)."
+    issue: |
+      The phone rule that one panel at a time covers the centre panel is not a piece of state; it is enforced by watchers that react to each other's side effects, and the fixes for the last review added more of them. `useCompactShell.ts` closes panels on viewport change, on `route.fullPath` and on `router-push`, and now needs a `sideBarJustOpened` flag, set by a sync watcher on `toggledSideBar` and cleared on the next microtask, so that an activity that opens its panel and pushes its own route doesn't close itself. `Analysis.vue` has six top-level watchers: one closes history and the docked chat when the side bar opens, one uncovers the centre when the docked chat opens, one reopens and uncovers on bottom-chat toggles while covered, and two track whether history should be shown once the window is wide again. `toggleCompactHistory()` and `closeCompactPanels(fromPath)` close the others by hand (the latter with a `/galaxyai` path exception), and "history open" is still read back from `historyPanel.value?.show` through a component ref. Each new panel or exception means another cross-watcher in every shell.
+
+      `Workflow/Editor/Index.vue` repeats the pattern for the editor (a watcher on `isSideBarOpen` that clears `activeNodeId`, one on `activeNodeId` that resets `stepFormOpen` and calls `showCanvas()`, `showCanvas()` in four handlers) and is now 1869 lines; about 120 of them (`stepFormOpen`, `showStepForm`, `showStepActionBar`, `openStepForm`, `closeStepForm`, `revealBesideStepForm`, `showCanvas`) are the phone step mode written inline.
+    fix: |
+      Have `useCompactShell` own one piece of state, `overlay: Ref<null | "activity" | "history" | "chat">` with `open(kind)` and `close()`, so opening one overlay closes the others by construction, route changes and `router-push` become `close()`, and the shells read and write that state instead of watching each other. Move the editor's phone mode into `Workflow/Editor/composables/useCompactStepEditing.ts`, taking `activeStep`, `transform` and the graph element and returning `showStepForm`, `showStepActionBar`, `openStepForm` and `closeStepForm`. Not fixed on the review branch: it restructures shell state across three components.
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: P2 4
+    include: true
+    title: compactShell.scss styles ActivityBar and FlexPanel internals from a global stylesheet
+    summary: "Round 0 P2 7: still applies, and a2b051aaa72 already had to chase an ActivityBar markup change from dev. Not fixed (component API change)."
+    issue: |
+      `style/scss/compactShell.scss` targets internal selectors of other components (`.activity-bar .nav`, `.activity-bar-header`, `.popper-element`, `.activity-item`, `.nav-title`, `.flex-panel::after`, `.drag-handle`, `.collapse-button`, `.flex-panel-closed`) and uses `!important` to win against their own styles. Renaming one of those private classes breaks the phone layout without an error, and that has already happened once: after the rebase onto `dev`, a2b051aaa72 had to drop the `.nav > div` rule because the activity bar's list markup changed underneath it. The overlay is then rebuilt elsewhere: `TextEditor.vue` reproduces the `.flex-panel` overlay with `bottom: 0 !important` to undo the shell's inset, and `Analysis.vue` places the History button with `position: absolute` over the activity bar and makes room through `:deep` padding on `.activity-bar-container`.
+    fix: |
+      Make the layout modes properties of the components that own the markup: `ActivityBar` gets an `orientation` (or compact mode) and a trailing slot for pinned items, so History becomes a pinned item; `FlexPanel` gets an `overlay` mode (cover the container, no drag handle, nothing rendered when closed) that `TextEditor` and the shells turn on. `compactShell.scss` then shrinks to the shell's own grid and inset custom properties. Not fixed on the review branch: it changes the API of two shared components.
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: P2 5
+    include: true
+    title: The page-scroll override and the sticky list footer are copied into ten components
+    summary: "Round 0 P2 8: now ten components with the override (InvocationList added), and 1ba3d60718f made the same footer fix twice. Not fixed (touches ten components' styles)."
+    issue: |
+      The same block, `height: auto !important`, `overflow: visible !important`, `flex: none`, usually with a `:deep` into a child's scroller, repeats in `HistoryPanel.vue`, `CollectionPanel.vue` (both override `:deep(.listing-layout)`), `HistoryView.vue`, `HistoryList.vue`, `WorkflowList.vue`, `DatasetList.vue`, `DatasetView.vue`, `WorkflowInvocationState.vue`, `WorkflowRunFormSimple.vue` and, new in this round, `InvocationList.vue`. The sticky footer is about 40 lines duplicated between `HistoryList.vue` and `WorkflowList.vue`, including the `short-viewport` variant; the latest commit, 1ba3d60718f, had to make the identical `bottom: -0.25rem` change in both. `GridList.vue` has a third version of that rule. `--center-scroll-padding` is an unstated contract between `Analysis.vue` and the `HistoryPanel` sticky offset. Overriding `ListingLayout`'s scroller from its parents is also what broke its own scroll handling (P3 1).
+    fix: |
+      Add shared SCSS mixins next to the breakpoint mixins, e.g. `compact-page-scroll` and `compact-sticky-list-footer($bulk-actions-selector)`, and let `ListingLayout.vue` own a "scroll with the page" mode instead of having its parents override `.listing-layout`. Not fixed on the review branch: it touches the styles of ten components.
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: P3 1
+    include: true
+    title: On a phone the history panel no longer returns to the top for a new query
+    summary: "Round 0 P3 1: ListingLayout and the panel overrides are unchanged at 1ba3d60718f; ListingLayout now scrolls the nearest scrolling element. Unit test written but not run."
+    issue: |
+      On a compact viewport `HistoryPanel.vue` and `CollectionPanel.vue` make the panel the scroller and set `.listing-layout` to `position: static; height: auto; overflow: visible`. `ListingLayout.vue` still calls `root.value?.scrollTo({ top: 0 })` on a `queryKey` change, and computes `nearTop` from `root.value.scrollTop`; both now target an element that doesn't scroll. So when the filter changes while the panel is scrolled down, for example after tapping a tag far down the list, the panel keeps its scroll position instead of showing the top of the new results, and new items at the top never scroll into view. Jumps to an offset (`scrollToOffset`) keep working, because `scrollIntoView` scrolls whichever ancestor scrolls. `WorkflowList.vue` handles the same case for its compact layout with its own `scrollToTop()`.
+    fix: |
+      `ListingLayout` now scrolls its nearest element whose `overflow-y` is `auto` or `scroll`, falling back to the listing itself. On a desktop that is the listing, as before; on a phone it is the history or collection panel. A new `ListingLayout.test.ts` case mounts the listing in a scrolling panel and checks a new query scrolls the panel to the top; it was written but not run.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: P3 2
+    include: true
+    title: ConnectionMenu.outputChoices reimplements terminal compatibility outside terminals.ts
+    summary: "Round 0 P3 2: ConnectionMenu.vue and terminals.ts are unchanged; added BaseInputTerminal.validOutputTerminals()."
+    issue: |
+      `ConnectionMenu.vue` builds the outputs an input can take itself: it loops over `stepStore.steps` and each step's `outputs`, builds an output terminal with `effectiveOutputExtensions`, and checks `terminal.canAccept(...)`. This mirrors `BaseOutputTerminal.validInputTerminals()` in `modules/terminals.ts`, which does the same for the other direction. The "what can connect to what" rules end up split across a module and a component, and the menu's two branches look different: `inputChoices` uses terminal methods, `outputChoices` builds terminals by hand.
+    fix: |
+      Added `BaseInputTerminal.validOutputTerminals()` to `terminals.ts`. It skips outputs the input is already connected to and applies `effectiveOutputExtensions`, so each terminal carries what a drag would carry. `outputChoices` now maps over it the way `inputChoices` maps over `validInputTerminals()`. `ConnectionMenu.test.ts` exercises this path but wasn't run.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: P3 3
+    include: true
+    title: The phone tests use inline CSS selectors instead of navigation.yml
+    summary: "Round 0 P3 3: still applies, and the new test_invocation_list adds four more raw selectors; moved them into navigation.yml with a compact history panel helper."
+    issue: |
+      Only the history selectors were added to `navigation.yml` (`history_panel.compact_toggle`, `search_toggle`). The rest of `test_phone_layout.py` uses raw strings: the step action bar, `edit selected step`, `deselect step`, `expand step form`, `[node-label='first_cat'] .node-title`, `markdown insert button`, `.flex-panel` and its children, the workflow list `toggle search`, `#center .history-layout`, `#center .published-item-about`, `#tool-run-outputs`, and in the new `test_invocation_list` the actions and sortable column headers and the search field and toggle of `#invocations-grid`. The test waits on `workflow_editor.node_inspector` but passes a raw `.tool-inspector` to the coverage script. Opening the history from the bottom bar is repeated in three tests. Galaxy keeps selectors in `navigation.yml` so they can be reused and renamed in one place.
+    fix: |
+      Added components under `workflow_editor` (`step_action_bar`, `edit_selected_step`, `deselect_step`, `node_inspector_expand`, `side_panel`), `pages.editor` (`insert_button`, `toolbox`, `toolbox_tools`, `toolbox_heading`), `workflows.search_toggle`, `history_view.published_in_center`/`published_about`, `tool_form.run_outputs` and `invocations` (`actions_column_header`, `sortable_column_header`, `search_input`, `search_toggle`). The tests use them through `self.components`, pass `node_inspector.selector` to the coverage script, and open the history through a new `history_panel_open_compact()` in `NavigatesGalaxy`. Not run.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: P3 4
+    include: true
+    title: Short phone labels keep the long name as aria-label on plain spans, and the history list doesn't localize them
+    summary: "Round 0 P3 4: the eight spans and HistoryList's bare literals are unchanged; added a CompactLabel component."
+    issue: |
+      The short phone labels keep the long name for assistive technology with `<span aria-label="My Histories">{{ isCompact ? "Mine" : "My Histories" }}</span>`, eight times across `HistoryList.vue`, `WorkflowList.vue` and `WorkflowListTabs.vue`. ARIA 1.2 prohibits `aria-label` on the generic role, and screen readers mostly ignore it there, so on a phone the accessible name is likely the short label. `WorkflowList` and `WorkflowListTabs` localize both strings; `HistoryList` uses bare literals ("Mine", "Shared with me", "Deleted", …). `WorkflowListTabs`' `{ label, shortLabel }` is the right model, but there is no shared helper.
+    fix: |
+      Added `Common/CompactLabel.vue` with `label` and `shortLabel` props. It localizes both, renders the long label alone on a wide viewport, and on a compact one shows the short label `aria-hidden` next to the long one as `sr-only` text. All eight places use it, and the three files no longer need `useCompactViewport` for this. The `ToolsList` short heading, which has no `aria-label`, was left as is. Not run.
+    discovered_by:
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: P3 5
+    include: true
+    title: Layout asserts in the phone tests don't wait for transitions
+    summary: "Round 0 P3 9: test_workflow_editor still compares coverage ratios with exact float equality right after the sheet animates; now retried with a tolerance, not run."
+    issue: |
+      In `test_workflow_editor`, `assert self.execute_script(COVERS_CANVAS_JS, ".tool-inspector") == [1, 1]` runs right after clicking "expand step form", and the 0.4–0.7 ratio check right after `wait_for_visible`, while the sheet may still be animating. Exact float equality is also fragile against subpixel layout. The history search toggle's `data-active` checks follow a click with no retry.
+    fix: |
+      Added `_assert_covers_canvas` and `_assert_search_toggle_active`, both under `@retry_assertion_during_transitions`, and the coverage ratios are compared with a 1% tolerance. Not run.
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F1
+    include: false
+    title: The local Selenium driver resizes the window after enabling mobile emulation
+    summary: "Round 0 F1: set_window_size(1280, 1000) runs for the emulated phone but has no effect under mobileEmulation."
+    filtered:
+      category: disproved
+      reason: "Round 0 F1: mobileEmulation deviceMetrics fix the viewport independently of the window size, and test_phone_layout asserts clientWidth == 412, which would fail if the resize took effect."
+    discovered_by:
+      - {profile: gx_risk_assessment, model: Claude Opus 5.5, effort: low}
+  - id: F2
+    include: false
+    title: Touch dragging in the editor is tested only by faking layout in jsdom
+    summary: "Round 0 P2 2: needs a new cross-backend touch driver primitive; dropped."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P2 2: the fix needs a new touch-drag primitive for both Selenium and Playwright; b57dd963a45 extended the Draggable tests, and asking for new driver infrastructure is speculative for this PR."
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F3
+    include: false
+    title: Tap detection is written three times, twice on the same row
+    summary: "Round 0 P2 5: refactor of NodeOutput/useRowTap tap handling; dropped as marginal."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P2 5: refactor whose payoff is speculative, and the touch/compatibility-click ordering it would change can't be validated without a device."
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+      - {profile: default, model: Claude Opus 5.5, effort: medium}
+  - id: F4
+    include: false
+    title: The bottom sheet is built three times with no shared component
+    summary: "Round 0 P2 6: shared BottomSheet suggestion; dropped as speculative."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P2 6: the connection menu, step form sheet and Markdown toolbox differ enough that a shared BottomSheet is a speculative refactor; P2 4 already covers the FlexPanel overlay part."
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: F5
+    include: false
+    title: Breakpoint, touch and orientation constants are defined in several places
+    summary: "Round 0 P3 5: scattered literals for breakpoints and the touch query; dropped as marginal."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P3 5: marginal constant consolidation; the remaining part (24 px literals, landscape vocabulary) was already left open in round 0."
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: F6
+    include: false
+    title: useCollapsibleSearch needs repeated wiring at each call site and finds its input by guesswork
+    summary: "Round 0 P3 6: API reshaping of useCollapsibleSearch; dropped as marginal."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P3 6: reshaping the composable's API across seven call sites is a refactor with speculative payoff."
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: F7
+    include: false
+    title: Callers turn off a shared component's minimap and repeat the stacked-table rule
+    summary: "Round 0 P3 7: minimap and stacked-table rule repeated at callers; dropped."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P3 7: three one-line repeats; moving the minimap rule into WorkflowGraph would change embeds, which is the author's call."
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: F8
+    include: false
+    title: A mobile bool is threaded through five Python signatures (optional)
+    summary: "Round 0 P3 8: optional DeviceEmulation dataclass; dropped."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P3 8: optional, and the current flag is readable."
+    discovered_by:
+      - {profile: thermo_review, model: Claude Opus 5.5, effort: medium}
+  - id: F9
+    include: false
+    title: usePdfViewer.test.ts mocks the plugin API and all of `@vueuse/core`
+    summary: "Round 0 P3 10: test-mocking style in usePdfViewer.test.ts; dropped."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P3 10: minor test-style nit (MSW instead of vi.mock)."
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F10
+    include: false
+    title: Vitest cases repeat what the phone E2E tests check, and one leaks state on failure
+    summary: "Round 0 P3 11: Analysis.test.ts was largely rewritten since; dropped."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P3 11: minor test-style nit, and Analysis.test.ts was largely rewritten in 39ec3ed3b5c and 990647ab72c."
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
+  - id: F11
+    include: false
+    title: The search toggle of a list page is not exercised end to end (optional)
+    summary: "Round 0 P3 12: optional workflow-list search toggle test; dropped."
+    filtered:
+      category: not_actionable
+      reason: "Round 0 P3 12: optional, and the history and invocation list tests now exercise the search toggle."
+    discovered_by:
+      - {profile: gx_test_challenger, model: Claude Opus 5.5, effort: medium}
