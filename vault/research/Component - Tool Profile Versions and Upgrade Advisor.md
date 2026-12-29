@@ -172,7 +172,7 @@ Each bug is verified against the code. They are recorded in `research_issues/upg
 
 ## Proposed (unmerged)
 
-**#24524** (`upgrade_advice_structured_like`, head `cc649c94509`, open, fixes #23884). Branch record: `vault/repositories/galaxy/branches/active/upgrade_advice_structured_like/`.
+**#24524** (`upgrade_advice_structured_like`, head `cc649c94509`, open, fixes #23884). Branch record: `vault/repositories/galaxy/branches/merged/upgrade_advice_structured_like/`.
 
 - Adds `ProfileMigration26_0` with `26_0_fix_unqualified_structured_like`. It reports only bare or partly qualified references to dataset inputs nested in a conditional or section and outside repeats, and suggests the qualified name. It uses the linter's input-reference walker, which moves to `linters/_util.py` as `InputReferences`. That move conflicts with #23891's planned home in `parser/` (see [[Component - Tool Linters]]).
 - Adds `ProfileMigration26_1`: `26_1_fix_invalid_citation`, which runs `parse_citation_elem` per citation, and `26_1_fix_empty_multiple_test_value`, which reports only test cases that fail at 26.1 but pass at 26.0.

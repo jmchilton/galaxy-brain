@@ -3,10 +3,10 @@ documents:
   - path: vault/agents/gx_issues/internally_managed/step_runs_across_invocations.md
     why: Predecessor draft of mode 1; plan.md supersedes it. It matches steps by uuid (plan uses label only), so treat its matching and `step_uuid` param as stale.
     load_when: Checking what plan.md changed, or why uuid matching was dropped.
-  - path: vault/repositories/galaxy/branches/active/issue_24173_invocation_selection_urls/pr_description.md
+  - path: vault/repositories/galaxy/branches/merged/issue_24173_invocation_selection_urls/pr_description.md
     why: Defines the `?step_label=&job=&output=&step_tab=` contract mode 1 rows link to, and reworks the step card's GTabs (named-tab adapter) where All runs will be added. PR #24307 is still open, so none of it is on dev.
     load_when: Adding the All runs tab, building row links, or rebasing onto #24173.
-  - path: vault/repositories/galaxy/branches/active/issue_24173_invocation_selection_urls/subagents/label_resolution_followup.md
+  - path: vault/repositories/galaxy/branches/merged/issue_24173_invocation_selection_urls/subagents/label_resolution_followup.md
     why: Real API shape. Invocation steps carry `order_index` and `workflow_step_label`, but the workflow summary steps carry no labels, and invocation steps are created incrementally while scheduling. Fixtures that assumed otherwise passed while the browser failed.
     load_when: Writing fixtures or label-to-step joins; deciding how to match labels in the resolver and client.
   - path: vault/research/Component - Invocation Graph View.md

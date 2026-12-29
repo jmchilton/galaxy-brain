@@ -12,7 +12,7 @@ Branch `issue_24173_invocation_selection_prep` is pushed to `jmchilton/galaxy` a
 | `024d1a16535` | Isolate metrics requests in existing job component tests |
 | `60dc8ddf598` | Wait for job information before the existing invocation screenshot |
 
-The user explicitly rejected unused API foundations. GenericItem controlled expansion stays with its first consumers in the [selection feature](../issue_24173_invocation_selection_urls/index.md). Prep introduces no selection module, URL contract, router-reuse policy, feature-specific browser selectors, or unused API. All eight order-index lookup changes from the original feature were moved; this does not claim elimination of every older positional lookup in Galaxy.
+The user explicitly rejected unused API foundations. GenericItem controlled expansion stays with its first consumers in the [selection feature](../../merged/issue_24173_invocation_selection_urls/index.md). Prep introduces no selection module, URL contract, router-reuse policy, feature-specific browser selectors, or unused API. All eight order-index lookup changes from the original feature were moved; this does not claim elimination of every older positional lookup in Galaxy.
 
 ## Validation and review
 

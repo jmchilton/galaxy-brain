@@ -7,7 +7,7 @@
 - **Galaxy checks** after the checklist fixes: type-check, prettier, 10 browser tests and 174 related unit tests pass, and a frozen install accepts the lockfile. Only a docs paragraph was rewrapped since. The full unit suite (820 files, 7,225 passed) last ran at `e9c5f04b325`. No Python changes, so no mypy or `make format`.
 - [Titles](pr_titles.md) and [tags](pr_tags.md) are ready.
 
-Before publishing: `screenshots/` is gitignored, so the image needs uploading. The parent, [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md), has to merge first.
+Before publishing: `screenshots/` is gitignored, so the image needs uploading. The parent, [`stacked_checkbox_target_size`](../../merged/stacked_checkbox_target_size/index.md), has to merge first.
 
 Left for John, none blocking:
 

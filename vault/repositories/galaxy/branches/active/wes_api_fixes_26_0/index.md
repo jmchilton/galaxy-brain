@@ -14,7 +14,7 @@ Hardened and re-scoped READY at `67305c6d0a1` on `release_26.0` (`9ae7ab9c1df`),
 
 No PR.
 
-Fork CI for `67305c6d0a1` was queued at hand-off. CI was green on the pre-hardening head, `85f9b2b42be`.
+Fork CI on `67305c6d0a1` is green.
 
 ## Scope
 

@@ -13,7 +13,7 @@ Rewrites client and Tool Shed frontend tests for readability, shared fixtures an
 
 ## Rebased onto the accessibility fixes — 2026-12-27
 
-Follows [`fix_client_a11y_warnings`](../fix_client_a11y_warnings/index.md), through the foundation (`3c853a07141`). All 388 commits kept. Previous head `ca8d8aa9f93` is at the local ref `refs/archive/restack-20261227/vitest_readability`.
+Follows [`fix_client_a11y_warnings`](../../merged/fix_client_a11y_warnings/index.md), through the foundation (`3c853a07141`). All 388 commits kept. Previous head `ca8d8aa9f93` is at the local ref `refs/archive/restack-20261227/vitest_readability`.
 
 - **Conflicts:** 10 specs. Five more merged cleanly but called helpers this lane had renamed: DatasetCopy, FormDrilldown, InteractiveTools, GroupForm and LibraryEditField. The fix branch's new tests are all here, in this lane's style; LibraryEditField's is covered by the existing toggle test.
 - **Checks:** 821 unit files (7,818 passed, 1 skipped), type-check (client and `packages/ui`), lint and prettier.

@@ -11,7 +11,7 @@ Developer reference for how tools, APIs and workflows name nested tool parameter
 
 ## Children
 
-- [`upgrade_advice_structured_like`](../../../../repositories/galaxy/branches/active/upgrade_advice_structured_like/index.md) — [#24524](https://github.com/galaxyproject/galaxy/pull/24524) · `open` · `prerequisite` — `structured_like` upgrade advice names the right profile ([#23884](https://github.com/galaxyproject/galaxy/issues/23884)).
+- [`upgrade_advice_structured_like`](../../../../repositories/galaxy/branches/merged/upgrade_advice_structured_like/index.md) — [#24524](https://github.com/galaxyproject/galaxy/pull/24524) · `open` · `prerequisite` — `structured_like` upgrade advice names the right profile ([#23884](https://github.com/galaxyproject/galaxy/issues/23884)).
 - [`issue_23891_output_reference_resolver`](../../../../repositories/galaxy/branches/active/issue_23891_output_reference_resolver/index.md) — `wip` · `prerequisite` — `format_source`/`metadata_source` resolved against declared inputs ([#23891](https://github.com/galaxyproject/galaxy/issues/23891)).
 - [`issue_23902_qualified_output_references`](../../../../repositories/galaxy/branches/active/issue_23902_qualified_output_references/index.md) — `wip` · `prerequisite` — Unqualified output references fail from 26.2 ([#23902](https://github.com/galaxyproject/galaxy/issues/23902)); stacked on the #23891 branch.
 - [`yaml_tool_model_validation_26.1`](../../../../repositories/galaxy/branches/active/yaml_tool_model_validation_26.1/index.md) — `wip` · `prerequisite` — YAML tools validate against their authoring model ([#23888](https://github.com/galaxyproject/galaxy/issues/23888)).

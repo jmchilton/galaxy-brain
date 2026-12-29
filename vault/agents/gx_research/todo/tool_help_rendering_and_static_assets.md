@@ -8,4 +8,4 @@ The tool_help_relative_images branch needed a map of help rendering and tool-dir
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/tool_help_relative_images/index.md: tool-dir help images for Markdown help and non-shed tools
+- vault/repositories/galaxy/branches/merged/tool_help_relative_images/index.md: tool-dir help images for Markdown help and non-shed tools

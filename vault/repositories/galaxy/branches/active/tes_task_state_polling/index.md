@@ -19,7 +19,7 @@ Retargeted from `dev` to `release_26.2`, hardened, and revised on 2026-11-15 to 
 
 No PR.
 
-Fork CI on `54d2aa613df` had not run at hand-off (`af12aa04327`, the plain retarget, was green).
+Fork CI on `54d2aa613df` is green.
 
 ## Notes
 

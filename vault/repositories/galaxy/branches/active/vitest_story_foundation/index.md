@@ -1,6 +1,5 @@
 ---
 upstream_base_branch: dev
-parent_branch: fix_client_a11y_warnings
 ---
 # Client test readability and Storybook foundation
 
@@ -9,7 +8,7 @@ parent_branch: fix_client_a11y_warnings
 
 ## Status
 
-Polished (2026-12-27, gx_standing session) and waiting for John's final review at `3c853a07141`, on [`fix_client_a11y_warnings`](../fix_client_a11y_warnings/index.md).
+Polished (2026-12-27, gx_standing session) and waiting for John's final review at `3c853a07141`, on [`fix_client_a11y_warnings`](../../merged/fix_client_a11y_warnings/index.md).
 
 No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
 

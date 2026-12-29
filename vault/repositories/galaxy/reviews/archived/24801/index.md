@@ -13,4 +13,4 @@ PR: merged 2026-11-18 at head `7d3ea0b386b` (merge `1b700b3beaf`); archived 2026
 
 ## Follow-up
 
-John asked on 2026-11-21 to rebase the review branch's fixes onto `dev` and PR the tests; that work is the [`gform_input_swap_e2e_tests`](../../../branches/active/gform_input_swap_e2e_tests/index.md) branch.
+John asked on 2026-11-21 to rebase the review branch's fixes onto `dev` and PR the tests; that work is the [`gform_input_swap_e2e_tests`](../../../branches/merged/gform_input_swap_e2e_tests/index.md) branch.

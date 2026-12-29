@@ -7,10 +7,10 @@ documents:
   - path: vault/research/Component - Collection Tool Execution Semantics.md
     why: Collection type hierarchy, map-over vs reduction, sub-collection mapping and paired_or_unpaired handling; defines which inputs must stay valid.
     load_when: Deciding which supplied types must still be accepted (map-over, reduction, nested types).
-  - path: vault/repositories/galaxy/branches/active/issue_24220_drop_collection_matching_26.0/review_response_mvdbeek_1.md
+  - path: vault/repositories/galaxy/branches/merged/issue_24220_drop_collection_matching_26.0/review_response_mvdbeek_1.md
     why: Notes server/client divergence on compound X:paired_or_unpaired and sample_sheet map-overs (listed by to_dict but failing at _split_dataset_collection); shows where a new check could disagree with the dropdown.
     load_when: Choosing between direct_match and can_map_over semantics, or touching paired_or_unpaired rewrites.
-  - path: vault/repositories/galaxy/branches/active/issue_24220_drop_collection_matching_26.0/followup_issue_split_paired_or_unpaired.md
+  - path: vault/repositories/galaxy/branches/merged/issue_24220_drop_collection_matching_26.0/followup_issue_split_paired_or_unpaired.md
     why: Draft issue describing the same listing-vs-execution gap; confirms deepest-first can_map_over ordering.
     load_when: Reviewing edge cases for nested/paired_or_unpaired inputs.
   - path: vault/research/Component - Collection Adapters.md

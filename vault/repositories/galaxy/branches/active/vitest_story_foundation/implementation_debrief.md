@@ -1,6 +1,6 @@
 # Implementation debrief: vitest_story_foundation
 
-STATUS: READY. 14 commits, head `8d3fbd1c46a`, on [`stacked_checkbox_target_size`](../stacked_checkbox_target_size/index.md) `fb9c5c3aa8f`, itself on dev `7a37cb6d63d`.
+STATUS: READY. 14 commits, head `8d3fbd1c46a`, on [`stacked_checkbox_target_size`](../../merged/stacked_checkbox_target_size/index.md) `fb9c5c3aa8f`, itself on dev `7a37cb6d63d`.
 
 ## What hardening changed
 

@@ -15,10 +15,10 @@ documents:
   - path: vault/research/Component - Dynamic Tool Manager and Toolbox Lifecycle.md
     why: Toolbox registration (`_tools_by_id/_tools_by_uuid`, `_register_cached_entry`), reload swapping a fresh toolbox, and which tools are never cached; context for reload_tool_by_id keeping guid and for dynamic/user tools being out of patch scope. Line numbers are for an older SHA.
     load_when: Changing reload_tool_by_id or deciding which tool kinds get patched.
-  - path: vault/repositories/galaxy/branches/active/issue_24722_unversioned_tool_preflight_26_2/brain_research.md
+  - path: vault/repositories/galaxy/branches/merged/issue_24722_unversioned_tool_preflight_26_2/brain_research.md
     why: Prior pointer set for toolbox get_tool/has_tool lookup and CachedToolBox.has_tool (version-aware index path, short-id alias fallback); lists test files to reuse (test/integration/test_tool_source_storage.py::TestCachedToolBoxApi, test/unit/app/tools/test_toolbox.py two-version shed fixture).
     load_when: Writing cached toolbox / eager toolbox tests and the integration test.
-  - path: vault/repositories/galaxy/branches/active/issue_24722_unversioned_tool_preflight_26_2/implementation_debrief.md
+  - path: vault/repositories/galaxy/branches/merged/issue_24722_unversioned_tool_preflight_26_2/implementation_debrief.md
     why: Recent branch that touched toolbox lookup and cached-vs-eager parity; shows how parity was tested and what caveats were accepted.
     load_when: Judging cached vs eager parity expectations for tool.patch / patches in to_dict.
   - path: vault/research/Component - Jobs API and Job Cache.md

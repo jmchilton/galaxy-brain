@@ -21,7 +21,7 @@ Worktree: `~/projects/worktrees/galaxy/branch/vitest_story_play`. Pushed to `jmc
 
 ## Rebased onto the accessibility fixes — 2026-12-27
 
-John (2026-12-27) asked for the failures below to be fixed where they belong. The client's own causes are in [`fix_client_a11y_warnings`](../fix_client_a11y_warnings/index.md); this lane fixed what is wrong in its stories. All 99 commits kept, with authors, dates and messages. Previous head `fb876b0966c` is at the local ref `refs/archive/restack-20261227/vitest_story_play`.
+John (2026-12-27) asked for the failures below to be fixed where they belong. The client's own causes are in [`fix_client_a11y_warnings`](../../merged/fix_client_a11y_warnings/index.md); this lane fixed what is wrong in its stories. All 99 commits kept, with authors, dates and messages. Previous head `fb876b0966c` is at the local ref `refs/archive/restack-20261227/vitest_story_play`.
 
 - **Fixed here:** the FormText and FormUpload stories show the label their form supplies; plays follow the new names and markup.
 - **Exceptions gone:** all 119 `a11y: todo` markers and `.storybook/A11Y_AUDIT.md`. Checked that the audit still bites: with the old chart wrapper put back, four BarChart stories fail.

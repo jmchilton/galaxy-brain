@@ -7,7 +7,7 @@ upstream_base_branch: dev
 - Base: `88127f42979` (`dev`)
 - Status: `branches_ready_for_final_review` (refreshed 2026-10-16).
 - Head: `195bbc6c7e0f73a1dd11720ee40aaaa78628d96e`
-- Consumer: [invocation selection URLs](../issue_24173_invocation_selection_urls/index.md), rebased on this branch
+- Consumer: [invocation selection URLs](../../merged/issue_24173_invocation_selection_urls/index.md), rebased on this branch
 - [Implementation handoff](implementation_debrief.md)
 - [Initial extraction debrief](initial_implementation_debrief.md)
 - [Normal review](subagents/prep_review.md)

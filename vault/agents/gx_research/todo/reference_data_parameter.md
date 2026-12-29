@@ -8,4 +8,4 @@ Follow-up work on #24798 (closing the XML `<options>` bypass, sharing list/singl
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/reference_data_followups/brain_research.md: needed a single map of the reference_data layers and the table access rule.
+- vault/repositories/galaxy/branches/merged/reference_data_followups/brain_research.md: needed a single map of the reference_data layers and the table access rule.

@@ -8,4 +8,4 @@ Reworking the stock `upload1` command to avoid reflective output lookup meant re
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/stock_tools_review_clean/brain_research.md: needs the `upload1` command, paramfile and output-argument contract before changing how the command lists output datasets, and which callers and tests depend on it.
+- vault/repositories/galaxy/branches/merged/stock_tools_review_clean/brain_research.md: needs the `upload1` command, paramfile and output-argument contract before changing how the command lists output datasets, and which callers and tests depend on it.

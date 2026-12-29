@@ -13,7 +13,7 @@ pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the
 
 Head `6cb54696d8d` on `dev`, approved by John 2026-12-27; see [the polish debrief](polish_debrief.md), which has three open questions, and [the hardening debrief](implementation_debrief.md).
 
-[#25559](https://github.com/galaxyproject/galaxy/pull/25559) opened 2026-12-27, not draft, on John's launch approval. Its Human Review section names the pre-hardening head `bb1add2eeba`; an earlier check found 54 of the 146 hunks at `6cb54696d8d` not in John's recorded review.
+[#25559](https://github.com/galaxyproject/galaxy/pull/25559) opened 2026-12-27, not draft, on John's launch approval; on 2026-12-29 it conflicts with `dev` and mvdbeek's 2026-12-28 review (nothing blocking) is unanswered. Its Human Review section names the pre-hardening head `bb1add2eeba`; an earlier check found 54 of the 146 hunks at `6cb54696d8d` not in John's recorded review.
 
 Fork CI on `6cb54696d8d` passed except macOS startup, where neither test job got a runner (unrelated). The pre-hardening head `fd70665756a` is kept as `selenium_standalone_package_backup_2026_12_27`.
 

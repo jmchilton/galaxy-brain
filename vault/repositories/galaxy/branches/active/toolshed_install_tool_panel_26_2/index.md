@@ -13,9 +13,9 @@ pr_title: "[26.2] Fix tool panel staying stale after a Tool Shed install or unin
 
 Head `765a222f9df`, approved by John, who had reviewed all diffs at that SHA ([human_review.md](human_review.md)).
 
-Draft [#25550](https://github.com/galaxyproject/galaxy/pull/25550) opened 2026-12-27 against `release_26.2`; undraft once CI is green.
+[#25550](https://github.com/galaxyproject/galaxy/pull/25550) opened 2026-12-27 against `release_26.2`, out of draft 2026-12-29.
 
-Fork CI on `765a222f9df` was still running when the PR opened; nothing had failed.
+CI on `765a222f9df` is green.
 
 ## Final review
 

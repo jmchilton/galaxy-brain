@@ -12,11 +12,11 @@ Fixes notebook-to-workflow extraction, report references and editor behavior aft
 
 ## Status
 
-`ci_wait`: draft [WIP] at John's request, rebased 2026-12-17 onto `release_26.2` `83352de1b38`; head `f65c07955a2`, mergeable.
+`draft_ready`: draft [WIP] at John's request, rebased 2026-12-17 onto `release_26.2` `83352de1b38`; head `f65c07955a2`, mergeable.
 
 Rebase conflicts were all against #25344 (mvdbeek: readable report labels, editor after create, Extract in preview) and pyupgrade/tool-version helpers. `reconcile_report_labels` now takes a `step_name` callable so #25344's tool display-name labels fit the branch's callable design. #25344 doesn't cover any of this PR's fixes. Unit (128), vitest (264) and `TestNotebookWorkflowExtractionReport` API (20) pass. Pre-rebase head kept locally as `backup/extract_next_followups_pre_rebase_20261217`.
 
-PR CI running on `f65c07955a2`.
+PR CI on `f65c07955a2` is green.
 
 ## Decisions and references
 

@@ -13,9 +13,9 @@ pr: 25549
 
 Head `bbc994e0150` on `release_26.2`: John reviewed `2aad4f84eab`, then had the admin doc change dropped before launching the PR open.
 
-Draft [#25549](https://github.com/galaxyproject/galaxy/pull/25549) opened 2026-12-27.
+[#25549](https://github.com/galaxyproject/galaxy/pull/25549) opened 2026-12-27, out of draft 2026-12-29.
 
-CI is pending; fork CI passed on `2aad4f84eab` apart from macOS startup.
+CI on `bbc994e0150` is green.
 
 ## Scope
 

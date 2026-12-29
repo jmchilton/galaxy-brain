@@ -14,7 +14,7 @@ Writes Selenium and Playwright test screenshots, and tours, as Markdown, HTML an
 
 Rebased onto `dev` `7a37cb6d63d` and re-reviewed 2026-12-26: 11 commits, head `fbe5f753726`.
 
-The PR is open, not a draft and mergeable, with no reviews; its description was replaced 2026-12-27 with the post-rebase version, which leaves the human-read box for John to tick.
+The PR is open, not a draft and has no reviews, but conflicts with `dev` as of 2026-12-29; its description was replaced 2026-12-27 with the post-rebase version, which leaves the human-read box for John to tick.
 
 CI on `fbe5f753726` is green after rerunning two network failures on 2026-12-27.
 

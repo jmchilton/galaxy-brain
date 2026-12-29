@@ -174,4 +174,81 @@
     🔀 Storybook stories, browser plays and accessibility checks for richer client-test review. Keep draft RFC per John. Conflicts: see PR.
   status: recommended
   suggested_by: gx_branches/SUGGESTED_TASKS.md#De-conflict Branches
+- prompt: "Respond to mvdbeek's review of galaxyproject/galaxy#25559 (branch selenium_standalone_package) per ../_shared/RESPOND_TO_REVIEW.md. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/selenium_standalone_package/."
+  agent_dir: gx_branches
+  link: https://github.com/galaxyproject/galaxy/pull/25559
+  record: galaxy/branches/selenium_standalone_package
+  profile: Opus (low)
+  description: |
+    🙇 Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. Review: nothing blocking; two uploaded-hid edge cases, a `galaxy_url` leading slash, `DriverWrapper` has no `upload_context`.
+  status: recommended
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#Respond to Review (deferential)
+- prompt: "Respond to mvdbeek's review of galaxyproject/galaxy#24786 (branch issue_24174_invocation_rerun_lineage) per ../_shared/RESPOND_TO_REVIEW.md. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/issue_24174_invocation_rerun_lineage/."
+  agent_dir: gx_branches
+  link: https://github.com/galaxyproject/galaxy/pull/24786
+  record: galaxy/branches/issue_24174_invocation_rerun_lineage
+  profile: Opus (low)
+  description: |
+    🙇 Records invocation rerun lineage in the database, API and run forms; no UI display. Review: approved and fine with merging, but thinks the workflow id is enough and the column shouldn't be used.
+  status: recommended
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#Respond to Review (deferential)
+- prompt: "Respond to davelopez's review of galaxyproject/galaxy#24211 (branch issue_24093_batch_element_labels_26.1) per ../_shared/RESPOND_TO_REVIEW.md. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/issue_24093_batch_element_labels_26.1/."
+  agent_dir: gx_branches
+  link: https://github.com/galaxyproject/galaxy/pull/24211
+  record: galaxy/branches/issue_24093_batch_element_labels_26.1
+  profile: Opus (low)
+  description: |
+    🙇 Labels every tool-form batch value, including dropped hidden collection elements (#24093). Review: approved; optional notes on a stale PR description and a follow-up issue.
+  status: recommended
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#Respond to Review (deferential)
+- prompt: De-conflict branch selenium_standalone_package. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/selenium_standalone_package/. Rebase it onto its actual base branch (`parent_branch` when present, otherwise `upstream_base_branch`, per ../_shared/REPOSITORY_BRANCHES.md), reconciling any disagreement with the PR's `baseRefName` first. Resolve mechanical and clear conflicts, and stop and ask me about substantial ones. Force-push with `--force-with-lease` to the `jmchilton` fork, update the SHA in the branch record and queue, and take a `revision` snapshot per ../_shared/PROCESS_DIFFERENTIAL_REVIEW_SNAPSHOT.md.
+  agent_dir: gx_branches
+  link: https://github.com/galaxyproject/galaxy/pull/25559
+  record: galaxy/branches/selenium_standalone_package
+  profile: Sonnet (high)
+  description: |
+    🔀 Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. Conflicts: upload_activity_helpers.py
+  status: recommended
+  priority: high
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#De-conflict Branches
+- prompt: De-conflict branch selenium_stories_core. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/selenium_stories_core/. Rebase it onto its actual base branch (`parent_branch` when present, otherwise `upstream_base_branch`, per ../_shared/REPOSITORY_BRANCHES.md), reconciling any disagreement with the PR's `baseRefName` first. Resolve mechanical and clear conflicts, and stop and ask me about substantial ones. Force-push with `--force-with-lease` to the `jmchilton` fork, update the SHA in the branch record and queue, and take a `revision` snapshot per ../_shared/PROCESS_DIFFERENTIAL_REVIEW_SNAPSHOT.md.
+  agent_dir: gx_branches
+  link: https://github.com/galaxyproject/galaxy/pull/24137
+  record: galaxy/branches/selenium_stories_core
+  profile: Sonnet (high)
+  description: |
+    🔀 Writes Selenium and Playwright screenshots as Markdown, HTML and PDF stories; narrates tours. Conflicts: galaxy_test/selenium/framework.py
+  status: recommended
+  priority: high
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#De-conflict Branches
+- prompt: De-conflict branch htcondor_pulsar. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/htcondor_pulsar/. Rebase it onto its actual base branch (`parent_branch` when present, otherwise `upstream_base_branch`, per ../_shared/REPOSITORY_BRANCHES.md), reconciling any disagreement with the PR's `baseRefName` first. Resolve mechanical and clear conflicts, and stop and ask me about substantial ones. Force-push with `--force-with-lease` to the `jmchilton` fork, update the SHA in the branch record and queue, and take a `revision` snapshot per ../_shared/PROCESS_DIFFERENTIAL_REVIEW_SNAPSHOT.md.
+  agent_dir: gx_branches
+  link: https://github.com/galaxyproject/galaxy/pull/23326
+  record: galaxy/branches/htcondor_pulsar
+  profile: Sonnet (high)
+  description: |
+    🔀 Shares HTCondor mechanics with Pulsar and bounds held-job handling. Conflicts: doc/source/lib/galaxy.jobs.runners.util.condor.rst
+  status: recommended
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#De-conflict Branches
+- prompt: Run ./POLISH_BRANCH.md tes_task_state_polling
+  agent_dir: gx_branches
+  record: galaxy/branches/tes_task_state_polling
+  description: |
+    ✨ Pulsar TES runner fails jobs whose TES task dies before Pulsar reports; cancelling an ended task counts as done. Base `release_26.2`.
+  status: recommended
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#Polish Branches
+- prompt: Run ./POLISH_BRANCH.md wes_api_fixes_26_0
+  agent_dir: gx_branches
+  record: galaxy/branches/wes_api_fixes_26_0
+  description: |
+    ✨ WES fixes: boolean `use_cached_job`, anonymous 403, idempotent cancel, no leftovers, null outputs, spec paging. Base `release_26.0`.
+  status: recommended
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#Polish Branches
+- prompt: Run ./POLISH_BRANCH.md workflow_test_collection_types_26_2
+  agent_dir: gx_branches
+  record: galaxy/branches/workflow_test_collection_types_26_2
+  description: |
+    ✨ Tests declare the collection types they pass to workflow inputs. Base `release_26.2`. Not hardened yet.
+  status: recommended
+  suggested_by: gx_branches/SUGGESTED_TASKS.md#Polish Branches
 ```

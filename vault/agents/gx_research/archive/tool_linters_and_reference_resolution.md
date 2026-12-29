@@ -8,7 +8,7 @@ The #23884 redo wants to reuse the linter's reference resolver from the upgrade 
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/upgrade_advice_structured_like/brain_research.md: needs resolver reuse design and the linter-discovery pitfall.
+- vault/repositories/galaxy/branches/merged/upgrade_advice_structured_like/brain_research.md: needs resolver reuse design and the linter-discovery pitfall.
 
 ## Debrief
 

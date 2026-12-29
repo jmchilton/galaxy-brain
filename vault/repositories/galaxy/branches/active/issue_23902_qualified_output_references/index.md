@@ -13,7 +13,7 @@ From 26.2, unqualified `format_source`/`metadata_source` fail tool load; runtime
 
 [Implementation](implementation_debrief.md) · [Tracking history](tracking_history.md)
 
-Stacked on [issue_23891_output_reference_resolver](../issue_23891_output_reference_resolver/index.md); open after it in the same 26.2 release. Upgrade advice depends on [upgrade_advice_structured_like](../upgrade_advice_structured_like/index.md).
+Stacked on [issue_23891_output_reference_resolver](../issue_23891_output_reference_resolver/index.md); open after it in the same 26.2 release. Upgrade advice depends on [upgrade_advice_structured_like](../../merged/upgrade_advice_structured_like/index.md).
 
 ## TICK — 2026-10-11
 

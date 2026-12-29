@@ -10,11 +10,11 @@ pr: 25546
 
 ## Status
 
-`author_work`: head `986e42418a2`; John approved opening the PR on 2026-12-26.
+`ready`: head `986e42418a2`; John approved opening the PR on 2026-12-26.
 
-Draft [#25546](https://github.com/galaxyproject/galaxy/pull/25546) is open against `dev`.
+[#25546](https://github.com/galaxyproject/galaxy/pull/25546) is open against `dev`, not a draft.
 
-CI on `986e42418a2` has just started.
+CI on `986e42418a2` is green.
 
 Validates workflow run requests before creating histories (#20900). Standing branch: [standing record](../../../../../agents/gx_standing/standing_branches/issue_20900_invocation_validation/index.md).
 

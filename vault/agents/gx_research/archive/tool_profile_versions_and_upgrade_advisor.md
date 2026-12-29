@@ -8,7 +8,7 @@ Work on #23884 and #23902 each needed to know which profile gates exist and whet
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/upgrade_advice_structured_like/brain_research.md: needs the gate-vs-advice-vs-linter map to add the 26.0 migration.
+- vault/repositories/galaxy/branches/merged/upgrade_advice_structured_like/brain_research.md: needs the gate-vs-advice-vs-linter map to add the 26.0 migration.
 
 ## Debrief
 

@@ -36,7 +36,7 @@ documents:
   - path: vault/research/Component - Collection Models.md
     why: HDCA / DatasetCollectionElement structure needed to materialize real model objects for collection cases.
     load_when: Building collection model objects in the runner.
-  - path: vault/repositories/galaxy/branches/active/issue_25040_collection_paths_rewrite_26_2/brain_research.md
+  - path: vault/repositories/galaxy/branches/merged/issue_25040_collection_paths_rewrite_26_2/brain_research.md
     why: Pointer set for the tool-facing wrapper accessors (DatasetFilenameWrapper, DatasetCollectionWrapper) and compute-environment hooks that evaluation goes through; includes the embedded-test example of running a tool end to end.
     load_when: Materializing dataset wrappers, metadata and compute environments in the runner.
   - path: vault/research/Component - YAML Tool Runtime.md

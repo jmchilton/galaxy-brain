@@ -12,6 +12,8 @@ pr: 24552
 
 ## Status
 
+[#24552](https://github.com/galaxyproject/galaxy/pull/24552) was closed unmerged 2026-12-09; mvdbeek's alternative [#25190](https://github.com/galaxyproject/galaxy/pull/25190) merged 2026-12-18. John to decide: abandon?
+
 Approved at `a812cad3` on `release_26.2` (`0902830b`) on 2026-10-28 via launch.
 
 PR [#24552](https://github.com/galaxyproject/galaxy/pull/24552) opened 2026-10-28, since out of draft.

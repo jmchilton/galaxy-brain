@@ -8,4 +8,4 @@ No research note covers compat mode, and `projects/architecture/topics/client.md
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/backport_24113_icon_listeners_26_2: why listeners on `FontAwesomeIcon` are lost on 26.2's MODE 2, what a per-component MODE 3 opt-in changes, and how dev's config differs for the merge forward.
+- vault/repositories/galaxy/branches/merged/backport_24113_icon_listeners_26_2: why listeners on `FontAwesomeIcon` are lost on 26.2's MODE 2, what a per-component MODE 3 opt-in changes, and how dev's config differs for the merge forward.

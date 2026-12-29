@@ -2,7 +2,7 @@
 documents:
   - path: vault/projects/galaxy_field_guides/blockers/workbook_blank_rows.md
     why: The plan; reproductions, wanted behavior, and the trailing row and help text hazards.
-  - path: vault/repositories/galaxy/branches/active/workbook_numeric_cells_26_2/index.md
+  - path: vault/repositories/galaxy/branches/merged/workbook_numeric_cells_26_2/index.md
     why: Sibling branch on the same parsers; it owns cell value conversion and leaves the row loops to this branch.
     load_when: Before editing either parser, and when checking the two branches merge.
   - path: vault/projects/galaxy_field_guides/blockers/workbook_numeric_names.md

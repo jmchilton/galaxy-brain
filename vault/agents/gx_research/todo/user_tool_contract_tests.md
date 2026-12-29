@@ -8,4 +8,4 @@ Adding new parameter types (reference_data) to the harness needs knowledge that 
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/reference_data_followups/brain_research.md: needed to run reference_data fixtures through the harness (all load paths and input formats).
+- vault/repositories/galaxy/branches/merged/reference_data_followups/brain_research.md: needed to run reference_data fixtures through the harness (all load paths and input formats).

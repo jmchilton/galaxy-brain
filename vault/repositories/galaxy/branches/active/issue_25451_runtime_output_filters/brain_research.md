@@ -19,7 +19,7 @@ documents:
   - path: vault/repositories/galaxy/issues_incubator/incubating/editor_lists_of_optional_datasets/proposal.md
     why: Companion issue; the editor type for mapped outputs whose filters depend on runtime values (list with null elements) is deferred there.
     load_when: Deciding editor output typing and scope boundaries.
-  - path: vault/repositories/galaxy/branches/active/issue_24476_parsed_output_filters_26_1/implementation_debrief.md
+  - path: vault/repositories/galaxy/branches/merged/issue_24476_parsed_output_filters_26_1/implementation_debrief.md
     why: Exposes parsed output filters as strings for tool-util consumers; a shared check could reuse it, and any change to filter semantics should keep it consistent.
     load_when: If the check is placed in or shared with tool_util.
   - path: vault/research/Component - Collection Tool Execution Semantics.md
