@@ -13,11 +13,15 @@ pr_title: "[26.2] Fix Excel workbook imports failing on numeric sample names"
 
 ## Status
 
-Status: `attention`. Head `3d0c02c5d27`; three of mvdbeek's four review points are fixed, the fourth waits for merge order, and replies are drafted and not posted ([review 1](review_pushback_mvdbeek_1.md)).
+Status: `ready`. Head `60240a743ce`, rebased on the merged #25538; all four of mvdbeek's review points are fixed, and the replies are posted ([review 1](review_pushback_mvdbeek_1.md)).
 
-PR [#25540](https://github.com/galaxyproject/galaxy/pull/25540) open against `release_26.2`, not draft; mvdbeek approved it on 2026-12-28 at `1da1c333ef8`, two commits before this head.
+PR [#25540](https://github.com/galaxyproject/galaxy/pull/25540) open against `release_26.2`, not draft; mvdbeek approved it on 2026-12-28 at `1da1c333ef8` and the approval stands after the rebase.
 
-CI has not been checked at `3d0c02c5d27` yet; at `1da1c333ef8` every red was diagnosed as unrelated, below.
+CI is running on `60240a743ce`; the one red at `3d0c02c5d27` was unrelated, below.
+
+## CI red on `3d0c02c5d27`
+
+- **PR "Test Galaxy packages" 3.15 (run 52359334120): unrelated, new numpy.** All tests passed; mypy then failed on `galaxy/tools/recommendations.py:90` (`no-any-return`), a file this branch doesn't touch. The job installed numpy 2.6.0. The last passing `release_26.2` run (`abc2be3924f`, two hours earlier) installed 2.5.5 with the same mypy. Expect the same red on `60240a743ce`; a rerun won't fix it.
 
 ## CI reds on `1da1c333ef8`
 
@@ -28,7 +32,6 @@ CI has not been checked at `3d0c02c5d27` yet; at `1da1c333ef8` every red was dia
 
 ## Open for John
 
-- **The live PR description is stale on two points**: `NaN` and infinite numbers in text files, and 15-digit floats. The edits are in [pr_description.md](pr_description.md), not on GitHub.
 - **Should an empty optional `int`, `float` or `boolean` cell in a text file read as empty?** The [scope evaluation](scope_evaluation.md) recommends it (one line in `_typed_column_value`, a docstring sentence and a test). It is not on the branch. Today such a cell is `""` and is rejected when the collection is created, the same as on `release_26.2`; the description says so.
 - **Nobody has opened a generated template in Excel, LibreOffice or Google Sheets.** The Text format is asserted on the written workbook only. The PR is open without that check; decide whether the template commit stays if it can't be done before merge.
 - **No GitHub issue exists**, so the description opens with a plain "Fix ..." line and no issue number.
@@ -38,8 +41,8 @@ CI has not been checked at `3d0c02c5d27` yet; at `1da1c333ef8` every red was dia
 
 Implements [workbook_numeric_names](../../../../../projects/galaxy_field_guides/blockers/workbook_numeric_names.md), a blocker for the workbook import field guide.
 
-Sibling branch `workbook_blank_rows_26_2` fixes rows dropped after a blank row from the same base commit, and `workbook_wide_sheets_26_2` is its child. The sibling owns the row loops in both `_load_row_data` functions; this branch owns cell value conversion and does not edit inside those loops. The two are independent PRs on `release_26.2` and merge in either order, with one conflict on a `typing` import line in `lib/galaxy/tools/fetch/workbooks.py` (keep both names). Whichever merges last also corrects the `_load_row_data` annotation there ([review 1](review_pushback_mvdbeek_1.md), point 4). A `0` in the first cell of a row (the identifier of an existing-collection workbook) still ends the sheet until the sibling lands.
+Sibling branch `workbook_blank_rows_26_2` (#25538, merged 2026-12-29) owns the row loops in both `_load_row_data` functions, and `workbook_wide_sheets_26_2` is its child. This branch owns cell value conversion.
 
 Alt: `workbook_numeric_cells_26_2_alt_original_scope` at `ef5e3212105`, described in [alts/original_scope.md](alts/original_scope.md).
 
-`backup_before_polish` in the worktree points at `f92b1ceaa69`, the head before polishing rewrote history.
+`backup_before_polish` in the worktree points at `f92b1ceaa69`, the head before polishing rewrote history. `backup_before_rebase_25538` points at `3d0c02c5d27`, the head before the rebase onto #25538.

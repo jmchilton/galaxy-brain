@@ -1,6 +1,6 @@
 # Open PR and branch queue
 
-Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538, #25540 and #25574 alone on 2026-12-28. Previous 2026-12-26.
+Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538 (merged), #25539, #25540 and #25574 alone on 2026-12-28. Previous 2026-12-26.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
@@ -22,6 +22,7 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538, #25540 and #25574 
 - [`issue_25040_collection_paths_rewrite_26_2`](active/issue_25040_collection_paths_rewrite_26_2/index.md) — Collection and metadata file accessors give tools compute-side paths; nested export layout fix (#25040). [#25049](https://github.com/galaxyproject/galaxy/pull/25049).
 - [`issue_25004_mapped_job_outputs_26_1`](active/issue_25004_mapped_job_outputs_26_1/index.md) — Job Outputs on Dataset Details no longer lists the map-over HDCA as each mapped job's output. [#25067](https://github.com/galaxyproject/galaxy/pull/25067).
 - [`workbook_wide_sheets_26_2`](active/workbook_wide_sheets_26_2/index.md) — Workbook parsing memory follows the filled cells in mapped columns, not rows times sheet width. [#25539](https://github.com/galaxyproject/galaxy/pull/25539).
+- [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read numbers, dates and booleans as text; typed columns match text files. [#25540](https://github.com/galaxyproject/galaxy/pull/25540).
 - [`backport_24113_icon_listeners_26_2`](active/backport_24113_icon_listeners_26_2/index.md) — Fixes dead FontAwesome icon click handlers (backports #24113) and Swap in the paired list builder. [#25552](https://github.com/galaxyproject/galaxy/pull/25552).
 - [`fix_client_a11y_warnings`](active/fix_client_a11y_warnings/index.md) — Fixes the client accessibility failures and console warnings the Storybook stories found. [#25554](https://github.com/galaxyproject/galaxy/pull/25554).
 - [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. [#25559](https://github.com/galaxyproject/galaxy/pull/25559).
@@ -34,8 +35,6 @@ Snapshot: 2026-12-27 (two CWL extractions abandoned); #25538, #25540 and #25574 
 - [`issue_24093_batch_element_labels_26.1`](active/issue_24093_batch_element_labels_26.1/index.md) — Labels every tool-form batch value, including dropped hidden collection elements (#24093). Base `release_26.1`. [#24211](https://github.com/galaxyproject/galaxy/pull/24211). CI reds undiagnosed (stale 2026-10-23 run).
 - [`issue_24173_invocation_selection_urls`](active/issue_24173_invocation_selection_urls/index.md) — Makes invocation step, job and output selections shareable through URLs (#24173). [#24307](https://github.com/galaxyproject/galaxy/pull/24307). Opened by accident; final read-through still pending.
 - [`issue_24722_unversioned_tool_preflight_26_2`](active/issue_24722_unversioned_tool_preflight_26_2/index.md) — Exact-version workflow tool lookups resolve unversioned/short ids at the named version only; safe updates run. [#24742](https://github.com/galaxyproject/galaxy/pull/24742). Took mvdbeek's #98; description stale.
-- [`workbook_blank_rows_26_2`](active/workbook_blank_rows_26_2/index.md) — Workbook import skips blank rows; rows with an identifier but no link fail by row number. [#25538](https://github.com/galaxyproject/galaxy/pull/25538). Review replies drafted, not posted.
-- [`workbook_numeric_cells_26_2`](active/workbook_numeric_cells_26_2/index.md) — Excel workbook imports read numbers, dates and booleans as text; typed columns match text files. [#25540](https://github.com/galaxyproject/galaxy/pull/25540). Review replies drafted, not posted.
 
 ## Draft Galaxy PRs — ready to undraft (`draft_ready`)
 

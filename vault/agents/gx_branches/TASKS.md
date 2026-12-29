@@ -1,20 +1,27 @@
 # Tasks
 
 ```gb-tasks
-- prompt: Review the four review-response commits on workbook_blank_rows_26_2 in the differential review, and post or edit the draft replies in review_pushback_mvdbeek_1.md.
+- prompt: Review the four review-response commits on workbook_blank_rows_26_2 in the differential review.
   agent_dir: gx_branches
   kind: human
   link: https://github.com/galaxyproject/galaxy/pull/25538
   record: galaxy/branches/workbook_blank_rows_26_2
   description: |
-    🙇 mvdbeek's review of #25538: all four points fixed and pushed, replies drafted.
-- prompt: Review the two review-response commits on workbook_numeric_cells_26_2 in the differential review, and post or edit the draft replies in review_pushback_mvdbeek_1.md.
+    🙇 mvdbeek's review of #25538: all four points fixed and pushed, replies posted.
+- prompt: Review the rebase and test removals on workbook_wide_sheets_26_2 in the differential review.
+  agent_dir: gx_branches
+  kind: human
+  link: https://github.com/galaxyproject/galaxy/pull/25539
+  record: galaxy/branches/workbook_wide_sheets_26_2
+  description: |
+    🙇 mvdbeek's review of #25539: memory test and overlapping tests dropped, rebased on the merged #25538, reply posted.
+- prompt: Review the three review-response commits on workbook_numeric_cells_26_2 in the differential review.
   agent_dir: gx_branches
   kind: human
   link: https://github.com/galaxyproject/galaxy/pull/25540
   record: galaxy/branches/workbook_numeric_cells_26_2
   description: |
-    🙇 mvdbeek's review of #25540: three of four points fixed and pushed, one waits for merge order, replies drafted.
+    🙇 mvdbeek's review of #25540: all four points fixed, rebased on the merged #25538 and pushed, replies posted.
 - prompt: De-conflict branch vitest_readability. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/vitest_readability/. Rebase it onto its actual base branch (`parent_branch` when present, otherwise `upstream_base_branch`, per ../_shared/REPOSITORY_BRANCHES.md), reconciling any disagreement with the PR's `baseRefName` first. Resolve mechanical and clear conflicts, and stop and ask me about substantial ones. Force-push with `--force-with-lease` to the `jmchilton` fork, update the SHA in the branch record and queue, and take a `revision` snapshot per ../_shared/PROCESS_DIFFERENTIAL_REVIEW_SNAPSHOT.md.
   agent_dir: gx_branches
   link: https://github.com/galaxyproject/galaxy/pull/24038

@@ -6,7 +6,7 @@ documents:
   - path: vault/projects/galaxy_field_guides/blockers/workbook_blank_rows.md
     why: The sibling fix in the same files; its row loop changes must merge with the cell conversion here.
     load_when: Choosing where to convert, and reviewing for merge conflicts.
-  - path: vault/repositories/galaxy/branches/active/workbook_blank_rows_26_2/index.md
+  - path: vault/repositories/galaxy/branches/merged/workbook_blank_rows_26_2/index.md
     why: Shared base commit and ownership split with the sibling branch (it owns the row loops).
     load_when: Before editing either `_load_row_data`, and before pushing.
   - path: vault/repositories/galaxy/branches/merged/sample_sheet_vue3/marius_followups_2026-10-13.md
