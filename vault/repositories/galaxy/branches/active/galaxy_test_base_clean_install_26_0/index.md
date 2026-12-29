@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: release_26.0
 related_records: galaxy/branches/galaxy_test_base_celery_import_26_0
+pr_title: "[26.0] Declare the packages galaxy-test-base and galaxy-test-selenium import"
 ---
 # Declare the packages galaxy-test-base and galaxy-test-selenium import
 
