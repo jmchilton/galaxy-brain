@@ -1,13 +1,13 @@
 # Tasks
 
 ```gb-tasks
-- prompt: Review the four review-response commits on workbook_blank_rows_26_2 in the differential review, and post or edit the draft replies in review_pushback_mvdbeek_1.md.
+- prompt: Review the four review-response commits on workbook_blank_rows_26_2 in the differential review.
   agent_dir: gx_branches
   kind: human
   link: https://github.com/galaxyproject/galaxy/pull/25538
   record: galaxy/branches/workbook_blank_rows_26_2
   description: |
-    🙇 mvdbeek's review of #25538: all four points fixed and pushed, replies drafted.
+    🙇 mvdbeek's review of #25538: all four points fixed and pushed, replies posted.
 - prompt: Review the two review-response commits on workbook_numeric_cells_26_2 in the differential review, and post or edit the draft replies in review_pushback_mvdbeek_1.md.
   agent_dir: gx_branches
   kind: human

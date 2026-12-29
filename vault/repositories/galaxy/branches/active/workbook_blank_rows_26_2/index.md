@@ -11,11 +11,11 @@ pr_title: "[26.2] Fix workbook import dropping every row after a blank row"
 
 ## Status
 
-Status: `attention`. Head `313259f3ac3`, eight commits on `release_26.2`; all four of mvdbeek's review points are fixed, replies are drafted and not posted ([review 1](review_pushback_mvdbeek_1.md)). Alt: `workbook_blank_rows_26_2_alt_original_scope`.
+Status: `ready`. Head `313259f3ac3`, eight commits on `release_26.2`; all four of mvdbeek's review points are fixed, replies posted 2026-12-28 ([review 1](review_pushback_mvdbeek_1.md)). Alt: `workbook_blank_rows_26_2_alt_original_scope`.
 
 PR [#25538](https://github.com/galaxyproject/galaxy/pull/25538) open, not draft; John approved opening it on 2026-12-26 at `381cb084ddf0c4ea986845e04df1440440120cf6`. mvdbeek approved it on 2026-12-28 at `4ded81ef590`, one commit before this head. No GitHub issue has been filed.
 
-CI has not been checked at `313259f3ac3` yet. On the fork at `381cb084ddf`: 19 runs passed, two skipped (CWL conformance, Test Galaxy packages for Pulsar), and only macOS startup (run 51623531116) is red, diagnosed as unrelated: neither startup job got a macOS runner ("The job was not acquired by Runner of type hosted even after multiple attempts"), so both were cancelled with no steps run, and its client build job passed. Its failed jobs were rerun once on 2026-12-24. Client unit and lint ran at `ea7e4e18537`, whose client tree matches this head.
+PR CI is green at `313259f3ac3` (50 passed, two skipped). On the fork at `381cb084ddf`: 19 runs passed, two skipped (CWL conformance, Test Galaxy packages for Pulsar), and only macOS startup (run 51623531116) is red, diagnosed as unrelated: neither startup job got a macOS runner ("The job was not acquired by Runner of type hosted even after multiple attempts"), so both were cancelled with no steps run, and its client build job passed. Its failed jobs were rerun once on 2026-12-24. Client unit and lint ran at `ea7e4e18537`, whose client tree matches this head.
 
 PR CI at `381cb084ddf`: only "Integration" 3.11 default 1 (run 51974678661) is red, unrelated and on base: `test_pulsar_embedded.py::test_tools` `[cat_default]` and `[collection_nested_default]`, `UnknownParameterTypeError: Unknown Galaxy parameter type file`. Both also failed on `release_26.2` at `97d38313876` and passed on its next two push runs, so they are intermittent. Failed job rerun once on 2026-12-26 at John's request.
 
