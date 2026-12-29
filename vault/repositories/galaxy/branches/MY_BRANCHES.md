@@ -11,7 +11,7 @@ Snapshot: 2026-12-29. Previous 2026-12-26.
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
-- [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786).
+- [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786). Don't merge; close on or after 2027-01-05 (John).
 - [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. [#25559](https://github.com/galaxyproject/galaxy/pull/25559).
 - [`selenium_stories_core`](active/selenium_stories_core/index.md) — Writes Selenium and Playwright screenshots as Markdown, HTML and PDF stories; narrates tours. [#24137](https://github.com/galaxyproject/galaxy/pull/24137).
 

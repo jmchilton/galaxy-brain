@@ -183,15 +183,15 @@
     🙇 Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. Review: nothing blocking; two uploaded-hid edge cases, a `galaxy_url` leading slash, `DriverWrapper` has no `upload_context`.
   status: recommended
   suggested_by: gx_branches/SUGGESTED_TASKS.md#Respond to Review (deferential)
-- prompt: "Respond to mvdbeek's review of galaxyproject/galaxy#24786 (branch issue_24174_invocation_rerun_lineage) per ../_shared/RESPOND_TO_REVIEW.md. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/issue_24174_invocation_rerun_lineage/."
+- prompt: "Close galaxyproject/galaxy#24786 (branch issue_24174_invocation_rerun_lineage). First read any comments or reviews posted after John's 2026-12-29 comment; if someone wants it merged, needs it, or asked John a question, stop and show me instead. Otherwise close it without a comment, keep the fork branch, and move the entry to `branches_need_decision` per ../_shared/MY_BRANCHES_INDEX.md, noting that it waits for a feature that needs rerun lineage."
   agent_dir: gx_branches
   link: https://github.com/galaxyproject/galaxy/pull/24786
   record: galaxy/branches/issue_24174_invocation_rerun_lineage
   profile: Opus (low)
   description: |
-    🙇 Records invocation rerun lineage in the database, API and run forms; no UI display. Review: approved and fine with merging, but thinks the workflow id is enough and the column shouldn't be used.
+    ⏳ Close the invocation rerun lineage PR, a week after John's comment that it won't merge in the abstract.
   status: recommended
-  suggested_by: gx_branches/SUGGESTED_TASKS.md#Respond to Review (deferential)
+  snoozed_until: 2027-01-05
 - prompt: "Respond to davelopez's review of galaxyproject/galaxy#24211 (branch issue_24093_batch_element_labels_26.1) per ../_shared/RESPOND_TO_REVIEW.md. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/issue_24093_batch_element_labels_26.1/."
   agent_dir: gx_branches
   link: https://github.com/galaxyproject/galaxy/pull/24211
