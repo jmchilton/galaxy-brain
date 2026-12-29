@@ -1,0 +1,11 @@
+# Component - Client AG Grid Tables
+
+Cover the Galaxy client's AG Grid tables: the shared `client/src/composables/useAgGrid.ts` wrapper (lazy loading, theme, when it resizes and who supplies the resize function) and each grid built on it (`SampleSheetGrid.vue`, `DisplayCollectionAsSheet.vue`, `PairedOrUnpairedListCollectionCreator.vue`, `FetchGrid.vue`, `RuleGrid.vue`). Say how each sizes its columns and itself (fit to width, auto-size, minimum widths, what happens in a narrow panel), how rows are bound and cell edits get back to component state (validation, value setters, editors and renderers), and which unit and E2E tests and screenshots cover each. Say what differs per supported line: the AG Grid and Vue versions on each release branch and `dev`, and so what conflicts when a client fix is backported or merged forward; mark the AG Grid 36 upgrade as proposed if it hasn't merged. Leave out the `GridList` framework (`client_grids_and_filtering.md`), sample sheet modelling, workbook parsing (`workbook_import.md`) and compat-mode mechanics (`client_vue_compat_mode.md`).
+
+## Why
+
+No note covers these grids; `PR 19305 - Implement Sample Sheets` only lists `SampleSheetGrid.vue` in a file inventory. The facts about sizing, row binding and per-line differences are spread over branch debriefs, and several branches have now worked on this code.
+
+## Requested by
+
+- vault/repositories/galaxy/branches/active/issue_25617_sample_sheet_narrow_26_0/index.md: which grids fit columns with no minimum width on `release_26.0`, how that differs on later lines, and which tests show the grids.
