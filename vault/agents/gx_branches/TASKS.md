@@ -22,6 +22,13 @@
   record: galaxy/branches/workbook_numeric_cells_26_2
   description: |
     🙇 mvdbeek's review of #25540: all four points fixed, rebased on the merged #25538 and pushed, replies posted.
+- prompt: Review the rebase and four review-response commits on selenium_standalone_package in the differential review.
+  agent_dir: gx_branches
+  kind: human
+  link: https://github.com/galaxyproject/galaxy/pull/25559
+  record: galaxy/branches/selenium_standalone_package
+  description: |
+    🙇 mvdbeek's review of #25559: all four points fixed, rebased on dev and pushed, replies posted.
 - prompt: De-conflict branch vitest_readability. BRANCH_DIRECTORY is vault/repositories/galaxy/branches/active/vitest_readability/. Rebase it onto its actual base branch (`parent_branch` when present, otherwise `upstream_base_branch`, per ../_shared/REPOSITORY_BRANCHES.md), reconciling any disagreement with the PR's `baseRefName` first. Resolve mechanical and clear conflicts, and stop and ask me about substantial ones. Force-push with `--force-with-lease` to the `jmchilton` fork, update the SHA in the branch record and queue, and take a `revision` snapshot per ../_shared/PROCESS_DIFFERENTIAL_REVIEW_SNAPSHOT.md.
   agent_dir: gx_branches
   link: https://github.com/galaxyproject/galaxy/pull/24038

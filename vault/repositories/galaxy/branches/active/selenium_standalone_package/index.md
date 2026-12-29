@@ -11,11 +11,11 @@ pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the
 
 ## Status
 
-Head `6cb54696d8d` on `dev`, approved by John 2026-12-27; see [the polish debrief](polish_debrief.md), which has three open questions, and [the hardening debrief](implementation_debrief.md).
+Head `961cb7cc937`, rebased on `dev` 2026-12-29 with four review-response commits on top of the 16 John approved 2026-12-27 at `6cb54696d8d`; see [the polish debrief](polish_debrief.md), whose `DriverWrapper` question is now settled, and [the hardening debrief](implementation_debrief.md).
 
-[#25559](https://github.com/galaxyproject/galaxy/pull/25559) opened 2026-12-27, not draft, on John's launch approval; on 2026-12-29 it conflicts with `dev` and mvdbeek's 2026-12-28 review (nothing blocking) is unanswered. Its Human Review section names the pre-hardening head `bb1add2eeba`; an earlier check found 54 of the 146 hunks at `6cb54696d8d` not in John's recorded review.
+[#25559](https://github.com/galaxyproject/galaxy/pull/25559) is open and mergeable, and every point of mvdbeek's 2026-12-28 review is fixed and answered; its Human Review section still names `bb1add2eeba`.
 
-Fork CI on `6cb54696d8d` passed except macOS startup, where neither test job got a runner (unrelated). The pre-hardening head `fd70665756a` is kept as `selenium_standalone_package_backup_2026_12_27`.
+CI on `961cb7cc937` started with the push on 2026-12-29 and has not been checked.
 
 ## Pull request
 
@@ -30,6 +30,12 @@ John accepted both additions [the scope evaluation](scope_evaluation.md) recomme
 - `c84c52f831c`, the collection-upload hid fix from `galaxy_ui_driver` (`9ba1f01da04` there);
 - `6cb54696d8d`, a "Using it outside the test suite" section in `packages/selenium/README.rst`.
 
+mvdbeek's review (2026-12-28), nothing pushed back on:
+- `08b13d68158`: hids are predicted from the history's `hid_counter`. It comes from `history/current_history_json`; the `api/histories/{id}?keys=hid_counter` he suggested returns `{}`.
+- `bf55fefe4d9`: deferred links are waited on as `deferred`.
+- `bf0181de2d4`: `galaxy_url` keeps the prefix for a path with a leading slash.
+- `961cb7cc937`: `cli.DriverWrapper` has the upload helpers.
+
 ## Scope
 
 Makes `galaxy.selenium` usable outside the test suite:
@@ -42,6 +48,6 @@ Makes `galaxy.selenium` usable outside the test suite:
 - docstrings on methods used outside the tests;
 - `galaxy_url` keeps a path prefix.
 
-Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). `galaxy_ui_driver` is stacked on this branch and needs a restack onto `6cb54696d8d`, dropping its `9ba1f01da04`; the debriefs list what changed under it.
+Pulled out of [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) per [the upstreaming plan](../../../../../projects/playwright/GALAXY_UI_DRIVER_UPSTREAM.md). `galaxy_ui_driver` is stacked on this branch and needs a restack onto `961cb7cc937`, dropping its `9ba1f01da04`; the debriefs list what changed under it.
 
 [#24137](https://github.com/galaxyproject/galaxy/pull/24137) conflicts in `lib/galaxy/selenium/cli.py`, `context.py`, `test/unit/selenium/test_context.py` and `test_has_driver.py`.

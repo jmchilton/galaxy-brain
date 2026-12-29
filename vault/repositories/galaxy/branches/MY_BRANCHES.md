@@ -8,11 +8,11 @@ Snapshot: 2026-12-29. Previous 2026-12-26.
 - [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a nested Galaxy "Page not found", when the GTN isn't proxied. [#25549](https://github.com/galaxyproject/galaxy/pull/25549).
 - [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed or uninstalled from the Tool Shed show in the admin's tool panel without a page reload. [#25550](https://github.com/galaxyproject/galaxy/pull/25550).
 - [`galaxy_test_base_clean_install_26_0`](active/galaxy_test_base_clean_install_26_0/index.md) — `galaxy-test-base` and `galaxy-test-selenium` declare every package they import. Base `release_26.0`. [#25615](https://github.com/galaxyproject/galaxy/pull/25615).
+- [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. [#25559](https://github.com/galaxyproject/galaxy/pull/25559).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
 - [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786). Don't merge; close on or after 2027-01-05 (John).
-- [`selenium_standalone_package`](active/selenium_standalone_package/index.md) — Makes `galaxy.selenium` usable outside the test suite; every UI context can upload. [#25559](https://github.com/galaxyproject/galaxy/pull/25559).
 - [`selenium_stories_core`](active/selenium_stories_core/index.md) — Writes Selenium and Playwright screenshots as Markdown, HTML and PDF stories; narrates tours. [#24137](https://github.com/galaxyproject/galaxy/pull/24137).
 
 - [`issue_24093_batch_element_labels_26.1`](active/issue_24093_batch_element_labels_26.1/index.md) — Labels every tool-form batch value, including dropped hidden collection elements (#24093). Base `release_26.1`. [#24211](https://github.com/galaxyproject/galaxy/pull/24211). CI reds undiagnosed (stale 2026-10-23 run).
