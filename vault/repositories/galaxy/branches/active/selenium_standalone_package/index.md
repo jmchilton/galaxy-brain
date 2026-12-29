@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: dev
-child_branches: galaxy_ui_driver
+child_branches:
+  - galaxy_ui_driver
+  - selenium_upload_history_tests
 pr: 25559
 pr_title: "Let scripts upload and navigate through `galaxy.selenium` without the test framework"
 ---
