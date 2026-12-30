@@ -1,3 +1,9 @@
+---
+related_records:
+  - galaxy/branches/issue_25631_keyboard_wizard_cards
+  - galaxy/branches/issue_25631_keyboard_notebook_cell_26_2
+  - galaxy/branches/issue_25631_keyboard_workflow_editor_26_2
+---
 # galaxy#25631 — Some import, sample sheet, notebook and workflow editor controls need a mouse
 
 [Issue](https://github.com/galaxyproject/galaxy/issues/25631)
