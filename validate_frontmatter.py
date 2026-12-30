@@ -18,6 +18,7 @@ meta_schema.yml, then validates every .md file in the target directory.
 import argparse
 import datetime
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -205,9 +206,27 @@ def validate_file(filepath, schema):
     return validate_data(post.metadata, schema)
 
 
+def _gitignored(directory, paths):
+    """The subset of `paths` git ignores; empty when `directory` isn't in a git repository."""
+    names = {path.relative_to(directory).as_posix(): path for path in paths}
+    result = subprocess.run(
+        ["git", "-C", str(directory), "check-ignore", "-z", "--stdin"],
+        input="\0".join(names),
+        capture_output=True,
+        text=True,
+    )
+    return {names[name] for name in result.stdout.split("\0") if name}
+
+
 def find_md_files(directory):
-    """Yield .md files, skipping hidden dirs, templates/, and SKIP_FILES."""
+    """Yield .md files, skipping hidden dirs, templates/, SKIP_FILES, and gitignored files."""
     directory = Path(directory)
+    candidates = list(_candidate_md_files(directory))
+    ignored = _gitignored(directory, candidates)
+    yield from (path for path in candidates if path not in ignored)
+
+
+def _candidate_md_files(directory):
     for path in sorted(directory.rglob("*.md")):
         parts = path.relative_to(directory).parts
         if any(p.startswith(".") or p in SKIP_DIRS for p in parts):
