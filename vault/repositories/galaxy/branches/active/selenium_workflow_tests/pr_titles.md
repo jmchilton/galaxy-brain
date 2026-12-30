@@ -1,0 +1,4 @@
+- Add workflow browser tests (publish, Report tab, card Download, editor edits) and wait for the editor's save
+- Test publishing, the invocation Report tab and two editor edits in the browser; wait for saves instead of sleeping
+- Workflow E2E tests: open by name, publish, Report tab, Download link, hide output, runtime parameter
+- Replace the workflow editor tests' save sleeps with a wait, and add eight workflow E2E tests
