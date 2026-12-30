@@ -1,0 +1,24 @@
+---
+upstream_base_branch: release_26.2
+related_records:
+  - galaxy/issues/25633
+  - galaxy/branches/selenium_paired_list_swapped_26_2
+  - galaxy/branches/issue_25617_sample_sheet_narrow_26_0
+---
+# Show a pair's dataset names in a narrow paired list builder
+
+- [Issue #25633](https://github.com/galaxyproject/galaxy/issues/25633)
+- [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:issue_25633_paired_names_narrow_26_2?expand=1)
+- [View on GitHub](https://github.com/jmchilton/galaxy/tree/issue_25633_paired_names_narrow_26_2)
+
+## Status
+
+Being implemented by `gx_workhorse`.
+
+No PR.
+
+No CI yet.
+
+## Decisions
+
+- Target `release_26.2`: the pair cell's buttons (#25552) and `test_build_paired_list_swapped` start there, and the cell and builder differ a lot on older releases.
