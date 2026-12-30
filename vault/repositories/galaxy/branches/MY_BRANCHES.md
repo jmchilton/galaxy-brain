@@ -9,6 +9,7 @@ Snapshot: 2026-12-29. Previous 2026-12-26.
 - [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed or uninstalled from the Tool Shed show in the admin's tool panel without a page reload. [#25550](https://github.com/galaxyproject/galaxy/pull/25550).
 - [`galaxy_test_base_clean_install_26_0`](active/galaxy_test_base_clean_install_26_0/index.md) — `galaxy-test-base` and `galaxy-test-selenium` declare every package they import. Base `release_26.0`. [#25615](https://github.com/galaxyproject/galaxy/pull/25615).
 - [`selenium_stories_core`](active/selenium_stories_core/index.md) — Writes Selenium and Playwright screenshots as Markdown, HTML and PDF stories; narrates tours. [#24137](https://github.com/galaxyproject/galaxy/pull/24137).
+- [`selenium_workflow_tests`](active/selenium_workflow_tests/index.md) — Workflow E2E tests (open by name, publish, invocation Report tab, card Download, editor edits) and a save wait. [#25627](https://github.com/galaxyproject/galaxy/pull/25627).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
@@ -82,7 +83,6 @@ None yet.
 - [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).
-- [`selenium_workflow_tests`](active/selenium_workflow_tests/index.md) — Workflow E2E tests (open by name, publish, invocation Report tab, card Download, editor edits) and a save wait. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_workflow_tests?expand=1).
 
 - [`invocation_graph_embedded_outputs`](active/invocation_graph_embedded_outputs/index.md) — Stage 3: steps can star a preferred output; with Embed Outputs on, a step is drawn as it and the layout grows. [Open PR](https://github.com/jmchilton/galaxy/compare/invocation_graph_embedded_workflow_outputs...invocation_graph_embedded_outputs?expand=1).
 - [`invocation_graph_embedded_workflow_outputs`](active/invocation_graph_embedded_workflow_outputs/index.md) — Stage 2: Embed Outputs shows workflow outputs as cards beside their steps, nudging steps right. [Open PR](https://github.com/jmchilton/galaxy/compare/invocation_graph_output_previews...invocation_graph_embedded_workflow_outputs?expand=1).

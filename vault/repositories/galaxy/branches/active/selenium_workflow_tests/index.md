@@ -1,16 +1,18 @@
 ---
 upstream_base_branch: dev
+pr: 25627
+pr_title: "Add workflow browser tests (publish, Report tab, card Download, editor edits) and wait for the editor's save"
 ---
 # Workflow UI tests
 
-- [Open PR](https://github.com/jmchilton/galaxy/compare/dev...jmchilton:galaxy:selenium_workflow_tests?expand=1)
+- [PR #25627](https://github.com/galaxyproject/galaxy/pull/25627)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/selenium_workflow_tests)
 
 ## Status
 
-Polished and ready for John's final review: 17 commits on `dev` at `bdcf3575aba`, head `ac9c1ee3515` on the `jmchilton` remote. See [`polish_debrief.md`](polish_debrief.md), [`pr_description.md`](pr_description.md), [`pr_titles.md`](pr_titles.md), [`pr_tags.md`](pr_tags.md) and [`pr_checklist.md`](pr_checklist.md).
+Approved by John 2026-12-30 (PR-open launch) at `ac9c1ee3515`: 17 commits on the `jmchilton` remote. See [`polish_debrief.md`](polish_debrief.md) and [`pr_description.md`](pr_description.md).
 
-No PR.
+[#25627](https://github.com/galaxyproject/galaxy/pull/25627) is open against `dev`, out of draft.
 
 Fork CI on `ac9c1ee3515` is green apart from macOS startup, which gets no runner on the fork; a manually dispatched [Selenium tests run](https://github.com/jmchilton/galaxy/actions/runs/52727231952) passed everything in the changed files, with two failures in files the branch does not touch.
 
