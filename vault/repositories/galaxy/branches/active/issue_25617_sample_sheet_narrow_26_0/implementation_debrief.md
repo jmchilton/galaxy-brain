@@ -1,6 +1,8 @@
 # Implementation debrief
 
-STATUS: BLOCKED on a scope decision. The branch works and is sound as it is: nine commits on `release_26.0`, head `5ec731861ff`, pushed.
+STATUS: BLOCKED on a scope decision. The branch works and is sound as it is: ten commits on `release_26.0`, head `29241de4bf3`, pushed.
+
+Revised on 2026-12-30: John asked for the numbered steps' overflow to be fixed. The previous debrief and screenshots are in `earlier_drafts/2/`.
 
 ## Decide
 
@@ -17,20 +19,34 @@ The branch makes the sample sheet wizard's three workbook cards wrap in a narrow
 In an 800 px window with the history panel open:
 
 - The paste box is as wide as its step, and table columns stop shrinking at 125 px and scroll sideways. The column limit applies to all four grids that fit their columns.
-- Numbered steps wrap, in all seven wizards.
+- Numbered steps wrap, in all seven wizards. New in this revision: a label wraps too when its step is wider than the wizard, as it is around 1000 px with the tool and history panels both open.
 - The sample sheet wizard's source cards, workbook cards and table options fit and are readable.
 
 At every width, the paste box fills its step and gets the border it was meant to have. A collection name shown without the type and reference menus is at most 400 px wide.
 
 The wizard's step numbers, next, back and submit now share one list of the steps that apply, instead of each working out which to skip. Unit tests for that pass before and after the change.
 
-## Checks at `5ec731861ff`
+## Limit at 800 px
 
-- `test_sample_sheet_wizard.py`: 2 passed on Playwright, 2 on Selenium. With 26.0's client code the baseline test passes and the narrow one fails.
-- Client unit tests for the wizards, grids and exports: 153 passed. Type check, eslint, prettier, `make format` and mypy are clean.
-- CI is running on the fork and hasn't been looked at.
+With both side panels open at 800 px the center column is 111 px wide, and the padding around the numbered steps uses all of it. The steps stick out less than before but don't fit. The workflow header and Run button are cut off there too, so this needs a page layout change, not a wizard one.
+
+## Checks at `29241de4bf3`
+
+- `test_sample_sheet_wizard.py`: 3 passed on Playwright, 3 on Selenium. The new `test_steps_fit_between_side_panels` (1010 px) fails in both without this revision's CSS. After its width went from 980 to 1010 px, only that test was rerun on Playwright.
+- In a trial of the same CSS, no step moved at 1280 px.
+- The five wizard navigation unit tests, eslint and prettier on `GenericWizard.vue`, and black, isort and ruff on the test pass. mypy passed before the width change.
+- At `5ec731861ff`, before this revision: 153 client unit tests, the client type check and `make format`. Not rerun.
+- CI on the fork: at `5ec731861ff` 23 workflows passed, including Playwright and Selenium; macOS startup is marked failed, because its two startup jobs were cancelled after 40 and 49 minutes; the cause is unknown. CI for `29241de4bf3` was queued.
+
+## Review of this revision
+
+[Review](subagents/normal_review_revision.md): no blocking defects. It also covered the navigation cleanup and the workbook card rule, which hadn't been reviewed.
+
+It calculated from the CSS that two things still stick out at 980 px with both panels open: the workbook cards (at least 8 px a side, from the 160 px minimum) and the type and reference menus (a few pixels). Both were worse before the branch. If the shared card rule is added, let the cards shrink below their minimum when alone on a row.
 
 ## Hardening, second round
+
+Run at `5ec731861ff`; not repeated for this revision.
 
 The first round is in `earlier_drafts/1/`.
 
@@ -41,7 +57,7 @@ The first round is in `earlier_drafts/1/`.
 | [Codex](codex_review.md) | Six findings; the squeezed workbook cards were fixed |
 | [Maintainability review](thermo_nuclear_review.md) | Navigation cleanup done; three left, with reasons |
 | [Scope evaluation](scope_evaluation.md) | Add the shared card rule; see above |
-| [Screenshots](screenshot_debrief.md) | Five from the narrow test |
+| [Screenshots](screenshot_debrief.md) | Six, retaken for this revision |
 | Refactor baseline | Not run. The refactors already come before the changes that need them |
 | Performance | Doesn't apply |
 
@@ -49,7 +65,7 @@ If the rule is added, the reviews of the paste box, grids, steps and navigation 
 
 ## Not checked
 
-- The wizard navigation cleanup and the workbook card rule came out of reviews and haven't been reviewed themselves.
+- The other six wizards' numbered steps in Galaxy with both panels open. Their labels were only tried in the sample sheet wizard, in the trial.
 - The upload wizard's paste box, `DisplayCollectionAsSheet` and `FetchGrid` in a browser.
 - The sample sheet wizard's auto-pairing step, which only paired sheets show.
 
@@ -66,18 +82,10 @@ If the rule is added, the reviews of the paste box, grids, steps and navigation 
 ## Snapshot
 
 ```
-created .../differential-review/snapshots/20261229T220308Z-hardening-5ec731861ff4.json
-  hardening @ 5ec731861ff4 vs origin/release_26.0 (merge-base b602df5b5dcb)
-  since 20261229T203456Z-implementation-5c93e0476f53:
-    commits: 0 same, 0 rebased, 1 changed, 8 new, 1 dropped
-    hunks:   7 carried, 2 changed, 33 new, 3 dropped
-    new     d32046e2e1a6 Baseline tests for the layout of the pasted sample sheet form
-    new     a30df802171d Baseline tests for navigating a wizard with skipped steps
-    new     44b5ec994db4 Add set_window_size to the browser drivers
-    changed dcd21bc7c200 Make fitting columns to the grid the default in useAgGrid (1 differing hunk)
-    new     921680934bf1 Keep the pasted sample sheet form readable in narrow windows
-    new     0959f16fa481 fix(client): compile SCSS in collection wizard style blocks
-    new     e8dcf0f6f4f3 Derive a wizard's navigation from the steps that apply
-    new     510a8c20b2bd Wrap a wizard's numbered steps when they don't fit on one row
-    new     5ec731861ff4 Fit the sample sheet wizard's cards and options in narrow windows
+created .../differential-review/snapshots/20261230T183504Z-revision-29241de4bf33.json
+  revision @ 29241de4bf33 vs origin/release_26.0 (merge-base b602df5b5dcb)
+  since 20261229T220308Z-hardening-5ec731861ff4:
+    commits: 9 same, 0 rebased, 0 changed, 1 new, 0 dropped
+    hunks:   38 carried, 4 changed, 1 new, 0 dropped
+    new     29241de4bf33 Wrap a wizard step's label when the step is wider than the wizard
 ```

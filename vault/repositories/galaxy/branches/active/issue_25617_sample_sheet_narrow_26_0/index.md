@@ -10,7 +10,7 @@ related_records: galaxy/issues/25617
 
 ## Status
 
-Re-scoped and re-hardened at `5ec731861ff`; BLOCKED on a scope decision (see [implementation_debrief.md](implementation_debrief.md)).
+Re-scoped and re-hardened at `5ec731861ff`, then revised at `29241de4bf3` so step labels wrap; BLOCKED on a scope decision (see [implementation_debrief.md](implementation_debrief.md)).
 
 No PR yet.
 
