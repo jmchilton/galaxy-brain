@@ -8,7 +8,7 @@ upstream_base_branch: dev
 
 ## Status
 
-READY for review: implemented, re-scoped twice and hardened. Head `34860e93198`, twenty commits on `dev`. See the [implementation debrief](implementation_debrief.md).
+Polishing: implemented, re-scoped twice and hardened. Head `34860e93198`, twenty commits on `dev`. See the [implementation debrief](implementation_debrief.md).
 
 No PR.
 
