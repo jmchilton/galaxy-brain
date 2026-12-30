@@ -50,6 +50,11 @@ and red without each fix. Queued in `MY_BRANCHES.md`; no PRs yet.
 
 - **7i moved to step 4.** On 26.2 the list search opens `X: Y`, `X:Y` and `tag:Y` titles without
   it (dev's `filtering.ts` is the same); it only works around test.galaxyproject.org's older client.
+  **Corrected 2026-12-30:** that holds only when the card is picked before the search matters, as
+  with a full title that is the user's only workflow. Otherwise dev's workflow list reads `X:` as
+  an unknown filter and shows "Invalid filters in query" instead of cards. 7i went up in
+  [`selenium_workflow_tests`](../../repositories/galaxy/branches/active/selenium_workflow_tests/index.md)
+  with `test_open_by_part_of_name_with_colon`, red on dev and green with it.
 - **Follow-up.** `workflow_run_setup_inputs` drops `type: File` inputs, so existing
   `workflow_run_specify_inputs` callers select nothing and pass on the form's preselected dataset.
 
