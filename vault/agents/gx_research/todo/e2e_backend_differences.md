@@ -9,3 +9,4 @@ The note says `SmartTarget` methods work identically on both backends, and its i
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/selenium_paired_list_swapped_26_2/index.md: why a row element can be visible to one backend and not the other, and how to confirm a fix under Selenium.
+- vault/repositories/galaxy/branches/active/selenium_tool_form_tests/: the form filler needs to know what `clear()` and `send_keys` do on each backend; Playwright clearing an empty multiselect search box dropped the last selected dataset.
