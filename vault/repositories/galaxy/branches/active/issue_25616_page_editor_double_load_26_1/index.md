@@ -15,4 +15,4 @@ Implemented, reviewed and pushed at `a6938e8b179`. Ready for John's review; see 
 
 No PR.
 
-CI is running on the fork.
+Fork CI passed at `a6938e8b179`, including Selenium and Playwright. Only macOS startup failed: no macOS runner was ever assigned, as on other branches that day.

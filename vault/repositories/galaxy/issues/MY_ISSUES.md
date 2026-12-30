@@ -15,6 +15,7 @@ GitHub state last refreshed: 2026-10-27. Every open issue below is assigned to j
 
 ## In motion (`wip`)
 
+- [#25633](https://github.com/galaxyproject/galaxy/issues/25633) — paired list builder hides both dataset names of a pair in a narrow grid; branch `issue_25633_paired_names_narrow_26_2`. [notes](wip/25633/index.md)
 - [#25616](https://github.com/galaxyproject/galaxy/issues/25616) — text typed right after opening a notebook or report editor is erased; branch `issue_25616_page_editor_double_load_26_1`. [notes](wip/25616/index.md)
 - [#25451](https://github.com/galaxyproject/galaxy/issues/25451) — editor and map-over decide runtime-dependent output filters too early; branch `issue_25451_runtime_output_filters`, stacked on #25260. [notes](wip/25451/index.md)
 - [#24601](https://github.com/galaxyproject/galaxy/issues/24601) — list wizard open cleared history selection, lost on leave; folded into PR #24487 (`issue_24469_collection_build_reset_selection_25.1`). [notes](wip/24601/index.md)

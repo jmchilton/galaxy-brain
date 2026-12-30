@@ -1,0 +1,4 @@
+- [26.2] Fix `test_build_paired_list_swapped` under Selenium
+- [26.2] Fix the paired list swap test under Selenium and fail it under Playwright when names are clipped
+- [26.2] Close the Upload panel in the paired list swap test so Selenium can see the pair's names
+- [26.2] Paired list swap test: pass under Selenium, catch clipped names under Playwright
