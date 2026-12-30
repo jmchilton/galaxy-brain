@@ -4,6 +4,7 @@ Snapshot: 2026-12-29. Previous 2026-12-26.
 
 ## Open Galaxy PRs — ready from our side (`ready`)
 
+- [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Adds Storybook with browser tests and accessibility checks to the client, with two example components. [#25629](https://github.com/galaxyproject/galaxy/pull/25629).
 - [`issue_20900_invocation_validation`](active/issue_20900_invocation_validation/index.md) — Rejects invalid workflow run requests, batch entries and landing requests before creating any history (#20900). [#25546](https://github.com/galaxyproject/galaxy/pull/25546).
 - [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a nested Galaxy "Page not found", when the GTN isn't proxied. [#25549](https://github.com/galaxyproject/galaxy/pull/25549).
 - [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed or uninstalled from the Tool Shed show in the admin's tool panel without a page reload. [#25550](https://github.com/galaxyproject/galaxy/pull/25550).
@@ -80,7 +81,6 @@ None yet.
 
 - [`conditional_subworkflow_map_over_26_2`](active/conditional_subworkflow_map_over_26_2/index.md) — Conditional subworkflows mapped over collections run and skip the right datasets. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:conditional_subworkflow_map_over_26_2?expand=1).
 - [`unlinked_map_over_identifiers_26_2`](active/unlinked_map_over_identifiers_26_2/index.md) — Files outputs of unlinked map-overs (tool API) under the right identifiers. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:unlinked_map_over_identifiers_26_2?expand=1).
-- [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Client test guidance, Storybook stories/plays/a11y infra, two examples and blocking browser CI. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
 - [`issue_24532_user_deletion_refusal_25.1`](active/issue_24532_user_deletion_refusal_25.1/index.md) — Delete Account modal explains a config-refused self-deletion and stays open on failure (#24532). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:issue_24532_user_deletion_refusal_25.1?expand=1).
 

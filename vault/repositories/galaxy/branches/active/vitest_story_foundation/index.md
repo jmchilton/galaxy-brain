@@ -1,16 +1,18 @@
 ---
 upstream_base_branch: dev
+pr: 25629
+pr_title: Add Storybook so client tests can be watched and checked for accessibility
 ---
 # Client test readability and Storybook foundation
 
-- [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:vitest_story_foundation?expand=1) 
+- [PR #25629](https://github.com/galaxyproject/galaxy/pull/25629)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/vitest_story_foundation)
 
 ## Status
 
-Polished (2026-12-27) and rebased onto `dev` at `cc3e7d0f266` (2026-12-29); John says he has reviewed it on GitHub (2026-12-30), and how to record that is open.
+Status: `ready` (2026-12-30) — polished, rebased onto `dev` at `cc3e7d0f266`, and reviewed by John.
 
-No PR yet; John will say when to open one.
+[#25629](https://github.com/galaxyproject/galaxy/pull/25629) opened 2026-12-30 against `dev`, not a draft.
 
 Fork CI on `cc3e7d0f266`: client jobs pass; the reds are unrelated (bio.tools lookup, default data location, the fork's old `master`, cancelled macOS).
 
@@ -37,7 +39,7 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 
 - 2026-12-27 John: the switch accessibility fix goes into its own bug-fix branch, and this branch is rebased onto that.
 
-- 2026-12-30 John: reviewed this branch on GitHub, not in the differential review, so `human_review.md` still names `e27f0e5bdf1`. The commit he reviewed is unconfirmed; `cc3e7d0f266` was the pushed head.
+- 2026-12-30 John: reviewed this branch on GitHub, not in the differential review. At his request `human_review.md` was written by hand, for the pushed head `cc3e7d0f266`. Then he asked for the PR to be opened.
 
 - 2026-12-30 John: the PR description argues for the whole Storybook effort from the start, with the slides, and concedes that this branch converts only a few tests and that the full value shows in #24300.
 

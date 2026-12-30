@@ -1,1 +1,1 @@
-John (the human) has reviewed all diffs using [John's Galaxy Brain Differential Review](https://galaxy-brain.jmchilton.net/factory/differential-review/) at sha1 e27f0e5bdf1eea43582721e56e11de133e5b96e7.
+John (the human) has reviewed all diffs on GitHub at sha1 cc3e7d0f2664e4ada91b51be45af0c95701501e7.
