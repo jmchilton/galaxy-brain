@@ -9,3 +9,4 @@ No note covers these grids; `PR 19305 - Implement Sample Sheets` only lists `Sam
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/issue_25617_sample_sheet_narrow_26_0/index.md: which grids fit columns with no minimum width on `release_26.0`, how that differs on later lines, and which tests show the grids.
+- vault/repositories/galaxy/branches/active/selenium_paired_list_swapped_26_2/index.md: how the paired list builder's grid sizes its `Dataset(s)` column and pair cell at the E2E window size, orders its rows in the DOM, and redraws them after pairing.
