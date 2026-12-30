@@ -9,11 +9,11 @@ related_records: galaxy/issues_incubator/paired_builder_pair_names_clipped
 
 ## Status
 
-Implemented and hardened at `a8c72a684a1`, READY for review: three commits on the `jmchilton` remote ([implementation_debrief.md](implementation_debrief.md)).
+Polished at `ee5ddeca065`, waiting for John's final review: three commits on the `jmchilton` remote ([polish_debrief.md](polish_debrief.md)).
 
-No PR.
+No PR. Ready to open from [pr_description.md](pr_description.md), with [pr_titles.md](pr_titles.md) and [pr_tags.md](pr_tags.md).
 
-The fork's Selenium tests pass the swap test with the first commit; the run on the final head, [52838211294](https://github.com/jmchilton/galaxy/actions/runs/52838211294), is pending.
+Fork CI on `ee5ddeca065` is greenish: Selenium tests ([52843439163](https://github.com/jmchilton/galaxy/actions/runs/52843439163)), Playwright and Unit tests pass, and the reds are diagnosed as unrelated in [polish_debrief.md](polish_debrief.md).
 
 ## Decisions
 

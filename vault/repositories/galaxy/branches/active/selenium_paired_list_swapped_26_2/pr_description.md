@@ -22,9 +22,9 @@ What changes:
 Checked with:
 
 - **The failure on the base.** A [run of the Selenium workflow on `release_26.2`](https://github.com/jmchilton/galaxy/actions/runs/52807733946) has this test as its only failure (1 failed, 266 passed in its half; the other half passed).
-- **The fix alone.** A [Selenium run on the first commit](https://github.com/jmchilton/galaxy/actions/runs/52814383871) passes the swap test and every other test in the file.
-- **Both backends locally.** All 13 tests in `test_collection_builders.py` pass under Selenium and under Playwright.
-- **The new assertion fails when it should.** With the swap test's close call removed, both backends fail with the message above.
+- **Selenium with this branch.** The same workflow [run on this branch](https://github.com/jmchilton/galaxy/actions/runs/52843439163) passes in full, the swap test included.
+- **Playwright with this branch.** The [Playwright run](https://github.com/jmchilton/galaxy/actions/runs/52843441806) on the same commit passes.
+- **The new assertion fails when it should.** Run locally with the swap test's close call removed, both backends fail with the message above.
 - **The check itself.** `TestClipping` in `test/unit/selenium/test_has_driver.py` runs it against a fixture page of nine layouts on the Selenium, Playwright and proxied Selenium drivers.
 
 <details><summary>Why the names are hidden, in numbers</summary>
