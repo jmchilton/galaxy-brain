@@ -8,9 +8,9 @@ upstream_base_branch: dev
 
 ## Status
 
-Polished (2026-12-27) and rebased onto `dev` at `cc3e7d0f266` (2026-12-29), ready for John's final review; his recorded review covers the November head `e27f0e5bdf1`.
+Polished (2026-12-27) and rebased onto `dev` at `cc3e7d0f266` (2026-12-29); John says he has reviewed it on GitHub (2026-12-30), and how to record that is open.
 
-No PR yet; John (2026-12-26) wants the refreshed branch first and will say when to open one.
+No PR yet; John will say when to open one.
 
 Fork CI on `cc3e7d0f266`: client jobs pass; the reds are unrelated (bio.tools lookup, default data location, the fork's old `master`, cancelled macOS).
 
@@ -36,6 +36,10 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 - 2026-12-26 John: rebase, harden and polish this branch without opening a PR; then rebase `vitest_readability` onto it and `vitest_story_play` onto that.
 
 - 2026-12-27 John: the switch accessibility fix goes into its own bug-fix branch, and this branch is rebased onto that.
+
+- 2026-12-30 John: reviewed this branch on GitHub, not in the differential review, so `human_review.md` still names `e27f0e5bdf1`. The commit he reviewed is unconfirmed; `cc3e7d0f266` was the pushed head.
+
+- 2026-12-30 John: the PR description argues for the whole Storybook effort from the start, with the slides, and concedes that this branch converts only a few tests and that the full value shows in #24300.
 
 ## Rebased onto dev — 2026-12-29
 

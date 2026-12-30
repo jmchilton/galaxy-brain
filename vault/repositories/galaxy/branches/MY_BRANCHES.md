@@ -19,11 +19,12 @@ Snapshot: 2026-12-29. Previous 2026-12-26.
 ## Draft Galaxy PRs — ready to undraft (`draft_ready`)
 
 - [`vitest_readability`](active/vitest_readability/index.md) — Rewrites client tests for readability, shared fixtures and stronger assertions. [#24038](https://github.com/galaxyproject/galaxy/pull/24038).
+- [`vitest_story_play`](active/vitest_story_play/index.md) — Storybook stories, browser plays and accessibility checks for richer client-test review. [#24300](https://github.com/galaxyproject/galaxy/pull/24300). Keep draft RFC per John.
 - [`extract_next_followups`](active/extract_next_followups/index.md) — Fixes notebook-to-workflow extraction, report references and editor behavior after #22860. Base `release_26.2`. [#24225](https://github.com/galaxyproject/galaxy/pull/24225). Draft [WIP] by John's request: up early while they review it in detail.
 
 ## Draft Galaxy PRs — waiting for CI (`ci_wait`)
 
-- [`vitest_story_play`](active/vitest_story_play/index.md) — Storybook stories, browser plays and accessibility checks for richer client-test review. [#24300](https://github.com/galaxyproject/galaxy/pull/24300). Keep draft RFC per John.
+None yet.
 
 ## Draft Galaxy PRs — needs author work (`author_work`)
 

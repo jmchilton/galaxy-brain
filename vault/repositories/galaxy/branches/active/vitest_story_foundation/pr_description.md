@@ -1,10 +1,24 @@
-Groundwork for 🔀 #24300 - add Storybook to the client, so a reviewer can see what a component test does instead of picturing it from the code.
+Groundwork for 🔀 #24300 - make client tests something a reviewer can watch, instead of a screen to picture from the code.
+
+[Slides: client testing and review time](https://jmchilton.net/slides/client-testing/#/4)
 
 ![Storybook playing a history export test: the wizard on its last step, with each click and check listed below it](screenshots/storybook-wizard-play.png)
 
-This is a client test in Storybook, a page you run locally that shows components on their own, with mocked API responses and no Galaxy server. Each entry on the left is a *story*: one component in one state, often with a test that clicks through it. Each line under **Interactions** is a step you can click to see the wizard as it was at that point. CI runs the same stories in Chromium and checks them for accessibility.
+This is a client test. It runs in Storybook, a page you start locally that shows components on their own, with mocked API responses and no Galaxy server. Each entry on the left is a *story*: one component in one state, often with a test that clicks through it. Each line under **Interactions** is a step you can click to see the wizard as it was at that point. CI runs the same stories in Chromium and checks them for accessibility.
 
-Without it, a reviewer has to picture those screens from the code. Here is another of the wizard's tests, before and after:
+***This pull request moves only 20 tests onto stories, for two components, and that alone wouldn't justify adding Storybook.*** It is the smallest piece that can be reviewed and merged on its own. The full value shows in #24300, which does the same for 100 story files.
+
+## Our client tests are too much work to review
+
+Small client fixes arrive with much larger tests. #23995 stopped unnecessary datatype requests and #24141 spaced out API retries. Each changed about three times as many lines of tests as of client code. Before judging the fix, a reviewer has to rebuild the screen in their head from API fixtures, store setup, mocks and timing helpers.
+
+Some of that setup exists only because unit tests don't run in a browser. #23910 changed one CSS selector so a popover would stop overflowing. Its 50-line test reads the Vue file, compiles the styles, injects them and checks a width. A reviewer has to understand all of that, and still can't see whether the popover fits.
+
+Agents make this worse. They write long tests quickly, and a person still has to read every one. Shared fixtures and helpers shorten the reading—that is what #24038 does—but they don't show anyone the screen.
+
+## A story shows the reviewer the screen
+
+Here is another of the wizard's tests, before and after:
 
 ```ts
 // before
@@ -37,23 +51,34 @@ export const PrefersUserZenodo: Story = {
 };
 ```
 
-The old test passed even if no Zenodo card was shown. The new one fails unless the name is visible on the page. Ten of the wizard's 14 old tests skipped a click or a check like this when an element was missing.
+The old test passed even if no Zenodo card was shown. The new one fails unless the name is visible on the page. Ten of the wizard's 14 old tests skipped a click or a check like this when an element was missing. The wizard's tests went from 474 lines to 194, stories included.
 
-***Everything those 14 tests checked is still checked, except two markup details:*** an input's CSS class, and the attribute that the Selenium export tests use to pick a format. The tests went from 474 lines to 194, stories included.
-
-***No product code changes, and merging this doesn't commit Galaxy to the 600-file conversion in #24300.*** Existing tests can stay as they are.
+***Everything those 14 tests checked is still checked, except two markup details:*** an input's CSS class, and the attribute that the Selenium export tests use to pick a format.
 
 ***Stories don't replace the Selenium and Playwright tests, which run against a real Galaxy server.*** Unit tests remain the place for logic and for anything a user can't see.
 
-## What you get
+## The full value is in #24300
 
-| Command, from `client/` | What it does |
-| --- | --- |
-| `pnpm storybook` | Browse the stories and replay their tests on your machine; there is no hosted copy |
-| `pnpm test:browser` | Run every story in Chromium, as CI does |
-| `pnpm test` | Unit tests only, as before |
+https://github.com/user-attachments/assets/4f4e55c9-bc1e-4555-8a96-87fb65d47b4d
 
-To try it from a Galaxy clone, with no Galaxy server to start:
+| | This pull request | #24300 |
+| --- | ---: | ---: |
+| Story files | 2 | 100 |
+| Stories | 10 | 593 |
+| Browser test time in CI | about 10 seconds | 1 min 43 s |
+| Accessibility exceptions | 0 | 0 |
+
+At that size the stories find problems in Galaxy itself. In December, 131 of 591 failed the accessibility and console checks used here. Nearly all of the causes were in the client, and #25547 and #25554 fixed them. Using Galaxy's real error responses also showed that a refused account deletion never explains why (#24532, still open).
+
+They also catch mistakes the old tests missed. We broke `ScrollList` on purpose so that it loaded the first page over and over. Its old unit test still passed, and the stories failed. #24300 has more of these examples.
+
+Nobody has measured how much review time this saves. The case is that a reviewer can now look.
+
+***No product code changes here, and merging this doesn't commit Galaxy to the 600-file conversion in #24300.*** Existing tests can stay as they are.
+
+## Try it
+
+From a Galaxy clone, with no Galaxy server to start:
 
 ```sh
 git fetch https://github.com/jmchilton/galaxy.git vitest_story_foundation
@@ -63,11 +88,19 @@ pnpm install
 pnpm storybook
 ```
 
-Then open [this wizard test](http://localhost:6006/?path=/story/history-export-historyexportwizard--suggests-remote-file-name), select the **Interactions** tab, and click any step to see the wizard at that moment.
+Then open [this wizard test](http://localhost:6006/?path=/story/history-export-historyexportwizard--suggests-remote-file-name), select the **Interactions** tab, and click any step to see the wizard at that moment. To browse all 593 stories, fetch `vitest_story_play` instead.
 
-A story fails when it doesn't render, a step fails, or it makes a Galaxy API request that nothing mocks. It also fails on console warnings and errors, as unit tests do, and when axe finds a WCAG 2.2 AA or best-practice problem in its final state. No screenshots are compared. Two components are converted as examples: `GDropdownItem` and `HistoryExportWizard`.
+| Command, from `client/` | What it does |
+| --- | --- |
+| `pnpm storybook` | Browse the stories and replay their tests on your machine (there is no hosted copy) |
+| `pnpm test:browser` | Run every story in Chromium, as CI does |
+| `pnpm test` | Unit tests only, as before |
 
-***The browser tests block CI from the start.*** In two runs on my fork they took 20 to 30 seconds, including installing Chromium, next to 6 to 8 minutes for the unit tests. The 585 stories in #24300 took 2.5 minutes. The step is six lines in `client-unit.yaml`, so it is easy to turn off if it proves flaky.
+## What makes a story fail
+
+A story fails when it doesn't render, a step fails, or it makes a Galaxy API request that nothing mocks. It also fails on console warnings and errors, as unit tests do, and when axe finds a WCAG 2.2 AA or best-practice problem in its final state. No screenshots are compared.
+
+***The browser tests block CI from the start.*** The stories took 8 to 13 seconds in three runs on my fork, next to 7 to 11 minutes for the unit tests. Installing Chromium first took under 30 seconds in two of those runs and 6 minutes in the third. The step is six lines in `client-unit.yaml`, so it is easy to turn off if it proves flaky.
 
 <details><summary>How to read the commits</summary>
 
@@ -97,13 +130,14 @@ Risks are minimal while only two components use it, but going back gets harder a
 - Tests that moved into stories would have to be rewritten if Galaxy dropped Storybook.
 - Developers have to learn a second way to write client tests.
 - A new blocking CI step can turn a pull request red for an accessibility problem or a console warning. Marking a story `todo` while its component is fixed hides every accessibility problem in that story, not only the known one.
-- Accessibility results can vary if a page is still changing when it is checked. Two CI runs of the same #24300 commit disagreed on three of 585 stories. This branch has since tightened the wait before the check.
+- Accessibility results can vary if a page is still changing when it is checked. Two CI runs of an earlier #24300 commit disagreed on three of 585 stories. This branch has since tightened the wait before the check.
+- Story files share the browser's storage, so one can affect another. It has happened once in #24300: a recently used tool saved by one file's stories broke a story in another. That story now clears it first.
 
 </details>
 
 <details><summary>Risk Review Advice</summary>
 
-The main decision is whether Galaxy wants Storybook as part of its client tests. The two example components show what that looks like in practice.
+The main decision is whether Galaxy wants Storybook as part of its client tests. Judge that from #24300. The two components here show how a single test changes.
 
 After that, look at what makes a story fail, in `client/.storybook/preview.ts`. Those rules apply to every story written later, and loosening them is easier than tightening them.
 
@@ -111,7 +145,7 @@ After that, look at what makes a story fail, in `client/.storybook/preview.ts`. 
 
 ## Context
 
-Follows 🔀 #25547, which the wizard's stories need to pass their accessibility check, and 🔀 #25554. Part of 🔀 #24300 and the base for the wider test cleanup in 🔀 #24038; both are rebased onto this. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
+Builds on 🔀 #25547, which the wizard's stories need to pass their accessibility check, and 🔀 #25554. Part of 🔀 #24300, and the base for the wider test cleanup in 🔀 #24038. Both are rebased onto this. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
 
 ## Human Review
 

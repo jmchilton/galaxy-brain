@@ -11,11 +11,11 @@ Renamed from `storybook_interactions` on 2026-10-09; the worktree directory keep
 
 ## Status
 
-Status: `ci_wait` (2026-12-29) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `462d199a56d`; head `376ba33437c` pushed.
+Status: `draft_ready` (2026-12-30) — rebased onto [`vitest_readability`](../vitest_readability/index.md) `462d199a56d`; head `376ba33437c` pushed.
 
 Draft [#24300](https://github.com/galaxyproject/galaxy/pull/24300) targets `dev`, including the foundation and readability layers.
 
-CI: client jobs pass; CodeQL's `Math.random()` alert is code already in dev; Python jobs still running.
+CI: 49 jobs pass; the only red is CodeQL's `Math.random()` alert, on code already in dev.
 
 Worktree: `~/projects/worktrees/galaxy/branch/vitest_story_play`. Pushed to `jmchilton/vitest_story_play`. Parent: `vitest_readability`.
 
