@@ -99,12 +99,14 @@ Marius proposes a layout of Galaxy for phones in [#25498](https://github.com/gal
 
 **The first full video, of the CHD1 guide, is done. John likes it, and nothing is published.** It takes 8 and a half minutes, in five parts: the question, uploading, the sample sheet, the run with the check of the samples, and the list of genes. It shows real Galaxy with a computer's voice, captions, a pointer, zooms and small animations. It leaves out the final task, using your own data and most recoveries. It needs no account, key or graphics card: the guide's replay drives Galaxy, Kokoro speaks and HyperFrames renders.
 
-- **The code and the script are on the local branch `video`** in `~/projects/gfg-video` on `chickenstraws`, not pushed. `docs/VIDEO.md` there explains the format. The scripts have no tests, and `pnpm test` hasn't been run on the branch.
+- **The code and the script are on the local branch `video`** in `~/projects/gfg-video` on `chickenstraws`, not pushed. `docs/VIDEO.md` there explains the format. The scripts have no tests of their own. `pnpm test` passed on the branch before the changes to the recorder of 2026-12-30.
 - **A changed sentence needs no new run in Galaxy**, because the film is made of pictures around each click and key. It takes a new line of speech and one part rendered again, a few minutes.
 - **Time:** about 11 minutes to film on a busy machine, and 10 to render.
 - **One mismatch on the screen:** the run took 6 minutes, and the finished page says "invoked 38 minutes ago". The end of the run and the report were filmed later, in the same history, after our recorder was stopped by mistake.
 - **Only guides with a replay can be filmed.**
-- **Three draft skills now describe the work:** `video-script`, `make-video` and `review-video`. They are a guess from one video. The plan is that a new agent makes the next video from them, and each place where it needs help becomes a change to the skills. The suggested next guide is `workbook-import`, which first needs the recorder to handle MultiQC's frame.
+- **Three draft skills now describe the work:** `video-script`, `make-video` and `review-video`. A new agent wrote the script of a second video, for `workbook-import`, from the first one alone. Another agent reviewed it twice and found nothing that must be fixed. The writer logged 20 gaps in the skill, and most are now closed.
+- **The second video waits for John to read its script.** Nothing of it has been filmed. It would take about 11 and a half minutes. Is that fine, or should it be shorter?
+- **The recorder now handles pages inside a frame, such as MultiQC reports.** This is tested on a small page only, not on a real report.
 - **Nobody has listened to it for mistakes yet**, and agents can't.
 - **Before it is published** it needs a channel, a person who approves the guide and the video, and a line in the description that the voice is made by a computer.
 
