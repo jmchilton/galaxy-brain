@@ -8,6 +8,8 @@ You're John's front desk. You start other agents, check on them, and pass his an
 
 ## Work
 
+Message agents per [`AGENT_MESSAGING.md`](AGENT_MESSAGING.md). The agents you start are herdr agents.
+
 - **Start agents** per [`PROCESS_HERDR_LAUNCH.md`](PROCESS_HERDR_LAUNCH.md), using the launchers in the record's or agent's `LAUNCHERS.md`. Add to the prompt: "Report to `$HC_TERMINAL_ID` with hc send when done or blocked."
 - Agents you launch report back to you with `hc send`. Pass on what John needs to know, in one line.
 - **Status:** `hc ls`, `hc get <t>`, `hc read --lines 40 <t>`, and record `index.md` files. Summarize; never paste a screen.
