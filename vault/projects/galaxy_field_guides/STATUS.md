@@ -104,10 +104,11 @@ Marius proposes a layout of Galaxy for phones in [#25498](https://github.com/gal
 - **Time:** about 11 minutes to film on a busy machine, and 10 to render.
 - **One mismatch on the screen:** the run took 6 minutes, and the finished page says "invoked 38 minutes ago". The end of the run and the report were filmed later, in the same history, after our recorder was stopped by mistake.
 - **Only guides with a replay can be filmed.**
-- **Three draft skills now describe the work:** `video-script`, `make-video` and `review-video`. A new agent wrote the script of a second video, for `workbook-import`, from the first one alone. Another agent reviewed it twice and found nothing that must be fixed. The writer logged 20 gaps in the skill, and most are now closed.
-- **The second video waits for John to read its script.** Nothing of it has been filmed. It would take about 11 and a half minutes. Is that fine, or should it be shorter?
-- **The recorder now handles pages inside a frame, such as MultiQC reports.** This is tested on a small page only, not on a real report.
-- **Nobody has listened to it for mistakes yet**, and agents can't.
+- **Three draft skills now describe the work:** `video-script`, `make-video` and `review-video`. The agents that used them for the second video logged what was missing or wrong, and most of it is now in the skills or the tools.
+- **The second video, of the phage guide (`workbook-import`), is done and waits for John to watch it.** It takes 12 minutes. New agents wrote the script and made the video from the skills. John left the check of the script to the agent, which compared it with the guide and its records. No biologist has checked it.
+- **A new agent reviewed the second video in single pictures** and found nothing that must be fixed. Its nine suggestions were followed as far as the film allows, and no new reviewer has seen the changed version.
+- **Nobody has listened to the second video yet**, and agents can't.
+- **The recorder now handles pages inside a frame**, and filmed a real MultiQC report. It blurs the paths of our server.
 - **Before it is published** it needs a channel, a person who approves the guide and the video, and a line in the description that the voice is made by a computer.
 
 ## Found in Galaxy along the way
