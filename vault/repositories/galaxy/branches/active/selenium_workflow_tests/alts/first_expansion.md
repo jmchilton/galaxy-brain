@@ -8,3 +8,5 @@ The working branch differs from it in two ways, both from the second scope evalu
 
 - The six flat `invocations.report*` selectors became one `invocations.report` sub-component, reached as `invocations.report._` in the tests.
 - A new test, `test_report_tab_with_collections`, in its own commit after the Report tab test, with two selectors for a collection in the report's input and output tables. The two Report tab tests share a private helper that opens the tab.
+
+The working branch also has later review fixes this branch lacks: `requires_new_published_objects` on the publish test, the scroll that makes report rows load their item, and the failed-save check in `workflow_editor_click_save`.

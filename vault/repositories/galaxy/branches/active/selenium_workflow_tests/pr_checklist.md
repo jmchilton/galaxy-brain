@@ -1,14 +1,14 @@
 Run via Claude Opus 5.6 at high effort.
 
-- [x] What does the user see when it fails? A developer sees the wait that timed out or the value that was wrong; the exception is a rejected editor save, which only shows up in the test's next check.
+- [x] What does the user see when it fails? A developer sees the wait that timed out or the value that was wrong, and a failed editor save raises with the editor's error text.
   <details>
   <summary>Evidence</summary>
 
   - `workflow_editor_wait_for_changes` times out on "the workflow editor to have changes to save". The code it replaces was a bare `assert not save_button.has_class("g-disabled")`.
-  - The card lookup times out on "a workflow titled [NAME], or only one listed and its title containing that". It does not print the titles it found or the search text it typed.
+  - The card lookup times out on "a workflow titled [NAME], or only one listed and its title containing that, searching [TEXT]". It does not print the titles it found.
   - `workflow_delete_by_name` times out on "delete item of workflow [NAME]", and a missing download link fails with "Download button of workflow [NAME] has no href".
   - Selector waits name their selector. A save that never finishes reads "Timeout waiting on CSS selector [#workflow-save-button:not([data-loading])] to become present."
-  - `workflow_editor_click_save` returns normally when the server rejects the save or the "Workflow has errors" dialog opens. Its docstring says so. The test then fails later, on a stale saved value for example. The sleep it replaces did not report this either.
+  - `workflow_editor_click_save` raises "The workflow editor reported an error on save: ..." with the error modal's text when a save fails. It returns normally when the "Workflow has errors" dialog opens, as its docstring says; the test then fails at its next check of the saved workflow.
   - The other new assertions compare or print the value they read.
   </details>
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
@@ -49,6 +49,6 @@ Run via Claude Opus 5.6 at high effort.
 
   - **Selecting the report by its existing `.markdown-wrapper` class.** Pages and tool reports render that class too, so the report has its own `data-description`.
   - **Searching for an exact title with a quoted `name:` filter.** Many callers pass part of a name, so it would need a second search as a fallback. A short title beyond the first page of the list still can't be opened by name, as on `dev`.
-  - **A real browser download in `test_download`.** Neither the Selenium nor the Playwright backend has download handling yet.
+  - **A real browser download in `test_download`.** Playwright has no download handling in the test framework, and Selenium only sets a download directory that no collected test reads.
   - **Removing the sleeps before some saves as well.** The editor rebuilds a step through a request with no marker in the page, so this needs new state in the client. Those sleeps stay.
   </details>

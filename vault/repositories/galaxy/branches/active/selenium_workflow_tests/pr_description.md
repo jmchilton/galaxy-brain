@@ -1,37 +1,37 @@
 Follow-up to 🔀 #24317 - browser tests for publishing a workflow, an invocation's Report tab, the workflow card's Download link and two editor edits, with a wait for the editor's save in place of fixed sleeps; tests and test helpers only.
 
-On `dev`, no browser test publishes a workflow from its sharing page, opens an invocation's Report tab, hides a step's output in the editor or saves a parameter as set at runtime. `test_download` clicks the card's Download button and checks nothing, as its TODO says. The helpers that open a workflow by name time out on a title with a colon, such as "GTN Training: Workflow Reports", and on a title of short words listed beside another workflow. Every save in the editor tests is followed by a fixed sleep of one or ten seconds.
+On `dev`, no browser test publishes a workflow from its sharing page, opens an invocation's Report tab, hides a step's output in the editor or saves a parameter as set at runtime. `test_download` clicks the card's Download button and checks nothing, as its TODO says. The helpers that open a workflow by name can time out on a title with a colon, such as "GTN Training: Workflow Reports", or on a title of short words, when another workflow is listed. Nearly every save in the editor tests is followed by a fixed sleep of one or ten seconds.
 
 | An invocation's Report tab, with collections | An output hidden in the editor | A parameter set at runtime |
 | --- | --- | --- |
 | ![Invocation page on its Report tab; the Workflow Inputs table has a row input1 holding a list collection and the Workflow Outputs table a row wf_output_1 holding the mapped output collection](screenshots/invocation_report_tab_collections.png) | ![Workflow editor with three steps; the cat step's output out_file1 shows a crossed-out eye, and the editor reports unsaved changes](screenshots/workflow_editor_output_hidden.png) | ![Workflow editor with the constructs step's form open; the inttest parameter is collapsed, which marks it as set at runtime](screenshots/workflow_editor_parameter_set_at_runtime.png) |
 
-***No product behavior changes, and no bug is fixed: the tests pin what `dev` already does. The client changes are two attributes that nothing but tests reads (`data-loading` on the editor's Save button while a save is in flight, `data-description` on the invocation report) and test selectors in `navigation.yml`.***
+***No product behavior changes, and no bug is fixed: the tests pin what `dev` already does. The client changes are two attributes that nothing but tests reads (`data-loading` on the editor's Save button while the editor is loading or saving, `data-description` on the invocation report) and test selectors in `navigation.yml`. The workflow list reads `key:` in its search as a filter by design; only the test helpers change how they search.***
 
-***The first nine commits change test helpers and add the two attributes; each of the eight after them adds one test.***
+***The first nine commits change test helpers, move existing tests onto them and add the two attributes; each of the eight after them adds or fills in one test.***
 
 | Test | In the browser | Checked afterwards |
 | --- | --- | --- |
-| `test_open_by_part_of_name_with_colon` | Open a workflow by a name with a colon, with a longer-titled workflow listed | The preview of the right workflow opens |
+| `test_open_by_part_of_name_with_colon` | Open a workflow by part of its title, a part with a colon, with an unrelated workflow listed | The preview of the right workflow opens |
 | `test_open_by_name_of_short_words` | Open a workflow named in three-letter words, with another listed | The preview of the right workflow opens |
 | `test_publish_workflow` | Sharing page → make accessible and publish | Published per the API, and listed under Public workflows with its owner badge |
 | `test_report_tab` | Run a workflow, open the invocation, click Report | This run's input and output datasets, by id, in the right table rows; the workflow section lists the step |
 | `test_report_tab_with_collections` | The same, on a list mapped over | This run's input and output collections, by id, in the right table rows |
-| `test_download` (filled in) | Read the card's Download link | The link is the workflow's download route, which answers as an attachment with the workflow |
+| `test_download` (filled in) | Read the card's Download link, without clicking it | The link is the workflow's download route, which answers as an attachment with the workflow |
 | `test_hide_output` | Click an output's eye in the editor, save; click again, save | The saved step gains, then loses, its `HideDatasetAction` |
 | `test_set_parameter_at_runtime` | Collapse a tool parameter in the step form, save | The saved tool state holds a `RuntimeValue` |
 
-Both open-by-name tests time out with `dev`'s helpers and pass here. The Report tab test with collections was also run with its output wait pointed at a dataset instead, and failed there.
+Both open-by-name tests time out in the card lookup with `dev`'s helpers and pass here. The Report tab test with collections was also run with its output wait pointed at a dataset instead, and failed there.
 
-***The save wait changes what about sixty existing calls of `workflow_editor_click_save` and `assert_workflow_has_changes_and_save` do: they return when the Save button stops being marked as loading, not after a fixed sleep.*** All 84 tests then in `test_workflow_editor.py` passed with it under Playwright, in 2027 seconds against 2653 before.
+***The save wait changes what about fifty existing calls of `workflow_editor_click_save` and `assert_workflow_has_changes_and_save` do, and the two dozen `workflow_create_new` calls that save: they return when the Save button stops being marked as loading, not after a fixed sleep, and they fail there if the editor reports the save as failed. Only the sleeps after a save go; those before a save and elsewhere in the editor tests stay.*** All 84 tests in `test_workflow_editor.py` passed with the wait under Playwright, in 2027 seconds against 2653 without that commit, one local run each.
 
-***SELENIUM_STATEMENT***
+***All eight tests, and all 84 tests in `test_workflow_editor.py` with the save wait, pass under both browser backends: Playwright, the only one pull request CI uses, and Selenium, in a manual run of the weekly Selenium job linked under Risks.***
 
 <details><summary>What the nine leading commits change for test authors</summary>
 
-- **Opening a workflow by name.** `workflow_index_open_with_name`, `workflow_preview_open`, `workflow_run_with_name` and `workflow_delete_by_name` take a card titled exactly as asked from the list as it stands, without waiting for the search to filter. They type the longest colon-free part of the name into the search, since the list reads `key:` as a filter.
+- **Opening a workflow by name.** `workflow_index_open_with_name`, `workflow_preview_open`, `workflow_run_with_name`, `workflow_bookmark_by_name` and `workflow_delete_by_name` take a card titled exactly as asked from the list as it stands, without waiting for the search to filter. They type the longest colon-free part of the name into the search, since the list reads `key:` as a filter, and a lookup that times out says what it searched for.
 - **One card lookup.** `_with_workflow_card(name, use)` searches, waits for the card and retries while the list reloads. Clicking a card action, deleting and reading the Download link (`workflow_card_download_href`) all go through it.
-- **Waiting for a save.** `workflow_editor_click_save` clicks Save and waits for `#workflow-save-button:not([data-loading])`. `workflow_editor_wait_for_changes` waits for Save to be enabled. `assert_workflow_has_changes_and_save` does both and moves from the test framework onto `NavigatesGalaxy`. `workflow_create_new` uses it. `_download_current_workflow` in the editor tests loses its ten-second sleep.
+- **Waiting for a save.** `workflow_editor_click_save` clicks Save, waits for `#workflow-save-button:not([data-loading])` and raises with the error modal's text if the editor reports the save as failed. `workflow_editor_wait_for_changes` waits for Save to be enabled. `assert_workflow_has_changes_and_save` does both and moves from the test framework onto `NavigatesGalaxy`. `workflow_create_new` uses it. `_download_current_workflow` in the editor tests loses its ten-second sleep.
 - **Published workflows.** `navigate_to_published_workflows` waits for the Public workflows tab to be active.
 - **Invocation report.** `invocations.report` selects inside `[data-description="invocation report"]`; the two `test_workflow_run.py` tests that waited on a bare `.markdown-component` and `table` use it.
 - **Editor tests.** `_saved_steps_by_label` replaces four copies of the same download-and-index code. The unused `workflow_sharing_click_publish` is removed.
@@ -40,7 +40,7 @@ Both open-by-name tests time out with `dev`'s helpers and pass here. The Report 
 
 <details><summary>What the save wait does not cover</summary>
 
-- A workflow with errors asks for confirmation before it saves, so `workflow_editor_click_save` returns with that dialog open and nothing saved. A save the server rejects also ends the wait. In both cases the test fails at its next check, as it did after the sleep.
+- A workflow with errors asks for confirmation before it saves, so `workflow_editor_click_save` returns with that dialog open and nothing saved. The test fails at its next check of the saved workflow, as it did after the sleep. The dialog opens before the button is marked as loading, so a check for it straight after the click would race.
 - Changing a step's form makes the editor rebuild the step through a request that leaves no mark in the page. The one-second sleep before those saves (`save_after_node_form_changes`) stays; removing it needs new state in the client, which is more than this PR's attributes.
 
 </details>
@@ -52,9 +52,10 @@ Risks are minimal - this change doesn't lock Galaxy into particular difficult to
 <details><summary>Risk Details</summary>
 
 - A save that takes longer than the ten-second database wait (times the timeout multiplier) now fails the test at the save. After the fixed sleep the test carried on and failed, or not, at its next check.
-- SELENIUM_RISK
+- A test that expects a save to fail would now fail in `workflow_editor_click_save`. No browser test in the repository refers to the editor's error modal.
+- Pull request CI runs these tests under Playwright only. A [manual run of the weekly Selenium job](https://github.com/jmchilton/galaxy/actions/runs/52727231952) on this branch passed all eight tests and every test in the changed files; its two failures are `test_build_paired_list_swapped` and `test_shift_click_selects_a_range`, in files this PR does not touch and whose helpers it does not change.
 - `test/integration_selenium/test_workflow_repository_tool_update.py` calls `assert_workflow_has_changes_and_save` twice; it passed in fork CI's Integration Selenium job, which runs under Playwright.
-- `test_download` checks the link and the response, not a click. The test framework has no download handling on either backend.
+- `test_download` checks the link and the response, not a click. Playwright has no download handling in the test framework, and Selenium only sets a download directory that no collected test reads.
 - An exactly titled card is taken from the current page of the list only. A short title behind 24 newer workflows still cannot be opened by name, as on `dev`.
 - `test_publish_workflow` leaves a published workflow behind, so it is skipped where new published objects are not allowed (`requires_new_published_objects`).
 
@@ -62,13 +63,13 @@ Risks are minimal - this change doesn't lock Galaxy into particular difficult to
 
 <details><summary>Risk Review Advice</summary>
 
-The part worth a look is the save wait: the `data-loading` attribute in `Workflow/Editor/Index.vue` and `workflow_editor_click_save` in `navigates_galaxy.py`. `loadingWorkflow` is set in the click handler before its first `await` and cleared once the saved workflow has loaded back, so the attribute is on the button by the time the click returns. The other choice to check is `_workflow_card_named`, which now prefers an exact title over waiting for every listed title to contain the name.
+The part worth a look is the save wait: the `data-loading` attribute in `Workflow/Editor/Index.vue` and `workflow_editor_click_save` in `navigates_galaxy.py`. For a workflow without errors, `loadingWorkflow` is set synchronously in the click handler, so the attribute should be on the button before the driver's click returns. It clears when the saved workflow has loaded back, or when the save fails, which is when the helper looks for the error modal. The other choice to check is `_workflow_card_named`, which now prefers an exact title over waiting for every listed title to contain the name.
 
 </details>
 
 ## Context
 
-Builds on 🔀 #24317, which made the open and run by name helpers pick the card titled as asked, and on 🔀 #24370's editor helpers. Part of 🌿[galaxy_ui_driver](https://github.com/jmchilton/galaxy/tree/galaxy_ui_driver), where six of these commits were first written to cover what its `gxui` CLI drives; the CLI is not in this PR. Alternative kept on 🌿[selenium_workflow_tests_alt_original_scope](https://github.com/jmchilton/galaxy/tree/selenium_workflow_tests_alt_original_scope) - without the collection Report tab test, and with delete and two run tests not yet moved onto the shared card lookup and report selectors. Alternative kept on 🌿[selenium_workflow_tests_alt_first_expansion](https://github.com/jmchilton/galaxy/tree/selenium_workflow_tests_alt_first_expansion) - everything here except the collection Report tab test and the nested report selectors. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
+Builds on 🔀 #24317, which made the open, run, bookmark and delete by name helpers pick the card titled as asked, and on 🔀 #24370's editor helpers. Part of 🌿[galaxy_ui_driver](https://github.com/jmchilton/galaxy/tree/galaxy_ui_driver), where six of these commits were first written to cover what its `gxui` CLI drives; the CLI is not in this PR. Alternative kept on 🌿[selenium_workflow_tests_alt_original_scope](https://github.com/jmchilton/galaxy/tree/selenium_workflow_tests_alt_original_scope) - an earlier state, without the collection Report tab test, before delete and two run tests moved onto the shared card lookup and report selectors, and before later review fixes to the tests. Alternative kept on 🌿[selenium_workflow_tests_alt_first_expansion](https://github.com/jmchilton/galaxy/tree/selenium_workflow_tests_alt_first_expansion) - an earlier state, before the collection Report tab test and the nested report selectors, and before later review fixes to the tests. Developed with [John's Galaxy Brain Branch Factory](https://galaxy-brain.jmchilton.net/factory/galaxy-branches/).
 
 ## Human Review
 
@@ -151,7 +152,7 @@ Every helper and selector on the branch has a caller. Two earlier evaluations re
 
 <details><summary>One structural finding in the final round, fixed: the Report tab selectors and tests repeated themselves.</summary>
 
-Six row and item selectors under `invocations.report` became one `row` sub-component with two selectors, and the two Report tab tests share a helper that runs the workflow and opens the tab. The save wait removes two sleeps, a duplicated private helper and two copies of the save logic. Not acted on: `navigates_galaxy.py` and `test_workflow_editor.py` are far past 1000 lines, as they were before; `assert_workflow_has_changes_and_save` waits but keeps its existing name; `test_upgrade_subworkflow` spells out a longer wait and a save twice instead of adding a parameter to a helper with more than forty callers.
+Six row and item selectors under `invocations.report` became one `row` sub-component with two selectors, and the two Report tab tests share a helper that runs the workflow and opens the tab. The save wait removes four sleeps, a duplicated private helper and a second copy of the save logic. Not acted on: `navigates_galaxy.py` and `test_workflow_editor.py` are far past 1000 lines, as they were before; `assert_workflow_has_changes_and_save` waits but keeps its existing name; `test_undo_subworkflow_upgrade` spells out a longer wait and a save twice instead of adding a parameter to a helper with more than forty callers.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/selenium_workflow_tests/thermo_nuclear_review/). Run via Claude Fable 5.2 at default effort.
 

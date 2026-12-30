@@ -11,3 +11,5 @@ The working branch differs from it in three small ways, all from that scope eval
 - The unit test of `workflow_search_term` gained a case with two colons.
 
 The evaluation's third recommendation, a `data-step-rebuilding` marker driven by a new counter in the editor's `Index.vue`, was left out of both branches. It adds client state, which is more than a selector, so it waits for a decision.
+
+The working branch also has later review fixes this branch lacks, among them the collection Report tab test, the owner badge check and opt-out decorator on the publish test, the attachment header check in `test_download`, and the by-id checks in the Report tab test.

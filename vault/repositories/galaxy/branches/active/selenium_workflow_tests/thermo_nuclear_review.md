@@ -20,7 +20,7 @@ I acted on the one structural finding of this round: the Report tab selectors an
 ## Not acted on
 
 - `navigates_galaxy.py` (4392 lines) and `test_workflow_editor.py` (2779 lines) are far past the 1000-line mark. Both were before the branch, which adds 60 and 25 net lines to them. Splitting either is a project of its own and would collide with the sibling branch that edits the same file.
-- `test_upgrade_subworkflow` twice writes `workflow_editor_wait_for_changes(wait_type=JOB_COMPLETION)` followed by `workflow_editor_click_save()`. Passing a wait type through `assert_workflow_has_changes_and_save` would remove the pair but adds an optional parameter to a helper with more than forty callers for the sake of one test.
+- `test_undo_subworkflow_upgrade` twice writes `workflow_editor_wait_for_changes(wait_type=JOB_COMPLETION)` followed by `workflow_editor_click_save()`. Passing a wait type through `assert_workflow_has_changes_and_save` would remove the pair but adds an optional parameter to a helper with more than forty callers for the sake of one test.
 - `assert_workflow_has_changes_and_save` is named as an assertion but waits. The name is the existing one, used across the editor tests; renaming it is churn outside this branch's purpose.
 - `workflow_editor_set_output_hidden` picks its two targets from a dictionary keyed by a boolean. It is compact and reads correctly once; an if and else would be four more lines for the same thing.
 - `_workflow_card_action` is now a one-line wrapper over `_with_workflow_card`. It keeps its four existing callers unchanged and names the common case, so it earns its place.

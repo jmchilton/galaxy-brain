@@ -8,13 +8,13 @@ upstream_base_branch: dev
 
 ## Status
 
-Implemented and hardened, READY for review: 17 commits on `dev` at `bdcf3575aba`, head `c79372cdc0c` on the `jmchilton` remote. See [`implementation_debrief.md`](implementation_debrief.md).
+Polished and ready for John's final review: 17 commits on `dev` at `bdcf3575aba`, head `ac9c1ee3515` on the `jmchilton` remote. See [`polish_debrief.md`](polish_debrief.md), [`pr_description.md`](pr_description.md), [`pr_titles.md`](pr_titles.md), [`pr_tags.md`](pr_tags.md) and [`pr_checklist.md`](pr_checklist.md).
 
 No PR.
 
-CI has not run. Local runs are Playwright only; nothing has run under Selenium.
+Fork CI on `ac9c1ee3515` is green apart from macOS startup, which gets no runner on the fork; a manually dispatched [Selenium tests run](https://github.com/jmchilton/galaxy/actions/runs/52727231952) passed everything in the changed files, with two failures in files the branch does not touch.
 
-One decision is open for John: a `data-step-rebuilding` marker in the editor, which needs new client state and is not on the branch.
+One decision is open for John: a `data-step-rebuilding` marker in the editor, which needs new client state and is not on the branch ([`implementation_debrief.md`](implementation_debrief.md)).
 
 ## Scope
 
