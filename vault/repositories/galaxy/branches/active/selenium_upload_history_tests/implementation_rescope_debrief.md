@@ -70,3 +70,15 @@ created .../differential-review/snapshots/20261229T223508Z-implementation-481833
     new     282226bbce3c Test unarchiving a history from Archived Histories
     new     4818339b5515 Test that an archived history set as current shows the archived notice
 ```
+
+# Second re-scope
+
+The second [scope evaluation](earlier_drafts/2/scope_evaluation.md) recommended one more test, and it is implemented: `test_upload_from_remote_file_source_deferred`, in its own commit after the remote metadata test. The branch is twenty commits. John had accepted a second expansion in advance, so the branch was not parked.
+
+The state before it is kept as the alt [`selenium_upload_history_tests_alt_first_expansion`](alts/first_expansion.md).
+
+The test stages `a` from the Posix file source with Deferred checked, starts through `start_and_wait_for_uploaded_hids`, and asserts through the API that the dataset is `deferred` and that its one source URI is `gxfiles://posix_test/a`. It needed no client, selector or helper change. Round two had fixed the remote context's wait for a deferred row, and nothing committed went through that path.
+
+Run with Deferred off, it failed at `assert 'ok' == 'deferred'`. Run staging another file, it failed at the source URI. With the rest of its class under Playwright: 5 passed.
+
+The [second re-scope review](subagents/rescope2_review.md) found nothing blocking. The third [scope evaluation](scope_evaluation.md) recommends keeping the branch as implemented.
