@@ -1,4 +1,4 @@
-**STATUS: READY** for your review at `a6938e8b179`. CI was still running at handoff. No PR.
+**STATUS: READY** for your review at `a6938e8b179`. Fork CI is green except for macOS startup, which never got a runner. No PR.
 
 You asked for the related bugs to be included, so the branch now also stops pulling people to a page that finishes after they have moved on.
 
@@ -34,14 +34,14 @@ You asked for the related bugs to be included, so the branch now also stops pull
 | Wider client run (history panel, library, invocation views), before the last test additions | 405 passed |
 | Client type check, ESLint, Prettier, black, isort, ruff | clean |
 | History page API tests | 39 passed |
-| Notebook, page and report browser tests (Playwright) | 38 passed, 2 need Selenium and are left to CI |
+| Notebook, page and report browser tests (Playwright) | 38 passed; the 2 that need Selenium were left to CI, where the Selenium run passed |
 | All five "moved on" cases, failures, unsaved text, switching history and a URL prefix, in a browser with held requests | as intended |
 
 Three browser tests passed only on a second try, because of what earlier checks had left in the test database; see the [screenshot debrief](screenshot_debrief.md).
 
 Reviews since you asked: [the change](subagents/late_navigation_review.md), [the tests](test_challenges_debrief.md). Earlier: [first review](subagents/implementation_review.md), [performance](performance_challenges_debrief.md), [Codex](codex_review.md), [quality](thermo_nuclear_review.md), [review after the re-scope](subagents/rescope_review.md), [history](baseline_refactor.md). Codex, performance and quality weren't repeated for the last two commits.
 
-On the previous head, `892a3b0e2e7`, fork CI passed including Selenium, except for a dropped connection in an RO-Crate test and macOS runners that never started.
+Fork CI passed at `a6938e8b179`, including Selenium and Playwright. Only macOS startup failed: no macOS runner was ever assigned, as on other branches that day.
 
 ## Possible separate issues
 
