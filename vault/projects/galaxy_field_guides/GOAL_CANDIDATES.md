@@ -1,6 +1,6 @@
 # Candidate goals
 
-Proposed 2026-12-26. John accepted 31 to 36, 38 and 39 and dropped 37. The accepted wording is in [`DESIGN_GOALS.md`](DESIGN_GOALS.md), where 38 and 39 are narrower than the drafts below. The changes to existing goals further down aren't settled.
+Proposed 2026-12-26. John accepted 31 to 36, 38 and 39 and dropped 37. The accepted wording is in [`DESIGN_GOALS.md`](DESIGN_GOALS.md), where 38 and 39 are narrower than the drafts below. John settled the changes to existing goals further down on 2026-12-30, and `DESIGN_GOALS.md` has the wording. Two things differ from what is proposed below: goals 19 and 20 are unchanged, and goal 4 no longer lists feature reference as out of scope.
 
 They merge four pieces of work done separately: design reviews by [Codex](reviews/codex.md) and [Fable](reviews/fable.md), [research on agent-written manuals](RESEARCH_AGENT_WRITTEN_MANUALS.md), and the [evals plan](EVALS_PLAN.md).
 
