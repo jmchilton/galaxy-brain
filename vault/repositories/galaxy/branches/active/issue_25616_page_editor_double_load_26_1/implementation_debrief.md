@@ -1,60 +1,67 @@
-**STATUS: BLOCKED** on one scope decision. The branch works and is tested as it stands, at `892a3b0e2e7`.
+**STATUS: READY** for your review at `a6938e8b179`. CI was still running at handoff. No PR.
 
-## Decide
-
-Should a copy or create that finishes after the user has moved to another page stop pulling them to the new page, and show a message with a link instead? The [scope evaluation](scope_evaluation.md) recommends it, and so do I. It is about 15 lines plus tests in `PageEditorView`, `HistoryPageView` and `InvocationReport`. The bug is older than the branch and not part of the issue.
-
-- **Yes:** the reviews and tests below still apply. Left to do: the change with a test for each of the three places, the client tests and type check, a review of the change, and a browser check.
-- **No:** ready for review as it is, once CI is green.
+You asked for the related bugs to be included, so the branch now also stops pulling people to a page that finishes after they have moved on.
 
 ## What it does
 
-- **Opening a notebook or report loads it once**, and no longer loads the list first. That second load is what replaced early typing in the issue.
-- **Late answers are ignored** once another page or list is open: loads, saves, revision restores and lists.
-- **Text typed during a save stays unsaved.** It was marked as saved without being sent.
-- **Copies keep their text, history and invocation.** They could land in the wrong history.
-- **New reports start from the editable text**, with embedded directives intact.
-- `PageEditorView` now shows every single page, and `HistoryPageView` is the list.
+- **Opening a notebook or report loads it once.** The second load is what replaced early typing in the issue.
+- **Late answers are ignored** once another page or list is open: loads, saves, revisions and lists. Text typed during a save stays unsaved.
+- **Copies keep their text, history and invocation**, and new reports start from the editable text.
+- **New: finished work no longer pulls you away.** If you have moved on, you stay where you are and get a toast that links to the page. This covers copying a page, creating one from the list, from a runtime report or from the form, and the history panel's notebook button. With the window manager on, that button still opens a window.
+- **New: a failed create or copy is always a toast**, never an alert on whichever page is open by then.
+- **New: the notebook button keeps the history it was clicked in.** Switching history during the lookup opened one history's notebook under the other's URL.
+- **New: a toast's link opens inside Galaxy** instead of reloading it. The library page's "Dataset undeleted. Click here to see it." passed a click handler that was never used; it now links to the dataset.
+
+## Choices
+
+- **"Moved on" means a different URL**, not "the view is gone", because the history panel is always there. Someone who leaves and comes back to the same URL is taken to the page.
+- **The toast goes away after about 6 seconds**, Galaxy's default, or when you click it and then cancel. The page is still in its list. I left that alone.
+- **Failure titles are uneven** in upper and lower case, as before.
 
 ## For the PR description
 
 - **API change:** creating a page with an `invocation_id` keeps the `content` sent. It used to be replaced by the report. `content: ""` now gives an empty page; leaving it out still gives the report.
-- **Merging forward:** seven files conflict with 26.2 and `dev`, where `release_26.1` merges cleanly today. The Extract Workflow button (`427d5ed5947`) has to move from `HistoryPageView` to `PageEditorView`, and 26.2 has its own version of the `savePage` fix (`d3ed984bd0f`).
-- **Splitting it up:** the scope evaluation lists four ways. The server commit can land first on its own.
+- **Merging forward:** `release_26.1` merges cleanly; 14 files conflict with 26.2 and 16 with `dev`.
+  - **Toasts and the library page:** keep 26.2's side. Its `GToast` already takes `to`, and the library toast already links. `offerLink` in `windowAwareNavigation.ts` then becomes a `Toast.addToast` call with `to`, and `Toast.test.ts` can go.
+  - **Page views:** the Extract Workflow button (`427d5ed5947`) has to move from `HistoryPageView` to `PageEditorView`. 26.2 has its own version of the `savePage` fix (`d3ed984bd0f`).
+- **Splitting it up:** the [scope evaluation](scope_evaluation.md) lists four ways, written before the last two commits. Those two depend on the rest only through the page views.
 
 ## Checked
 
 | What | Result |
 | --- | --- |
-| Page editor, store, history counter and page form client tests | 264 passed |
-| Full client type check, ESLint, Prettier, `make format`, mypy on the changed Python files | clean |
-| Page API tests | 92 passed, 2 skipped |
-| Notebook, page and report browser tests (Playwright) | 37 passed, 2 need Selenium and were left to CI |
-| Opening, creating and copying in a browser, with requests counted | as intended; the base client showed the double load |
+| Page, store, history button, report and form client tests, on each of the last 10 commits | all passed, 287 at the head |
+| Wider client run (history panel, library, invocation views), before the last test additions | 405 passed |
+| Client type check, ESLint, Prettier, black, isort, ruff | clean |
+| History page API tests | 39 passed |
+| Notebook, page and report browser tests (Playwright) | 38 passed, 2 need Selenium and are left to CI |
+| All five "moved on" cases, failures, unsaved text, switching history and a URL prefix, in a browser with held requests | as intended |
 
-CI on the fork had just started at handoff.
+Three browser tests passed only on a second try, because of what earlier checks had left in the test database; see the [screenshot debrief](screenshot_debrief.md).
 
-Reviews: [first review](subagents/implementation_review.md), [test challenge](test_challenges_debrief.md), [performance](performance_challenges_debrief.md), [Codex](codex_review.md), [quality](thermo_nuclear_review.md), [review after the re-scope](subagents/rescope_review.md), [history](baseline_refactor.md), [screenshots](screenshot_debrief.md). The test challenge ran on the narrow version and wasn't repeated in full: the review after the re-scope checked the new tests by removing the guards they cover.
+Reviews since you asked: [the change](subagents/late_navigation_review.md), [the tests](test_challenges_debrief.md). Earlier: [first review](subagents/implementation_review.md), [performance](performance_challenges_debrief.md), [Codex](codex_review.md), [quality](thermo_nuclear_review.md), [review after the re-scope](subagents/rescope_review.md), [history](baseline_refactor.md). Codex, performance and quality weren't repeated for the last two commits.
+
+On the previous head, `892a3b0e2e7`, fork CI passed including Selenium, except for a dropped connection in an RO-Crate test and macOS runners that never started.
 
 ## Possible separate issues
 
 None are filed.
 
-- `Page.to_dict` loads the text of every revision just to list their ids. Not measured.
 - **Edit** does nothing for a notebook shown in a window manager window. Same on the base.
+- `Page.to_dict` loads the text of every revision just to list their ids. Not measured.
+- `test_page_window_with_embedded_dataset` and `test_display_only_shows_expanded_content` use `datasets["dataset_id"]` where the history dataset's `id` belongs. They pass only while the two happen to match.
 
 ```
-created vault/repositories/galaxy/branches/active/issue_25616_page_editor_double_load_26_1/differential-review/snapshots/20261229T225106Z-hardening-892a3b0e2e7b.json
-  hardening @ 892a3b0e2e7b vs origin/release_26.1 (merge-base 94bdf315bf77)
-  since 20261229T201814Z-implementation-247d956db018:
-    commits: 0 same, 0 rebased, 0 changed, 8 new, 5 dropped
-    hunks:   1 carried, 2 changed, 49 new, 17 dropped
-    new     9bafa68e2c7c Baseline tests for the display-only page view
-    new     d396907804b5 Set and clear the open page in one place in the page editor store
-    new     23bfff093ea6 Build a notebook's editor URL in one place
-    new     54dad9e373b3 Keep the content sent when creating a page for an invocation
-    new     7306dd53e8ee Load a notebook only once when opening it
-    new     f83c2acc8d3c Create new and copied pages in the history and invocation they are for
-    new     90c8aa1c6bea Leave the open page view alone when the notebook button finds a page
-    new     892a3b0e2e7b Ignore late answers for a page or list that is no longer open
+created vault/repositories/galaxy/branches/active/issue_25616_page_editor_double_load_26_1/differential-review/snapshots/20261230T193534Z-revision-a6938e8b1798.json
+  revision @ a6938e8b1798 vs origin/release_26.1 (merge-base 94bdf315bf77)
+  since 20261229T225106Z-hardening-892a3b0e2e7b:
+    commits: 1 same, 3 rebased, 4 changed, 3 new, 0 dropped
+    hunks:   29 carried, 13 changed, 36 new, 10 dropped
+    new     fac2c292a81d Baseline tests for creating a report or notebook and for the notebook button
+    changed 2f889a6b5eee Keep the content sent when creating a page for an invocation (5 differing hunks)
+    changed a3bbbab756c8 Load a notebook only once when opening it (0 differing hunks)
+    changed ba428bfc803a Create new and copied pages in the history and invocation they are for (0 differing hunks)
+    changed aca612bc48bb Ignore late answers for a page or list that is no longer open (5 differing hunks)
+    new     8b3da811748e Open a toast's link without reloading Galaxy
+    new     a6938e8b1798 Don't pull people away when a new or copied page is ready
 ```
