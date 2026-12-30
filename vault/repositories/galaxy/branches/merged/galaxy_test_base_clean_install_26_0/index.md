@@ -11,11 +11,9 @@ pr_title: "[26.0] Declare the packages galaxy-test-base and galaxy-test-selenium
 
 ## Status
 
-One commit, `9e38c06f418`, on `release_26.0`; John reviewed it and approved opening the PR on 2026-12-29.
+[#25615](https://github.com/galaxyproject/galaxy/pull/25615) merged into `release_26.0` on 2026-12-29 as `b602df5b5dc`.
 
-[#25615](https://github.com/galaxyproject/galaxy/pull/25615) is open, not draft.
-
-Fork CI on `9e38c06f418` passed, `Test Galaxy packages` included, except macOS startup, which never got a runner (unrelated).
+It reached `dev` on 2026-12-30 through the merges forward, with its lines carried into `pyproject.toml` on `release_26.2` and `dev`.
 
 ## Polish
 
