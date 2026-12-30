@@ -8,17 +8,27 @@ upstream_base_branch: dev
 
 ## Status
 
-Being implemented: six commits cherry-picked from `galaxy_ui_driver` onto `dev`, not yet reviewed or hardened.
+Implemented and hardened, READY for review: 17 commits on `dev` at `bdcf3575aba`, head `c79372cdc0c` on the `jmchilton` remote. See [`implementation_debrief.md`](implementation_debrief.md).
 
 No PR.
 
-CI has not run.
+CI has not run. Local runs are Playwright only; nothing has run under Selenium.
+
+One decision is open for John: a `data-step-rebuilding` marker in the editor, which needs new client state and is not on the branch.
 
 ## Scope
 
-E2E tests for workflows extracted from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md): publishing from the sharing page, opening an invocation's report from its Report tab, where the workflow card's Download button points, and hiding an output and setting a runtime parameter in the editor. Two helper commits come first: opening a workflow by a name with a colon, and picking a uniquely titled card without waiting for search.
+E2E tests for workflows extracted from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md), with the helpers they need:
 
-Independent of [`selenium_upload_history_tests`](../selenium_upload_history_tests/index.md), which also touches `navigates_galaxy.py` and `navigation.yml`.
+- opening a workflow by a name with a colon or of short words;
+- publishing from the sharing page;
+- an invocation's Report tab, with datasets and with collections;
+- where the workflow card's Download button points;
+- hiding an output and setting a parameter at runtime in the editor.
+
+Hardening added a shared workflow card lookup and a wait for the editor's save in place of fixed sleeps. Scope was expanded twice (`implementation_rescope_debrief.md`); the earlier states are the alt branches in `alts/`.
+
+Independent of [`selenium_upload_history_tests`](../selenium_upload_history_tests/index.md), which also touches `navigates_galaxy.py` and `navigation.yml`; the two merge cleanly.
 
 ## Decisions
 
