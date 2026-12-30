@@ -1,7 +1,7 @@
 ---
 related_records:
   - galaxy/branches/issue_25617_sample_sheet_narrow_26_0
-  - galaxy/issues_incubator/paired_builder_pair_names_clipped
+  - galaxy/issues/25633
 ---
 # galaxy#25617 — Pasted sample sheet form is cut off and unreadable in a narrow window or on a phone
 
