@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: release_26.2
+related_records: galaxy/issues_incubator/paired_builder_pair_names_clipped
 ---
 # Fix test_build_paired_list_swapped under Selenium
 
