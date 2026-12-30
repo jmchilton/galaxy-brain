@@ -1,3 +1,5 @@
+# Some import, sample sheet, notebook and workflow editor controls need a mouse
+
 Some steps in importing data, building sample sheets, writing notebooks and editing workflows can't be done with a keyboard.
 
 | Where | Control | With a keyboard |
