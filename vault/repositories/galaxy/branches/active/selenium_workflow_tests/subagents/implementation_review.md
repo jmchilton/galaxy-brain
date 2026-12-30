@@ -1,10 +1,10 @@
 # Implementation review
 
-A static review (no E2E; the servers could not be started at the time) found nothing blocking. I acted on eight of its ten findings; none of the changes has been run under a browser yet.
+A static review (no E2E; the servers could not be started at the time) found nothing blocking. I acted on eight of its ten findings; the changed tests have since passed under Playwright.
 
 Acted on:
 
-- **Helper commits had no test in Galaxy's suite.** Added `test_open_by_name_with_colon` and `test_open_by_name_of_short_words` to `test_workflow_management.py`, one commit each, after the two helper commits. Each should be red on `dev` and green with its helper; that check is still owed.
+- **Helper commits had no test in Galaxy's suite.** Added `test_open_by_part_of_name_with_colon` and `test_open_by_name_of_short_words` to `test_workflow_management.py`, one commit each, after the two helper commits. Both are red on `dev` and green here. The colon test as first written passed on `dev` and was rewritten; see the initial implementation debrief.
 - **`test_report_tab` polled for the absence of "Loading".** It now retries the assertions on the report text.
 - **`workflow_editor_set_output_hidden` returned silently when the toggle was not rendered.** It now clicks the opposite state and waits for the wanted one, so a missing toggle times out.
 - **`test_publish_workflow` could match the My workflows card.** `navigate_to_published_workflows` waits for the Published tab to be active (`workflows.published_tab_active`).
