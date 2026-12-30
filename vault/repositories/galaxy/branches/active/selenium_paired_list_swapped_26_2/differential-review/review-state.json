@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "differential-review-state",
+  "updatedAt": "2026-12-30T23:45:23.852Z",
+  "hunks": {
+    "h1:634030ed6455289b": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "client/src/utils/navigation/navigation.yml",
+      "reviewedAt": "2026-12-30T23:44:51.069Z"
+    },
+    "h1:8d438d414ec89f1d": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy/selenium/clipping.py",
+      "reviewedAt": "2026-12-30T23:45:05.765Z"
+    },
+    "h1:d98044126971bd20": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-30T23:45:10.978Z"
+    },
+    "h1:7336dce25ef4e092": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy/selenium/navigates_galaxy.py",
+      "reviewedAt": "2026-12-30T23:45:10.978Z"
+    },
+    "h1:aaf4dc02f18b950a": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:a4b0fbd21ed62641": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:8cda9bcbb8785f2e": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:5ee04fc08c470dae": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:99a9db71d4c52a6b": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:2ae26b0349404625": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:d6308df8dd6381e5": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:700e91c9cc7b66ff": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:57c7a6935aaee6ef": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:34fae65ff5f89a60": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/test_collection_builders.py",
+      "reviewedAt": "2026-12-30T23:45:16.544Z"
+    },
+    "h1:1de2dc0433487bf5": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "lib/galaxy_test/selenium/upload_activity_helpers.py",
+      "reviewedAt": "2026-12-30T23:45:20.282Z"
+    },
+    "h1:73df962eef6f0f82": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "test/unit/selenium/fixtures/clipping.html",
+      "reviewedAt": "2026-12-30T23:45:23.297Z"
+    },
+    "h1:1368ac02fe091071": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "test/unit/selenium/test_has_driver.py",
+      "reviewedAt": "2026-12-30T23:45:23.852Z"
+    },
+    "h1:fd5bd1d943f21e6b": {
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "path": "test/unit/selenium/test_has_driver.py",
+      "reviewedAt": "2026-12-30T23:45:23.852Z"
+    }
+  },
+  "commits": {}
+}
