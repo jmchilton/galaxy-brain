@@ -8,11 +8,11 @@ upstream_base_branch: dev
 
 ## Status
 
-Polishing: implemented, re-scoped twice and hardened. Head `34860e93198`, twenty commits on `dev`. See the [implementation debrief](implementation_debrief.md).
+Polished, waiting for John's final review. Head `a3177b1e4c3`, twenty commits on `dev`. See the [PR description](pr_description.md), [title options](pr_titles.md), [tags](pr_tags.md), [checklist](pr_checklist.md) and [polish debrief](polish_debrief.md).
 
 No PR.
 
-CI has not run, and the Selenium backend has not run; all tests pass under Playwright.
+Fork CI on `a3177b1e4c3` is green apart from macOS startup, whose jobs are cancelled without a log on every fork branch; a [manual Selenium-backend run](https://github.com/jmchilton/galaxy/actions/runs/52656218522) passed the nine framework tests and failed two tests the branch does not touch.
 
 ## Scope
 

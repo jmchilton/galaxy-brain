@@ -9,7 +9,7 @@ Run via Claude Opus 5.6 at high effort.
   - `stage_local_files([])` fails with "stage_local_files needs at least one file to select".
   - The polling waits in `test_archive_current_history` each say what they waited for, such as "current history to switch away from the archived history".
   - Most dataset assertions compare whole values or print the dataset. `test_inactive_user_cannot_upload` prints the error text it found.
-  - The three `["archived"]` assertions in `test_history_archive.py` have no message, so those failures show only the source line and a boolean.
+  - The three `["archived"]` assertions in `test_history_archive.py` print the history they read.
   </details>
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
 - [x] Are unit tests not just testing the literal implementation? Yes, the twelve E2E tests drive the UI and check what the user ends up with: dataset content, state and metadata, the error shown, or where the history is listed.

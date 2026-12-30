@@ -1,12 +1,12 @@
-Follow-up to 🔀 #25559 - browser tests for the Upload panel's row options and for archiving a history, on the upload helpers that PR moved.
+Follow-up to 🔀 #25559 - browser tests for the Upload panel's row options and for archiving a history, on the upload helpers that PR moved; tests and test helpers only, no CLI.
 
-On `dev`, a browser test can tick one option in the Upload panel's staged table: Deferred, on a pasted link. Spaces→Tabs, POSIX line conversion, Auto-decompress and the header checkboxes that set an option on every row are reached only through the API, and so is archiving a history. These twelve tests click them.
+On `dev`, browser tests tick one option in the Upload panel's staged table: Deferred, on a pasted link. None changes Spaces→Tabs, POSIX line conversion or Auto-decompress, defers a remote file, or uses the header checkboxes that set an option on every row, and none archives or unarchives a history through the UI. API tests cover what the server does with these settings, not whether the checkbox sends them. These twelve tests cover those paths, plus picking several files at once and an inactive user's refused upload.
 
 | Defer every pasted link from the header | An inactive user's upload | An archived history set as current |
 | --- | --- | --- |
 | ![Paste Links/URLs with two URLs staged; Deferred is checked in the table header and on both rows](screenshots/upload_activity_paste_links_all_deferred.png) | ![Orange banner saying the account is not activated, and Upload Progress showing Pasted Dataset 1 failed with "Action requires account activation."](screenshots/user_activation_inactive_upload.png) | ![Archived Histories with one card showing Unarchive, View and a disabled Current button; the history panel shows the orange "History has been archived" notice](screenshots/history_panel_archived_notice.png) |
 
-***No product behavior changes: the client diff is test ids, one `data-description`, and the component reference in the stock Deferred tour.***
+***No product behavior changes, and no bug is fixed: the tests pin what `dev` already does. The client changes are test ids, one `data-description` and the test selectors in `navigation.yml`; one step of the stock Deferred tour points at a renamed selector.***
 
 ***The first eight commits refactor the test helpers and add test ids; each of the twelve after them adds one test.***
 
@@ -25,17 +25,19 @@ On `dev`, a browser test can tick one option in the Upload panel's staged table:
 | `test_unarchive_history` | Archived Histories → Unarchive | The history is back under My Histories |
 | `test_archived_history_set_as_current_shows_notice` | Archived Histories → Set as Current | The history panel shows the archived notice |
 
-Each test was also run with the behavior it covers broken, and failed at its own assertion.
+Each test was also run with the behavior it covers broken or its option left unset, and failed at the step that checks it.
 
-***All twelve pass under Playwright, which is what pull request CI runs. The Selenium backend only runs in the weekly job; a manual run of that job on this branch is linked under Risks.***
+***All twelve pass under Playwright, the only backend pull request CI uses. The nine in `lib/galaxy_test/selenium` also pass under Selenium, in a manual run of the weekly Selenium job linked under Risks. The three integration tests have run only under Playwright, the one backend CI uses for them.***
+
+***Two navigation targets are removed, `paste_links_row_deferred_checkbox` and `_label`; their only user in the repository outside the upload helpers, the stock Deferred tour, is updated here.***
 
 <details><summary>What the eight leading commits change for test authors</summary>
 
-- **Row options by name.** `stage_paste_content`, `stage_local_file`, `stage_paste_links` and `stage_remote_file` take `space_to_tab`, `to_posix_lines`, `auto_decompress` and `deferred` in their metadata, on any upload method that shows the option. Each option's checkbox is found by a row test id (`upload-row-N-options`) and an option test id, not by its position in the table.
+- **Row options by name.** `stage_paste_content`, `stage_local_file`, `stage_paste_links` and `stage_remote_file` take `space_to_tab`, `to_posix_lines`, `auto_decompress` and `deferred` in their metadata, on any upload method that shows the option (`to_posix_lines` and `auto_decompress` need `activate_advanced_mode()`). Each option's checkbox is found by a row test id (`upload-row-N-options`) and an option test id, not by its position in the table.
 - **Header checkboxes.** `toggle_all_option("deferred")` ticks the table header's checkbox, and `is_row_option_checked(row, option)` reads a row.
-- **Remote file rows** carry the name, extension, dbkey, options and remove test ids the other three methods already had, so `stage_remote_file` accepts the same metadata.
+- **Remote file rows** get the name, extension, dbkey and remove test ids the other three methods already had, plus the new options id, so the metadata `stage_remote_file` already accepted now works.
 - **Several local files.** `stage_local_files([...])` sets them in one file-chooser selection.
-- **Screenshots.** `upload_screenshot_when_startable(label)` is shared by every upload test class. It moves the pointer to the method heading first, so no tooltip is caught in the picture.
+- **Screenshots.** `upload_screenshot_when_startable(label)` is available to every upload test class. It moves the pointer to the method heading first, so no tooltip is caught in the picture.
 - **Selects.** A row's datatype and genome selects are matched only once enabled, which removes a race while the upload configuration loads.
 - **Histories.** `navigate_to_histories_activity()` is the one place that opens the Histories activity; `navigate_to_archived_histories()`, `history_panel_archive()` and `histories_unarchive()` are new.
 
@@ -53,9 +55,9 @@ Risks are minimal - this change doesn't lock Galaxy into particular difficult to
 
 <details><summary>Risk Details</summary>
 
-- A tour outside the Galaxy repository that uses `upload_activity.paste_links_row_deferred_label` or `_checkbox` would fail to load on `dev` until it switches to `row_option_label(row=N, option=deferred)`.
-- Pull request CI runs these tests under Playwright only. SELENIUM_RUN_SENTENCE
-- The shared screenshot helper keeps a one-second sleep that it had as a private helper of one test class. Nine tests now call it, which adds about nine seconds to a full run. The unarchive test has one more, for its toast.
+- A tour in a server's own tour directory that uses `upload_activity.paste_links_row_deferred_label` or `_checkbox` would stop Galaxy from starting until it switches to `row_option_label(row=N, option=deferred)` or `row_option_checkbox(...)`. Galaxy resolves tour targets at startup and an unknown one raises.
+- Pull request CI runs these tests under Playwright only. A [manual run of the weekly Selenium job](https://github.com/jmchilton/galaxy/actions/runs/52656218522) on this branch passed all nine tests in `lib/galaxy_test/selenium`; its two failures are `test_build_paired_list_swapped` and `test_shift_click_selects_a_range`, which this PR does not touch. The three integration tests have not run under Selenium.
+- The shared screenshot helper keeps a one-second sleep that it had as a private helper of one test class. Nine tests now call it, two of which already had the sleep, so it adds about seven seconds, split across two CI workflows. The unarchive test has one more, for its toast.
 - `test_inactive_user_cannot_upload` registers an `example.org` address, as the other tests in that file do.
 
 </details>
@@ -88,7 +90,7 @@ Builds on 🔀 #25559, which moved the Upload Activity helpers into `galaxy.sele
   - `stage_local_files([])` fails with "stage_local_files needs at least one file to select".
   - The polling waits in `test_archive_current_history` each say what they waited for, such as "current history to switch away from the archived history".
   - Most dataset assertions compare whole values or print the dataset. `test_inactive_user_cannot_upload` prints the error text it found.
-  - The three `["archived"]` assertions in `test_history_archive.py` have no message, so those failures show only the source line and a boolean.
+  - The three `["archived"]` assertions in `test_history_archive.py` print the history they read.
 
   </details>
 - [x] Is the diff free of unrelated or stale generated changes? Yes!
@@ -105,7 +107,7 @@ Builds on 🔀 #25559, which moved the Upload Activity helpers into `galaxy.sele
 
 <details><summary>Keep as implemented: the scope is coherent and nothing needs to be added or removed before review.</summary>
 
-Every helper, navigation target and test id the branch adds is exercised by a committed test, except the remove test id on remote-file rows, which is one attribute matching the other three upload methods. Two earlier evaluations recommended the eight tests added to the first four. Left as follow-ups: a remove-row test, archiving with an export record, splitting the 1,166-line upload helper module, and replacing the screenshot helper's sleep with a state wait. The report lists seven ways to split the twenty commits and recommends none.
+Every helper, navigation target and test id the branch adds is exercised by a committed test, except the remove test id on remote-file rows, which is one attribute matching the other three upload methods. Two earlier evaluations recommended the eight tests added to the first four. Left as follow-ups: a remove-row test, archiving with an export record, splitting the 1,166-line upload helper module, and replacing the screenshot helper's sleep with a state wait. The report lists six ways to split the twenty commits and recommends none.
 
 [Full report](https://galaxy-brain.jmchilton.net/repositories/galaxy/branches/selenium_upload_history_tests/scope_evaluation/). Run via Claude Fable 5.2.
 
@@ -123,7 +125,7 @@ The branch removes more special cases than it adds: the `paste-links` checks and
 
 ### ✅ [John's Galaxy Test Challenges](https://github.com/jmchilton/galaxy-brain/blob/main/vault/agents/_shared/GX_PROCESS_CHALLENGE_TESTS.md)
 
-<details><summary>Every new test was run with what it exercises broken, and failed at its own assertion.</summary>
+<details><summary>Every new test was run with what it exercises broken or its option left unset, and failed at the step that checks it.</summary>
 
 The challenge tightened three things. The deferred remote file test also asserts the dataset's source URI, since a deferred dataset is never fetched and nothing else says which file was picked. `test_paste_links_spaces_to_tabs` compares a sorted list of (name, content) pairs, so a duplicate dataset fails it. `stage_local_files([])` fails before touching the browser. Not acted on: `UploadItem.remove()` leaves the staged item count unchanged; it is unchanged from `dev` and no test calls it.
 

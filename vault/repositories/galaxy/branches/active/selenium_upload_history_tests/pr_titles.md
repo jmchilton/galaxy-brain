@@ -1,0 +1,4 @@
+- Add browser tests for the Upload panel's row options and for archiving a history
+- Test the Upload panel's row options, remote file rows and history archiving in the browser
+- E2E tests for upload row options, multi-file selection and history archive/unarchive
+- Cover Spaces→Tabs, POSIX, Auto-decompress, Deferred and history archiving with E2E tests
