@@ -10,7 +10,7 @@ related_records: galaxy/issues/25617
 
 ## Status
 
-Re-scoped and re-hardened at `5ec731861ff`, then revised at `29241de4bf3` so step labels wrap; BLOCKED on a scope decision (see [implementation_debrief.md](implementation_debrief.md)).
+READY at `315ab12a6d1`: re-scoped, re-hardened, then revised for step labels and a shared card rule (see [implementation_debrief.md](implementation_debrief.md)).
 
 No PR yet.
 
@@ -20,4 +20,4 @@ CI running on the fork.
 
 - Target `release_26.0`: the oldest supported release with the bug.
 - Re-scoped to make every step of the sample sheet wizard fit an 800 px window. The issue's own proposal is kept as alt `issue_25617_sample_sheet_narrow_26_0_alt_original_scope` ([alts/original_scope.md](alts/original_scope.md)).
-- Open: make card rows wrap in every wizard, or ship as is.
+- Card rows wrap in every wizard through one rule in `GenericWizard.vue` (John, 2026-12-30), though rows change at 1280 px with both side panels open.

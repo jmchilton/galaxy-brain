@@ -41,6 +41,7 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
+- [`issue_25617_sample_sheet_narrow_26_0`](active/issue_25617_sample_sheet_narrow_26_0/index.md) — The sample sheet wizard fits an 800 px window: paste box, readable columns, steps, cards; steps and card rows wrap in every wizard (#25617). READY. Base `release_26.0`, head `315ab12a6d1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:issue_25617_sample_sheet_narrow_26_0?expand=1).
 - [`issue_25616_page_editor_double_load_26_1`](active/issue_25616_page_editor_double_load_26_1/index.md) — Notebooks and reports load once, so early typing isn't replaced; copies keep their text; finished copies and creates no longer pull people away (#25616). READY. Base `release_26.1`, head `a6938e8b179`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.1...jmchilton:galaxy:issue_25616_page_editor_double_load_26_1?expand=1).
 - [`mapping_axes_model`](active/mapping_axes_model/index.md) — Models map-over as ordered axes, fixes two `when` bugs. [Open PR](https://github.com/jmchilton/galaxy/compare/collection_matching_typing...mapping_axes_model?expand=1).
 - [`tool_patches`](active/tool_patches/index.md) — Tool patch database: declarative patches keyed by shed guid/version (plus `.hg` changeset overrides) applied to macro-expanded tool XML at both load seams, with site reproducibility policy, digests in the populator fast path and freshness token, patch state in the index/API, and a job-cache skip (re-scoped, re-hardened, revised for `collection_fix` files, READY). Base `dev`, head `8bb1573a319`. Decisions in `earlier_drafts/2/implementation_debrief.md` (PR split, test-file split, compact `patches` payload); Codex review not run. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:tool_patches?expand=1).
@@ -114,7 +115,6 @@ None yet.
 ## Galaxy branches — still deciding on (`branches_need_decision`)
 
 - [`staging_workflow_parameter_lists`](active/staging_workflow_parameter_lists/index.md) — Lets galaxy-tool-util staging leave parameter-input values unstaged. Closed [#24552](https://github.com/galaxyproject/galaxy/pull/24552); mvdbeek's alternative #25190 merged. Decide: abandon? [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:staging_workflow_parameter_lists?expand=1).
-- [`issue_25617_sample_sheet_narrow_26_0`](active/issue_25617_sample_sheet_narrow_26_0/index.md) — The sample sheet wizard fits an 800 px window: paste box, readable columns, steps, cards (#25617). Base `release_26.0`. Decide: wrap card rows in every wizard, or ship as is? [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:issue_25617_sample_sheet_narrow_26_0?expand=1).
 - [`empty_collection_matching_26_2`](active/empty_collection_matching_26_2/index.md) — Refuse to link an empty collection with one of a different structure. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:empty_collection_matching_26_2?expand=1).
 
 
