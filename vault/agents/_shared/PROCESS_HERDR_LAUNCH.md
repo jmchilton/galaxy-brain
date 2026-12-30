@@ -4,7 +4,7 @@ Launch a new Herdr workspace running Claude, Codex or Antigravity (`agy`) in an 
 - `PROMPT` - the initial prompt.
 - `NAME` - the subject, e.g. `<branch>` or `<PR number>`. The agent runs as `<AGENT_DIR>-<NAME>` (just `<AGENT_DIR>` when empty). The script sanitizes it to Herdr's `[a-z][a-z0-9_-]{0,31}` and de-duplicates it against live agents.
 
-Use whatever agent you are unless the user requests another.
+Use whatever agent you are unless the user requests another. If you'll work with the agent after launch, follow [`AGENT_MESSAGING.md`](AGENT_MESSAGING.md).
 
 ## Launch
 
