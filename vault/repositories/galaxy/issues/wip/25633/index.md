@@ -2,6 +2,7 @@
 related_records:
   - galaxy/issues/25617
   - galaxy/branches/selenium_paired_list_swapped_26_2
+  - galaxy/branches/issue_25633_paired_names_narrow_26_2
 ---
 # galaxy#25633 — Paired list builder hides both dataset names of a pair when a side panel is open
 

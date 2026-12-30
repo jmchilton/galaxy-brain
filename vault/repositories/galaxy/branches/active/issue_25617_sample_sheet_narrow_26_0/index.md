@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: release_26.0
-related_records: galaxy/issues/25617
+related_records:
+  - galaxy/issues/25617
+  - galaxy/branches/issue_25633_paired_names_narrow_26_2
 ---
 # Keep the pasted sample sheet form readable in narrow windows
 
