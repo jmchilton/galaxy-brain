@@ -1,0 +1,4 @@
+- Add browser tests for every page that shows interactive tools
+- Add browser tests for the Interactive Tools panel, list, display page, history item, launch card and Explore tab
+- Interactive Tools E2E tests: panel, list, display page, history item, tool form card, Explore tab and command palette
+- Twenty Interactive Tools browser tests with container-free entry point stubs

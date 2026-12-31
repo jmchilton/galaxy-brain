@@ -11,7 +11,7 @@ related_records:
 
 ## Status
 
-Implemented and hardened by `gx_workhorse`, READY: see [implementation_debrief.md](implementation_debrief.md). Head `1f665297e92`, 25 commits on `dev`.
+Polished and ready for John's final review: see [polish_debrief.md](polish_debrief.md), [pr_description.md](pr_description.md), [pr_titles.md](pr_titles.md) and [pr_tags.md](pr_tags.md). Implemented and hardened by `gx_workhorse`: [implementation_debrief.md](implementation_debrief.md). Head `1f665297e92`, 25 commits on `dev`.
 
 An extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) of the Interactive Tools panel tests (`fbb369bf97c`, `8e06fb292dc`), expanded twice to 20 browser tests of every page that shows interactive tools. Six Vue components get inert attributes only.
 
