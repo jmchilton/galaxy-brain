@@ -1,5 +1,6 @@
 ---
 related_records:
+  - galaxy/branches/conditional_subworkflow_nested_list_26_2
   - galaxy/issues_incubator/mapped_subworkflow_longer_inner_list_fails
   - galaxy/issues_incubator/skipped_nested_subworkflow_skips_later_steps
 ---
