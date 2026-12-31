@@ -11,11 +11,18 @@ related_records:
 
 ## Status
 
-Being implemented by `gx_workhorse`: an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) of the Interactive Tools panel tests.
+Implemented and hardened by `gx_workhorse`, READY: see [implementation_debrief.md](implementation_debrief.md). Head `1f665297e92`, 25 commits on `dev`.
+
+An extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) of the Interactive Tools panel tests (`fbb369bf97c`, `8e06fb292dc`), expanded twice to 20 browser tests of every page that shows interactive tools. Six Vue components get inert attributes only.
 
 No PR.
 
-No CI yet.
+Fork CI on the head is green, Integration Selenium and Playwright included. The dispatched 'Selenium tests' run fails only `test_build_paired_list_swapped`, whose fix (#25634) hasn't reached `dev`. macOS startup gets no runner on the fork.
+
+## Alt branches
+
+- [`selenium_interactive_tool_tests_alt_original_scope`](alts/original_scope.md): the two extracted tests.
+- [`selenium_interactive_tool_tests_alt_first_expansion`](alts/first_expansion.md): 13 tests.
 
 ## Decisions
 

@@ -24,7 +24,7 @@ Eight tests, following [`earlier_drafts/2/scope_evaluation.md`](earlier_drafts/2
 Supporting changes:
 
 - **Helpers** (`_base_interactive_tools.py`): `EntryPointHandle` describes a stubbed or a launched entry point; a second entry point can be added to a stubbed job; the no-reload guard `_live_update()` is shared by all three files.
-- **Selectors:** `frame.no_url`, `list.starting`, an `interactive_tools.card` group and `dataset_view.explore`.
+- **Selectors:** `frame.starting` (first added as `frame.no_url`, renamed by the polish), `list.starting`, an `interactive_tools.card` group and `dataset_view.explore`.
 - **One more inert attribute:** `data-entry-point-card-state` on the tool form's entry point card.
 
 No test class was added, so CI starts no more Galaxy instances than after the first expansion.
