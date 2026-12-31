@@ -1,12 +1,12 @@
 # Galaxy Field Guides design goals
 
-These goals come before the implementation plan. John reviewed the first draft and approved it apart from goal 4. Goals 21 and 29 were reworded from his notes. Goals 31 to 36, 38 and 39 were added on 2026-12-26 after two design reviews and two research reports, and John dropped 37. [`GOAL_CANDIDATES.md`](GOAL_CANDIDATES.md) gives the reasons for each. On 2026-12-30 goal 40 was added, and goals 4, 9, 18, 23, 26 and 29 were reworded to say what was built. `docs/DECISIONS.md` in the repository gives the reason for each choice. A goal keeps its number, so 40 has a section of its own after goals 1 to 4.
+These goals come before the implementation plan. John reviewed the first draft and approved it apart from goal 4. Goals 21 and 29 were reworded from his notes. Goals 31 to 36, 38 and 39 were added on 2026-12-26 after two design reviews and two research reports, and John dropped 37. [`GOAL_CANDIDATES.md`](GOAL_CANDIDATES.md) gives the reasons for each. On 2026-12-30 goal 40 was added, and goals 4, 9, 18, 23, 26 and 29 were reworded to say what was built. `docs/DECISIONS.md` in the repository gives the reason for each choice. A goal keeps its number, so 40 has a section of its own after goals 1 to 4. On 2026-12-31 John decided that a guide may teach GTN material again in its own words, and goals 3 and 19 were reworded.
 
 ## Purpose and scope
 
 1. **Agent-powered user documentation.** The project publishes Galaxy tutorials and user docs that agents draft, test, review and maintain through documented skills. The site says so openly.
 2. **People stay accountable.** Every page names a human maintainer who decides to publish it and answers for it. Agents can recommend publication but can't approve it.
-3. **Complement existing material.** Before drafting, the authoring skill searches the Galaxy Training Network (GTN), the hub and the Galaxy docs. If good material exists, it links there and covers only what is missing.
+3. **Complement existing material.** Before drafting, the authoring skill searches the Galaxy Training Network (GTN), the hub and the Galaxy docs, and the outline records what it found. A guide may teach Galaxy basics again in its own words, because the reader needs them where they are used. For the science behind a method, it links to good existing material instead of teaching it again. Some overlap is expected, and the outline says where it is.
 4. **Verifiable, task-based content.** Every page guides a reader through something they can do in Galaxy, with a result that a script can check in Galaxy's state. People judge whether the reader understood. The types are hands-on tutorials and short how-tos. Doing a guide's analysis with Orbit, Galaxy's agent, is a second page of that guide and not a type of its own. The content model lets new types be added, each with its own template and quality rubric. News and opinion pieces are out of scope.
 
 ## The reader
@@ -35,7 +35,7 @@ These goals come before the implementation plan. John reviewed the first draft a
 ## Reusing GTN content
 
 18. **Link to GTN FAQs, and embed one only when a step needs it.** Guides link to FAQs by default. A copy embedded in a step is pinned to a commit, checked weekly against the original, and shown with its authors, license and a link. The automated pull request that refreshes copies waits for the first embedded FAQ.
-19. **Vendored text stays verbatim.** Agents never rewrite, summarize or translate GTN text in place. Corrections go upstream through the GTN's own contribution process and AI policy, and generated prose is never sent there.
+19. **Vendored text stays verbatim.** Agents never rewrite, summarize or translate GTN text in place. Corrections go upstream through the GTN's own contribution process and AI policy, and generated prose is never sent there. Teaching the same thing in our own words isn't copying, and a guide that follows a GTN tutorial closely names it and its authors.
 20. **Render GTN markup deterministically.** 147 of the 178 Markdown files in `faqs/galaxy` contain Liquid tags, mostly icons, links and conditionals. A tested converter handles a defined subset and fails loudly on anything else.
 
 ## Skills, review and evaluation

@@ -30,5 +30,5 @@ The user-facing 26.2 notes are still a draft, in Galaxy PR [#25310](https://gith
 - **Data on Zenodo.** Inputs are small, openly licensed, and downloaded from Zenodo by URL. If a new deposit is needed, the outline says what goes in it.
 - **GTN metadata.** Questions, objectives, key points, time estimate, level, prerequisites, follow-up training, EDAM topics and Zenodo link, per design goal 11.
 - **GTN teaching patterns.** Short hands-on steps, a stated expected result after each, and questions with solutions that check understanding of the biology as well as the clicks.
-- **Links before duplication.** Link to GTN tutorials and FAQs where they cover something well. Never paraphrase GTN text.
+- **Links before duplication.** Link to GTN tutorials and FAQs where they cover something well. Never copy or lightly reword GTN text. Since 2026-12-31 a guide may teach Galaxy basics again in its own words, and links out for the science behind a method (design goal 3).
 - **Checkable.** Every hands-on step has an expected result an agent can verify.
