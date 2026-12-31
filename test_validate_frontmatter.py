@@ -5,6 +5,7 @@ Uses the real meta_schema.yml and meta_tags.yml from the repo root.
 import copy
 import datetime
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -776,6 +777,19 @@ def test_find_md_files_skips_repositories_dir(tmp_path):
 
     files = list(find_md_files(tmp_path))
     assert [f.name for f in files] == ["note.md"]
+
+
+def test_find_md_files_skips_gitignored(tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    proj_dir = tmp_path / "projects" / "sample"
+    clone_dir = proj_dir / "work" / "clone"
+    clone_dir.mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", str(clone_dir)], check=True)
+    (proj_dir / ".gitignore").write_text("work/\n")
+    (proj_dir / "index.md").write_text("---\ntype: project\n---\n")
+    (clone_dir / "index.md").write_text("# Not a vault note\n")
+
+    assert list(find_md_files(tmp_path)) == [proj_dir / "index.md"]
 
 
 def test_find_md_files_includes_project_index(tmp_path):
