@@ -9,3 +9,4 @@ Reviewing the phone layout needed the shell, activity store and FlexPanel baseli
 ## Requested by
 
 - vault/repositories/galaxy/reviews/active/25498: `learning_galaxy` review needed the shell/activity-bar baseline and the new compact-shell and breakpoint contract
+- vault/repositories/galaxy/branches/active/selenium_activity_bar_tests/: E2E tests of customizing the bar; needs the More panel (`ActivitySettings.vue`: `optional`/`visible`/`mutable`, search, hide and show, availability gates), drag reorder, how `activityStore.sync` persists and restores the list, what anonymous users get, and the test selectors on bar and masthead
