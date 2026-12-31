@@ -13,7 +13,7 @@ Rebased 2026-12-31 onto `dev` `288ae53ab7d`: 17 commits, head `3b733c46181`. The
 
 No PR.
 
-Fork CI is running on `3b733c46181`.
+Fork CI on `3b733c46181` passed, except the macOS startup job, which gets no runner on the fork.
 
 ## Standing instructions
 

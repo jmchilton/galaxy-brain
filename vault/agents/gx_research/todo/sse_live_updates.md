@@ -25,3 +25,4 @@ Leave out the notification system's own semantics and the quota accounting itsel
 
 - vault/repositories/galaxy/reviews/archived/24738/: needed the baseline SSE pipeline to explain the new `user_quota_update` producer.
 - vault/repositories/galaxy/reviews/archived/25003/: needed the SSE pipeline baseline to explain the session-event `invocation_update` / `job_update` producer.
+- vault/repositories/galaxy/branches/active/selenium_interactive_tool_tests/: needed when `entry_point_update` pushes versus polling keeps the panel current, and how a browser test waits for and proves each path.

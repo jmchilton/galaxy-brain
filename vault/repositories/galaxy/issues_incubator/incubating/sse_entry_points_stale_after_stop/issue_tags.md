@@ -1,0 +1,3 @@
+- `kind/bug` — ended tools are still shown as running.
+- `area/interactive-tools` — only the lists of running interactive tools are affected.
+- `area/client` — the out-of-date list is in a client store, and the proposed fix is there.

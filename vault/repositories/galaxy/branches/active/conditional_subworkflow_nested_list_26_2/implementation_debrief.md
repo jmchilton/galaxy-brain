@@ -16,16 +16,16 @@ The part of `conditional_subworkflow_map_over_26_2` that fixes [#25644](https://
 - The values move from `Tree` to `MatchingCollections`, one per execution in the order `walk_collections` visits them. `Tree.walk_collections` yields elements only.
 - When no subworkflow execution corresponds to the step's, `when_values_from` keeps the old lookup by outermost position. No workflow newly fails.
 
-`lib/galaxy`: 76 lines added, 38 removed, in 5 files.
+`lib/galaxy`: 75 lines added, 39 removed, in 5 files.
 
 ## Commits
 
-1. Baseline: 7 unit tests that also pass on `release_26.2`. Some record a lookup by position that isn't endorsed.
+1. Baseline: 8 unit tests that also pass on `release_26.2`. Some record a lookup by position that isn't endorsed.
 2. The fix, with a framework workflow and a unit test that fail on `release_26.2`.
 
 ## Checks
 
-- API and framework workflow tests on conditionals, map-over and subworkflows: 99 passed on `ea864a6dbc3`. Since then only tests, comments and commit messages changed.
-- Unit, workflows and dataset collections: 567 passed, 2 skipped after the test changes. After the last comment edit, `test_map_over.py` and dataset collections: 174 passed.
-- mypy: the same 3 errors as the base. ruff, black and isort clean.
+- API and framework workflow tests on conditionals, map-over and subworkflows: 99 passed on `ea864a6dbc3`. The later change to `walk_collections` (see the performance debrief) was rerun with the framework workflows and with the unit tests for dataset collections and map-over (175 passed); fork CI runs the rest.
+- Unit, workflows and dataset collections: 567 passed, 2 skipped, before the `walk_collections` change.
+- mypy: nothing new compared with the base. ruff, black and isort clean.
 - Run with a virtualenv borrowed from another worktree.

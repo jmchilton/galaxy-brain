@@ -20,7 +20,7 @@ Client changes are inert attributes on five components (`data-source`, `data-mul
 - **`PlaywrightElement.clear` leaves an empty input alone.** Its Delete key press removed the last tag of an empty multiselect search. Unit tests cover it.
 - **One versions-menu helper for the tool form and the workflow editor.** `workflow_editor_set_tool_version` calls `tool_form_select_version`, which picks the item by a new `data-version` and waits for the form to reload. Two tests that opened the menu themselves now call it, and two sleeps in `test_editor_tool_upgrade` are gone.
 - **Changed selectors keep a fallback for older servers,** since `galaxy.selenium` also drives them. The fallbacks were checked against markup, not against an older server.
-- **`tool_form_fill` refuses a list for a field without a multiple mode,** and checks a pick by label exactly.
+- **`tool_form_fill` refuses a list for a field without a multiple mode,** and checks a pick by label against the label the form shows, allowing the "(as ...)" Galaxy appends for an implicit conversion or another source (corrected in polishing; an exact check failed the tool form harness's `implicit_conversion` test).
 - **Favorites tests assume a fresh user,** as CI and the local runner provide. With a configured shared login they would see each other's favorites.
 
 ## Product bugs recorded, not fixed
@@ -70,7 +70,7 @@ Not run:
 
 ## Follow-ups, not done here
 
-- Delete `select_dropdown_item` once `galaxy_ui_driver` is restacked; nothing in the repository calls it now.
+- Delete `select_dropdown_item` once `galaxy_ui_driver` is restacked; nothing in the repository calls it now. (Done in polishing, as the branch's last commit; see `polish_debrief.md`.)
 - Unfavoriting from the panel's own star, which is hidden until hovered and so the likeliest of the leftover ideas to flake.
 - `scope_evaluation.md` lists four ways to split the branch into smaller PRs.
 
