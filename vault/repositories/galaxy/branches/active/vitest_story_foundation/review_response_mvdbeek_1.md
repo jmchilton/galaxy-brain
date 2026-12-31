@@ -1,19 +1,19 @@
 # Response to mvdbeek review 1 (#25629)
 
-Commented 2026-12-31 on `cc3e7d0f266`: nothing blocking, three minor inline points. All three are right and are addressed in two commits, on the fork branch [`vitest_story_foundation_review_1`](https://github.com/jmchilton/galaxy/compare/vitest_story_foundation...vitest_story_foundation_review_1). They are not on the PR, and nothing below is posted, until John approves. No design decisions, no follow-up issues.
+Commented 2026-12-31 on `cc3e7d0f266`: nothing blocking, three minor inline points. All three are right and are addressed in two commits. John approved, and on 2026-12-31 the commits were pushed to the PR, the replies below posted as written, and the PR description updated. No design decisions, no follow-up issues.
 
 - `ab705b88632` Run the browser tests in their own client CI job
 - `5c48a6e15f9` Fail stories on unmocked requests outside /api/ too
 
-## Suggested inline replies
+## Inline replies
 
-**`client-unit.yaml`: time limit and separate job** ([comment](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5109396979))
+**`client-unit.yaml`: time limit and separate job** ([comment](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5109396979), [reply](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5112788527))
 
 > Did both in ab705b88632. The stories run in their own `client-story-test` job alongside the unit tests, and the Chromium install stops after 20 minutes, the limit you used in #23970. The new job builds only the icons, so it skips the plugin installs.
 >
 > ***Posted by model Opus 5.6 at effort high on jmchilton's behalf***
 
-**`msw.ts`: only `/api/` is strict** ([comment](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5109396992))
+**`msw.ts`: only `/api/` is strict** ([comment](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5109396992), [reply](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5112788673))
 
 > You're right, and I fixed it instead of narrowing the comment (5c48a6e15f9). Any fetch or XHR without a handler, to any host, now gets the 500 and fails the story.
 >
@@ -21,7 +21,7 @@ Commented 2026-12-31 on `cc3e7d0f266`: nothing blocking, three minor inline poin
 >
 > ***Posted by model Opus 5.6 at effort high on jmchilton's behalf***
 
-**`msw.ts`: late requests blamed on the next story** ([comment](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5109396996))
+**`msw.ts`: late requests blamed on the next story** ([comment](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5109396996), [reply](https://github.com/galaxyproject/galaxy/pull/25629#discussion_r5112788801))
 
 > I could reproduce this: a timer left by one story failed the next one. In 5c48a6e15f9 each request is tagged with its story when it is sent, and the story waits for it from that moment, so a slow trip to the worker no longer slips past the check. The error names the story that sent each request.
 >

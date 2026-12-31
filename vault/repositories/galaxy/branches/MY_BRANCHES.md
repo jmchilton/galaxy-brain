@@ -8,10 +8,10 @@ Snapshot: 2026-12-29. Previous 2026-12-26.
 - [`gtn_webhook_proxy_probe_26_2`](active/gtn_webhook_proxy_probe_26_2/index.md) — Tutorial mode opens the real GTN, not a nested Galaxy "Page not found", when the GTN isn't proxied. [#25549](https://github.com/galaxyproject/galaxy/pull/25549).
 - [`toolshed_install_tool_panel_26_2`](active/toolshed_install_tool_panel_26_2/index.md) — Tools installed or uninstalled from the Tool Shed show in the admin's tool panel without a page reload. [#25550](https://github.com/galaxyproject/galaxy/pull/25550).
 - [`selenium_stories_core`](active/selenium_stories_core/index.md) — Writes Selenium and Playwright screenshots as Markdown, HTML and PDF stories; narrates tours. [#24137](https://github.com/galaxyproject/galaxy/pull/24137).
+- [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Adds Storybook with browser tests and accessibility checks to the client, with two example components. [#25629](https://github.com/galaxyproject/galaxy/pull/25629).
 
 ## Open Galaxy PRs — needs attention (`attention`)
 
-- [`vitest_story_foundation`](active/vitest_story_foundation/index.md) — Adds Storybook with browser tests and accessibility checks to the client, with two example components. [#25629](https://github.com/galaxyproject/galaxy/pull/25629).
 - [`issue_24174_invocation_rerun_lineage`](active/issue_24174_invocation_rerun_lineage/index.md) — Records invocation rerun lineage in the database, API and run forms; no UI display. [#24786](https://github.com/galaxyproject/galaxy/pull/24786). Don't merge; close on or after 2027-01-05 (John).
 
 - [`issue_24093_batch_element_labels_26.1`](active/issue_24093_batch_element_labels_26.1/index.md) — Labels every tool-form batch value, including dropped hidden collection elements (#24093). Base `release_26.1`. [#24211](https://github.com/galaxyproject/galaxy/pull/24211). CI reds undiagnosed (stale 2026-10-23 run).

@@ -10,11 +10,11 @@ pr_title: Add Storybook so client tests can be watched and checked for accessibi
 
 ## Status
 
-Status: `attention` (2026-12-31) — polished, rebased onto `dev` at `cc3e7d0f266`, and reviewed by John.
+Status: `ready` (2026-12-31) — head `5c48a6e15f9`; John reviewed it up to `cc3e7d0f266`, before the two review-fix commits.
 
-[#25629](https://github.com/galaxyproject/galaxy/pull/25629) opened 2026-12-30 against `dev`; mvdbeek commented 2026-12-31, and [the fixes and draft replies](review_response_mvdbeek_1.md) wait for John.
+[#25629](https://github.com/galaxyproject/galaxy/pull/25629) opened 2026-12-30 against `dev`; mvdbeek commented 2026-12-31, and [the fixes and replies](review_response_mvdbeek_1.md) are up.
 
-CI on `cc3e7d0f266`: all 51 checks pass.
+CI on `5c48a6e15f9` is running; both client test jobs passed on the fork, and `cc3e7d0f266` was all green.
 
 ## For review
 
@@ -29,7 +29,7 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 3. Storybook infra, stories, plays and a11y in one commit (`a77751a33d0` + `9784684e281`). Monaco `editor.main.js` type dropped (its consumer is the later ToolSource story). Lockfile regenerated against current dev.
 4. GDropdownItem story + play. Standalone item stories now render inside `role="menu"`, fixing axe `aria-required-parent` (red in the trial, green after).
 5. HistoryExportWizard story + play (`57a5f234753` + `8ff7257aa59`); no `a11y: todo` exceptions left.
-6. `client-unit.yaml` installs Chromium and runs `pnpm test:browser` as a blocking step.
+6. `client-unit.yaml` runs `pnpm test:browser` in its own `client-story-test` job.
 
 ## Decisions
 
@@ -42,6 +42,8 @@ Extracted from the [standing branch](../../../../../agents/gx_standing/standing_
 - 2026-12-30 John: reviewed this branch on GitHub, not in the differential review. At his request `human_review.md` was written by hand, for the pushed head `cc3e7d0f266`. Then he asked for the PR to be opened.
 
 - 2026-12-30 John: the PR description argues for the whole Storybook effort from the start, with the slides, and concedes that this branch converts only a few tests and that the full value shows in #24300.
+
+- 2026-12-31 John: push the fixes for mvdbeek's review and post the replies. Every 12 hours look for new reviews and do the same: take the mechanical, correct fixes and ask him about design decisions.
 
 ## Rebased onto dev — 2026-12-29
 
