@@ -24,6 +24,7 @@ Map every step inside a mapped-over subworkflow over the subworkflow's input sha
 - [`subworkflow_mapping_per_step_semantics`](../../../../repositories/galaxy/branches/abandoned/subworkflow_mapping_per_step_semantics/index.md) — [#23426](https://github.com/galaxyproject/galaxy/pull/23426) · `abandoned` · `related` — #23369 split half 1, then the RFC that chose callable-boundary semantics.
 - [`subworkflow_mapping_when_alignment`](../../../../repositories/galaxy/branches/abandoned/subworkflow_mapping_when_alignment/index.md) — `abandoned` · `related` — `is_aligned_with` guard on the inlining model; superseded, API scenarios ported here.
 - mvdbeek's `subworkflow-mapping-26.2` — [#24168](https://github.com/galaxyproject/galaxy/pull/24168) · `closed` · `related` — Reworked #23676 at `6ece27c39d8d` onto `release_26.2` with extra fixes; closed 2026-10-15.
+- mvdbeek's `skip-recorded-jobs-of-new-step` — [#25608](https://github.com/galaxyproject/galaxy/pull/25608) · `merged` · `related` — Only the parent schedules a subworkflow, and a subworkflow fails with its parent. On `release_26.0`; reaches `dev` by merge-forward.
 
 ## Decisions
 

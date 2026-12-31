@@ -20,7 +20,7 @@ Fork CI on `6d75b15e341` is green except macOS startup, which got no runner.
 
 ## Open questions
 
-1. When a step in a mapped subworkflow can't be scheduled, should the subworkflow's own invocation stop too? Today only the parent is marked failed. The scheduler then runs the subworkflow by itself, without the mapping or the `when` values, so the step's jobs run even for datasets that should be skipped. `release_26.2` does this too, but on this branch workflows that used to complete can now reach it. Recommended: yes, as a separate fix on `release_26.2` that lands before or with this one. Drafted as [failed_workflow_keeps_running_subworkflow](../../../issues_incubator/incubating/failed_workflow_keeps_running_subworkflow/index.md).
+1. Settled upstream: when a step in a mapped subworkflow can't be scheduled, the subworkflow's own invocation now fails with its parent, and only the parent schedules it. That is mvdbeek's [#25608](https://github.com/galaxyproject/galaxy/pull/25608), merged into `release_26.0` on 2026-12-30 and not yet merged forward to `release_26.2`. Open this branch's PR after that, and rerun its tests on the result: both change `workflow/modules.py` and `tools/execute.py`.
 2. When `when` values differ and a step inside takes whole inner lists, what should happen for an empty inner list? It has no value. The branch fails the invocation. The base used a value by position, which was sometimes right, for example for `[[true], [false, false], []]`. Recommended: skip the step for that list, because the subworkflow ran for none of its elements.
 
 ## Issues
