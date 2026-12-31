@@ -9,4 +9,4 @@ The note conflicts with the code: its upload methods are gone and it never menti
 ## Requested by
 
 - vault/repositories/galaxy/branches/merged/selenium_standalone_package/brain_research.md: needed the current upload helper surface to review its move into `galaxy.selenium`.
-- vault/repositories/galaxy/branches/active/selenium_upload_history_tests/brain_research.md: adds `stage_local_files` and a row Spaces→Tabs option to these helpers.
+- vault/repositories/galaxy/branches/merged/selenium_upload_history_tests/brain_research.md: adds `stage_local_files` and a row Spaces→Tabs option to these helpers.

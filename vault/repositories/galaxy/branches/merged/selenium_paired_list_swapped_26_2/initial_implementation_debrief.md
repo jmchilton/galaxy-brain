@@ -26,9 +26,9 @@ No timeout, sleep or assertion changed.
 
 A user with any side panel open in a 1280 px window (the Tools panel is open by default) sees a paired row with no dataset names: only "FC" and "RE". The names need a grid of about 580 px or more.
 
-I did not fix it on this branch. At 399 px the names cannot fit beside two buttons in one row, so the fix is a design choice: let the grid scroll sideways with a wide minimum for the pair column, or rework the cell. The unmerged [`issue_25617_sample_sheet_narrow_26_0`](../issue_25617_sample_sheet_narrow_26_0/index.md) already adds minimum column widths to this grid on `release_26.0` and waits on a scope decision; a second change to the same columns here would conflict with it.
+I did not fix it on this branch. At 399 px the names cannot fit beside two buttons in one row, so the fix is a design choice: let the grid scroll sideways with a wide minimum for the pair column, or rework the cell. The unmerged [`issue_25617_sample_sheet_narrow_26_0`](../../active/issue_25617_sample_sheet_narrow_26_0/index.md) already adds minimum column widths to this grid on `release_26.0` and waits on a scope decision; a second change to the same columns here would conflict with it.
 
-It is recorded as an incubating issue: [`paired_builder_pair_names_clipped`](../../../issues_incubator/incubating/paired_builder_pair_names_clipped/index.md). Once the cell is fixed, the `upload_activity_close()` call can go, and the test then guards the narrow layout under Selenium.
+It is recorded as an incubating issue: [`paired_builder_pair_names_clipped`](../../../issues/wip/25633/index.md). Once the cell is fixed, the `upload_activity_close()` call can go, and the test then guards the narrow layout under Selenium.
 
 ## Verification
 

@@ -31,9 +31,9 @@ No timeout was raised, no sleep added, and the assertion is stricter than before
 
 A pair's names need a grid of about 580 px. With a side panel open at 1280 px the grid is 399 px.
 
-I did not fix it here. No small change shows the names at 399 px: 197 px of handle, buttons and label come before the name. The choices are a wide minimum for the pair column with sideways scrolling, which pushes the other columns off screen, or a rework of the cell. Both are design decisions. [`issue_25617_sample_sheet_narrow_26_0`](../issue_25617_sample_sheet_narrow_26_0/index.md) already changes this grid's column minimums on `release_26.0`.
+I did not fix it here. No small change shows the names at 399 px: 197 px of handle, buttons and label come before the name. The choices are a wide minimum for the pair column with sideways scrolling, which pushes the other columns off screen, or a rework of the cell. Both are design decisions. [`issue_25617_sample_sheet_narrow_26_0`](../../active/issue_25617_sample_sheet_narrow_26_0/index.md) already changes this grid's column minimums on `release_26.0`.
 
-It is recorded, with measurements and options, as the incubating issue [`paired_builder_pair_names_clipped`](../../../issues_incubator/incubating/paired_builder_pair_names_clipped/index.md); a `gx_issues` agent has prepared it. When the cell is fixed, drop the three `upload_activity_close()` calls from the test file, and the swap test then guards the narrow layout on both backends.
+It is recorded, with measurements and options, as the incubating issue [`paired_builder_pair_names_clipped`](../../../issues/wip/25633/index.md); a `gx_issues` agent has prepared it. When the cell is fixed, drop the three `upload_activity_close()` calls from the test file, and the swap test then guards the narrow layout on both backends.
 
 ## Scope
 

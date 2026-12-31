@@ -53,7 +53,7 @@ and red without each fix. Queued in `MY_BRANCHES.md`; no PRs yet.
   **Corrected 2026-12-30:** that holds only when the card is picked before the search matters, as
   with a full title that is the user's only workflow. Otherwise dev's workflow list reads `X:` as
   an unknown filter and shows "Invalid filters in query" instead of cards. 7i went up in
-  [`selenium_workflow_tests`](../../repositories/galaxy/branches/active/selenium_workflow_tests/index.md)
+  [`selenium_workflow_tests`](../../repositories/galaxy/branches/merged/selenium_workflow_tests/index.md)
   with `test_open_by_part_of_name_with_colon`, red on dev and green with it.
 - **Follow-up.** `workflow_run_setup_inputs` drops `type: File` inputs, so existing
   `workflow_run_specify_inputs` callers select nothing and pass on the form's preselected dataset.

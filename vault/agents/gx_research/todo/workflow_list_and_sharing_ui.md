@@ -17,4 +17,4 @@ Leave out `Filtering` internals and `GridList` (requested separately as `client_
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/selenium_workflow_tests/brain_research.md: needed the list's search and card lookup behaviour to judge the by-name helper changes, and the sharing page for the publish test.
+- vault/repositories/galaxy/branches/merged/selenium_workflow_tests/brain_research.md: needed the list's search and card lookup behaviour to judge the by-name helper changes, and the sharing page for the publish test.

@@ -8,6 +8,6 @@ The note says `SmartTarget` methods work identically on both backends, and its i
 
 ## Requested by
 
-- vault/repositories/galaxy/branches/active/selenium_paired_list_swapped_26_2/index.md: why a row element can be visible to one backend and not the other, and how to confirm a fix under Selenium.
+- vault/repositories/galaxy/branches/merged/selenium_paired_list_swapped_26_2/index.md: why a row element can be visible to one backend and not the other, and how to confirm a fix under Selenium.
 - vault/repositories/galaxy/branches/active/selenium_tool_form_tests/: the form filler needs to know what `clear()` and `send_keys` do on each backend; Playwright clearing an empty multiselect search box dropped the last selected dataset.
 - vault/repositories/galaxy/branches/active/issue_25633_paired_names_narrow_26_2/index.md: a test for clipped text in an AG Grid cell must fail on both backends, including when the clipping is partial or ends in an ellipsis.

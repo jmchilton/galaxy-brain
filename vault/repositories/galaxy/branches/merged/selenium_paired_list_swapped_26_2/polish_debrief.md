@@ -15,7 +15,7 @@ created /home/ubuntu/projects/repositories/galaxy-brain/vault/repositories/galax
 
 ## Questions for John
 
-1. **Should the PR link the clipped-names issue?** The description says the bug is real, is not fixed here and is "left for a separate change", with no issue number. If [`paired_builder_pair_names_clipped`](../../../issues_incubator/incubating/paired_builder_pair_names_clipped/index.md) is filed before the PR opens, the sentence under the pictures should link it.
+1. **Should the PR link the clipped-names issue?** The description says the bug is real, is not fixed here and is "left for a separate change", with no issue number. If [`paired_builder_pair_names_clipped`](../../../issues/wip/25633/index.md) is filed before the PR opens, the sentence under the pictures should link it.
 2. **Is `kind/bug` the label you want?** I chose it because the PR fixes a test that fails. The sibling test branches used `kind/enhancement`, but those add tests.
 
 ## What changed on the branch

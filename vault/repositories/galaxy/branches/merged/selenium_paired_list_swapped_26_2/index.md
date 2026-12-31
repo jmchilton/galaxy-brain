@@ -1,6 +1,5 @@
 ---
 upstream_base_branch: release_26.2
-child_branches: issue_25633_paired_names_narrow_26_2
 related_records:
   - galaxy/issues/25633
   - galaxy/branches/issue_25633_paired_names_narrow_26_2
@@ -14,11 +13,9 @@ pr: 25634
 
 ## Status
 
-Reviewed and approved by John at `ee5ddeca065`.
+Merged to `release_26.2` 2026-12-31, head `ee5ddeca065`; not yet merged forward to `dev`.
 
-[#25634](https://github.com/galaxyproject/galaxy/pull/25634) opened 2026-12-30, not draft, against `release_26.2`.
-
-Fork CI on `ee5ddeca065` was greenish at opening; reds diagnosed as unrelated in [polish_debrief.md](polish_debrief.md).
+[#25634](https://github.com/galaxyproject/galaxy/pull/25634) is merged.
 
 ## Decisions
 
