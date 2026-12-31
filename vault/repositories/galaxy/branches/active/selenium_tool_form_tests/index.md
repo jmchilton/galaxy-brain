@@ -8,11 +8,11 @@ upstream_base_branch: dev
 
 ## Status
 
-READY for review: implemented and hardened twice by `gx_workhorse`, an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) with two approved scope expansions. Head `d34e416bf23`, 29 commits on `dev`. See [`implementation_debrief.md`](implementation_debrief.md).
+Polishing by `gx_branches`: hardened twice by `gx_workhorse`, an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) with two approved scope expansions. Head `090bc7eac94`, 30 commits on `dev`. See [`implementation_debrief.md`](implementation_debrief.md).
 
 No PR.
 
-Fork CI: the Selenium workflow on an earlier head failed only `test_build_paired_list_swapped`, which fails on `dev`; the run on the final head was queued at hand-off.
+Fork CI and a dispatched Selenium run on `090bc7eac94` were queued when polishing pushed it.
 
 ## Scope
 

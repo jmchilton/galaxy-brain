@@ -1,0 +1,4 @@
+- Add tool form browser tests: favorites, several datasets per parameter, reruns, the version badge and a disabled Run
+- Test favoriting a tool, multiple datasets, reruns and the newer version badge in the tool form
+- Tool form E2E tests, with `tool_form_fill` taking a list of datasets
+- Eleven tool form E2E tests and the helpers they need, on both browser backends
