@@ -24,4 +24,6 @@ No CI yet.
 
 - Target `release_26.2`: the pair cell's buttons (#25552) and `test_build_paired_list_swapped` start there, and the cell and builder differ a lot on older releases.
 - Stacked on `selenium_paired_list_swapped_26_2`: this branch drops that branch's close-the-Upload-panel workaround from the swap test and reuses its clipping assertion.
-- Not stacked on `issue_25617_sample_sheet_narrow_26_0` (`release_26.0`): it copies that branch's `READABLE_COLUMN_MIN_WIDTH` and its three `minWidth` lines in the builder word for word, so the merge forward resolves to the same text.
+- Not stacked on `issue_25617_sample_sheet_narrow_26_0` (`release_26.0`): it copies that branch's `READABLE_COLUMN_MIN_WIDTH` constant word for word. The two still conflict when merged forward, in `useAgGrid` and the four grids: that branch's `minWidth` lines are covered by `FLEXED_COLUMN_DEFAULTS` here, and its `resize()` calls have nothing left to call.
+- Columns flex (`initialFlex`) instead of being fitted once. A refit on every width change is kept as the alt `refit_on_resize`.
+- Re-scoped after the first scope evaluation to flex the sample sheet, collection sheet and data landing grids too. The builder-only branch is the alt `original_scope`.
