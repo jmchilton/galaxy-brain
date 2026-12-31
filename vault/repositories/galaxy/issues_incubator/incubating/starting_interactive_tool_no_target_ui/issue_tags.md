@@ -1,0 +1,3 @@
+- `kind/bug` — a normal startup looks like a failure.
+- `area/interactive-tools` — only running interactive tools and their datasets are affected.
+- `area/UI-UX` — the problem is what the interface shows and offers while a tool starts.

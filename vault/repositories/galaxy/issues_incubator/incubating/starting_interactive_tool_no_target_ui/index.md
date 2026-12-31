@@ -1,6 +1,6 @@
 ---
 related_records: galaxy/branches/selenium_interactive_tool_tests
 ---
-# A Starting interactive tool opens a blank tab from its dataset and shows a danger alert on its display page
+# Opening an interactive tool that is still starting gives a blank tab or an error
 
-Before an interactive tool's ports are configured it has no address, but its dataset's View button still opens a tab and its display page reports "No URL available" as an error.
+While a tool starts, View on its dataset opens a blank tab and its page shows "No URL available" as an error; a tool stopped with its page open shows the same error. Recommendation: post, assigned to John ([proposal](proposal.md), [labels](issue_tags.md), [debrief](debrief.md)).
