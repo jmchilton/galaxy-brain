@@ -98,19 +98,20 @@ Then open [this wizard test](http://localhost:6006/?path=/story/history-export-h
 
 ## What makes a story fail
 
-A story fails when it doesn't render, a step fails, or it makes a Galaxy API request that nothing mocks. It also fails on console warnings and errors, as unit tests do, and when axe finds a WCAG 2.2 AA or best-practice problem in its final state. No screenshots are compared.
+A story fails when it doesn't render, a step fails, or it makes a request that nothing mocks, to Galaxy or anywhere else. It also fails on console warnings and errors, as unit tests do, and when axe finds a WCAG 2.2 AA or best-practice problem in its final state. No screenshots are compared.
 
-***The browser tests block CI from the start.*** The stories took 8 to 13 seconds in three runs on my fork, next to 7 to 11 minutes for the unit tests. Installing Chromium first took under 30 seconds in two of those runs and 6 minutes in the third. The step is six lines in `client-unit.yaml`, so it is easy to turn off if it proves flaky.
+***The browser tests can turn a pull request red from the start.*** They run in their own job, alongside the unit tests. The stories took 8 to 13 seconds in three runs on my fork, next to 7 to 11 minutes for the unit tests. Installing Chromium first took under 30 seconds in two of those runs and 6 minutes in the third, so that step stops after 20 minutes. The job is separate, so it is easy to turn off if it proves flaky.
 
 <details><summary>How to read the commits</summary>
 
-Leaving out the lockfile and the copied msw worker, this is 36 files, +1061/−804. The commits read in order:
+Leaving out the lockfile and the copied msw worker, this is 37 files, +1143/−804. The commits read in order:
 
 1. **Readable tests, no Storybook (seven commits).** Guidance in the client README, then small cleanups that follow it: `parseBool`, `UserBeaconSettings`, `Register`, a shared file source factory and `GDropdownItem`.
 2. **Test support that a browser can load (three commits).** The Vue warning rules, test router and typed API mocks move out of files that only work inside a unit test run.
 3. **Storybook (one commit).** Configuration, API mocking, accessibility checks and docs.
 4. **Two examples (two commits).** `GDropdownItem` and `HistoryExportWizard`.
 5. **CI (one commit).**
+6. **Changes from review (two commits).** A separate CI job for the stories, and stories that fail on unmocked requests outside `/api/`.
 
 </details>
 

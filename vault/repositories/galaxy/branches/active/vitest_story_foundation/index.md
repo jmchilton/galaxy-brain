@@ -10,11 +10,11 @@ pr_title: Add Storybook so client tests can be watched and checked for accessibi
 
 ## Status
 
-Status: `ready` (2026-12-30) — polished, rebased onto `dev` at `cc3e7d0f266`, and reviewed by John.
+Status: `attention` (2026-12-31) — polished, rebased onto `dev` at `cc3e7d0f266`, and reviewed by John.
 
-[#25629](https://github.com/galaxyproject/galaxy/pull/25629) opened 2026-12-30 against `dev`, not a draft.
+[#25629](https://github.com/galaxyproject/galaxy/pull/25629) opened 2026-12-30 against `dev`; mvdbeek commented 2026-12-31, and [the fixes and draft replies](review_response_mvdbeek_1.md) wait for John.
 
-Fork CI on `cc3e7d0f266`: client jobs pass; the reds are unrelated (bio.tools lookup, default data location, the fork's old `master`, cancelled macOS).
+CI on `cc3e7d0f266`: all 51 checks pass.
 
 ## For review
 
