@@ -17,7 +17,8 @@ Findings with one likely cause share a row. The order is roughly by harm: silent
 | Row | Findings | Problem | Stage | Outcome |
 |---|---|---|---|---|
 | A | 32 | Wrong checksum becomes an empty green file in a collection | Triage | |
-| B | 35 | The page of a run counts failed jobs as complete | Triage | |
+| B | 35 | The page of a run counts failed jobs as complete | Branch | Worth filing, not filed: [proposal](../../repositories/galaxy/issues_incubator/incubating/invocation_page_hides_failed_jobs/proposal.md). Reproduced on `dev`; affects 25.1 and later |
+| B2 | 35, Debug tab | With paused jobs left, a finished run has no Debug tab, keeps its Cancel button and never stops polling | Waiting | Split from B, because the cause is different. Seen in a unit test |
 | C | 4, 24, 39 | Imports report success when a download failed | Waiting | |
 | D | 29 | Samples without a group end up in a group called None | Waiting | |
 | E | 30 | SHA1, SHA256 and SHA512 columns break or are dropped in a workbook import | Waiting | |
