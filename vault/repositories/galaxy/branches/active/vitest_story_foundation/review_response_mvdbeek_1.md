@@ -39,7 +39,7 @@ Commented 2026-12-31 on `cc3e7d0f266`: nothing blocking, three minor inline poin
 
 - Ten probe stories, since removed: the six meant to fail did, for a static file, a legacy URL through axios, another host, the API client, an `/api/` image and a leftover timer. Mocked requests outside `/api/` and an ordinary image passed.
 - The foundation's 10 stories, type-check, lint, prettier and zizmor pass. Adding a story file with `pnpm storybook` running still reloads.
-- The new job's steps, run here from a clean checkout: 10 of 10 stories with only the icons built. Its run on the fork was still queued.
+- The new job's steps, run here from a clean checkout: 10 of 10 stories with only the icons built. On the fork, `client-story-test` and `client-unit-test` both passed on `5c48a6e15f9` ([run 52984937853](https://github.com/jmchilton/galaxy/actions/runs/52984937853)). The browser tests took 15 seconds and the Chromium install 17.
 - #24300's catalog with the new rule: 591 of 593, no unmocked requests. The two failures (FilesDialog `Selects All`, FormData `Selects Dataset And Collection`) were on a loaded machine; both files pass in four repeats.
 
 ## Differential review snapshot
