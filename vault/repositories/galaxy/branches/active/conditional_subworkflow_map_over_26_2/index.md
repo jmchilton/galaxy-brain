@@ -21,8 +21,13 @@ Fork CI on `6d75b15e341` is green except macOS startup, which got no runner.
 
 ## Open questions
 
+All of them are laid out on a [decision page](https://claude.ai/artifact/PuKnR4V7j4YdCSJVEN1fqb) (private to John), reviewed by Codex and Antigravity.
+
 1. Settled upstream: when a step in a mapped subworkflow can't be scheduled, the subworkflow's own invocation now fails with its parent, and only the parent schedules it. That is mvdbeek's [#25608](https://github.com/galaxyproject/galaxy/pull/25608), merged into `release_26.0` on 2026-12-30 and not yet merged forward to `release_26.2`. Open this branch's PR after that, and rerun its tests on the result: both change `workflow/modules.py` and `tools/execute.py`.
 2. When `when` values differ and a step inside takes whole inner lists, what should happen for an empty inner list? It has no value. The branch fails the invocation. The base used a value by position, which was sometimes right, for example for `[[true], [false, false], []]`. Recommended: skip the step for that list, because the subworkflow ran for none of its elements.
+3. When a step takes a whole inner list with both true and false values, should the invocation fail? Recommended: yes, as the branch does, once #25608 is in `release_26.2`.
+4. Can a step that maps over an unrelated collection keep being matched by position? With nested lists, some workflows that finish today would change or fail. Recommended: yes, until #23676.
+5. How should the rest be split? Recommended: skipped nested subworkflows and the `IndexError` with agreeing values each on their own branch now, and the rule for differing values last.
 
 ## Issues
 

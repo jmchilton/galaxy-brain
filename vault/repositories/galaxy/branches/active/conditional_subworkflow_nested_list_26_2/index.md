@@ -8,15 +8,21 @@ related_records:
 
 - [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:conditional_subworkflow_nested_list_26_2?expand=1)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/conditional_subworkflow_nested_list_26_2)
-- [Issue #25644](https://github.com/galaxyproject/galaxy/issues/25644) · [implementation debrief](implementation_debrief.md)
+- [Issue #25644](https://github.com/galaxyproject/galaxy/issues/25644) · [implementation debrief](implementation_debrief.md) · [scope evaluation](scope_evaluation.md) · [test challenges](test_challenges_debrief.md) · [Codex review](codex_review.md)
 
 ## Status
 
-Status: `branches_implemented_needs_ci`: hardening in progress.
+Status: `branches_implemented_needs_ci`: hardening paused on the scope question below, not polished; head `b21e6717021`, two commits on `release_26.2` `84ffcd7c66d`.
 
 No PR.
 
 Fork CI is running.
+
+## Open question
+
+Should this branch also fix steps that take a whole inner list whose `when` values all agree? They still get the wrong value here: with `[[true, true], [false, false]]`, both lists run. The scope evaluation recommends adding it, about 10 lines, with no new failures. It is question 1 on the [decision page](https://claude.ai/artifact/PuKnR4V7j4YdCSJVEN1fqb) (private to John).
+
+After the answer: finish the performance check, thermo-nuclear review, baseline refactor and branch checks, then polish.
 
 ## Decisions
 
