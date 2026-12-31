@@ -1,3 +1,3 @@
-# Paired list builder names a hand-made pair ".fasta"
+# Pairing two datasets with unrelated names calls the pair ".fasta" or ".fastq"
 
-A pair whose two dataset names share nothing but their extension gets the extension as its list identifier.
+A pair whose dataset names share only their extension gets the extension as its list identifier, in the paired list builder and when uploading a list of pairs. Recommendation: post ([proposal](proposal.md), [labels](issue_tags.md), [debrief](debrief.md)).

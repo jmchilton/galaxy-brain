@@ -1,0 +1,3 @@
+- `kind/bug` — the pair gets a meaningless name although a sensible fallback exists.
+- `area/dataset-collections` — the name becomes the list identifier in the collection.
+- `area/UI-UX` — the problem is entirely in the client.
