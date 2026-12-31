@@ -1,6 +1,6 @@
 # Initial implementation debrief
 
-Keyboard users can now leave a notebook cell's code.
+Keyboard users can now leave a notebook cell's code. This describes the first version; the hint's wording and the scope changed later, see the [re-scope debrief](implementation_rescope_debrief.md).
 
 ## What changed
 

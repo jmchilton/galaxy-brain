@@ -10,10 +10,10 @@ related_records:
 
 ## Status
 
-Implementation in progress.
+READY, head `8e75f2c0c6b`. Re-scoped once, to add the custom tool editor, and hardened. No PR yet. See the [implementation debrief](implementation_debrief.md).
 
 ## Scope
 
-The notebook editor row of the issue (`CellCode.vue`).
+The notebook editor row of the issue (`CellCode.vue`), plus a hint for leaving the custom tool editor.
 
 Base `release_26.2` at `30c72493f83`. One of three branches for [#25631](https://github.com/galaxyproject/galaxy/issues/25631): the others are [`issue_25631_keyboard_wizard_cards`](../issue_25631_keyboard_wizard_cards/index.md) and [`issue_25631_keyboard_workflow_editor_26_2`](../issue_25631_keyboard_workflow_editor_26_2/index.md).
