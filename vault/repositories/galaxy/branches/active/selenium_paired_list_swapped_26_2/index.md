@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: release_26.2
+child_branches: issue_25633_paired_names_narrow_26_2
 related_records:
   - galaxy/issues/25633
   - galaxy/branches/issue_25633_paired_names_narrow_26_2
