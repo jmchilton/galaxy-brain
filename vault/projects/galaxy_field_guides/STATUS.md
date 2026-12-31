@@ -1,6 +1,6 @@
 # Galaxy Field Guides status
 
-Updated 2026-12-30. This summary covers progress, the implementation, the tutorials and the open questions. The [preview](https://jmchilton.github.io/galaxy-field-guides/) lists the current field-guide drafts. The project is at [jmchilton/galaxy-field-guides](https://github.com/jmchilton/galaxy-field-guides).
+Updated 2026-12-31. This summary covers progress, the implementation, the tutorials and the open questions. The [preview](https://jmchilton.github.io/galaxy-field-guides/) lists the current field-guide drafts. The project is at [jmchilton/galaxy-field-guides](https://github.com/jmchilton/galaxy-field-guides).
 
 ## Model tuning pathway
 
@@ -96,6 +96,8 @@ Marius proposes a layout of Galaxy for phones in [#25498](https://github.com/gal
 [How it works](https://github.com/jmchilton/galaxy-field-guides/blob/main/docs/PHONE.md).
 
 ## Videos
+
+The Evo2 Galaxy and Orbit videos have reviewed first scripts and silent, captioned storyboards in the local `~/projects/gfg-evo2-video` worktree on `video-evo2`. The Galaxy draft illustrates the corrected pilot. The Orbit draft illustrates its saved review and distinguishes it from the historical staging-only example. The current Galaxy replay stops before submission and uses a different interface from the video recorder. Live footage, narration and the final render remain open.
 
 **The first full video, of the CHD1 guide, is done. John likes it, and nothing is published.** It takes 8 and a half minutes, in five parts: the question, uploading, the sample sheet, the run with the check of the samples, and the list of genes. It shows real Galaxy with a computer's voice, captions, a pointer, zooms and small animations. It leaves out the final task, using your own data and most recoveries. It needs no account, key or graphics card: the guide's replay drives Galaxy, Kokoro speaks and HyperFrames renders.
 
