@@ -1,0 +1,71 @@
+# Triage of the Galaxy findings
+
+Started 2026-12-31. Source: [`docs/galaxy-findings.md`](https://github.com/jmchilton/galaxy-field-guides/blob/main/docs/galaxy-findings.md), 45 findings. Run by the `field_guides` agent for John, at most two rows at a time. Nothing here is filed on GitHub and no PR is opened until John says so.
+
+Each row goes through these stages:
+
+1. **Triage.** A subagent looks for duplicates and work in progress. If there are none, it verifies the problem and prepares an issue with [`PREPARE_TO_FILE.md`](../../agents/gx_issues/PREPARE_TO_FILE.md).
+2. **Branch.** If the issue is worth filing, or real but too small to file, a `gx_workhorse` subagent implements it. It may expand the scope twice.
+3. **Polish.** If the branch comes back hardened, a subagent runs [`POLISH_BRANCH.md`](../../agents/gx_branches/POLISH_BRANCH.md).
+
+Rows that stop early say why under Outcome.
+
+## Rows
+
+Findings with one likely cause share a row. The order is roughly by harm: silent wrong results first.
+
+| Row | Findings | Problem | Stage | Outcome |
+|---|---|---|---|---|
+| A | 32 | Wrong checksum becomes an empty green file in a collection | Triage | |
+| B | 35 | The page of a run counts failed jobs as complete | Triage | |
+| C | 4, 24, 39 | Imports report success when a download failed | Waiting | |
+| D | 29 | Samples without a group end up in a group called None | Waiting | |
+| E | 30 | SHA1, SHA256 and SHA512 columns break or are dropped in a workbook import | Waiting | |
+| F | 3, 26 | Workbook headers such as Urine and Sample type are taken for links or file types | Waiting | |
+| G | 6 | The run form fills several inputs with the same dataset | Waiting | |
+| H | 12 | Uploaded files are paired by order, not name | Waiting | |
+| I | 14 | Sample sheet grid: Tab overwrites names, and tables without a header lose data silently | Waiting | |
+| J | 21 | An empty optional number cell stops a pasted sample sheet | Waiting | |
+| K | 18 | The sample sheet grid ignores column validators | Waiting | |
+| L | 19 | Workbook list identifier mistakes end in a 500 | Waiting | The number and date causes were fixed by #25540 |
+| M | 33, 37 | Cut drops `#` lines and splits quoted CSV text, both silently | Waiting | |
+| N | 25 | A deleted failed download takes the name of a workflow input | Waiting | |
+| O | 9 | Two files from one upload request block workflow extraction | Waiting | |
+| P | 34 | Auto Build List pairs culture_1 with culture_2 | Waiting | |
+| Q | 38 | A page made from an invocation ignores the content sent with it | Waiting | |
+| R | 41 | STAR outputs lose the genome after a data table reload | Waiting | |
+| S | 40 | Editing a paired sheet can lose a cell's text | Waiting | |
+| T | 42 | A good compressed GTF gets a type warning | Waiting | |
+| U | 17 | A failed run's message uses the inner workflow's step numbers | Waiting | |
+| V | 20 | A subworkflow stays gray with a clock in a finished run's diagram | Waiting | |
+| W | 7 | The History Graph is empty without tool requests, with a misleading message | Waiting | |
+| X | 16 | A red item cuts its message off before the reason | Waiting | |
+| Y | 23 | Card buttons have no accessible name when narrow | Waiting | |
+| Z | 22 | At 200% zoom the side panels leave no room for the middle | Waiting | |
+| AA | 11 | The bad workbook message stays after a good workbook | Waiting | |
+| AB | 10 | Notebook tables count columns from 0, and `id="center"` is there twice | Waiting | |
+| AC | 2 | `/api/whoami` fails with the bootstrap admin key | Waiting | |
+| AD | 43 | Phone layout problems not covered by #25617 | Waiting | The two worst come from Marius's open #25498 |
+
+## In tools-iuc
+
+These need a fix in `galaxyproject/tools-iuc`. The issue and branch processes above only cover `galaxyproject/galaxy`, so they come last.
+
+| Row | Findings | Problem | Stage | Outcome |
+|---|---|---|---|---|
+| IA | 27 | DESeq2 joins count tables without comparing genes | Waiting | |
+| IB | 36 | heatmap2 draws wrong colors for decimal commas | Waiting | |
+| IC | 28 | DESeq2 reads the last column of a table without column names | Waiting | |
+| ID | 45 | BEDTools either-side overlap includes a pair that only touches | Waiting | |
+| IE | 31 | Compute stops at NA in a column it doesn't need | Waiting | |
+
+## Already handled before this triage
+
+| Findings | Problem | Where it stands |
+|---|---|---|
+| 1 | The upload icon does nothing | Merged for 26.2 in [#25552](https://github.com/galaxyproject/galaxy/pull/25552) |
+| 5, 15 | Wizard cards need a mouse | [#25631](https://github.com/galaxyproject/galaxy/issues/25631), branch `issue_25631_keyboard_wizard_cards` ready, no PR |
+| 8 | The focus can't leave a notebook cell | #25631, branch `issue_25631_keyboard_notebook_cell_26_2` ready, no PR |
+| 13 | Enter on Connect output removes a connection | #25631, branch `issue_25631_keyboard_workflow_editor_26_2` waits for John's scope decision |
+| 44 | Typed text disappears from a new report | [#25616](https://github.com/galaxyproject/galaxy/issues/25616), branch `issue_25616_page_editor_double_load_26_1` ready, no PR |
+| 43, sample sheet part | The pasted sheet form is cut off when narrow | [#25617](https://github.com/galaxyproject/galaxy/issues/25617), branch `issue_25617_sample_sheet_narrow_26_0` ready, no PR |

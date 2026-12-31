@@ -21,6 +21,7 @@ Implementation started on 2026-12-26. [`STATUS.md`](STATUS.md) says where it sta
 ## Files
 
 - [`STATUS.md`](STATUS.md) — the running summary of the implementation, each tutorial, and open questions ranked by usefulness.
+- [`FINDINGS_TRIAGE.md`](FINDINGS_TRIAGE.md) — each Galaxy problem the guides found, and how far its issue or branch has come.
 - [`DESIGN_GOALS.md`](DESIGN_GOALS.md) — 39 design goals, the open questions, and the upstream sources they were checked against.
 - [`INITIAL_GUIDES.md`](INITIAL_GUIDES.md) — the first three guides, how the topics were chosen, and what every guide must have.
 - [`GOAL_CANDIDATES.md`](GOAL_CANDIDATES.md) — why goals 31 to 39 were proposed, and the changes to existing goals that were settled on 2026-12-30.
