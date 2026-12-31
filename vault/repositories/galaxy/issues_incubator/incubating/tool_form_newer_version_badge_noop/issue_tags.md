@@ -1,0 +1,2 @@
+- `kind/bug` — the badge doesn't do what its tooltip says.
+- `area/UI-UX` — the problem is entirely in the client's tool form.
