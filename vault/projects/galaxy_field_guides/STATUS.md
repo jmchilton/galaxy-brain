@@ -2,6 +2,12 @@
 
 Updated 2026-12-31. This summary covers progress, the implementation, the tutorials and the open questions. The [preview](https://jmchilton.github.io/galaxy-field-guides/) lists the current field-guide drafts. The project is at [jmchilton/galaxy-field-guides](https://github.com/jmchilton/galaxy-field-guides).
 
+## Orbit paper pathway proposal
+
+The [pathway tracker](https://github.com/jmchilton/galaxy-field-guides/issues/12) links seven proposals from [Verifiable Agentic Science on Public Infrastructure](https://www.biorxiv.org/content/10.64898/2026.10.26.761864v1). Each issue contains a Galaxy walkthrough, a separate Orbit companion, a fixture and expected results, and the remaining reader and platform checks. The sequence starts with interval overlap, then branches into quantification and time-course design, annotation and spatial uncertainty, and structure and clock comparisons.
+
+The spatial pilot verified the maintained TISSUE wrapper at two alpha values in local Galaxy. Authenticated Orbit produced the same output tables as direct Galaxy at alpha 0.23. The [interval guide](https://github.com/jmchilton/galaxy-field-guides/issues/13) verified that swapped thresholds can preserve the row count while changing a pair. The [findings log](https://github.com/jmchilton/galaxy-field-guides/blob/main/docs/galaxy-findings.md#45-bedtools-either-side-overlap-can-include-a-pair-that-touches-at-one-end) records a separate zero-base overlap when the B threshold is left blank. The tracker and child issues hold run scope and public-reader gates.
+
 ## Model tuning pathway
 
 The five-stop draft pathway begins with optional GTN machine-learning basics and then presents DNA, protein and single-cell branches. The GTN stop links to the tested local Orbit adaptation, whose complete run passed 24 answer and 22 Galaxy checks. The RNA-seq sample-sheet and notebook guides used in the first mixed preview were removed from this pathway. [Model-tuning pathway](https://jmchilton.github.io/galaxy-field-guides/pathways/model-tuning/) · [GTN Orbit adaptation](https://jmchilton.github.io/galaxy-field-guides/orbit/gtn/statistics/machinelearning/)
