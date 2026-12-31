@@ -2,9 +2,9 @@ Run via gpt-6-sol at medium effort.
 
 # Codex review
 
-One finding on the expanded branch at `0abdb6d3ed8`, fixed.
+One finding on the expanded branch, before the last history rewrite. It is fixed.
 
-- **The custom tool editor test chose its shortcut from the machine running it, not the browser:** it now uses the existing `platform_modifier_key()`, and so does `paste_tool` in the same file.
+- **The custom tool editor test chose its shortcut from the machine running it, not the browser:** it now uses the existing `platform_modifier_key()`, and so does `paste_tool` in the same file, in a commit of its own.
 
 <details>
 <summary>Full review</summary>

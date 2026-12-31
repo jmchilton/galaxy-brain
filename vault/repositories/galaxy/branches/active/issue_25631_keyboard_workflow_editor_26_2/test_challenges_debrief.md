@@ -2,30 +2,34 @@ Run via Opus 5.6 at high effort.
 
 # Test challenges debrief
 
-Trimmed the unit tests to what the browser test can't cover (repeats of a held key, read-only graphs, Tab order, Duplicate), and made the browser test check that the right step opened.
+Dropped the four unit cases that `test_open_step_and_connection_menu_with_enter` repeats in a real browser. The rest stay, because that test can't cover them.
 
-## Changed
+## Dropped
 
-`Node.test.ts`
-- Merged "has a button before its other controls that activates it" and "doesn't promise to open the step in a read-only graph" into one parameterized test, "is activated by its first button". It now also checks that the button works in read-only graphs, not only its label.
-- "isn't activated by Enter on the controls inside it" is now "isn't activated by Enter on Duplicate". The Connect output half was dropped: the browser test presses Enter there and checks that no inspector opened.
+All four came with the re-scope. Each checked where the focus goes, against stand-in elements with hand-written IDs.
 
-`NodeOutput.test.ts`
-- Merged "connects once while held on an entry" and "ignores the end of the key press that opened it" into "ignores the repeats of a held key", run for Enter and Space. The keyup checks were dropped: every real key press in the browser test includes the release.
-- "isn't offered in a read-only graph" stays, with a shared mount helper. No need to attach to the document.
+| Dropped unit case | What the browser test does instead |
+|---|---|
+| `Node.test.ts`: opening gives the settings the focus | Presses Enter on the step's button, then checks the focus is on "Settings of step 2: first_cat" |
+| `NodeInspector.missingTool.test.ts`: closing gives the step's button the focus | Presses Enter on close, then checks the focus is on "Open step 2: first_cat" |
+| `NodeInput.test.ts` (new file, removed): the disconnect button's name and where the focus goes | Tabs to "Disconnect Concatenate Dataset", presses Enter, then checks the connection is gone and the focus is on the step's button |
+| `NodeOutput.test.ts`: Escape closes the menu | Checks the focus is back on Connect output, then that Enter opens the menu again, which it only does if the menu had closed |
 
-`test_open_step_and_connection_menu_with_enter`
-- Ends by checking that the inspector's label field says `first_cat`, instead of only that an inspector is visible.
+**The browser test is now the only check of where the focus goes.** It hasn't been run since its last correction.
+
+`NodeOutput.test.ts` no longer attaches to the document or unmounts after each case; only the Escape case needed that.
 
 ## Kept
 
-- The editor row of "is activated by its first button" overlaps the browser test on the label and activation. Kept because only it checks that the button comes before the step's other controls.
-- "keeps Enter on the tool recommendations button from activating the node" (on the base before this branch): the branch dropped its second half, Enter on the header. Its replacement, activating the step through the new button, is covered by the unit test above and by the browser test.
-- No API or integration test applies.
+- **Repeats of a held key** (`Node.test.ts`, `NodeOutput.test.ts`): the browser drivers' key presses don't repeat.
+- **Read-only graphs:** the "Select step" label, and no Connect output.
+- **"is activated by its first button", editor case:** overlaps the browser test, but only it checks that the button comes before the step's other controls.
+- **"isn't activated by Enter on Duplicate":** the browser test only presses Enter on controls in the step's body, not its header.
+- **Steps with no label or an empty one in the connection menu:** the browser test's steps have labels.
 
 ## Checks
 
-- With the base's `Node.vue`, `NodeOutput.vue` and `ConnectionMenu.vue`, all 6 new unit cases fail. Five fail at an assertion; the read-only button case fails because there is no button to find.
-- With the repeat check removed from `ConnectionMenu.vue`, both "held key" cases fail.
-- `Workflow/Editor` vitest: 409 pass. The two edited files also pass at each commit.
-- The browser test should still fail on the base at the focused menu entry's text (from reading; not run).
+- With the base's `Node.vue`, `NodeOutput.vue` and `ConnectionMenu.vue`, all 9 new unit cases fail. Eight fail at an assertion; the read-only button case fails because there is no button to find.
+- vitest on `src/components/Workflow` and `src/stores`: 1073 pass. `vue-tsc` and Prettier are clean, and ESLint gives no errors.
+- From reading, the browser test fails on the base at the focused menu entry's text, because the Enter that opens the menu also removes the connection.
+- No API or integration test applies.
