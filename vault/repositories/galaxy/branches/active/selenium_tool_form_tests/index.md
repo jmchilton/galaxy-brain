@@ -8,11 +8,11 @@ upstream_base_branch: dev
 
 ## Status
 
-Polishing by `gx_branches`: hardened twice by `gx_workhorse`, an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) with two approved scope expansions. Head `090bc7eac94`, 30 commits on `dev`. See [`implementation_debrief.md`](implementation_debrief.md).
+Polishing by `gx_branches`: hardened twice by `gx_workhorse`, an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) with two approved scope expansions. Head `1e61ae27f56`, 30 commits on `dev`. See [`implementation_debrief.md`](implementation_debrief.md).
 
 No PR.
 
-Fork CI and a dispatched Selenium run on `090bc7eac94` were queued when polishing pushed it.
+Fork CI and a dispatched Selenium run on `1e61ae27f56` were queued when polishing pushed it.
 
 ## Scope
 
