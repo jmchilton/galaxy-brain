@@ -70,7 +70,7 @@ Not run:
 
 ## Follow-ups, not done here
 
-- Delete `select_dropdown_item` once `galaxy_ui_driver` is restacked; nothing in the repository calls it now.
+- Delete `select_dropdown_item` once `galaxy_ui_driver` is restacked; nothing in the repository calls it now. (Done in polishing, as the branch's last commit; see `polish_debrief.md`.)
 - Unfavoriting from the panel's own star, which is hidden until hovered and so the likeliest of the leftover ideas to flake.
 - `scope_evaluation.md` lists four ways to split the branch into smaller PRs.
 

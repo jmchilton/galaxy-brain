@@ -80,10 +80,10 @@ None yet.
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
-- [`selenium_tool_form_tests`](active/selenium_tool_form_tests/index.md) — Eleven E2E tests of the tool form (favorites, multiple datasets, reruns, version badge, disabled Run) and their helpers. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_tool_form_tests?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
+- [`selenium_tool_form_tests`](active/selenium_tool_form_tests/index.md) — Eleven E2E tests of the tool form (favorites, multiple datasets, reruns, version badge, disabled Run) and their helpers. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:selenium_tool_form_tests?expand=1).
 - [`conditional_subworkflow_map_over_26_2`](active/conditional_subworkflow_map_over_26_2/index.md) — Conditional subworkflows mapped over collections run and skip the right datasets. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:conditional_subworkflow_map_over_26_2?expand=1).
 - [`unlinked_map_over_identifiers_26_2`](active/unlinked_map_over_identifiers_26_2/index.md) — Files outputs of unlinked map-overs (tool API) under the right identifiers. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:unlinked_map_over_identifiers_26_2?expand=1).
 - [`tool_patches_25.1_followups`](active/tool_patches_25.1_followups/index.md) — #25233 follow-up: clearer removal mismatches and a shorter admin page. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:tool_patches_25.1_followups?expand=1).
