@@ -9,11 +9,11 @@ upstream_base_branch: dev
 
 ## Status
 
-Rebased 2026-12-29 onto `dev` `bdcf3575aba`: 27 commits, head `63d098f39bd`. Commits that landed through #25559, #25574 and #25551 are dropped.
+Rebased 2026-12-31 onto `dev` `288ae53ab7d`: 17 commits, head `3b733c46181`. The ten commits that landed through #25627 and #25628 are dropped, and gxui is adapted to the helpers and selectors as merged (unit tests pass; not rerun against a live Galaxy).
 
 No PR.
 
-Fork CI on `63d098f39bd` passed, except the macOS startup job, which gets no runner on the fork.
+Fork CI is running on `3b733c46181`.
 
 ## Standing instructions
 
@@ -23,4 +23,4 @@ Fork CI on `63d098f39bd` passed, except the macOS startup job, which gets no run
 - Based on `dev` since 2026-12-26 (John). It sat on `release_26.2` from 2026-10-20 for 26.2 QA.
 - Commits only gxui motivates (CDP port, saved storage state) go up with gxui.
 
-Earlier tips on `jmchilton`: `galaxy_ui_driver_backup_20261226` (`cdbfecd0b71`), `galaxy_ui_driver_backup_20261228` (`30b94c50c6d`) and `galaxy_ui_driver_backup_20261229` (`ec90f2b63b3`).
+Earlier tips on `jmchilton`: `galaxy_ui_driver_backup_20261226` (`cdbfecd0b71`), `galaxy_ui_driver_backup_20261228` (`30b94c50c6d`), `galaxy_ui_driver_backup_20261229` (`ec90f2b63b3`) and `galaxy_ui_driver_backup_20261231` (`63d098f39bd`).
