@@ -7,7 +7,7 @@ Nothing blocking and no structural regression. Of seven findings I acted on four
 Acted on:
 
 - **The versions-menu switch existed four times.** `workflow_editor_set_tool_version` now opens the step and calls `tool_form_select_version`, since the editor shows a step in the tool form's own card. The two tests that opened the menu themselves call it, and the duplicate `workflow_editor.tool_version_button` target is gone. This also settles Codex's finding that the editor helper had no completion wait.
-- **`select_dropdown_item` returned a flag every caller asserted.** It fails by itself and lists the menu's items.
+- **`select_dropdown_item` returned a flag every caller asserted.** I first made it fail by itself. The E2E polish pass then gave the versions menu's items a `data-version` and a target, which left the helper without a caller, so it is back to what `dev` has.
 - **`_assert_selected(..., exact=)` was two functions under one name.** `tool_form_selected_data` reads a data parameter's selected labels once, with a retry; the filler's two checks and the rerun test use it.
 - **Dataset setup repeated in eight tests.** `_new_datasets(*contents)` uploads them and waits once. Seven tests use it; the label test names its first dataset and keeps its own lines.
 - **A hand-rolled read of the header's version in `test_workflow_editor.py`** became `tool_form_wait_for_version("0.2")`. `tool_form_version` stays: the badge test reads the latest version with it in place of hard-coding `0.2`.

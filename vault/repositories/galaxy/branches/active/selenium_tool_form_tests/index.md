@@ -8,15 +8,17 @@ upstream_base_branch: dev
 
 ## Status
 
-Being implemented by `gx_workhorse`: an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md).
+READY for review: implemented and hardened twice by `gx_workhorse`, an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) with two approved scope expansions. Head `d34e416bf23`, 29 commits on `dev`. See [`implementation_debrief.md`](implementation_debrief.md).
 
 No PR.
 
-No CI yet.
+Fork CI: the Selenium workflow on an earlier head failed only `test_build_paired_list_swapped`, which fails on `dev`; the run on the final head was queued at hand-off.
 
 ## Scope
 
-E2E tests for the tool form, with the helpers they need: favoriting a tool from its form, and running a tool over several datasets, which extends the form filler.
+Eleven E2E tests of the tool form, with the helpers they need: favoriting and unfavoriting a tool from its form and from the panel, the anonymous form, running over several datasets, filling and rerunning a multiple data parameter, the newer version badge, and Run disabled without a required dataset.
+
+Two product bugs found on the way are incubating issues: [`tool_form_newer_version_badge_noop`](../../../issues_incubator/incubating/tool_form_newer_version_badge_noop/index.md) and [`tool_panel_no_results_lists_all_tools`](../../../issues_incubator/incubating/tool_panel_no_results_lists_all_tools/index.md).
 
 ## Decisions
 
