@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: dev
+related_records: galaxy/issues_incubator/sse_entry_points_stale_after_stop
 ---
 # Interactive Tools panel UI tests
 
