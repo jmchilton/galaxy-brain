@@ -4,6 +4,7 @@
 @../_shared/SECURITY_REPORTS.md
 @../_shared/NOT_VAULT_NOTES.md
 @../_shared/AGENT_MARKERS.md
+@../_shared/GX_RUNNING_GALAXY.md
 
 Coordinates `galaxyproject/galaxy` pull-request reviews.
 

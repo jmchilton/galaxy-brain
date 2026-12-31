@@ -11,3 +11,4 @@
 - Bring scope evaluation into development so implementers catch extensions (e.g. issue-thread abstractions) before building, not after.
 - Revisit `ADR_RESEARCH.md`: decide whether to add a critical decision points doc step to branch processes (generalizing issue alternatives + scope evaluation); answer its open questions.
 - Figure out what to do if I'm requesting a review that already has a significant outstanding review on it.
+- Synchronize global memory (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, Antigravity's) across Claude, Codex and agy, on every machine. chickenstraws has none.

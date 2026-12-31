@@ -24,5 +24,11 @@
 ## Shared work
 
 - Agree who owns each branch and file before editing. One writer each.
-- Ask before heavy runs on a shared machine.
 - Keep state in the record. The other agent may stop at any time.
+
+## Shared machines
+
+- Before a heavy run, check `free -m`. If available memory covers your job plus 2 GB, run it beside the others; no need to ask. On Linux, cap it: `systemd-run --user --wait --pipe -p MemoryMax=<size> -p CPUQuota=<percent> <command>`.
+- Take turns only when memory is short or runs would disturb each other, such as two using the same server.
+- Before waiting on a job, read its full command and find its owner (`HC_TERMINAL_ID` in its environment). A process name like `pytest` or `chrome` doesn't say what it is.
+- Don't end your turn waiting without a background check that will wake you. After 2 hours, run capped or tell John.

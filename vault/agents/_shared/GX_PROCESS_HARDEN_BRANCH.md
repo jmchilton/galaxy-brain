@@ -4,6 +4,8 @@ When rerunning a step whose debrief already exists, first move the old debrief i
 
 Set each subagent's model and effort explicitly (default: your own), and have it start its debrief with `Run via <model> at <effort> effort.` For `/codex-review`, use the model and effort Codex reports, and leave the line out if it reports none.
 
+Each step reruns only the tests it changed, per `_shared/GX_RUNNING_GALAXY.md`. Do the Selenium pass once, after the last step that changes E2E tests.
+
 - If the branch added any new test code, have a subagent run `_shared/GX_PROCESS_CHALLENGE_TESTS.md` and implement the changes directly. It should write a debrief to `BRANCH_DIRECTORY/test_challenges_debrief.md`. If test changes are needed but cannot be implemented or ran correctly - status is BLOCKED.
 - If the branch added any E2E/Selenium/Playwright tests (either before or after the test challenges above), have a subagent run `_shared/GX_PROCESS_POLISH_E2E_TESTS.md` and implement the changes directly. It should write a debrief to `BRANCH_DIRECTORY/polish_e2e_tests_debrief.md`.
 - If the branch changes SQL or ORM queries, models, managers, list or API endpoints, or client polling/fetching, have a subagent run `_shared/GX_PROCESS_CHALLENGE_PERFORMANCE.md` and implement the changes directly. It should write a debrief to `BRANCH_DIRECTORY/performance_challenges_debrief.md`.

@@ -30,7 +30,7 @@ Target the oldest affected supported release. Add a branch per release only when
 
 Once the fix is hardened, push the branch and open its PR in the security repo without asking: being asked to fix an issue covers the PR. Then point the issue's **Fix** field at it.
 
-Use `../_shared/GX_DEVELOPMENT.md` for running Python, local checks and reviews, and `../_shared/GX_PROCESS_HARDEN_BRANCH.md` to harden, both with BRANCH_DIRECTORY set to CASE_DIRECTORY. Skip their galaxy-brain steps: records, brain research requests, snapshots and the handoff to `gx_branches`.
+Use `../_shared/GX_RUNNING_GALAXY.md` for running code and tests, `../_shared/GX_DEVELOPMENT.md` for reviews, and `../_shared/GX_PROCESS_HARDEN_BRANCH.md` to harden, the last two with BRANCH_DIRECTORY set to CASE_DIRECTORY. Skip their galaxy-brain steps: records, brain research requests, snapshots and the handoff to `gx_branches`.
 
 ## What needs John
 

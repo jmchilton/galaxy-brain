@@ -2,6 +2,7 @@
 @../_shared/SECURITY_REPORTS.md
 @../_shared/NOT_VAULT_NOTES.md
 @../_shared/AGENT_MARKERS.md
+@../_shared/GX_RUNNING_GALAXY.md
 ## Galaxy Project, Branch, and Worktree Management
 
 Please read "~/projects/repositories/galaxy-brain/vault/agents/gx_branches/PROJECT_MANAGEMENT.md" for information on branch and PR management for work done on this project.
