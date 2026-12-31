@@ -56,6 +56,8 @@ Greenish. Three reds, all diagnosed as unrelated:
 - **Integration** ([52843441972](https://github.com/jmchilton/galaxy/actions/runs/52843441972)). `test_container_resolvers.py::TestExplicitSingularityContainerResolver::test_tool_run` failed with `UnknownParameterTypeError: Unknown Galaxy parameter type file`. The branch touches no tool or container code. The run was still in progress, so it has not been rerun. It is not shown to fail on the base.
 - **macOS startup.** No runner on the fork; the jobs never started.
 
+At PR opening (2026-12-30): Integration shows success. The Test Galaxy packages 3.15 rerun passed the `data` tests, then failed mypy in the `app` package: `galaxy/tools/recommendations.py:90` `no-any-return`. Unrelated: the branch doesn't touch that file, and it is fixed on `release_26.2` by `259b608e600`, which is newer than the branch base. It stopped before the `selenium` package on 3.15; 3.11 passed.
+
 The base comparison for the Selenium workflow is run [52807733946](https://github.com/jmchilton/galaxy/actions/runs/52807733946) on `release_26.2`, where the swap test is the only failure.
 
 ## Left over

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "differential-review-state",
-  "updatedAt": "2026-12-30T23:45:23.852Z",
+  "updatedAt": "2026-12-31T00:18:06.803Z",
   "hunks": {
     "h1:634030ed6455289b": {
       "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
@@ -94,5 +94,24 @@
       "reviewedAt": "2026-12-30T23:45:23.852Z"
     }
   },
-  "commits": {}
+  "commits": {
+    "0470f00689146a475f572bd215a78dbf9764b45a": {
+      "sha": "924d773d688f5b56e5a32295c38b6fefca0a1214",
+      "subject": "Close the Upload panel before reading pair names in the swap test",
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "signedOffAt": "2026-12-31T00:18:01.690Z"
+    },
+    "d5a27d5a8fbb84727fa8eca632df14eb701528c7": {
+      "sha": "c63d52bb2a2804845223c593c2f4b968e6258f96",
+      "subject": "Fail the swap test on both backends when a pair's names are clipped",
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "signedOffAt": "2026-12-31T00:18:05.657Z"
+    },
+    "d0aeba1a633227cc53291452ccf2d992149823ed": {
+      "sha": "ee5ddeca065a1682b2820b504a5e154b708eb4f9",
+      "subject": "Share one paste-and-select helper between the collection builder tests",
+      "snapshotId": "20261230T234446Z-revision-ee5ddeca065a",
+      "signedOffAt": "2026-12-31T00:18:06.803Z"
+    }
+  }
 }
