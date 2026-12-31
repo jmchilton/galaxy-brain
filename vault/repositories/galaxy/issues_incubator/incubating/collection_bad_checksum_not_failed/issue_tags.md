@@ -1,0 +1,3 @@
+- `kind/bug` — a file that fails its checksum is imported as if it were fine.
+- `area/upload` — the cause is in the fetch job.
+- `area/dataset-collections` — only files fetched into a collection are affected.
