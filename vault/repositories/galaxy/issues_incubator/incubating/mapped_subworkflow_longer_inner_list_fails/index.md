@@ -1,6 +1,6 @@
 ---
 related_records:
-  - galaxy/issues_incubator/conditional_subworkflow_nested_list_wrong_datasets
+  - galaxy/issues/25644
   - galaxy/issues_incubator/skipped_nested_subworkflow_skips_later_steps
 ---
 # Mapped subworkflow fails when a step inside maps over a longer list

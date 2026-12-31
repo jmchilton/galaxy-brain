@@ -68,4 +68,4 @@ Galaxy evaluates the condition once per dataset, giving `[true, false, false, tr
 
 ## Context
 
-- Found while working on 🌿 [`conditional_subworkflow_map_over_26_2`](https://github.com/jmchilton/galaxy/tree/conditional_subworkflow_map_over_26_2), which has a test workflow for this case.
+- 🌿 [`conditional_subworkflow_nested_list_26_2`](https://github.com/jmchilton/galaxy/tree/conditional_subworkflow_nested_list_26_2) fixes this on `release_26.2` and adds a test workflow for this case.

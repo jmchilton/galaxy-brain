@@ -10,7 +10,7 @@ The proposal's table is the full result. In the failing run, the three copy jobs
 
 ## Why three issues
 
-A user would see three different things: wrong datasets run ([`conditional_subworkflow_nested_list_wrong_datasets`](../conditional_subworkflow_nested_list_wrong_datasets/index.md)), a failed invocation without any condition ([`mapped_subworkflow_longer_inner_list_fails`](../mapped_subworkflow_longer_inner_list_fails/index.md)), and unrelated steps skipped ([`skipped_nested_subworkflow_skips_later_steps`](../skipped_nested_subworkflow_skips_later_steps/index.md)). Each can be fixed and checked alone. The first two share a lookup in `structure.py`, but correcting the position for nested lists would leave the `IndexError`, and avoiding the `IndexError` would leave the wrong datasets.
+A user would see three different things: wrong datasets run ([#25644](https://github.com/galaxyproject/galaxy/issues/25644)), a failed invocation without any condition ([`mapped_subworkflow_longer_inner_list_fails`](../mapped_subworkflow_longer_inner_list_fails/index.md)), and unrelated steps skipped ([`skipped_nested_subworkflow_skips_later_steps`](../skipped_nested_subworkflow_skips_later_steps/index.md)). Each can be fixed and checked alone. The first two share a lookup in `structure.py`, but correcting the position for nested lists would leave the `IndexError`, and avoiding the `IndexError` would leave the wrong datasets.
 
 The drafts don't mention each other because they have no issue numbers yet. Once posted, link the first two in their Context sections.
 

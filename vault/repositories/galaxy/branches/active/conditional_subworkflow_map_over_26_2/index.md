@@ -1,6 +1,7 @@
 ---
 upstream_base_branch: release_26.2
 related_records:
+  - galaxy/branches/conditional_subworkflow_nested_list_26_2
   - galaxy/branches/mapping_axes_model
   - galaxy/branches/subworkflow_mapping
 ---
@@ -25,9 +26,9 @@ Fork CI on `6d75b15e341` is green except macOS startup, which got no runner.
 
 ## Issues
 
-Drafted, not filed. Each matches one fix here. Once John files them, cite the numbers in the description's opener.
+The first is filed, the others are drafts. Each matches one fix here. Once John files them, cite the numbers in the description's opener.
 
-- [conditional_subworkflow_nested_list_wrong_datasets](../../../issues_incubator/incubating/conditional_subworkflow_nested_list_wrong_datasets/index.md)
+- [#25644](https://github.com/galaxyproject/galaxy/issues/25644): filed. Its fix is also on its own in [`conditional_subworkflow_nested_list_26_2`](../conditional_subworkflow_nested_list_26_2/index.md).
 - [mapped_subworkflow_longer_inner_list_fails](../../../issues_incubator/incubating/mapped_subworkflow_longer_inner_list_fails/index.md)
 - [skipped_nested_subworkflow_skips_later_steps](../../../issues_incubator/incubating/skipped_nested_subworkflow_skips_later_steps/index.md)
 

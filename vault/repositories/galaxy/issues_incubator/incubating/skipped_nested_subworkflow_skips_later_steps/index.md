@@ -1,6 +1,6 @@
 ---
 related_records:
-  - galaxy/issues_incubator/conditional_subworkflow_nested_list_wrong_datasets
+  - galaxy/issues/25644
   - galaxy/issues_incubator/mapped_subworkflow_longer_inner_list_fails
 ---
 # Skipping a nested subworkflow also skips unrelated steps after it
