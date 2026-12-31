@@ -14,7 +14,7 @@ related_records:
 
 ## Status
 
-Being implemented by `gx_workhorse`.
+Implemented and hardened by `gx_workhorse`: READY for review. Head `f8cc6419c18`. See [implementation_debrief.md](implementation_debrief.md).
 
 No PR.
 
