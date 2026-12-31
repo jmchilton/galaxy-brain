@@ -1,0 +1,2 @@
+- `kind/enhancement` — long-standing, default noted in a code comment, rather than something that broke
+- `area/UI-UX` — what the tool panel shows when nothing matches
