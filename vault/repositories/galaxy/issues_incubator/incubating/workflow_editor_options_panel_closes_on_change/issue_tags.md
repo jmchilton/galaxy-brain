@@ -1,0 +1,3 @@
+- `kind/bug` — an open panel is replaced without the user asking.
+- `area/workflows/editor` — the problem shows up when editing a workflow.
+- `area/UI-UX` — the cause and fix are in the shared Activity Bar.
