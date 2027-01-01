@@ -1,0 +1,2 @@
+- `kind/bug` — a feature that used to work does nothing.
+- `area/UI-UX` — only the Activity Bar's drag and drop is affected.

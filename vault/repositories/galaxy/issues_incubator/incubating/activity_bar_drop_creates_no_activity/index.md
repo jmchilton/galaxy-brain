@@ -1,6 +1,6 @@
 ---
 related_records: galaxy/branches/selenium_activity_bar_tests
 ---
-# Dropping a dataset or workflow on the Activity Bar creates no activity
+# Dropping a dataset on the Activity Bar no longer adds an activity
 
-The bar's drop handler looks up the hovered activity by an id that moved off `.activity-item` in 25.1, so a dragged history dataset or workflow is never inserted.
+Since 25.0 a history dataset dropped on the Activity Bar adds no shortcut, because the drop handler reads an id that moved to another element. Recommendation: post [`proposal.md`](proposal.md) as it stands ([debrief](debrief.md)).
