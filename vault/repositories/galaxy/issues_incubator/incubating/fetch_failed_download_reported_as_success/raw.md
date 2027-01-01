@@ -1,0 +1,7 @@
+# An import reports success although a download in it failed
+
+Findings 4, 24 and 39 in the Galaxy field guides' [`docs/galaxy-findings.md`](https://github.com/jmchilton/galaxy-field-guides/blob/main/docs/galaxy-findings.md), seen on 26.2.rc1.
+
+- **4, Rule-based Data Import.** A workbook with one bad link ends in the green message "Data imported and should be available in your history." The collection is red and has 0 elements. Evidence: [`runs/workbook-import/2026-12-26-explore-1/findings.md`](https://github.com/jmchilton/galaxy-field-guides/blob/main/runs/workbook-import/2026-12-26-explore-1/findings.md).
+- **24, sample sheet form of a workflow.** One of four links answers 504. The form says "Sample sheet collection successfully created!", and the input holds the failed sheet with a green tick. Evidence: [`runs/sample-sheet-rnaseq/2026-12-27-explore-7/findings.md`](https://github.com/jmchilton/galaxy-field-guides/blob/main/runs/sample-sheet-rnaseq/2026-12-27-explore-7/findings.md), with a screenshot.
+- **39, the fetch job.** After a 504 for one of 14 links sent to `POST /api/tools/fetch`, the job is `ok` with empty stderr, and only the collection says `failed`. Seen four times with Zenodo, and once with ENA in the browser: [`runs/fly-copper-rnaseq/2026-12-28-explore-1/findings.md`](https://github.com/jmchilton/galaxy-field-guides/blob/main/runs/fly-copper-rnaseq/2026-12-28-explore-1/findings.md). For single files the job is `ok` too, and the dataset is red with the reason.

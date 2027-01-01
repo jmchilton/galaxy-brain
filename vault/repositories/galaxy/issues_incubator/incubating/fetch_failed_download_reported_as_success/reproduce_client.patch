@@ -1,0 +1,138 @@
+diff --git a/client/src/components/Collections/SampleSheetWizard.test.ts b/client/src/components/Collections/SampleSheetWizard.test.ts
+index 7247d20b283..8a6e3723371 100644
+--- a/client/src/components/Collections/SampleSheetWizard.test.ts
++++ b/client/src/components/Collections/SampleSheetWizard.test.ts
+@@ -166,6 +166,22 @@ describe("SampleSheetWizard", () => {
+         expect(wrapper.text()).toContain("Failed to create sample sheet collection");
+     });
+ 
++    it("says created although the collection failed", async () => {
++        serveFetchJobs("ok");
++        const gets: string[] = [];
++        server.use(
++            http.untyped.get("*/api/dataset_collections/*", ({ request }) => {
++                gets.push(request.url);
++                return Response.json({ id: "hdca-1", populated_state: "failed", populated_state_message: "504" });
++            }),
++        );
++        const wrapper = await mountAtFillGrid();
++        await wrapper.find(".grid-import").trigger("click");
++        await flushPromises();
++        console.log("SHEET:", wrapper.text(), "| failed-collection:", wrapper.emitted("failed-collection"), "| GETs:", gets.length);
++        expect(wrapper.find('[data-description="collection created"]').exists()).toBe(true);
++    });
++
+     it("keeps the importing collection when one status poll of its job fails", async () => {
+         vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+         try {
+diff --git a/client/src/components/Collections/fetchJobOkCollectionFailed.test.ts b/client/src/components/Collections/fetchJobOkCollectionFailed.test.ts
+new file mode 100644
+index 00000000000..28acd269837
+--- /dev/null
++++ b/client/src/components/Collections/fetchJobOkCollectionFailed.test.ts
+@@ -0,0 +1,105 @@
++import { createTestingPinia } from "@pinia/testing";
++import { getLocalVue, withPlugins } from "@tests/vitest/helpers";
++import { mount } from "@vue/test-utils";
++import flushPromises from "flush-promises";
++import { setActivePinia } from "pinia";
++import { describe, expect, it, vi } from "vitest";
++import { h } from "vue";
++
++import { useServerMock } from "@/api/client/__mocks__";
++
++import RuleCollectionBuilder from "@/components/RuleCollectionBuilder.vue";
++import FetchLanding from "@/components/Landing/FetchLanding.vue";
++
++const MESSAGE = "Failed to fetch collection element(s): - Failed to fetch url: 504 Server Error";
++const { server, http } = useServerMock();
++const gets: string[] = [];
++
++function serve() {
++    server.use(
++        http.post("/api/tools/fetch", ({ response }) =>
++            response.untyped(
++                Response.json({
++                    jobs: [{ id: "job-1" }],
++                    outputs: [],
++                    output_collections: [{ id: "hdca-1", name: "sheet", populated_state: "new" }],
++                }),
++            ),
++        ),
++        http.get("/api/jobs/{job_id}", ({ response }) =>
++            response.untyped(Response.json({ id: "job-1", state: "ok", exit_code: 0, stderr: "" })),
++        ),
++        http.untyped.get("*/api/dataset_collections/*", ({ request }) => {
++            gets.push(request.url);
++            return Response.json({ id: "hdca-1", populated_state: "failed", populated_state_message: MESSAGE });
++        }),
++    );
++}
++
++function pinia() {
++    const p = createTestingPinia({
++        createSpy: vi.fn,
++        stubActions: false,
++        initialState: {
++            historyStore: { storedCurrentHistoryId: "h1", storedHistories: { h1: { id: "h1" } } },
++        },
++    });
++    setActivePinia(p);
++    return p;
++}
++
++describe("fetch job ok, collection failed", () => {
++    it("landing", async () => {
++        serve();
++        const wrapper = mount(FetchLanding as object, {
++            props: { targets: [] },
++            global: {
++                ...withPlugins(getLocalVue(true), pinia()),
++                stubs: {
++                    FetchGrids: {
++                        setup(_p: unknown, { expose }: any) {
++                            expose({ asTargets: () => [] });
++                            return () => h("div");
++                        },
++                    },
++                },
++            },
++        });
++        await flushPromises();
++        await wrapper.find("#execute").trigger("click");
++        await flushPromises();
++        console.log("LANDING:", wrapper.text(), "| collection GETs:", gets.length);
++        expect(wrapper.find('[data-description="fetch landing success"]').exists()).toBe(true);
++    });
++
++    it("rule builder", async () => {
++        serve();
++        vi.useFakeTimers({ toFake: ["setTimeout"] });
++        const emitted: unknown[][] = [];
++        const builder = {
++            state: "wait",
++            waitingJobState: "new",
++            oncreate: null,
++            $emit: (...args: unknown[]) => emitted.push(args),
++            startWatchingHistory: () => undefined,
++            renderFetchError: (e: unknown) => emitted.push(["fetch error", e]),
++        };
++        (RuleCollectionBuilder as any).methods.waitOnJob.call(builder, "job-1");
++        await vi.advanceTimersByTimeAsync(1500);
++        vi.useRealTimers();
++        await vi.waitFor(() => expect(emitted.length).toBe(1));
++        console.log("RULES:", builder.state, JSON.stringify(emitted));
++        expect(emitted[0]![0]).toBe("onCreate");
++    });
++
++    it("refused request", async () => {
++        server.use(
++            http.post("/api/tools/fetch", ({ response }) =>
++                response.untyped(Response.json({ err_msg: "URL is not allowed", err_code: 400008 }, { status: 400 })),
++            ),
++        );
++        const { fetchDatasetsToJobId } = await import("@/api/tools");
++        const error = await fetchDatasetsToJobId({ history_id: "h1", targets: [] }).catch((e) => e);
++        console.log("REFUSED:", String(error));
++    });
++});
