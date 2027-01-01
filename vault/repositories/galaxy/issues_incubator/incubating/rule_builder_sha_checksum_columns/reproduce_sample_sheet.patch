@@ -1,0 +1,26 @@
+--- a/client/src/components/Collections/sheet/SampleSheetGrid.test.ts	2027-01-01 13:08:03.232546752 +0000
++++ b/client/src/components/Collections/sheet/SampleSheetGrid.test.ts	2027-01-01 13:08:03.235546768 +0000
+@@ -447,9 +447,10 @@
+             const workbook = {
+                 rows: [
+                     { url: "https://example.org/a_1.fq", url_1: "https://example.org/a_2.fq", list_identifiers: "a" },
+-                ].map((row) => ({ ...row, replicate: 2, hash_md5: "abc", file_type: "fastqsanger" })),
++                ].map((row) => ({ ...row, replicate: 2, hash_md5: "fwd", hash_md5_1: "rev", file_type: "fastqsanger" })),
+                 extra_columns: [
+-                    { title: "MD5", type: "hash_md5", type_index: 1 },
++                    { title: "MD5 1", type: "hash_md5", type_index: 0 },
++                    { title: "MD5 2", type: "hash_md5", type_index: 1 },
+                     { title: "Type", type: "file_type", type_index: 0 },
+                 ],
+                 parse_log: [],
+@@ -464,8 +465,8 @@
+             expect(element).toMatchObject({ name: "a", row: [2] });
+             const [forward, reverse] = element!.elements;
+             expect(forward).toMatchObject({ name: "forward", url: "https://example.org/a_1.fq", ext: "fastqsanger" });
+-            expect(forward!.MD5).toBeUndefined();
+-            expect(reverse).toMatchObject({ name: "reverse", url: "https://example.org/a_2.fq", MD5: "abc" });
++            expect(forward!.MD5).toBe("fwd");
++            expect(reverse).toMatchObject({ name: "reverse", url: "https://example.org/a_2.fq", MD5: "rev" });
+         });
+ 
+         it("fetches a lone URL of a paired_or_unpaired sheet as unpaired", async () => {

@@ -26,7 +26,7 @@ Findings with one likely cause share a row. The order is roughly by harm: silent
 | D2 | From D's branch | A sample sheet loses a sample when two links end in the same file name | Waiting | Older than D's branch, which doesn't fix it. C's branch lists it too |
 | D3 | From D's branch | With the optional pair indicator, a sample that has only a forward file is stored empty, with no message | Waiting | Older than D's branch, which doesn't fix it |
 | D4 | From D's branch | "URL" in the rule builder's metadata menu for remote files always fails | Waiting | Older than D's branch, which doesn't fix it |
-| E | 30, and the single checksum column of 32 | SHA1, SHA256 and SHA512 columns break or are dropped in a workbook import, and one checksum column is copied to both files of a pair | Triage | |
+| E | 30, and the single checksum column of 32 | Most checksum columns in an import sheet are refused, ignored or used for the wrong file | Branch | Worth filing, not filed: [proposal](../../repositories/galaxy/issues_incubator/incubating/rule_builder_sha_checksum_columns/proposal.md). One issue, in 25.1 and later. In rule-based import, SHA1 and SHA256 columns stop the import, SHA512 is ignored, a blank checksum cell fails its file, and a single column beside two links is used for both files. A paired sample sheet uses the first checksum column for both files. Should land with or after A, because a wrong SHA checksum in a collection would otherwise become an empty green file too |
 | F | 3, 26 | Workbook headers such as Urine and Sample type are taken for links or file types | Waiting | |
 | G | 6 | The run form fills several inputs with the same dataset | Waiting | |
 | H | 12 | Uploaded files are paired by order, not name | Waiting | |

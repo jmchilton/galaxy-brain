@@ -1,0 +1,3 @@
+- `kind/bug` — documented checksum columns break the import, are ignored, or are used for the wrong file.
+- `area/rules` — most of the problem is in what the rule builder sends.
+- `area/upload` — it is about importing files from a sheet.
