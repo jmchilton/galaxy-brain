@@ -1,0 +1,2 @@
+- `kind/bug` — two menu entries always fail.
+- `area/rules` — it is in the rule builder.
