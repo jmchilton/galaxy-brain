@@ -2,6 +2,7 @@
 related_records:
   - galaxy/issues_incubator/invocation_page_hides_failed_jobs
   - galaxy/branches/invocation_failed_jobs_text_26_0
+  - galaxy/branches/invocation_paused_jobs_settled_26_0
 ---
 # Invocation page has no Debug tab when a failed job leaves later jobs paused
 

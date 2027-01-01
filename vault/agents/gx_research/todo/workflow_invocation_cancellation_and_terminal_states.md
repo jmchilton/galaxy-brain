@@ -19,3 +19,4 @@ Leave out per-iteration scheduling (pending `workflow_scheduling_iterations.md`)
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/wes_api_fixes_26_0/brain_research.md: needed cancel-on-terminal-run semantics and the invocation state lifecycle; the existing note is imprecise.
+- vault/repositories/galaxy/branches/active/invocation_paused_jobs_settled_26_0/brain_research.md: needed what `completed` means with paused jobs (`Job.settled_states`), what Cancel then does, and how the client's terminal checks differ.
