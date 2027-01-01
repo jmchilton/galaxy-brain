@@ -1,5 +1,7 @@
 ---
-related_records: galaxy/branches/rule_builder_empty_identifiers_25_1
+related_records:
+  - galaxy/branches/rule_builder_empty_identifiers_25_1
+  - galaxy/branches/optional_pair_lone_files_25_1
 ---
 # Rule builder drops files without a partner when "Optional Paired-end Indicator" is used
 

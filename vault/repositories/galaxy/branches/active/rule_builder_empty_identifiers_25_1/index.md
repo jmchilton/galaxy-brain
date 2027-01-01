@@ -3,6 +3,7 @@ upstream_base_branch: release_25.1
 related_records:
   - galaxy/issues_incubator/empty_list_identifier_becomes_none
   - galaxy/issues_incubator/optional_pair_lone_file_dropped
+  - galaxy/branches/optional_pair_lone_files_25_1
 ---
 # The rule builder refuses rows without a list identifier
 
