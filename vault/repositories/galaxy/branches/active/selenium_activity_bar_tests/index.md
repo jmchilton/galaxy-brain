@@ -9,11 +9,17 @@ related_records: galaxy/issues_incubator/activity_bar_drop_creates_no_activity
 
 ## Status
 
-Being implemented by `gx_workhorse`: an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) of the Activity Bar hide and show test, the logged-out masthead test, the `list:list:paired` flatten test and two renames.
+Being hardened by `gx_workhorse` after one scope expansion: 19 commits on `dev`, thirteen new browser tests of the Activity Bar, masthead and Apply Rules.
+
+An extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) (`df06deb0e09`, `2a601f1b71e`, `cb5582d8ca4`, `53757906691`). Two Vue components get inert attributes only.
 
 No PR.
 
-No CI yet.
+Fork CI is running.
+
+## Alt branches
+
+- [`selenium_activity_bar_tests_alt_original_scope`](alts/original_scope.md): the three extracted tests and two renames.
 
 ## Decisions
 
