@@ -8,11 +8,11 @@ upstream_base_branch: dev
 
 ## Status
 
-Ready for final review: polished by `gx_branches` after two hardening rounds by `gx_workhorse`, an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) with two approved scope expansions. Head `b537b47fa37`, 30 commits on `dev`. See [`polish_debrief.md`](polish_debrief.md), [`pr_description.md`](pr_description.md), [`pr_titles.md`](pr_titles.md), [`pr_tags.md`](pr_tags.md), [`pr_checklist.md`](pr_checklist.md) and [`implementation_debrief.md`](implementation_debrief.md).
+Ready for final review: polished by `gx_branches` after two hardening rounds by `gx_workhorse`, an extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) with two approved scope expansions. Head `0fca66147da`, 30 commits on `dev` at `83f14d24a3d`. See [`polish_debrief.md`](polish_debrief.md), [`pr_description.md`](pr_description.md), [`pr_titles.md`](pr_titles.md), [`pr_tags.md`](pr_tags.md), [`pr_checklist.md`](pr_checklist.md) and [`implementation_debrief.md`](implementation_debrief.md).
 
 No PR.
 
-Fork CI on `b537b47fa37` is green apart from macOS startup, which gets no runner on the fork; the dispatched Selenium run fails only `test_build_paired_list_swapped`, which fails on `dev`.
+Fork CI on `0fca66147da` is green, with Integration still running and Database indexes queued when last checked; the dispatched Selenium run fails only `test_build_paired_list_swapped`, which fails on `dev`.
 
 ## Scope
 

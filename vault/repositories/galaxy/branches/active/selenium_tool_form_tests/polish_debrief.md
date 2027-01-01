@@ -2,7 +2,7 @@ Run via Claude Fable 5.2.
 
 # Polish debrief
 
-The branch passes its checklist and has a PR description, title options and tags. Head is `b537b47fa37`, 30 commits on `dev` at `288ae53ab7d`, pushed to `jmchilton`. No PR was opened and nothing was posted to GitHub.
+The branch passes its checklist and has a PR description, title options and tags. Head is `0fca66147da`, 30 commits on `dev` at `83f14d24a3d`, pushed to `jmchilton`. It was rebased once after the first hand-off; see "Rebase onto `dev`" below, which also has the CI results for the current head. No PR was opened and nothing was posted to GitHub.
 
 Polishing changed code in five ways. Four are folded into the commit they belong to; the fifth is a new last commit.
 
@@ -18,12 +18,12 @@ Polishing changed code in five ways. Four are folded into the commit they belong
 
 ## What ran
 
-- **CI.** Fork CI on `b537b47fa37` is green apart from macOS startup, which gets no runner on the fork. Build docs was still running when this was written.
+- **CI, before the rebase.** Fork CI on `b537b47fa37` was green apart from macOS startup, which gets no runner on the fork. Build docs was still running when this was written.
   - Playwright tests passed ([run](https://github.com/jmchilton/galaxy/actions/runs/53006964713)).
   - Integration Selenium passed, with both tests of `test_workflow_repository_tool_update.py` ([run](https://github.com/jmchilton/galaxy/actions/runs/53006964404)).
   - Tool form harness tests passed, 80 of 80, `implicit_conversion_0` among them ([run](https://github.com/jmchilton/galaxy/actions/runs/53006964358)).
   - Unit tests failed once on `test_export_history_to_ro_crate`, whose RO-Crate validation lost a network connection, and passed when I reran the job.
-- **Selenium backend.** I dispatched `selenium.yaml` on the final head ([run](https://github.com/jmchilton/galaxy/actions/runs/53006960270)).
+- **Selenium backend, before the rebase.** I dispatched `selenium.yaml` on `b537b47fa37` ([run](https://github.com/jmchilton/galaxy/actions/runs/53006960270)).
   - All eleven of the branch's tests passed, as did `test_editor_tool_upgrade`, which moved onto the new helper.
   - `test_build_paired_list_swapped` failed, as it does on `dev`.
   - `test_igv_loads_correct_genome` failed in the first attempt with "no such alert" and passed when I reran the job. The branch changes neither that test nor the alert handling, and the test passed in the runs on `11b022f9ce2`, `d34e416bf23` and `1e61ae27f56`. I found no `dev` run to compare it with.
@@ -38,9 +38,23 @@ Polishing changed code in five ways. Four are folded into the commit they belong
 - **Local runs.**
   - `test/unit/selenium/test_tool_form_fill.py` at the final tree: 32 passed, on both backends. I did not run the two new tests against the old exact check.
   - Six harness tools that fill by label, `implicit_conversion` among them, under Playwright: each filled, ran and verified its outputs, then failed the harness's last assertion, that the client used the tool requests API. My local server had no celery, so only fork CI checks that part.
-  - The eleven browser tests were not run locally at the final head. Fork CI ran them under both backends.
+  - The eleven browser tests were run locally only after the rebase, under Playwright. Fork CI ran them under both backends.
 - **Branch check.** ruff, black and prettier pass on the changed files; I did not run `make format` itself. Python linting, which runs mypy, is green in fork CI.
 - **Titles and tags.** [`pr_titles.md`](pr_titles.md), [`pr_tags.md`](pr_tags.md).
+
+## Rebase onto `dev`
+
+`gx_standing` asked for this after the first hand-off: the `release_26.2` merge into `dev` (#25642, `83f14d24a3d`) brought in #24211, which conflicts with the branch.
+
+- **Conflicts.** Two, both in `navigation.yml`, in the commits that change the data mode selectors. The result keeps the branch's `:is([data-source=...], [title=...])` selectors for all four mode buttons and `dev`'s new `parameter_data_drop_target` and `parameter_data_selected_tag`.
+- **Two ways to read selected values remain.** `dev`'s new `test_batch_input_labels_dropped_collection_elements` reads the text of `parameter_data_selected_tag` itself. The branch's `tool_form_selected_data` does the same through `parameter_data_selected`, which also matches a single selection. I did not move `dev`'s test onto the helper: the test came in from `release_26.2`, and editing it on `dev` invites conflicts in the next forward merge.
+- **Sibling branch.** `git merge-tree` of the new head with `jmchilton/selenium_interactive_tool_tests` (`1f665297e92`) is clean.
+- **Local runs, Playwright.** The eleven new tests and #24211's test: 12 passed. One, `test_tool_form_fill_multiple_datasets_runs_one_job_each`, first errored in setup on a 30 second page load timeout while the host was short of memory, and passed when rerun alone. `test_tool_form_fill.py`: 32 passed.
+- **Fork CI on `0fca66147da`.** Green, macOS startup included; Integration was still running and Database indexes still queued when this was written.
+  - Playwright tests passed, #24211's test among them ([run](https://github.com/jmchilton/galaxy/actions/runs/53058704245)).
+  - Integration Selenium passed, with both tests of `test_workflow_repository_tool_update.py` ([run](https://github.com/jmchilton/galaxy/actions/runs/53058704291)).
+  - Tool form harness tests passed, 80 of 80 ([run](https://github.com/jmchilton/galaxy/actions/runs/53058704259)).
+- **Selenium on `0fca66147da`** ([run](https://github.com/jmchilton/galaxy/actions/runs/53058701581)): all eleven passed, and the only failure is `test_build_paired_list_swapped`. #24211's test is marked Playwright-only and is skipped there.
 
 ## Deleting `select_dropdown_item`
 
@@ -58,6 +72,20 @@ Polishing changed code in five ways. Four are folded into the commit they belong
 - **`MY_BRANCHES.md`'s snapshot date** is not refreshed; I did not re-query the open PRs.
 
 ## Snapshot
+
+After the rebase:
+
+```
+created .../differential-review/snapshots/20261231T235807Z-polishing-0fca66147dad.json
+  polishing @ 0fca66147dad vs origin/dev (merge-base 83f14d24a3de)
+  since 20261231T182451Z-polishing-b537b47fa37b:
+    commits: 0 same, 28 rebased, 2 changed, 0 new, 0 dropped
+    hunks:   49 carried, 1 changed, 0 new, 0 dropped
+    changed 28c11061c52a Find the tool form's data mode buttons by data attributes (0 differing hunks)
+    changed 1de6266b8de4 Let tool_form_fill select several datasets for a data parameter (1 differing hunk)
+```
+
+Before it, at the first hand-off:
 
 ```
 created .../differential-review/snapshots/20261231T182451Z-polishing-b537b47fa37b.json
