@@ -1,0 +1,3 @@
+- [25.1] Fix the rule builder's "URL" column and column definitions for remote files
+- [25.1] Make the rule builder's menus work for files from a repository
+- [25.1] Let remote files be imported again after "Reset" in the rule builder

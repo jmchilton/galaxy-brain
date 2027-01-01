@@ -44,7 +44,7 @@ The test, `RuleCollectionBuilderMetadata.test.js`, needs Vitest from 26.0 on. It
 | Lint, formatting, types | ESLint, prettier, black, isort, ruff and mypy pass |
 | CI on the fork | Queued at handoff |
 
-Not run: a real browser or an import in Galaxy. The Jest tests click the real menus and read the real definitions, and the import request is built by the same code as for pasted URLs. The steps for browser tests, screenshots and performance didn't apply.
+Not run at this stage: a real browser or an import in Galaxy. Polishing did both, see the [polish debrief](polish_debrief.md). The Jest tests click the real menus and read the real definitions, and the import request is built by the same code as for pasted URLs. The steps for browser tests, screenshots and performance didn't apply.
 
 Second round: [tests](test_challenges_debrief.md), [Codex](codex_review.md), [code quality](thermo_nuclear_review.md), [baseline](baseline_refactor.md), [screenshots](screenshot_debrief.md).
 

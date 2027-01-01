@@ -10,9 +10,18 @@ related_records: galaxy/issues_incubator/rule_builder_remote_url_column_fails
 
 ## Status
 
-- **Branch:** ready for polishing, head `2828ff13050`, 3 commits, pushed. See the [implementation debrief](implementation_debrief.md).
+- **Branch:** polished and ready for final review, head `2828ff13050`, 3 commits, pushed.
 - **PR:** none.
-- **CI:** queued on the fork; nothing has failed so far.
+- **CI:** mostly still queued on the fork; nothing has failed so far.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md)
+- [Implementation debrief](implementation_debrief.md)
 
 ## Questions for John
 
