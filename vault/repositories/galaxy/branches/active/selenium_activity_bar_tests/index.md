@@ -1,6 +1,9 @@
 ---
 upstream_base_branch: dev
-related_records: galaxy/issues_incubator/activity_bar_drop_creates_no_activity
+related_records:
+  - galaxy/issues_incubator/activity_bar_drop_creates_no_activity
+  - galaxy/issues_incubator/workflow_editor_options_panel_closes_on_change
+  - galaxy/issues_incubator/activity_bar_second_reset_no_effect
 ---
 # Activity Bar, masthead and flatten UI tests
 
