@@ -1,0 +1,4 @@
+- [26.0] Say on the workflow invocation page how many jobs failed, and in which steps
+- [26.0] Fix the invocation page reporting "8 of 8 jobs complete." when jobs failed
+- [26.0] Show failed jobs in the invocation progress bar, and the right steps in the Debug tab
+- [26.0] Name failed jobs and failed subworkflows on the workflow invocation page

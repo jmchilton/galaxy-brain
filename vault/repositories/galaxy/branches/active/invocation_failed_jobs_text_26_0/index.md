@@ -10,11 +10,18 @@ related_records: galaxy/issues_incubator/invocation_page_hides_failed_jobs
 
 ## Status
 
-- **Branch:** READY; hardened at `ae423c86e61` and pushed to `jmchilton`.
-- **PR:** none, and the issue isn't filed.
-- **CI:** still running on the fork at handoff.
+- **Branch:** polished at `ae423c86e61`, with no code changes since hardening; waiting for John's final review.
+- **PR:** none, and the issue isn't filed, so the description still needs its number.
+- **CI:** still running on the fork when polishing ended, with no failures so far.
 
-Start with the [implementation debrief](implementation_debrief.md).
+## Pull request
+
+- [Polish debrief](polish_debrief.md), with three questions for John
+- [Description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Implementation debrief](implementation_debrief.md)
 
 ## Decisions
 
