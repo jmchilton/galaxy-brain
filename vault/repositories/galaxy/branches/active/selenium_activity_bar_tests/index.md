@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: dev
+related_records: galaxy/issues_incubator/activity_bar_drop_creates_no_activity
 ---
 # Activity Bar, masthead and flatten UI tests
 
