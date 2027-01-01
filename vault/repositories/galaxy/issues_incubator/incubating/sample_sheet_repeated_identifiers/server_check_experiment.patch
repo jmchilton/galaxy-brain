@@ -1,0 +1,42 @@
+diff --git a/lib/galaxy/webapps/galaxy/services/_fetch_util.py b/lib/galaxy/webapps/galaxy/services/_fetch_util.py
+index a61f5a2696a..c0bf8346697 100644
+--- a/lib/galaxy/webapps/galaxy/services/_fetch_util.py
++++ b/lib/galaxy/webapps/galaxy/services/_fetch_util.py
+@@ -193,9 +193,37 @@ def validate_and_normalize_targets(trans: ProvidesUserContext, payload, set_inte
+             del item["purge_source"]
+ 
+     replace_request_syntax_sugar(targets)
++    for target in targets:
++        if target["destination"]["type"] == "hdca":
++            _check_identifiers(target)
+     _for_each_src(check_src, targets)
+ 
+ 
++def _check_identifiers(target):
++    is_sheet = (target.get("collection_type") or "").startswith("sample_sheet")
++    seen = set()
++
++    def check(path):
++        if path in seen:
++            raise RequestParameterInvalidException(f"Found duplicated element identifier [{'/'.join(path)}].")
++        seen.add(path)
++
++    def walk(elements, parents):
++        for element in elements or []:
++            name = element.get("name")
++            if name is None:
++                continue
++            path = (*parents, name)
++            if "elements" in element:
++                if is_sheet and not parents:
++                    check(path)
++                walk(element["elements"], path)
++            elif "elements_from" not in element:
++                check(path)
++
++    walk(target.get("elements"), ())
++
++
+ def _handle_invalid_link_data_only_elements_type(item):
+     link_data_only = item.get("link_data_only", False)
+     if link_data_only and item.get("elements_from", False) in ELEMENTS_FROM_TRANSIENT_TYPES:

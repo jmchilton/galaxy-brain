@@ -1,0 +1,3 @@
+- `kind/bug` — samples are lost during an import that is reported as successful.
+- `area/dataset-collections` — the collection that an import makes lacks elements.
+- `area/upload` — it affects the sample sheet, the upload form and the fetch API.
