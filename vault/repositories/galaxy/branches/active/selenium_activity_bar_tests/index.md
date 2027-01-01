@@ -12,13 +12,15 @@ related_records:
 
 ## Status
 
-Hardened by `gx_workhorse` after two scope expansions, READY ([debrief](implementation_debrief.md)): head `1ba08185f4a`, 25 commits on `dev`, nineteen new browser tests of the Activity Bar, the panels around it, the masthead and Apply Rules.
+Polished ([debrief](polish_debrief.md)) and waiting for John's final review: head `1ba08185f4a`, 25 commits on `dev`, nineteen new browser tests of the Activity Bar, the panels around it, the masthead and Apply Rules.
 
-An extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) (`df06deb0e09`, `2a601f1b71e`, `cb5582d8ca4`, `53757906691`). Two Vue components get inert attributes only.
-
-No PR.
+No PR; the [description](pr_description.md), [titles](pr_titles.md), [tags](pr_tags.md) and [checklist](pr_checklist.md) are ready.
 
 Fork CI is green on the head, on Playwright and on the dispatched [Selenium tests](https://github.com/jmchilton/galaxy/actions/runs/53131774023) run.
+
+## Background
+
+Hardened by `gx_workhorse` after two scope expansions ([debrief](implementation_debrief.md)). An extraction from [`galaxy_ui_driver`](../galaxy_ui_driver/index.md) (`df06deb0e09`, `2a601f1b71e`, `cb5582d8ca4`, `53757906691`). Three Vue components get inert attributes only.
 
 ## Alt branches
 

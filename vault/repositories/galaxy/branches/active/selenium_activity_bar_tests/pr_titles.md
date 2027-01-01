@@ -1,0 +1,4 @@
+- Add browser tests for the Activity Bar, the panels beside it and the masthead
+- Add nineteen browser tests of the Activity Bar, its More panel, panel collapse and resize, the masthead and flattening with Apply Rules
+- Activity Bar, panel and masthead E2E tests, with `activity_bar_*` helpers and `wait_for_path`
+- Test the Activity Bar in the browser: hide and show, search, reset, per-user state, the editor's own bar and the keyboard
