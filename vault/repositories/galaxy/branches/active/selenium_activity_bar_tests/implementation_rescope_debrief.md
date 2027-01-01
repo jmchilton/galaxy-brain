@@ -26,3 +26,22 @@ The extraction was three tests and two renames. The request asked for an expansi
 ## Review
 
 [`subagents/expansion_review.md`](subagents/expansion_review.md): nothing blocking; nearly all points applied.
+
+## Second expansion
+
+After one round of hardening, [the second scope evaluation](earlier_drafts/2/scope_evaluation.md) recommended one more modest expansion, its scope F: the shell around the Activity Bar. John's launch request allowed a second and third expansion without a decision, as long as the branch stays tests and test infrastructure. The branch as it stood is kept as [`selenium_activity_bar_tests_alt_first_expansion`](alts/first_expansion.md).
+
+Added, with no product change and no new attribute:
+
+- **History Graphs panel** (`test_activity_bar.py`): the panel lists the user's histories, and picking one opens its graph route and marks its card.
+- **Keyboard activation** (`test_activity_bar.py`): Enter toggles a panel activity and opens a page activity.
+- **`test_panels.py`**, a new file: collapsing and re-opening the history panel, resizing the left panel with the arrow keys and keeping the width over a reload, and the `hide_panels` and `hide_masthead` URL parameters.
+- **An open side panel survives a reload**, added to the toggle test.
+
+Each new test was shown to fail under one temporary client mutation, and passed on both backends.
+
+Rejected by the evaluation, with reasons in its table: notifications and GalaxyAI (need config), Interactive Tools and the tool panel (the siblings' areas), drags, the config-dependent masthead, more rule builder tests.
+
+One thing seen and not filed: under Playwright, a single synthetic hover over a panel's drag handle does not reveal the collapse button, because the handle's `mouseout` clears the hover state while the pointer is still on it. A real pointer keeps moving and gets there, so this isn't recorded as a bug. The collapse test reaches the button with Tab instead.
+
+Review: [`subagents/rescope_review_2.md`](subagents/rescope_review_2.md).
