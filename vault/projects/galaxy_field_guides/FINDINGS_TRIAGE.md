@@ -17,7 +17,7 @@ Findings with one likely cause share a row. The order is roughly by harm: silent
 | Row | Findings | Problem | Stage | Outcome |
 |---|---|---|---|---|
 | A | 32 | Wrong checksum becomes an empty green file in a collection | Branch | Worth filing, not filed: [proposal](../../repositories/galaxy/issues_incubator/incubating/collection_bad_checksum_not_failed/proposal.md). Reproduced on 25.1, 26.2 and `dev`; #25490 fixed part of it on `dev` only. **For John:** should one bad checksum fail the whole collection, as a failed download does? The branch assumes yes |
-| B | 35 | The page of a run counts failed jobs as complete | Branch | Worth filing, not filed: [proposal](../../repositories/galaxy/issues_incubator/incubating/invocation_page_hides_failed_jobs/proposal.md). Reproduced on `dev`; affects 25.1 and later |
+| B | 35 | The page of a run counts failed jobs as complete | Polish | Worth filing, not filed: [proposal](../../repositories/galaxy/issues_incubator/incubating/invocation_page_hides_failed_jobs/proposal.md). Branch `invocation_failed_jobs_text_26_0` is hardened after two scope expansions ([debrief](../../repositories/galaxy/branches/active/invocation_failed_jobs_text_26_0/implementation_debrief.md)). **For John:** is "1 failed, 8 of 8 jobs finished." the wording you want, and should it be one PR or three? |
 | B2 | 35, Debug tab | With paused jobs left, a finished run has no Debug tab, keeps its Cancel button and never stops polling | Waiting | Split from B, because the cause is different. Seen in a unit test |
 | C | 4, 24, 39 | Imports report success when a download failed | Waiting | |
 | D | 29 | Samples without a group end up in a group called None | Waiting | |
