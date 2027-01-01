@@ -1,0 +1,3 @@
+- `kind/bug` — a run keeps a failed job and its failed output after a successful rerun, and steps scheduled later can get stuck on them.
+- `area/workflows` — the link between a workflow run's step and its job and outputs.
+- `area/jobs` — the cause is in the code that puts a rerun in the place of a failed job.
