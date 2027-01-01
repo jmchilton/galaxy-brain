@@ -1,0 +1,4 @@
+- [25.1] Fix checksum columns in import sheets: SHA columns, pairs and blank cells
+- [25.1] Check every file of an import sheet against its own checksum
+- [25.1] Fix SHA1, SHA256 and SHA512 columns in rule-based import, and checksums of pairs
+- [25.1] Make checksum columns of import sheets work

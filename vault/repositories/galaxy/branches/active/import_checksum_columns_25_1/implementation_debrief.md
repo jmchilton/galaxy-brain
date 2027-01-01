@@ -15,7 +15,7 @@ Base `release_25.1` (`a8120bf2f91`), head `e74afd2f9d8`, 19 commits, pushed. No 
 
 | Question | My recommendation |
 | --- | --- |
-| Keep, drop or split off the refusal, `8aa31ac96fb`? Such a sheet with deferred links imports today. | **Keep.** At most one of the two files could pass. It reverts cleanly if you don't want it |
+| Keep, drop or split off the refusal, `8aa31ac96fb`? Such a sheet imports today with deferred links, and with one `SHA512` column, which isn't checked. | **Keep.** At most one of the two files could pass. It reverts cleanly if you don't want it |
 | Should the four commits from 26.2 and the line limit be a PR of their own? | **Yes, and first.** They help other sheets too and needn't wait. It takes two new branches; the steps are in the [scope evaluation](scope_evaluation.md#the-picks-from-262-a-pr-of-their-own). One PR works too |
 | When to merge it? | **Right after `collection_bad_checksum_25_1`, with no release in between.** Alone, this branch lets a wrong SHA checksum in a collection end as an empty green dataset |
 | Is `release_25.1` still the right base? | **Yes, while it takes PRs.** Its 12 months of security support ended in December. The next base would be 26.0 |

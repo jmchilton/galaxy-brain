@@ -10,9 +10,18 @@ related_records: galaxy/issues_incubator/rule_builder_sha_checksum_columns
 
 ## Status
 
-- **Branch:** READY, head `e74afd2f9d8`, 19 commits, pushed. Hardened three times, with two expansions. See the [implementation debrief](implementation_debrief.md).
+- **Branch:** polished and ready for final review, head `e74afd2f9d8`, 19 commits, pushed. One checklist item is open until `collection_bad_checksum_25_1` is merged. See the [polish debrief](polish_debrief.md).
 - **PR:** none; the issue isn't filed.
-- **CI:** pending on the fork.
+- **CI:** nothing has finished on the fork at `e74afd2f9d8`.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md)
+- [Implementation debrief](implementation_debrief.md)
 
 ## Base and order
 
