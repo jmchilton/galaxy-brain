@@ -290,12 +290,14 @@
   target: main
   summary: With every item ticked the selection button reads **All N selected**, not "n of N selected".
   fix: Same wording as all-n-selected.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: build-list-click-to-rename
   faqs: [faqs/galaxy/collections_build_list.md]
   target: main
   summary: '"Double clcik on the file names": a single click edits a name, and extensions are already removed by the on-by-default **Remove file extensions?** switch.'
   fix: Say "Click a name to edit it, for example to remove a common prefix or suffix".
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: builder-selection-stays-on
   faqs:
@@ -311,12 +313,14 @@
   target: main
   summary: Nest collection shipped in 25.1.0, but the headings say "Version > 25.1" and "Version < 25.1", so 25.1 matches neither; also `list:list:` has a stray trailing colon.
   fix: Say "25.1 or later" and "before 25.1"; write `list:list`.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: tool-errors-metadata-autodetect-tab
   faqs: [faqs/galaxy/dataset_tool_errors_metadata.md]
   target: main
   summary: '"Click on the Auto-detect button" is ambiguous: Edit Attributes has two, the Attributes tab''s re-detects metadata and the Datatypes tab''s re-detects the datatype.'
   fix: Say **Auto-detect** on the **Attributes** tab; for a wrong datatype, point to the **Datatypes** tab.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: upload-tool-panel-button
   faqs: [faqs/galaxy/datasets_create_new_file.md, faqs/galaxy/datasets_import_from_remote_files.md, faqs/galaxy/datasets_upload.md, topics/assembly/tutorials/vgp_genome_assembly/faqs/dataset_upload_fastqsanger_via_urls.md, faqs/galaxy-de/datasets_create_new_file.md, faqs/galaxy-de/datasets_import_via_link.md, faqs/galaxy-es/datasets_create_new_file.md, faqs/galaxy-es/datasets_import_via_link.md, faqs/galaxy-it/datasets_create_new_file.md, faqs/galaxy-it/datasets_import_via_link.md, faqs/galaxy-fr/datasets_importa_via_link.md]
@@ -335,12 +339,14 @@
   target: main
   summary: The FAQ says twice that deleted datasets can be undeleted but never says how.
   fix: 'Add "To undelete, click the trash counter at the top of the history (**Include deleted**), then the dataset''s **Undelete** icon. Permanently deleted (**Purged**) datasets can''t be restored."'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: masthead-user-menu-2
   faqs: [faqs/galaxy/datasets_data_privacy_features.md, faqs/galaxy/datasets_not_downloading_at_all.md, faqs/galaxy/preferences_admin_api_key.md]
   target: main
   summary: Step 3's "Click **user** button" — there is no "User" masthead item; the menu is labelled with the username.
   fix: Same wording as masthead-user-menu.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: privacy-default-private
   faqs: [faqs/galaxy/datasets_data_privacy_features.md]
@@ -353,22 +359,26 @@
   target: main
   summary: Step 1's "Search for the name of the user to grant permission" grants nothing next to your private role (the FAQ's own note) and otherwise restricts the dataset to that user; "two input tab" is garbled and the button is **Save**.
   fix: Describe the Permissions tab's **manage permissions** and **access** fields; for sharing with people, point to History options > **Share & Manage Access**.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: privacy-make-private-location
   faqs: [faqs/galaxy/datasets_data_privacy_features.md]
   target: main
   summary: Step 2's History Options gear has no **Make Private**; it is History options (☰) > **Share & Manage Access** > **Make Private** tab > **Make History Private**.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: privacy-new-histories-switch
   faqs: [faqs/galaxy/datasets_data_privacy_features.md]
   target: main
   summary: Step 3's page is a **Make new datasets private** switch that saves on toggle; adding a permission and **Save Permissions** sit behind "Show advanced options.", and there is no "cofest" icon.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: privacy-gif-links
   faqs: [faqs/galaxy/datasets_data_privacy_features.md]
   target: main
   summary: All three galaxyproject.org/learn/privacy-features/*.gif links 404 (moved to /images/learn/privacy-features/), and the gifs show the pre-2019 UI.
   fix: Drop them or replace with current screenshots; repointing alone shows a UI that no longer exists.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: cli-download-redirect
   faqs: [faqs/galaxy/datasets_download_using_command_line.md]
@@ -387,11 +397,13 @@
   target: main
   summary: '`wget -O ''<link>''` and `wget -O --no-check-certificate ''<link>''` fail with "missing URL" because `-O` takes the output file name; plain `wget ''<link>''` saves as `download?to_ext=txt`.'
   fix: Use `wget -O outfile '<link>'` (or `--content-disposition`).
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: finding-datasets-user-menu
   faqs: [faqs/galaxy/datasets_finding_datasets.md, faqs/galaxy/datasets_purging_datasets.md, faqs/galaxy/histories_copy_dataset.md]
   target: main
   summary: There is no **User > Datasets**; the user menu only has Preferences and Sign Out. The list is the Activity Bar's **Datasets**.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: icons-export-another-galaxy
   faqs: [faqs/galaxy/datasets_icons.md, faqs/galaxy/histories_dataset_item.md]
@@ -427,6 +439,7 @@
   target: main
   summary: Step 8's **Create collection** is the builder's **Create list**, or **Create list of pairs** for a List of Pairs (26.1 too).
   fix: 'Say "Click **Create {{ include.collection_type | default: "list" | downcase }}**" or just "click **Create**"; sars-cov-2-variant-discovery passes List of Pairs.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: moving-link-private
   faqs: [faqs/galaxy/datasets_moving_datasets_between_galaxy_servers.md]
@@ -439,187 +452,220 @@
   target: main
   summary: Step 2's "Purge Deleted Datasets option in the History menu" and "link from within the dataset" don't exist (26.1 too).
   fix: 'Say: **Select Items** > tick > **Delete (permanently)**; or, for everything deleted, the masthead usage meter > **Storage Dashboard** > **Free up disk space** > Deleted datasets > **Review and clear**, select, **Permanently delete**, confirm.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: purging-panel-controls
   faqs: [faqs/galaxy/datasets_purging_datasets.md, faqs/galaxy/datasets_working_with_deleted_datasets.md]
   target: main
   summary: There are no "deleted" or "hidden" links under the history name, and no "far right X"; the counters at the top of the history (trash, eye-slash) toggle **Include deleted** and **Include hidden**, and an item deletes with its trash icon.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: quotas-shared-histories
   faqs: [faqs/galaxy/datasets_quotas_for_datasets_and_histories.md]
   target: main
   summary: '"Shared with you ... only partially considered unless you import them" is wrong: usage counts the unique datasets in your own unpurged histories, so shared data counts for nothing until imported, then in full.'
   fix: 'Say "Histories and datasets shared with you don''t count until you import them; imported copies count in full. Data library datasets don''t count."'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: genomeark-choose-remote
   faqs: [faqs/galaxy/datasets_upload_from_genomeark.md]
   target: main
   summary: Step 2's "**Choose remote files** tab" and the <kbd>Ok</kbd> button don't exist; 26.2 has the **Choose Remote Files** method, then **Add Selected Files** and **Start** (26.1 had **Choose from repository** and **Select**).
   fix: 'Step 2: "Click **Choose Remote Files**". Last paragraph: "tick each file ... click **Add Selected Files**, then **Start**".'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: ftp-choose-ftp-file
   faqs: [faqs/galaxy/datasets_upload_ftp.md]
   target: main
   summary: There is no **Choose FTP file** at the bottom of Upload; FTP files are a file source (26.1 too, under **Choose from repository**).
   fix: 'Steps 5-8: Upload > **Choose Remote Files** > **FTP Directory** > tick the files > **Add Selected Files** > **Start**. Step 1: the same FTP Directory page names the server''s FTP address (once the queued remote_files_upload_ftp_help_missing fix lands).'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: deleted-datasets-expanded-links
   faqs: [faqs/galaxy/datasets_working_with_deleted_datasets.md]
   target: main
   summary: An expanded deleted dataset shows no message with Undelete or "Permanently remove it from disk" links (26.1 too), and Select Items has no "Operations on Multiple Datasets" mode.
   fix: 'One dataset: "Click its **Undelete** icon; to purge it, **Select Items**, tick it, then **n of N selected** > **Delete (permanently)**." Many: "**Select Items**, tick them, then pick from the **n of N selected** menu."'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: fastq-best-practices-decompress
   faqs: [faqs/galaxy/datatypes_best_practices_fastq.md]
   target: main
   summary: Autodetect keeps gzipped fastq compressed as `fastqsanger.gz`, so "Compressed `fastq` data will be converted to uncompressed" and the "To preserve `fastq` compression, directly assign" bullet are wrong (default since `sniff_compressed_dynamic_datatypes_default`, 26.1 too).
   fix: 'Say "Autodetect gives `fastqsanger`, or `fastqsanger.gz` for gzipped data, which stays compressed." Drop the second bullet and "As of release `17.09`".'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: gft-typo
   faqs: [faqs/galaxy/datasets_working_with_reference_annotation.md, faqs/galaxy/datasets_working_with_fasta.md]
   target: main
   summary: '"GFT" is a typo for GTF: the annotation FAQ''s title and "Most tools expect GFT format", and the FASTA FAQ''s "See **GFF GFT GFF3**".'
   fix: In the FASTA FAQ also make "See ..." a link to `datasets_working_with_reference_annotation.md`.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: reference-annotation-header-bullet
   faqs: [faqs/galaxy/datasets_working_with_reference_annotation.md]
   target: main
   summary: '"-Remove the headers" has no space after the dash, so it is not a bullet and runs into "It probably has headers."'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: fastq-format-edit-steps
   faqs: [faqs/galaxy/datatypes_fastq_format.md]
   target: main
   summary: 'The Edit Attributes steps say "click on the ""Datatype"" tab, enter the datatype `.fastqsanger`", but the tab is **Datatypes** and the datatype is picked from **New Type** (`fastqsanger`, no dot); the "NGS: Fastq manipulation → AB-SOLID DATA → Convert" and "NGS: QC and manipulation →" panel paths are old usegalaxy.org sections.'
   fix: 'Use "**Datatypes** tab > **New Type**: `fastqsanger` > **Save**" (or link `datasets_change_datatype.md`) in both places, and name the tools without panel paths.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: fastq-varieties-garbled-tip
   faqs: [faqs/galaxy/datatypes_fastq_varieties.md]
   target: main
   summary: '"please make sure you `fastqsanger` and `fastqcssanger` (not the additional `cs`)" is missing words.'
   fix: 'Say "`fastqsanger` and `fastqcssanger` (note the extra `cs`) are different; make sure you pick `fastqsanger`."'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: tabular-datatypes-tab
   faqs: [faqs/galaxy/datatypes_tabular.md]
   target: main
   summary: 'Step 1 says change the datatype on the "3rd tab"; **Datatypes** is the 2nd (Attributes, Datatypes, Permissions), and the column selects only appear on **Attributes** once the datatype is one with columns, such as interval.'
   fix: 'Reorder: "1. **Datatypes** tab: set the datatype and save. 2. **Attributes** tab: assign the columns (Chrom, Start, End, ...) and save."'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: understanding-datatypes-accepted-formats
   faqs: [faqs/galaxy/datatypes_understanding_datatypes.md]
   target: main
   summary: The tool form does not list an input's datatypes until you click **accepted formats** under it, and an empty history isn't needed for that.
   fix: 'Replace the tip''s steps with "Open the tool and click **accepted formats** under the input."'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: ebi-sra-name-tool
   faqs: [faqs/galaxy/dataupload_EBI-SRA.md]
   target: main
   summary: '"Search for your data directly in the tool" never names the tool (**EBI SRA**, in the **Get Data** tool section); the title also has a double space.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: sra-fastq-stray-bold
   faqs: [faqs/galaxy/dataupload_NCBI_SRA_sourced_fastq_data.md]
   target: main
   summary: 'Two "Use ... Manipulate FASTQ settings to produce a dataset that contains the `/1` (`/2`) reads**" bullets end with an unmatched `**` that renders literally, and Solution 4 stops after the example identifiers without saying what to match by.'
   fix: 'Drop the stray `**`; end Solution 4 with the expressions, e.g. Match by `.+ 2:N:.*` for the `/1` reads.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: scratchbook-no-checkmark
   faqs: [faqs/galaxy/features_scratchbook.md]
   target: main
   summary: Step 1's "You should see a little checkmark on the icon now" is wrong; the Window Manager icon gets no checkmark, it only stays highlighted while on.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: copy-dataset-stale-steps
   faqs: [faqs/galaxy/histories_copy_dataset.md]
   target: main
   summary: 'Method 1 opens History options with the gear (now ☰, `galaxy-history-options`), names the button "Copy History Items" (now **Copy Selected Items**) and says the green box link switches history (it opens the history''s page, then **Switch to this history**). Method 2 says "dropdown arrow" for the same ☰ menu. Methods 1 and 2 both repeat a step number (5, 5 and 3, 3). Method 3''s action is **Copy to current history** in the row''s menu.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: archive-archived-histories-location
   faqs: [faqs/galaxy/histories_archive.md]
   target: main
   summary: There is no **Data** menu; archived histories are under the Activity Bar's **Histories** > **Archived Histories** tab, also linked from the "archived" message.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: collections-minmap2-typo
   faqs: [faqs/galaxy/histories_datasets_vs_collections.md]
   target: main
   summary: '"provide `minmap2` with just one input" misspells Minimap2.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: download-histories-stale-steps
   faqs: [faqs/galaxy/histories_download_histories.md]
   target: main
   summary: 'The gear is History options (☰, `galaxy-history-options`), and "Click here to generate a new archive" and its link are gone; **Export History to File** is a wizard (format, **Temporary Direct Download**, **Export**, then **Download**).'
   fix: Replace the steps with a snippet of faqs/galaxy/histories_export.md, or retire this FAQ in its favour.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: find-purge-stale-steps
   faqs: [faqs/galaxy/histories_find_purge.md]
   target: main
   summary: 'There is no **User > Histories** (it is the Activity Bar''s **Histories**), Advanced Search has no **Status: All** (it has Deleted and Purged checkboxes), the select-all box is **Select all** above the cards, and the button is **Purge (N)**, confirmed with **Purge histories**.'
   fix: Steps 2-8 become Histories (Activity Bar) > **Select all** > **Purge (N)** > **Purge histories**; to include already-deleted histories, first tick **Deleted** in Advanced Search.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: finding-histories-typo
   faqs: [faqs/galaxy/histories_finding_histories.md]
   target: main
   summary: Typo "Historires Shared with Me".
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: import-history-button-location
   faqs: [faqs/galaxy/histories_import.md]
   target: main
   summary: '**Import this history** is at the top right of the shared history, not the top left.'
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: histories-list-data-menu
   faqs: [faqs/galaxy/histories_list.md]
   target: main
   summary: Method 3's **Data** masthead menu doesn't exist (the Activity Bar's **Histories**, method 2, replaces it), and two methods are numbered 3.
   fix: Drop method 3 and its histories_list_via_masthead.svg, renumber Multi-view as 3; used by introduction/galaxy-intro-101.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: history-options-menu-drift
   faqs: [faqs/galaxy/histories_options.md]
   target: main
   summary: 'The list is out of date: "Copy this history" is **Copy History** and "Export tool citations" is **Export Tool References**; **Share or Publish**, **Set Permissions** and **Make Private** are one **Share & Manage Access** item; **Copy Datasets**, **Show History Graph** and **Show History Notebooks** are missing; typo "daysets".'
   fix: Used by galaxy-interface/history.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: histories-shared-published-workflows
   faqs: [faqs/galaxy/histories_shared.md]
   target: main
   summary: '"Published workflows are available from the **Public Histories** tab" should say published histories, and the card button is **View**, not a {% icon galaxy-eye %} eye.'
   fix: Used by introduction/galaxy-intro-rdm.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: history-share-menu-label
   faqs: [faqs/galaxy/histories_sharing.md]
   target: main
   summary: 'The History options item is **Share & Manage Access** (it opens on a **Share or Publish** tab), the note''s "Copy this History" is **Copy History**, and the tab is **Histories Shared with Me**, not "Shared with me".'
   fix: Used by 11 tutorials, including introduction/galaxy-intro-101 and galaxy-intro-short.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: side-by-side-typos
   faqs: [faqs/galaxy/histories_side_by_side_view.md]
   target: main
   summary: Typos "side-by-sde" (description) and "either view History menu" (via).
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: histories-switch-modal
   faqs: [faqs/galaxy/histories_switch.md]
   target: main
   summary: '**Switch to history** opens a modal listing your histories (click one to switch), not a list in the center panel.'
   fix: Used by galaxy-interface/history, introduction/galaxy-intro-rdm and galaxy-intro-short.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: top-control-buttons-typo
   faqs: [faqs/galaxy/histories_top_control_buttons.md]
   target: main
   summary: Typo "histiory" in the description.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: transfer-histories-stale-steps
   faqs: [faqs/galaxy/histories_transfer_entire_histories_from_one_galaxy_server_to_another.md]
   target: main
   summary: 'Sender steps 4-7 predate the export wizard (no "to direct download" or "Generate direct download"), and receiver steps 9-12 use the removed **Data** menu; it is now Activity Bar **Histories** > **Import History**, paste into **Archived History URL**, **Import history**.'
   fix: Snippet histories_export.md for the sender half; used by single-cell/scrna-case_alevin-combine-datasets.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: histories-undelete-restore-button
   faqs: [faqs/galaxy/histories_undelete.md]
   target: main
   summary: 'Step 4 is vague: clicking the title does nothing; click **Restore** on the deleted history''s card.'
   fix: Used by galaxy-interface/history.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: histories-unsharing-stale
   faqs: [faqs/galaxy/histories_unsharing_histories.md]
   target: main
   summary: 'There is no **User** menu (it is Activity Bar **Histories** > **Histories Shared with Me**), recipients cannot unshare (shared cards only offer **View**; the owner unshares from **Share & Manage Access**), and **User > Preferences** no longer holds sharing options.'
   fix: Rewrite around View and Import (copy), or retire; no tutorial embeds it, but histories_shared.md links it.
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: it-rstudio-user-menu-stale
   faqs: [faqs/galaxy/interactive_tools_rstudio_launch.md, faqs/galaxy/interactive_tools_rstudio_stop.md]
@@ -655,11 +701,13 @@
   faqs: [faqs/galaxy/preferences_admin_api_key.md]
   target: main
   summary: Step 1 tests `{% if dev %}` instead of `{% if include.dev %}`, so the localhost:8080 URL never renders for dev/bioblend-dev (which passes dev=true).
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: api-key-card-label
   faqs: [faqs/galaxy/preferences_admin_api_key.md]
   target: main
   summary: Step 3's card is "Manage Galaxy API Key", not "Manage API key".
+  fixed_in: faq_fixes_26_2_batch_2
 
 - label: job-cache-preference-removed
   faqs: [faqs/galaxy/re_use_equivalent_jobs.md]

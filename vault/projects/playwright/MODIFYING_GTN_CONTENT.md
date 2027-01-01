@@ -1,5 +1,9 @@
 Style rules for editing GTN (training-material) content, learned from maintainer review. Keep each point short; add new ones as reviews teach us.
 
+## AI policy
+
+- GTN's [AI policy](https://github.com/galaxyproject/training-material/blob/main/AI-policy.md) (clarified 2026-12-14, after #7181) covers FAQs: text that teaches learners must be in the contributor's own words. AI help is allowed for technical updates if the PR discloses it. PR descriptions and comments must be written by the contributor, so don't draft them; give John the facts instead. Maintainers may reject PRs that break this.
+
 ## Wording
 
 - Write UI navigation as one direct bold path: `**Top bar -> *your username* -> Preferences -> Manage Information**`. No "(click your username in the top bar)" asides. Same form in every FAQ (shiltemann, #7181).
