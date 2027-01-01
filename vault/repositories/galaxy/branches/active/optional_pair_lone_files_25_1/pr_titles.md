@@ -1,0 +1,4 @@
+- [25.1] Keep files without a partner in the rule builder's "Optional Paired-end Indicator" lists
+- [25.1] Fix empty samples in lists of optional pairs made with the rule builder
+- [25.1] Make lone forward files unpaired in the rule builder, and name samples that don't fit together
+- [25.1] Fix the rule builder's optional pairs for links, history datasets and Apply Rules

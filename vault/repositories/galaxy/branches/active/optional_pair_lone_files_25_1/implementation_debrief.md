@@ -14,7 +14,7 @@ With "Optional Paired-end Indicator", the rule builder stored a sample with only
 - **Unknown or repeated pair indicators, repeated identifiers and missing columns** are in the same list of problems. Before, they led to an error page after the click, which has no way back in the wizards.
 - **A rule that fails** always disables the button. The list of problems can't be closed any more, as new messages stayed hidden.
 
-Only tables that lost files before are newly refused.
+Newly refused are samples that don't fit together, which lost a file before, and tables with a failed rule that the button let through.
 
 ## Questions for John
 

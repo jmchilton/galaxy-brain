@@ -12,9 +12,18 @@ related_records:
 
 ## Status
 
-- **Branch:** implemented and hardened, READY, pushed at `cc7814b252d`. Start with the [implementation debrief](implementation_debrief.md).
+- **Branch:** polished and ready for final review, head `cc7814b252d`, 9 commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** queued on 2027-01-01, no result yet
+- **CI:** two workflows pass on the fork, none has failed, 22 are still queued.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), with the questions for John
+- [Implementation debrief](implementation_debrief.md)
 
 ## Base
 
