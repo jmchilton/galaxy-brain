@@ -10,9 +10,18 @@ related_records: galaxy/issues_incubator/rerun_job_not_linked_to_invocation_step
 
 ## Status
 
-- **Branch:** implemented and hardened at `828bb2a3fe5`, READY. The [debrief](implementation_debrief.md) has four questions for John.
-- **PR:** none; the issue isn't filed.
-- **CI:** still running on the fork an hour after the push. 5 of 24 workflows had finished, all green, with the client and workflow framework tests among them. The API, unit and browser tests had not.
+- **Branch:** polished and ready for final review, head `59c63bec8eb`, 15 commits. The [polish debrief](polish_debrief.md) lists five questions for John.
+- **PR:** none; the issue for the workflow part isn't filed.
+- **CI:** nothing failed on `828bb2a3fe5`, where 13 workflows passed and 11 were cancelled by the next push. Running again for `59c63bec8eb`. The [browser and integration tests](polish_debrief.md#fork-ci) have not finished yet.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md)
+- [Implementation debrief](implementation_debrief.md)
 
 ## Decisions
 

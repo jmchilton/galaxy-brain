@@ -1,0 +1,4 @@
+- [26.0] Put the rerun of a failed job in its place in the workflow run, history and collections
+- [26.0] Let workflow runs, histories and output collections follow the rerun of a failed job
+- [26.0] Fix reruns that resume dependencies: show their output and link them to the workflow run
+- [26.0] Fix workflow runs staying failed, and hidden outputs, after a failed job is rerun
