@@ -9,3 +9,4 @@ A branch adding E2E coverage for flattening a `list:list:paired` through the bui
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/selenium_activity_bar_tests/: which menus and mappings produce which collection shape, what of that is already covered by E2E tests, and which helpers drive it
+- vault/repositories/galaxy/branches/active/rule_builder_empty_identifiers_25_1/: which checks gate **Import** for each `elementsType` (`validInput`, `validityErrorMessages`), how rows after the rules become element identifiers (`buildRequestElements`), how it differs on `release_25.1`, and how to test it in the client
