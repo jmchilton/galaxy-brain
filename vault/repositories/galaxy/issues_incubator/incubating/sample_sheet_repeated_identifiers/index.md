@@ -1,3 +1,6 @@
+---
+related_records: galaxy/branches/sample_sheet_unique_identifiers_25_1
+---
 # Importing samples with the same identifier keeps only one of them, and Galaxy says it worked
 
 From 25.1 to `dev`, a sample sheet loses samples whose links end in the same file name, and pairs can get the values of one sample with the files of another. Uploading straight into a list loses files too. **Recommendation:** post ([proposal](proposal.md), [labels](issue_tags.md), [debrief](debrief.md)).
