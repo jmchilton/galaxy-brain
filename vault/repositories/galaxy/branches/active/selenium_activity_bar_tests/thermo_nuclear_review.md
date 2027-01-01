@@ -1,4 +1,24 @@
-Run via Fable 5.2 (claude-fable-5-2) at default effort.
+Run via Fable 5.2 at default effort.
+
+The second strict review, on the twice-expanded branch, found eight points and no structural problem; six were applied.
+
+The [first round](earlier_drafts/2/thermo_nuclear_review.md) was applied before the second expansion, and its changes held.
+
+## Not acted on
+
+- **`test_keyboard_activation` repeats a few toggle lines of `test_toggle_and_close_side_panel`** (point 7). The review itself says to leave it at two uses.
+
+## Acted on
+
+1. One `home_and_wait_for_user` helper on `NavigatesGalaxy` replaces three spellings of the same wait.
+2. The resize test reads the rendered width with `value_of_css_property`, not a regex over the style attribute.
+3. The History Graphs selectors are scoped by the panel's `data-activity-id`, like the More panel's; the uncalled root selector is gone.
+4. The width helper that took a predicate and a label became two plain helpers.
+5. `_.right_panel_expand` is now `_.history_panel_expand`.
+6. The collapse test uses plain `home()`.
+8. `test_panels.py` says "left panel" throughout.
+
+## Details
 
 # Thermo-nuclear code quality review, round 2: selenium_activity_bar_tests
 
