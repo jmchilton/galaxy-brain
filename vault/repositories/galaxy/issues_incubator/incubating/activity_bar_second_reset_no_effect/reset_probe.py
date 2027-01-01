@@ -31,7 +31,7 @@ with sync_playwright() as p:
         more(); page.locator("[data-description='restore factory settings']").click()
         page.get_by_role("button", name="OK", exact=True).click(); page.wait_for_timeout(600)
     try:
-        page.goto(BASE, wait_until="domcontentloaded"); page.wait_for_selector("#activity-tools")
+        page.goto(BASE, wait_until="domcontentloaded"); page.wait_for_selector("#activity-tools"); page.wait_for_timeout(4000)  # let anonymous requests finish, or they replace the login cookie
         name = f"probe{MODE.replace('_', '')}{int(time.time())}"
         status = page.evaluate("""async (n) => {
             const t = (await (await fetch('/context')).json()).session_csrf_token;

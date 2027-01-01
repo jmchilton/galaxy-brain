@@ -1,0 +1,2 @@
+- `kind/bug` — Reset does not do what its dialog says.
+- `area/UI-UX` — only the Activity Bar's settings are affected.
