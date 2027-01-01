@@ -1,5 +1,7 @@
 ---
-related_records: galaxy/branches/invocation_failed_jobs_text_26_0
+related_records:
+  - galaxy/branches/invocation_failed_jobs_text_26_0
+  - galaxy/issues_incubator/invocation_page_paused_jobs_as_running
 ---
 # Invocation page says "8 of 8 jobs complete." when jobs failed
 

@@ -1,0 +1,3 @@
+- `kind/bug` — a finished run with a failed job is shown as still running; partly a regression in 25.1.
+- `area/UI-UX` — only the client is wrong; the server already treats these runs as completed.
+- `area/workflows` — the invocation page.

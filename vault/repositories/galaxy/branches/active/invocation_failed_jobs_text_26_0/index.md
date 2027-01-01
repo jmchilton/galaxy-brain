@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: release_26.0
-related_records: galaxy/issues_incubator/invocation_page_hides_failed_jobs
+related_records:
+  - galaxy/issues_incubator/invocation_page_hides_failed_jobs
+  - galaxy/issues_incubator/invocation_page_paused_jobs_as_running
 ---
 # Say on the invocation page that jobs failed
 
