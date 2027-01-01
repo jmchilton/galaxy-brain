@@ -1,0 +1,4 @@
+- [26.2] Report downloads that failed in the import forms instead of success
+- [26.2] Fix import forms showing success when a download failed
+- [26.2] Show which downloads failed, and why, in the sample sheet, rule builder and data landing forms
+- [26.2] Check what a fetch job imported, not only its state, in the import forms

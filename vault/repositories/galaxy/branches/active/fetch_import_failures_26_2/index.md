@@ -10,11 +10,17 @@ related_records: galaxy/issues_incubator/fetch_failed_download_reported_as_succe
 
 ## Status
 
-- **Branch:** READY, head `188ff10e03a`, 14 commits. Hardened three times, with two expansions. See the [implementation debrief](implementation_debrief.md), which has five questions for John.
+- **Branch:** polished and ready for final review, head `e85cfeab9c8`, 17 commits. See the [polish debrief](polish_debrief.md). The [implementation debrief](implementation_debrief.md) has five questions for John, and the polish debrief one more.
 - **PR:** none; the issue isn't filed.
-- **CI:** started again for `188ff10e03a` on 2027-01-01 and is pending. On the head before it, `7011868b287`, 18 workflows passed, 2 were skipped, 2 failed and docs, integration, integration Selenium and Playwright had no result when the new push replaced them.
-  - **API tests:** caused by this branch and fixed by its last commit.
-  - **macOS startup:** no macOS runner picked up the jobs, so nothing was tested. Details in the [implementation debrief](implementation_debrief.md#fork-ci).
+- **CI:** started again for `e85cfeab9c8` on 2027-01-01 and is pending. Playwright, integration and integration Selenium have never finished on this branch. The two failures on `7011868b287` are [explained](polish_debrief.md#fork-ci): one is fixed, and for the other no macOS runner picked up the jobs.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md)
 
 ## Alternatives
 

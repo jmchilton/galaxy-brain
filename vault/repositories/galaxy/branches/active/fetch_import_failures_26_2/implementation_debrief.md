@@ -1,6 +1,6 @@
 # Implementation debrief
 
-**STATUS: READY.** Base `release_26.2` (`520a322803f`), head `188ff10e03a`, 14 commits. No PR, and the [prepared issue](../../../issues_incubator/incubating/fetch_failed_download_reported_as_success/index.md) isn't filed.
+**STATUS: READY.** Base `release_26.2` (`520a322803f`), head `188ff10e03a`, 14 commits. Polishing then added three commits, see the [polish debrief](polish_debrief.md). No PR, and the [prepared issue](../../../issues_incubator/incubating/fetch_failed_download_reported_as_success/index.md) isn't filed.
 
 The sample sheet form, Rule-based Data Import and the data landing page no longer report success when a download failed. They name each item that failed and why, and keep what was typed so that people can try again. Broken or missing links can be corrected in the sheet. The fetch job still ends `ok`, and the API description tells clients what else to check.
 
