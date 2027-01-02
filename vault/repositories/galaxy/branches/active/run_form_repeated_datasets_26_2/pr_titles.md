@@ -1,0 +1,3 @@
+- [26.2] Don't put the same dataset into several inputs of the workflow run form
+- [26.2] Leave workflow inputs empty that would start on the same dataset
+- [26.2] Ask for a dataset when several workflow inputs would start on the same one

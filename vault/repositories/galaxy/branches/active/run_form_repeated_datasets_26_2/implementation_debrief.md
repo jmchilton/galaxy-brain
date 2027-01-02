@@ -51,15 +51,17 @@ Trial merges of `589f02d874a`, without running tests on the result. Only conflic
 
 | With | Conflicts |
 | --- | --- |
-| `dev` | `FormData.vue`, `FormElement.vue` and its test, imports in `managers/workflows.py` |
+| `dev` | `FormData.vue` and its test (since the [polish](polish_debrief.md)), `FormElement.vue` and its test, imports in `managers/workflows.py` |
 | `fetch_import_failures_26_2` | `FormData.vue`, `navigation.yml` |
 | `workbook_header_words_26_2` | None |
 | [#25546](https://github.com/galaxyproject/galaxy/pull/25546) | As with `dev` without `FormData.vue`, and two new tests at the same place in `test_workflow_landing.py` |
 | [#24786](https://github.com/galaxyproject/galaxy/pull/24786), [#25498](https://github.com/galaxyproject/galaxy/pull/25498) | As with `dev` without `FormData.vue`, which conflicts with plain `release_26.2` too |
 
-Keep both sides everywhere. In detail:
+Mostly, keep both sides. In detail:
 
-- **`FormData.vue` on `dev`:** the condition needs `!acceptsEmpty.value && props.defaultToFirstOption`, and `FormSelect` both props.
+- **`FormData.vue` on `dev`:** the condition needs `!acceptsEmpty.value && props.defaultToFirstOption`, and `FormSelect` both props. In the defaults, keep `modelValue` and drop `value`.
+- **`FormElement.vue` on `dev`:** keep `isRequired` from `dev`, and drop the import of `linkify`.
+- **The new client tests on `dev`:** use `modelValue` instead of `value`, and in `FormData.test.ts` `update:modelValue` instead of `input`.
 - **`FormData.vue` with `fetch_import_failures_26_2`:** both the condition and the prop of `FormSelect` become `defaultToFirstOption && !awaitingSelection`.
 - **Default files on `dev` (#24986):** these inputs start without a value, so they aren't compared. Nothing to do.
 - **`navigation.yml`:** take the other branch's `selected_value`, and keep `no_selected_value` and `left_empty`.
@@ -80,7 +82,7 @@ Keep both sides everywhere. In detail:
 | Vitest, `Form` and `Workflow/Run` | 409 pass |
 | `test_data_parameters.py` | 23 pass |
 | Types, lint, formatting | `vue-tsc`, ESLint, prettier, black, isort and ruff pass. Mypy reports one error, in `managers/notification.py`, which the branch doesn't change |
-| CI on the fork | Queued on 2027-01-02. Two runs, Pulsar packages and CWL, are marked as failed without a failed job |
+| CI on the fork | Queued on 2027-01-02. Two runs, Pulsar packages and CWL, are skipped because Galaxy has switched them off |
 
 An earlier, longer browser run was stopped when the scope changed. In it, the two workflow export tests failed, because the local server has no Celery and doesn't offer those formats.
 

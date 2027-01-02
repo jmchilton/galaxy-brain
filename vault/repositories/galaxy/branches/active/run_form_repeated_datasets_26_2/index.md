@@ -10,11 +10,18 @@ related_records: galaxy/issues_incubator/run_form_same_dataset_several_inputs
 
 ## Status
 
-- **Branch:** implemented and hardened, READY, head `589f02d874a`, 4 commits, pushed. Not polished yet.
+- **Branch:** polished and ready for final review, head `584ffb44874`, 5 commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** queued on the fork.
+- **CI:** mostly still queued on the fork; nothing has failed so far.
 
-Start with the [implementation debrief](implementation_debrief.md), which has the questions for John.
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
+- [Implementation debrief](implementation_debrief.md)
 
 ## Alternative
 
