@@ -1,5 +1,6 @@
 #!/bin/sh
 # Runs Galaxy's own Cut script on small tables. Usage: reproduce.sh <Galaxy folder> <empty folder for the files>
+# For the script before the branch cut_reports_skipped_lines, which takes a fifth argument (discard, header or data).
 set -e
 G=$(cd "$1" && pwd)
 cd "$2"
