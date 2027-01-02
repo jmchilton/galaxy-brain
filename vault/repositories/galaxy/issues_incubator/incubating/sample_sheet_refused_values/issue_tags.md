@@ -1,0 +1,3 @@
+- `kind/bug` — an import fails without saying why, although Galaxy knows the reason.
+- `area/dataset-collections` — it is about the values of a sample sheet collection.
+- `area/upload` — it is about importing files with a sheet.

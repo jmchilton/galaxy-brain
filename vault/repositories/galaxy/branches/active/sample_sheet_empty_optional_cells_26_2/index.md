@@ -3,6 +3,7 @@ upstream_base_branch: release_26.2
 related_records:
   - galaxy/issues_incubator/sample_sheet_empty_optional_cell
   - galaxy/branches/sample_sheet_table_headers_26_2
+  - galaxy/issues_incubator/sample_sheet_refused_values
 ---
 # An empty cell in an optional column no longer stops the import of a sample sheet
 

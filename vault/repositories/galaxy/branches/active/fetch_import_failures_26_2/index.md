@@ -3,6 +3,7 @@ upstream_base_branch: release_26.2
 related_records:
   - galaxy/issues_incubator/fetch_failed_download_reported_as_success
   - galaxy/branches/run_form_keeps_chosen_dataset_26_1
+  - galaxy/issues_incubator/sample_sheet_refused_values
 ---
 # Import forms report downloads that failed
 
