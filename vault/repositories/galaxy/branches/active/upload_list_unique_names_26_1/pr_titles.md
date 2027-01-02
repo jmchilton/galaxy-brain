@@ -1,0 +1,3 @@
+- [26.1] Keep all files of a list when some have the same name in the new upload form
+- [26.1] Number files with the same name when uploading them into a list
+- [26.1] Don't lose files with the same name when creating a list in the upload form

@@ -9,7 +9,7 @@ Base `release_26.1` (`95e65deeee1`), head `8daf3d6e5ae`, 8 commits, pushed. No P
 In the upload form, "Create a collection from these files" kept only one of several files with the same name in a flat list, and the import said it worked.
 
 - **All files are kept.** Repeated names get a number: `quant.sf`, `quant_1.sf`. This works for all five ways to add files.
-- **The form shows the changed names before the upload starts.** A name the user types is used as it is, and the preview follows.
+- **The form shows the changed names before the upload starts.** The user can type another name, and the preview follows. Typed names are cleaned up and numbered like the others.
 - **Names that come up once are never numbered.** With `a.sf`, `a.sf` and `a_1.sf`, the second becomes `a_2.sf`.
 - **Lists of pairs** already numbered their names. The preview now shows the name of each pair.
 - **Library datasets** with the same name were copied, and then the collection failed with an error. They are numbered too.

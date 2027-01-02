@@ -10,9 +10,22 @@ related_records: galaxy/issues_incubator/sample_sheet_repeated_identifiers
 
 ## Status
 
-- **Branch:** implemented and hardened, head `8daf3d6e5ae`. See the [debrief](implementation_debrief.md), which has the questions for John.
+- **Branch:** polished and ready for final review, head `8daf3d6e5ae`, 8 commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** queued on 2027-01-02, no result yet.
+- **CI:** mostly still queued on the fork; nothing has failed so far.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
+- [Implementation debrief](implementation_debrief.md)
+
+## Alternative
+
+- [Original scope](alts/original_scope.md): the form doesn't show the names of pairs.
 
 ## Base
 
