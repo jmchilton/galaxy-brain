@@ -1,0 +1,56 @@
+{
+ "enable_unique_workflow_defaults": false,
+ "workflow": {
+  "Differential expression": {
+   "value": [
+    "de_results.tabular"
+   ],
+   "options": [
+    "de_results.tabular",
+    "genome.fasta (as tabular)",
+    "counts.tabular"
+   ]
+  },
+  "Normalised counts": {
+   "value": [
+    "de_results.tabular"
+   ],
+   "options": [
+    "de_results.tabular",
+    "genome.fasta (as tabular)",
+    "counts.tabular"
+   ]
+  },
+  "Genome": {
+   "value": [
+    "genome.fasta"
+   ],
+   "options": [
+    "genome.fasta"
+   ]
+  }
+ },
+ "invocation_state": "completed",
+ "messages": [],
+ "jobs": [
+  "ok",
+  "ok"
+ ],
+ "cat_output": "g1\t0.01\ng1\t0.01\n",
+ "tool_form": {
+  "input1": [
+   "2234cb1fd1df4331"
+  ],
+  "input2": [
+   "2234cb1fd1df4331"
+  ]
+ },
+ "collections": {
+  "Treated": [
+   "treated files"
+  ],
+  "Control": [
+   "treated files"
+  ]
+ }
+}
