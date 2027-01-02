@@ -1,0 +1,3 @@
+- [26.2] Warn about pairs whose file names don't match in the upload form
+- [26.2] Warn about mixed-up or swapped files when creating pairs
+- [26.2] Upload form: mark doubtful pairs, and keep the file names of a list of pairs

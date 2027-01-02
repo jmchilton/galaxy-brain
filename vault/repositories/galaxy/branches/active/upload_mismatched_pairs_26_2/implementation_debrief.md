@@ -2,7 +2,7 @@
 
 **STATUS: READY, but its PR has to wait** until [`upload_list_unique_names_26_1`](../upload_list_unique_names_26_1/index.md) is merged and merged forward. The second scope evaluation keeps the scope, and no review left anything that blocks the branch.
 
-Base `release_26.2` (`6452a70cad8`), head `47a6568343f`, pushed. No PR, and the [prepared issue](../../../issues_incubator/incubating/upload_pairs_by_order/index.md) isn't filed. Client only, plus tests.
+Base `release_26.2` (`6452a70cad8`), head `fcfffcbef88`, pushed. No PR, and the [prepared issue](../../../issues_incubator/incubating/upload_pairs_by_order/index.md) isn't filed. Client only, plus tests.
 
 ## What it does
 
@@ -12,7 +12,7 @@ The upload form pairs files by their order in the table. It didn't say anything 
 - **Nothing is blocked,** and no file changes its place.
 - **File names are kept.** The datasets are still called `forward` and `reverse`, and their details show the file they came from.
 - **Pairs get clean names.** Two files downloaded from Galaxy, such as `Galaxy5-[S1_R1.fastq].fastqsanger`, now give `S1` instead of `Galaxy-[S1.fastq]`.
-- **The table of files stays in sight.** In a low window, the settings for a list of pairs could leave it no room, and then nobody could sort it. Now the whole list scrolls.
+- **The table of files stays in sight.** In a low window, the settings for a list of pairs could leave it no room, and then nobody could sort it. Now the whole list scrolls, and a new row for pasted text is scrolled into view.
 - **The builder for a single pair shows the same warning.** It also pairs by order, and called swapped files "ready to be created".
 
 ## Questions for John
@@ -33,7 +33,9 @@ The first six are decisions of the coordinator that you can still change.
 ## What the check misses
 
 - **No warning:** `S1.R1` with `S2.R1`, files with different endings (`S1_R1.fastq.gz` with `S2_R2.fastq`), and `wt_R1_1` with `wt_R2_1`.
-- **False alarm:** `treated_1` with `control_1`, `sample_R1` with `sample_2`, `S1_R1_1` with `S1_R2_2`, `left_1` with `right_1`.
+- **False alarm:** `treated_1` with `control_1`, `sample_R1` with `sample_2`, `S1_R1_1` with `S1_R2_2`, `left_1` with `right_1`. Also `Galaxy5-[S1_R1.fq].fq` with `Galaxy6-[S1_R2.fq].fq`, from a data library or in the builder for a single pair, because only uploads clean up these names.
+
+Sorting by **Name** doesn't help with files downloaded from Galaxy if their numbers put the samples in the wrong order. The warning stays.
 
 ## Side effects
 
@@ -50,11 +52,11 @@ One of two allowed expansions was used.
 | [First](earlier_drafts/1/scope_evaluation.md) | Expanded: [clean pair names, and the warning in the builder for a single pair](implementation_rescope_debrief.md) | [original scope](alts/original_scope.md) |
 | [Second](scope_evaluation.md) | As implemented | – |
 
-The commit that keeps the table in sight (`52b756fb74f`, seven changed lines of styles) came after this evaluation and after the reviews, so neither covers it. The Selenium run showed that it was needed.
+The commit that keeps the table in sight (`52b756fb74f`, seven changed lines of styles) came after this evaluation and after the reviews. The Selenium run showed that it was needed. It was [reviewed](subagents/styles_review.md) and measured in a browser while polishing, which led to `fcfffcbef88`.
 
 ## The parent branch, and merging
 
-The branch starts with the merge commit `f17a45612f0`, which brings in `upload_list_unique_names_26_1` at `8daf3d6e5ae` and adapts its tests to 26.2. The six commits after it are this branch's own work. The parent branch itself wasn't changed.
+The branch starts with the merge commit `f17a45612f0`, which brings in `upload_list_unique_names_26_1` at `8daf3d6e5ae` and adapts its tests to 26.2. The seven commits after it are this branch's own work. The parent branch itself wasn't changed.
 
 **Once the parent is merged into 26.1 and merged forward to 26.2,** drop the merge commit, then open the PR:
 
@@ -81,12 +83,12 @@ Trial merges of `47a6568343f`:
 
 | Check | Result |
 | --- | --- |
-| Client tests of collections and upload | 413 pass, at the head |
-| `vue-tsc` | Passes. Run before the styles changed |
+| Client tests of collections and upload | 413 pass, at the new head |
+| `vue-tsc` | Passes at the new head |
 | Prettier, ESLint, black, isort, ruff | Pass |
 | mypy on the two changed Python files | No errors in them. One in a file that the branch doesn't change |
 | API tests in `test_unprivileged_tools.py` | 31 pass |
-| Browser tests in `test_upload_activity_collection.py` | All 4 pass with Playwright and with Selenium |
+| Browser tests in `test_upload_activity_collection.py` | All 4 pass with Playwright at the new head, and with Selenium at `47a6568343f` |
 | The builder for a single pair, in a browser | Warning with swapped files, gone after **Swap**. One-off script |
 | CWL tools | Not possible: this Galaxy refuses to create them. They read the file name from the same field as YAML tools |
 | CI on the fork | Queued when this was written |

@@ -12,18 +12,23 @@ related_records:
 
 ## Status
 
-- **Branch:** hardened and ready for polishing, head `47a6568343f`, pushed.
+- **Branch:** polished and ready for final review, head `fcfffcbef88`, pushed.
 - **PR:** none. It has to wait for the parent branch.
-- **CI:** queued on the fork.
+- **CI:** running on the fork; nothing has failed so far.
 
-## Review
+## Final review
 
-- [Implementation debrief](implementation_debrief.md), which has the questions for John
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
+- [Implementation debrief](implementation_debrief.md)
 - [Screenshots](screenshot_debrief.md)
 
 ## Parent branch
 
-It builds on [`upload_list_unique_names_26_1`](../upload_list_unique_names_26_1/index.md), which isn't merged and has base 26.1. The merge commit `f17a45612f0` brings it in. The six commits after that are this branch's own work.
+It builds on [`upload_list_unique_names_26_1`](../upload_list_unique_names_26_1/index.md), which isn't merged and has base 26.1. The merge commit `f17a45612f0` brings it in. The seven commits after that are this branch's own work.
 
 Open the PR only once the parent is merged into 26.1 and merged forward to 26.2. Then drop the merge commit first:
 
