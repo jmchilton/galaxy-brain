@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: release_25.1
-related_records: galaxy/issues_incubator/sample_sheet_repeated_identifiers
+related_records:
+  - galaxy/issues_incubator/sample_sheet_repeated_identifiers
+  - galaxy/issues_incubator/auto_build_list_pairs_numbered_files
 ---
 # Every row of a sample sheet gets its own identifier
 
