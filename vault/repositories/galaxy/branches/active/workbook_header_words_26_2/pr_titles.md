@@ -1,0 +1,4 @@
+- [26.2] Only read columns of import sheets that are named like Galaxy's own
+- [26.2] Don't take unrelated columns of import sheets for links, names or file types
+- [26.2] Keep a sample's own file when its sheet has a "Download URL" column
+- [26.2] Match the headers of import sheets by whole words, and say which columns are ignored

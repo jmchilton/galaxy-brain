@@ -79,11 +79,11 @@ None yet.
 
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
-- [`workbook_header_words_26_2`](active/workbook_header_words_26_2/index.md) — Import sheets only read columns named like Galaxy's own, and the forms list the others. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workbook_header_words_26_2?expand=1).
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
 
+- [`workbook_header_words_26_2`](active/workbook_header_words_26_2/index.md) — Import sheets only read columns named like Galaxy's own, and the forms list the others. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workbook_header_words_26_2?expand=1).
 - [`run_form_repeated_datasets_26_2`](active/run_form_repeated_datasets_26_2/index.md) — The workflow run form leaves inputs empty that would start on the same dataset. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:run_form_repeated_datasets_26_2?expand=1).
 - [`upload_list_unique_names_26_1`](active/upload_list_unique_names_26_1/index.md) — The upload form keeps all files of a list when some have the same name, and shows their new names. Base `release_26.1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.1...jmchilton:galaxy:upload_list_unique_names_26_1?expand=1).
 - [`rule_builder_metadata_url_25_1`](active/rule_builder_metadata_url_25_1/index.md) — The rule builder's "URL" column and the column definitions work for remote files. Base `release_25.1`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_25.1...jmchilton:galaxy:rule_builder_metadata_url_25_1?expand=1).

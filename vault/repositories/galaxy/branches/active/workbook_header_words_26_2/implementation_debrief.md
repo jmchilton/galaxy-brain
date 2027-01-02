@@ -2,7 +2,7 @@
 
 Galaxy reads a column of an import sheet only if its header has one of Galaxy's own names as whole words, and says which columns it ignores. In a sample sheet, an extra column such as `Download URL` can't replace a sample's link or identifier anymore.
 
-The branch is ready for the final review. It has eight commits on `release_26.2` and isn't polished.
+The branch is ready for the final review. This describes its first eight commits. Polishing added two small ones, see the [polish debrief](polish_debrief.md).
 
 ## What changes for users
 

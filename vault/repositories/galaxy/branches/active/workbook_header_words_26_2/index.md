@@ -10,11 +10,18 @@ related_records: galaxy/issues_incubator/workbook_headers_matched_loosely
 
 ## Status
 
-- **Branch:** hardened, not polished. Head `bbec37c3ae3`, 8 commits, pushed.
+- **Branch:** polished and ready for final review, head `34b6256fbc7`, 10 commits, pushed.
 - **PR:** none; the issue isn't filed.
 - **CI:** mostly still queued on the fork; nothing has failed so far.
 
-Start with the [implementation debrief](implementation_debrief.md), which has the questions for John.
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
+- [Implementation debrief](implementation_debrief.md)
 
 ## Alternatives
 
