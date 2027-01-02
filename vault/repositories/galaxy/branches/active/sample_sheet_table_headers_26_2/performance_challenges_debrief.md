@@ -4,6 +4,8 @@ Run via Claude Opus 5.6 at high effort.
 
 I found nothing that needs a fix. The new code for the separator takes up to 3 ms for a usual sheet and about 0.2 s for a text file of 10 MB. The slowest text that I tried, with a million blank lines, takes it 0.45 s. This branch has no SQL.
 
+**After this debrief,** the polish changed how the separator is found (`ccf2c4adcc1`). I measured the slowest texts again, with the parser before and after that: 440,000 rows with commas and short rows, and single lines of 10 MB. The times are about the same. Finding the separator takes 0.4 s for the rows, and 0.8 s for a line of 10 million commas, which is slower than the slowest text above.
+
 This debrief is complete in itself. Figures marked "first round" come from the [earlier debrief](earlier_drafts/1/performance_challenges_debrief.md), as their code is unchanged. I measured all others again.
 
 ## Parser

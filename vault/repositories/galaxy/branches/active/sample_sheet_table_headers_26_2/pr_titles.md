@@ -1,0 +1,4 @@
+- [26.2] Refuse sample sheet tables with other columns, and read those without a header row completely
+- [26.2] Fix swapped and lost values in sample sheets from uploaded and pasted tables
+- [26.2] Check the header row of every sample sheet table
+- [26.2] Don't swap or drop sample sheet values when a table's header is different or missing

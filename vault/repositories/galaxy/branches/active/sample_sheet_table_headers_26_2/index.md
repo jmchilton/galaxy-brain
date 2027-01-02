@@ -10,11 +10,24 @@ related_records: galaxy/issues_incubator/sample_sheet_header_not_checked
 
 ## Status
 
-- **Branch:** implemented and hardened, head `44d7245e3e3`, 22 commits, pushed. Next is polishing.
+- **Branch:** polished and ready for final review, head `ccf2c4adcc1`, 26 commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** still running on the fork. Nothing has failed since `c8619833c60`, where the client tests, client linting and OpenAPI linting passed.
+- **CI:** nothing has failed on the fork. On 2027-01-02, Playwright, Integration and the build of the docs were still running.
 
-The [implementation debrief](implementation_debrief.md) has the questions for John.
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
+- [Reviews during the polish](subagents/polish_review.md)
+
+## Background
+
+- [Implementation debrief](implementation_debrief.md): what it does, limits, how to merge
+- [Scope evaluation](scope_evaluation.md), the second
+- [Screenshots](screenshot_debrief.md)
 
 ## Alternatives
 
