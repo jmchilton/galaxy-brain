@@ -1,0 +1,2 @@
+- `kind/enhancement` — skipping the lines is intended; what is missing is a message and a sentence in the help.
+- `area/tools` — it is about one tool that ships with Galaxy.
