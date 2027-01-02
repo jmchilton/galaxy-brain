@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: release_26.2
-related_records: galaxy/issues_incubator/run_form_same_dataset_several_inputs
+related_records:
+  - galaxy/issues_incubator/run_form_same_dataset_several_inputs
+  - galaxy/issues_incubator/run_form_chosen_dataset_replaced
 ---
 # The run form leaves workflow inputs empty that would start on the same dataset
 

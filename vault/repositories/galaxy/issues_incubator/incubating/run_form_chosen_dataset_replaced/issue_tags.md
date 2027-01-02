@@ -1,0 +1,3 @@
+- `kind/bug` — the form changes what the user chose, and the workflow runs on other data.
+- `area/workflows` — it is about the workflow run form.
+- `area/UI-UX` — the cause is in the client.

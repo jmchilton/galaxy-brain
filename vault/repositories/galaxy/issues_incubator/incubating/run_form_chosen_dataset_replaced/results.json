@@ -1,0 +1,43 @@
+{
+ "dev": {
+  "simple_search": {"start": "60: sample_60.txt", "chosen": "5: sample_05.txt", "after_change": "61: other_job_output.txt", "ran_with": ["other_job_output.txt"]},
+  "simple_scroll": {"chosen": "5: sample_05.txt", "after_change": "61: other_job_output.txt"},
+  "simple_onpage": {"chosen": "55: sample_55.txt", "after_change": "55: sample_55.txt"},
+  "simple_pushed_off": {"chosen": "1: sample_01.txt", "after_change": "53: out_4.txt"},
+  "simple_optional": {"start": "Nothing selected", "chosen": "5: sample_05.txt", "after_change": "Nothing selected"},
+  "simple_multi": {"chosen": ["60: sample_60.txt", "5: sample_05.txt", "6: sample_06.txt", "58: sample_58.txt"], "after_change": ["60: sample_60.txt", "58: sample_58.txt"]},
+  "simple_collection": {"start": "117: list_55", "chosen": "67: list_05", "after_change": "118: list_new"},
+  "expanded_input_step": {"chosen": "5: sample_05.txt", "after_change": "64: other_job_output.txt"},
+  "expanded_tool_step": {"chosen": ["61: other_job_output.txt", "5: sample_05.txt", "61: other_job_output.txt"], "after_change": "61: other_job_output.txt"},
+  "landing": {"requested": "sample_05.txt", "form_shows": "66: other_job_output.txt"},
+  "rerun": {"original": "sample_05.txt", "form_shows": "67: Concatenate datasets (for test workflows) on dataset 5", "changed_badge": 1},
+  "simple_deleted_onpage": {"chosen": "50: sample_50.txt", "after_delete": "67: Concatenate datasets (for test workflows) on dataset 5"},
+  "simple_failed": {"chosen": "5: Test Job Properties", "after_failure": "6: newest.txt", "states": {"5: Test Job Properties": "error"}},
+  "simple_hidden_onpage": {"chosen": "49: sample_49.txt", "after_hide": "67: Concatenate datasets (for test workflows) on dataset 5"},
+  "simple_dropped": {"dropped": "5: sample_05.txt", "after_change": "5: sample_05.txt", "after_delete": "5: sample_05.txt"},
+  "convert_run": {"start": "2: newest.tabular", "chosen": "1: old.fasta (as tabular)", "after_conversion": "3: Column Param on dataset 1"},
+  "convert_tool": {"start": "2: newest.tabular", "chosen": "1: old.fasta (as tabular)", "after_conversion": "3: Column Param on dataset 1"},
+  "tool_form_dataset": {"chosen": "5: sample_05.txt", "after_change": "5: sample_05.txt"},
+  "tool_form_deleted": {"chosen": "7: sample_07.txt", "after_delete": "7: sample_07.txt"},
+  "tool_form_collection_24219": {"chosen": ["118: list_new", "67: list_05", "118: list_new"], "after_change": "118: list_new"}
+ },
+ "26.2": {
+  "simple_search": {"start": "60: sample_60.txt", "chosen": "5: sample_05.txt", "after_change": "61: other_job_output.txt", "ran_with": ["other_job_output.txt"]},
+  "simple_pushed_off": {"chosen": "1: sample_01.txt", "after_change": "53: out_4.txt"},
+  "expanded_tool_step": {"chosen": ["60: sample_60.txt", "5: sample_05.txt", "60: sample_60.txt"], "after_change": "60: sample_60.txt"},
+  "landing": {"requested": "sample_05.txt", "form_shows": "61: other_job_output.txt"}
+ },
+ "26.1": {
+  "simple_search": {"start": "60: sample_60.txt", "chosen": "5: sample_05.txt", "after_change": "61: other_job_output.txt", "ran_with": ["other_job_output.txt"]},
+  "landing": {"requested": "sample_05.txt", "form_shows": "60: sample_60.txt"},
+  "convert_run": {"start": "2: newest.tabular", "chosen": "1: old.fasta (as tabular)", "after_conversion": "3: Column Param on dataset 1"}
+ },
+ "26.0": {
+  "simple_search": {"start": "60: sample_60.txt", "chosen": "5: sample_05.txt", "after_change": "5: sample_05.txt", "ran_with": ["sample_05.txt"]},
+  "landing": {"requested": "sample_05.txt", "form_shows": "5: sample_05.txt"},
+  "rerun": {"original": "sample_05.txt", "form_shows": "5: sample_05.txt", "changed_badge": 0},
+  "simple_deleted_onpage": {"chosen": "50: sample_50.txt", "after_delete": "60: sample_60.txt"},
+  "convert_run": {"start": "2: newest.tabular", "chosen": "1: old.fasta (as tabular)", "after_conversion": "3: Column Param on dataset 1"},
+  "convert_tool": {"start": "2: newest.tabular", "chosen": "1: old.fasta (as tabular)", "after_conversion": "3: Column Param on dataset 1"}
+ }
+}

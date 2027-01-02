@@ -1,5 +1,6 @@
 ---
 upstream_base_branch: release_26.1
+related_records: galaxy/issues_incubator/run_form_chosen_dataset_replaced
 ---
 # issue_24219_pin_offpage_collections_26.1
 
