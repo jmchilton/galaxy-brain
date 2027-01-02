@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: release_26.1
-related_records: galaxy/issues_incubator/sample_sheet_repeated_identifiers
+related_records:
+  - galaxy/issues_incubator/sample_sheet_repeated_identifiers
+  - galaxy/issues_incubator/upload_pairs_by_order
 ---
 # Files with the same name all end up in the list
 

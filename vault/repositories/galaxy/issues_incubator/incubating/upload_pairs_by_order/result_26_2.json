@@ -1,0 +1,90 @@
+[
+ {
+  "sent_basename": false,
+  "collection_state": "ok",
+  "pair": "S2",
+  "element": "forward",
+  "dataset_name": "forward",
+  "state": "ok",
+  "created_from_basename": null,
+  "sources": [],
+  "first_line": "@S2_2.fastqsanger"
+ },
+ {
+  "sent_basename": false,
+  "collection_state": "ok",
+  "pair": "S2",
+  "element": "reverse",
+  "dataset_name": "reverse",
+  "state": "ok",
+  "created_from_basename": null,
+  "sources": [],
+  "first_line": "@S2_1.fastqsanger"
+ },
+ {
+  "sent_basename": false,
+  "collection_state": "ok",
+  "pair": "S1",
+  "element": "forward",
+  "dataset_name": "forward",
+  "state": "ok",
+  "created_from_basename": null,
+  "sources": [],
+  "first_line": "@S1_2.fastqsanger"
+ },
+ {
+  "sent_basename": false,
+  "collection_state": "ok",
+  "pair": "S1",
+  "element": "reverse",
+  "dataset_name": "reverse",
+  "state": "ok",
+  "created_from_basename": null,
+  "sources": [],
+  "first_line": "@S1_1.fastqsanger"
+ },
+ {
+  "sent_basename": true,
+  "collection_state": "ok",
+  "pair": "S2",
+  "element": "forward",
+  "dataset_name": "forward",
+  "state": "ok",
+  "created_from_basename": "S2_2.fastqsanger",
+  "sources": [],
+  "first_line": "@S2_2.fastqsanger"
+ },
+ {
+  "sent_basename": true,
+  "collection_state": "ok",
+  "pair": "S2",
+  "element": "reverse",
+  "dataset_name": "reverse",
+  "state": "ok",
+  "created_from_basename": "S2_1.fastqsanger",
+  "sources": [],
+  "first_line": "@S2_1.fastqsanger"
+ },
+ {
+  "sent_basename": true,
+  "collection_state": "ok",
+  "pair": "S1",
+  "element": "forward",
+  "dataset_name": "forward",
+  "state": "ok",
+  "created_from_basename": "S1_2.fastqsanger",
+  "sources": [],
+  "first_line": "@S1_2.fastqsanger"
+ },
+ {
+  "sent_basename": true,
+  "collection_state": "ok",
+  "pair": "S1",
+  "element": "reverse",
+  "dataset_name": "reverse",
+  "state": "ok",
+  "created_from_basename": "S1_1.fastqsanger",
+  "sources": [],
+  "first_line": "@S1_1.fastqsanger"
+ }
+]

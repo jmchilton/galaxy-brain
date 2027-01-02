@@ -1,0 +1,83 @@
+{
+ "names": [
+  "S2_2.fastqsanger",
+  "S2_1.fastqsanger",
+  "S1_2.fastqsanger",
+  "S1_1.fastqsanger"
+ ],
+ "targets": [
+  {
+   "auto_decompress": false,
+   "destination": {
+    "type": "hdca"
+   },
+   "collection_type": "list:paired",
+   "name": "sorted down",
+   "elements": [
+    {
+     "name": "S2",
+     "elements": [
+      {
+       "dbkey": "?",
+       "ext": "fastqsanger",
+       "name": "forward",
+       "space_to_tab": false,
+       "to_posix_lines": false,
+       "auto_decompress": true,
+       "deferred": false,
+       "src": "files"
+      },
+      {
+       "dbkey": "?",
+       "ext": "fastqsanger",
+       "name": "reverse",
+       "space_to_tab": false,
+       "to_posix_lines": false,
+       "auto_decompress": true,
+       "deferred": false,
+       "src": "files"
+      }
+     ],
+     "auto_decompress": false,
+     "dbkey": "?",
+     "ext": "auto",
+     "space_to_tab": false,
+     "to_posix_lines": false,
+     "deferred": false
+    },
+    {
+     "name": "S1",
+     "elements": [
+      {
+       "dbkey": "?",
+       "ext": "fastqsanger",
+       "name": "forward",
+       "space_to_tab": false,
+       "to_posix_lines": false,
+       "auto_decompress": true,
+       "deferred": false,
+       "src": "files"
+      },
+      {
+       "dbkey": "?",
+       "ext": "fastqsanger",
+       "name": "reverse",
+       "space_to_tab": false,
+       "to_posix_lines": false,
+       "auto_decompress": true,
+       "deferred": false,
+       "src": "files"
+      }
+     ],
+     "auto_decompress": false,
+     "dbkey": "?",
+     "ext": "auto",
+     "space_to_tab": false,
+     "to_posix_lines": false,
+     "deferred": false
+    }
+   ]
+  }
+ ],
+ "auto_decompress": true
+}
