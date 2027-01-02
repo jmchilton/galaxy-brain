@@ -39,7 +39,7 @@ None yet.
 
 ## Galaxy branches — implemented, work left (`branches_implemented_needs_ci`)
 
-- [`run_form_repeated_datasets_26_2`](active/run_form_repeated_datasets_26_2/index.md) — The workflow run form leaves inputs empty, with a note, instead of putting the newest dataset into several of them. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:run_form_repeated_datasets_26_2?expand=1).
+- [`workbook_header_words_26_2`](active/workbook_header_words_26_2/index.md) — Import sheets only read columns whose headers have Galaxy's own names as whole words, and both forms list the ignored ones; an extra link column no longer replaces a sample's own link. Re-scoped twice, READY. Base `release_26.2`, head `bbec37c3ae3`. Questions in `implementation_debrief.md` (25.1 backport, merge order with `sample_sheet_unique_identifiers_25_1`, one PR or several). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:workbook_header_words_26_2?expand=1).
 - [`conditional_subworkflow_nested_list_26_2`](active/conditional_subworkflow_nested_list_26_2/index.md) — Conditional subworkflows mapped over nested lists run for the right datasets (#25644). Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:conditional_subworkflow_nested_list_26_2?expand=1).
 - [`issue_25633_paired_names_narrow_26_2`](active/issue_25633_paired_names_narrow_26_2/index.md) — Paired list builder shows a pair's dataset names in a narrow grid; its columns, and those of the data landing, sample sheet and collection sheet grids, flex with the grid's width instead of being fitted once (#25633). Re-scoped once, re-hardened, READY. Base `release_26.2`, which has its former parent #25634, head `f8cc6419c18`. Decisions in `implementation_debrief.md` (icon columns out of view in a narrow grid, 125 px minimum on the other grids, rows-module tidy as its own PR). [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:issue_25633_paired_names_narrow_26_2?expand=1).
 - [`issue_25631_keyboard_wizard_cards`](active/issue_25631_keyboard_wizard_cards/index.md) — Wizard cards, selection dialog items and clickable table rows work with the keyboard (#25631). Base `dev`. [Open PR](https://github.com/galaxyproject/galaxy/compare/dev...jmchilton:galaxy:issue_25631_keyboard_wizard_cards?expand=1).
@@ -80,6 +80,7 @@ None yet.
 
 ## Galaxy branches — needs polish (`branches_need_polish`)
 
+- [`run_form_repeated_datasets_26_2`](active/run_form_repeated_datasets_26_2/index.md) — The workflow run form leaves inputs empty, with a note, instead of putting the newest dataset into several of them. Base `release_26.2`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:run_form_repeated_datasets_26_2?expand=1).
 - [`converted_dataset_lookup_via_manager_26.0`](active/converted_dataset_lookup_via_manager_26.0/index.md) — Existing implicit conversions looked up via `DatasetAssociationManager.get_accessible_converted`. [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.0...jmchilton:galaxy:converted_dataset_lookup_via_manager_26.0?expand=1).
 
 ## Galaxy branches — ready for final review (`branches_ready_for_final_review`)
