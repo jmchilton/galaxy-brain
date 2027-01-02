@@ -1,6 +1,6 @@
 # Implementation debrief
 
-**The workflow extraction form no longer chooses a name that it, or the server, then refuses, and an input that isn't checked no longer takes a name.** Ready for John's review. It is one fix in one form, on `release_26.2`. The server didn't change.
+**The workflow extraction form no longer chooses equal names for two inputs or two starred outputs, and an input that isn't checked no longer takes a name.** Two causes are left, both older: two files from one upload, and a double quote in a name. Polished since, see the [polish debrief](polish_debrief.md). It is one fix in one form, on `release_26.2`. The server didn't change.
 
 ## What the form does now
 
@@ -12,8 +12,9 @@
 | Rename an input to a taken name | It gets a number, and the form says "Input renamed" | It gets a number, and a message says why |
 | Star the outputs of two runs of a tool on one dataset | **Create Workflow** is disabled: labels must be unique | The second gets a number |
 | Star an output and its copy in the history | The form blocks | The star moves to the one just starred, with its label. Both are one workflow output |
+| Star a mapped output and an element of it that was copied into the history | The server refuses the workflow | Only the collection has a star. Added while polishing |
 
-A label that the user **types** for an output or a step is still refused if it is taken.
+A label that the user **types** for an output or a step is still refused if it is taken. It can get a number only when the form chooses again: if its star is removed and set again, or its step was unchecked when it was typed.
 
 ## Where it is
 
@@ -36,7 +37,7 @@ The field guides coordinator made the first two choices. They are not John's yet
 
 Expanded once, after the [first evaluation](earlier_drafts/1/scope_evaluation.md): labels of starred outputs, and the message. See the [re-scope debrief](implementation_rescope_debrief.md). The [second evaluation](scope_evaluation.md) says to keep it as it is. The first version is an [alternative branch](alts/original_scope.md).
 
-The [prepared issue](../../../issues_incubator/incubating/extraction_unticked_input_takes_name/index.md) speaks only of inputs. The PR has to mention the outputs too.
+The [prepared issue](../../../issues_incubator/incubating/extraction_unticked_input_takes_name/index.md) speaks only of inputs. The PR text and its titles cover both.
 
 Left out: two files from one upload request block extraction. It is another task, and #24225 seems to cover it.
 
@@ -53,7 +54,7 @@ Tried against `f65c07955a2`. There are two conflicts in `types.ts`, three in the
 
 **These merge without a conflict but are then wrong:**
 
-- `onJobSelect` in #24225 calls `exposeOutput(output)`. It needs `exposeOutput(job, output)`. `vue-tsc` reports it.
+- `onJobSelect` in #24225 calls `exposeOutput(output)`. It needs `exposeOutput(job, output)`. `vue-tsc` and one of its tests report it.
 - **Starring a copy takes the star from an output that #24225 locks.** No test fails. The copies have to be locked too; the code is in [finding 5](thermo_nuclear_review.md).
 - The tests here that open the form from a notebook must call `mountForm("history-1", "page-1")`.
 - #24225 stars only one copy from a notebook, so `starOnce` may no longer be needed. `starOutput` is.
@@ -66,7 +67,7 @@ Tried against `f65c07955a2`. There are two conflicts in `types.ts`, three in the
 | Browser, Playwright, built client and real server: the 2 new tests, and 4 old ones for stars, labels and copied inputs | 6 passed |
 | `vue-tsc`, eslint, prettier, black, ruff, isort | Nothing to report |
 
-All ran on the head, `6eea1ee688d`. Selenium wasn't run here, because this machine has no Chrome. CI runs it.
+These ran on `6eea1ee688d`. For the two commits since then, see the [polish debrief](polish_debrief.md). Selenium wasn't run here, because this machine has no Chrome. CI runs it.
 
 ## Hardening
 
@@ -82,7 +83,7 @@ All ran on the head, `6eea1ee688d`. Selenium wasn't run here, because this machi
 | [Screenshots](screenshot_debrief.md) | 3 |
 | Performance | Not run: no queries, endpoints or polling changed |
 
-`6eea1ee688d`, which applies the Codex and strict reviews, wasn't reviewed again, except by the scope evaluation. It was tested as above.
+`6eea1ee688d`, which applies the Codex and strict reviews, was reviewed again while polishing. That found a mistake with mapped steps, fixed in `039e0dd0f40`.
 
 ## Snapshot
 

@@ -10,6 +10,8 @@ Screenshots successfully obtained, with Playwright on a built client at `6eea1ee
 | `workflow_extract_deleted_input_checked.png` | the same | **The deleted Table is checked too.** It is the one that becomes `Table (2)`. |
 | `workflow_extract_starred_outputs_same_name.png` | `test_extract_starred_outputs_with_same_name` | **Outputs of two runs of a tool, both starred.** |
 
+`deleted_input_same_name_cards.png` is the first one, cut down to the cards. The PR description uses it.
+
 ## Could be better
 
 - **The number of a starred output can be out of view.** The card cuts a long label off ("Concatenate multiple datase…"), so the ` (2)` can't be seen in the third picture. The test checks it in the saved workflow. The card did this before, and the full label is in the rename window.

@@ -1,0 +1,4 @@
+- [26.2] Fix how workflow extraction numbers inputs and outputs with the same name
+- [26.2] Number inputs and starred outputs in workflow extraction only if they share a name
+- [26.2] Fix unneeded "(2)" and blocked form for equal names in workflow extraction
+- [26.2] Fix names of inputs and starred outputs when extracting a workflow

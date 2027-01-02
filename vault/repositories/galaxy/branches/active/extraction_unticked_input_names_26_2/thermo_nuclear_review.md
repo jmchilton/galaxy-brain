@@ -2,6 +2,8 @@ Run via Claude Opus 5.6.
 
 # Thermo-nuclear review after the scope was expanded
 
+The code of finding 2 was later corrected for mapped steps (`039e0dd0f40`): there, an equal `output_name` doesn't always mean a copy.
+
 ## What was acted on
 
 - **1 to 4:** done as proposed, in one commit. `starOutput` also hands over the label, and when the form opens it prefers a copy that isn't deleted (both from the [Codex review](codex_review.md)).

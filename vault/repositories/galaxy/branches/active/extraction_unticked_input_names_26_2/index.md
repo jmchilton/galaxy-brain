@@ -2,7 +2,7 @@
 upstream_base_branch: release_26.2
 related_records: galaxy/issues_incubator/extraction_unticked_input_takes_name
 ---
-# An input that isn't ticked no longer takes the name of one that is
+# Fix how workflow extraction numbers inputs and outputs with the same name
 
 - [Open PR](https://github.com/galaxyproject/galaxy/compare/release_26.2...jmchilton:galaxy:extraction_unticked_input_names_26_2?expand=1)
 - [View on GitHub](https://github.com/jmchilton/galaxy/tree/extraction_unticked_input_names_26_2)
@@ -10,18 +10,29 @@ related_records: galaxy/issues_incubator/extraction_unticked_input_takes_name
 
 ## Status
 
-- **Branch:** implemented and hardened, scope expanded once. Ready for John's review, not polished. Pushed, head `6eea1ee688d`.
+- **Branch:** polished and ready for final review, head `cf10ac23bc3`, 19 commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** for the head, client unit tests, both linting jobs and the first startup passed. The browser tests (Playwright, Selenium), packages and others are still running, as of January 2, 2027, 17:36 UTC.
+- **CI:** nothing from this branch has failed on the fork. On the head, client unit tests, client linting and the first startup passed. Playwright, Integration Selenium, Tool Shed tests and macOS startup are still running, as of January 2, 2027, 18:19 UTC.
 
-## What it does
+## Final review
 
-The form no longer chooses a name that it then refuses, and an unchecked input no longer takes a name. This also covers the labels of starred outputs. Start with the [implementation debrief](implementation_debrief.md): it has the open questions and the conflicts with #24225.
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
 
+## Background
+
+- [Implementation debrief](implementation_debrief.md): what it does, and the conflicts with #24225
 - [Re-scope debrief](implementation_rescope_debrief.md) and [scope evaluation](scope_evaluation.md)
-- [Alternative: names of inputs only](alts/original_scope.md)
-- Reviews: [Codex](codex_review.md), [strict](thermo_nuclear_review.md), [tests](test_challenges_debrief.md), [browser tests](polish_e2e_tests_debrief.md), [baseline](baseline_refactor.md)
+- [How to squash the commits](baseline_refactor.md)
+- Reviews: [Codex](codex_review.md), [strict](thermo_nuclear_review.md), [tests](test_challenges_debrief.md), [browser tests](polish_e2e_tests_debrief.md)
 - [Screenshots](screenshot_debrief.md)
+
+## Alternatives
+
+- [Original scope](alts/original_scope.md): names of inputs only
 
 ## Base
 

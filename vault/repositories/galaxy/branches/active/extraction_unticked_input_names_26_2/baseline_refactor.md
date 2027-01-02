@@ -1,6 +1,6 @@
 Run via Claude Opus 5.6.
 
-No refactoring of the base branch was performed; this is only an assessment. Before a PR, the 17 commits should become 5: two refactorings that don't change behavior, the two fixes, and the browser tests. The recipe below makes them, and I tried it on `6eea1ee688d`. Neither refactoring needs a PR of its own.
+No refactoring of the base branch was performed; this is only an assessment. Before a PR, the 19 commits should become 5: two refactorings that don't change behavior, the two fixes, and the browser tests. The recipe below makes them, and I tried it on `6eea1ee688d`, and again on `cf10ac23bc3` while polishing. Neither refactoring needs a PR of its own.
 
 # Baseline refactor
 
@@ -11,7 +11,7 @@ No refactoring of the base branch was performed; this is only an assessment. Bef
 | 1 | Share the card helpers of the extraction form tests | form test | +27 -35 |
 | 2 | Collect the checked inputs and starred outputs of the extraction form in one place | form | +32 -48 |
 | 3 | Number extracted inputs only when two checked ones share a name | form, `types.ts`, `labels.ts`, tests | +114 -41 |
-| 4 | Number equal labels of starred outputs | the same | +159 -33 |
+| 4 | Number equal labels of starred outputs | the same | +196 -34 |
 | 5 | Test extracting inputs and starred outputs with equal names | browser tests, `navigation.yml` | +91 |
 
 ## What belongs before the fix
@@ -34,6 +34,8 @@ In a temporary clone, removed afterwards:
 - **Commits 3 and 4 are the fixes:** 5 of the form's tests fail without commit 3, and 6 without commit 4. All pass with them.
 - **Lint and types:** eslint and prettier report no errors for commits 1 to 4, and `vue-tsc` none for 1 to 3. For the final files it was already run on the branch, without errors.
 - The browser tests weren't run here.
+
+**Again while polishing,** on `cf10ac23bc3`, which has two more commits. They end up in commit 4. One line of the script had to follow a changed comment, and the message of commit 4 names mapped steps. All files are identical to `cf10ac23bc3`, and the form's tests pass on commits 2, 3 and 4. The random comparison, lint and types weren't repeated.
 
 ## Recipe
 
@@ -129,7 +131,7 @@ y = sub(types0, "    /** Modifiable name used for the workflow input in the gene
         cut(types, "    /** What the input is called", "    newName: string;"))
 y = sub(y, "    }\n    return {\n        id: job.id,", "    }\n    const name = defaultInputName(outputs);\n    return {\n        id: job.id,")
 write(TYPES, sub(y, "        newName: defaultInputName(outputs),", "        ownName: name,\n        newName: name,"))
-write(LABELS, sub(labels, cut(labels, "/** An output label as", "/** `name`, with"), ""))
+write(LABELS, sub(labels, cut(labels, "/** An output label ", "/** `name`, with"), ""))
 write(LTEST, sub(ltest.split('\ndescribe("normalizeOutputLabel"')[0], "normalizeOutputLabel, ", ""))
 t = sub(t, "/** Open the rename window", select + "/** Open the rename window")
 toast = cut(test, "            expect(Toast.info).toHaveBeenCalledWith(\n                'Another", "        });\n")
@@ -162,7 +164,8 @@ it is taken.
 
 An output and its copy in the history are one workflow output, and the
 server refuses labels for more than one. So only one of them can have
-the star.""")
+the star. An element of a mapped output that was copied into the history
+has none, because only the whole collection can be a workflow output.""")
 
 # 5. Browser tests, and anything else
 git("checkout", TIP, "--", ".")

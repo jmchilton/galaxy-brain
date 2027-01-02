@@ -4,7 +4,7 @@ Run via Claude Opus 5.6.
 
 **The description has to change, not the code.** The title and the prepared issue speak only of unchecked inputs, but more than half of the change to the form is about outputs. Suggested title: "Fix how workflow extraction numbers inputs and outputs with the same name".
 
-Judged at `6eea1ee688d` by reading. Nothing was run.
+Judged at `6eea1ee688d` by reading. Nothing was run. Later, `039e0dd0f40` made the rule for copies right for mapped steps, which doesn't change the scope.
 
 ## Possible Decompositions
 
