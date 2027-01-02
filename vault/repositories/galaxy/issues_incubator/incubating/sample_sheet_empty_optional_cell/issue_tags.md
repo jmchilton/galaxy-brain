@@ -1,0 +1,3 @@
+- `kind/bug` — a valid table can't be imported, and the message doesn't say why.
+- `area/dataset-collections` — it is about the values of a sample sheet collection.
+- `area/upload` — it is about importing files from a table.
