@@ -1,0 +1,4 @@
+- [26.1] Keep the chosen dataset in the workflow run form when the history changes
+- [26.1] Don't swap a chosen dataset for the newest one in the workflow run form
+- [26.1] Fix workflows running on the newest dataset instead of the chosen one
+- [26.1] Keep or report the chosen datasets when the workflow run form reloads

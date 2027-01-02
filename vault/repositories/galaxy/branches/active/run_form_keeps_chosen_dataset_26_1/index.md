@@ -14,13 +14,22 @@ related_records:
 
 ## Status
 
-- **Branch:** implemented and hardened, head `cdc87e982c7`, 6 commits, pushed. Not polished.
+- **Branch:** polished and ready for final review, head `0ef234cdc94`, 7 commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** Client tests, client linting and Python linting pass on the fork. The rest, including both browser suites, was still queued or running on 2027-01-02.
+- **CI:** nothing has failed because of the branch; both browser suites were still queued on the fork on 2027-01-02.
 
-## Read first
+## Final review
 
-- [Implementation debrief](implementation_debrief.md): what it does, questions for John, limits, how to merge
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
+- [Review during the polish](subagents/polish_review.md)
+
+## Background
+
+- [Implementation debrief](implementation_debrief.md): what it does, limits, how to merge
 - [Scope evaluation](scope_evaluation.md), the third
 - [Screenshots](screenshot_debrief.md)
 
