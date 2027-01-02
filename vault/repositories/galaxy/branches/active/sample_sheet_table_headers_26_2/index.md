@@ -1,6 +1,8 @@
 ---
 upstream_base_branch: release_26.2
-related_records: galaxy/issues_incubator/sample_sheet_header_not_checked
+related_records:
+  - galaxy/issues_incubator/sample_sheet_header_not_checked
+  - galaxy/branches/sample_sheet_empty_optional_cells_26_2
 ---
 # Sample sheet tables are read by their header, or completely without one
 
