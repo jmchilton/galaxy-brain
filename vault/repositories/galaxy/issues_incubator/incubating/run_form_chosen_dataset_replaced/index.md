@@ -2,6 +2,7 @@
 related_records:
   - galaxy/branches/run_form_repeated_datasets_26_2
   - galaxy/branches/issue_24219_pin_offpage_collections_26.1
+  - galaxy/branches/run_form_keeps_chosen_dataset_26_1
 ---
 # Workflow run form replaces the chosen dataset with the newest one when the history changes
 
