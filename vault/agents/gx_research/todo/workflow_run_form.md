@@ -21,3 +21,4 @@ Leave out the invocation view and graph ([[Component - Invocation Graph View]]) 
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/workflow_step_parameter_overrides/brain_research.md: needed the run/rerun routes, form gating, run data shape, submit payloads and test harnesses for adding overrides to the simple form.
+- vault/repositories/galaxy/branches/active/run_form_repeated_datasets_26_2/brain_research.md: needed how each form picks a data or collection input's starting value (server `get_initial_value`, client first-option fallback in `FormData.vue`, `default_to_first_option`) and which rerun, landing or file-default values override it.

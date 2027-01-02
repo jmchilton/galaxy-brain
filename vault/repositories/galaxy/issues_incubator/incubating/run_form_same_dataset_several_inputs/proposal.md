@@ -49,8 +49,9 @@ If the form would put the same dataset or collection into two or more required i
 
 <details><summary>Details</summary>
 
-- **Only automatic choices count.** Choosing the same dataset twice by hand stays possible. Values from a rerun or a landing page are kept, and so are default files. If a landing page sets only one of the inputs, the other stays empty.
-- **All of them are left empty, not only the second.** The form can't know which input the newest dataset belongs to.
+- **Only automatic choices count.** Choosing the same dataset twice by hand stays possible. Values from a rerun or a landing page are kept, and so are default files. The rule only compares what the inputs would start on by themselves, not values from a request or the user.
+- **All of them are left empty, not only the second.** The form can't know which input the newest dataset belongs to. One exception: if only one of them takes it without a conversion or mapping over it, that one keeps it. A new FASTA file then still fills the genome input, although a table input could convert it.
+- **A note says why** an input was left empty.
 - **Where:** the server sees all inputs when it builds the form (`_workflow_to_dict_run`), for both run forms. It can drop the value and send `default_to_first_option: false`, as #25255 does. `FormData` has to respect that, or it fills the input again.
 - **Empty inputs already block the run**, for datasets and collections, in 25.1 and later. The simple form disables **Run**. In the expanded form, **Run** goes to the empty input instead of starting.
 - **Cost:** if the newest dataset was right for one of the inputs, that is one more choice to make. Sometimes it's right for both: `hi-c-map-for-assembly-manual-curation` in IWC says to use haplotype 1 for both inputs if there is no second one. Users then have to choose it twice.
