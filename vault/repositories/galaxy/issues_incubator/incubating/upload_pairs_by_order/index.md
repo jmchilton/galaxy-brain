@@ -1,5 +1,6 @@
 ---
 related_records:
+  - galaxy/branches/upload_mismatched_pairs_26_2
   - galaxy/branches/upload_list_unique_names_26_1
   - galaxy/issues_incubator/paired_list_identifier_only_extension
 ---

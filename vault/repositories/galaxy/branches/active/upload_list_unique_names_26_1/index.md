@@ -3,6 +3,7 @@ upstream_base_branch: release_26.1
 related_records:
   - galaxy/issues_incubator/sample_sheet_repeated_identifiers
   - galaxy/issues_incubator/upload_pairs_by_order
+blocking: galaxy/branches/upload_mismatched_pairs_26_2
 ---
 # Files with the same name all end up in the list
 
