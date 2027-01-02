@@ -1,5 +1,7 @@
 ---
-related_records: galaxy/branches/sample_sheet_unique_identifiers_25_1
+related_records:
+  - galaxy/branches/sample_sheet_unique_identifiers_25_1
+  - galaxy/branches/upload_list_unique_names_26_1
 ---
 # Importing samples with the same identifier keeps only one of them, and Galaxy says it worked
 
