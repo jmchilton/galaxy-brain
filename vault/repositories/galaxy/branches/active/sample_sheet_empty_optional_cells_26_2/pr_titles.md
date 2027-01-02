@@ -1,0 +1,4 @@
+- [26.2] Fix sample sheet imports failing on an empty cell in an optional column
+- [26.2] Accept empty optional cells in sample sheets from pasted tables and text files
+- [26.2] Read empty optional cells of sample sheets as no value
+- [26.2] Fix import of sample sheets from text with empty cells in optional columns

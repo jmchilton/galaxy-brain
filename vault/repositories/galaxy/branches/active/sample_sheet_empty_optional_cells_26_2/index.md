@@ -12,13 +12,21 @@ related_records:
 
 ## Status
 
-- **Branch:** implemented and hardened, head `923b9c7cd6e`, 10 commits, pushed. Next is the polish.
+- **Branch:** polished and ready for final review, head `d0228997050`, 11 commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** nothing from this branch has failed on the fork. On 2027-01-02, Playwright, Integration and first startup were waiting, and API tests and four others were running.
+- **CI:** nothing from this branch has failed on the fork. On 2027-01-02, only the build of the docs was still running.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
 
 ## Background
 
-- [Implementation debrief](implementation_debrief.md): what it does, questions for John, limits, how to merge
+- [Implementation debrief](implementation_debrief.md): what it does, limits, how to merge
 - [Scope evaluation](scope_evaluation.md), the second
 - [Screenshots](screenshot_debrief.md)
 

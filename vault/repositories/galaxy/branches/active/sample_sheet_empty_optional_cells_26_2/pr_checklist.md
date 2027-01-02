@@ -1,0 +1,8 @@
+Run via Claude Opus 5.6 at medium effort.
+
+- [x] What does the user see when it fails? The same as before: an empty required cell usually stops the import with a message that doesn't name the cell. <details><summary>Cases that are still refused</summary><ul><li><b>Empty required cell, sheet of links:</b> the import job fails, and the form says "Failed to create sample sheet collection for supplied input. Unknown error encountered while running your data import job, ...". The reason, such as "was not an integer as expected", is only in the details of the job.</li><li><b>Empty required cell, existing collection:</b> the form shows that reason itself, without the row or column.</li><li><b>Small text table with a short row:</b> an error when it is pasted or uploaded, "The provided content is not a parsable as a valid CSV or TSV ... [Could not determine delimiter]". The paste form also warns that rows have different numbers of columns.</li><li><b>Not refused:</b> in a text file, an empty required yes or no cell is read as "no", and an empty required plain text cell is stored as empty text. Both are as before.</li></ul></details>
+- [x] Is the diff free of unrelated or stale generated changes? Yes!
+- [x] Are unit tests not just testing the literal implementation? Yes, they parse whole sheets and clear cells without mocks, and one list of columns checks both the server and the client.
+- [x] Are baseline tests in their own leading commits (if applicable)? Yes, in the first commit. A later commit merges some of them into the shared list.
+- [x] Are the comments free of excess archeology? Yes.
+- [x] If comments contain some description of previous implementation, bugs, etc.. - what purpose do they serve? N/A
