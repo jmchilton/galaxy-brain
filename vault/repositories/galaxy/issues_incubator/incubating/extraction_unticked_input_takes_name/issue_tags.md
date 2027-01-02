@@ -1,0 +1,2 @@
+- `kind/bug` — the workflow gets another name for its input than the dataset has, and renaming it back does nothing.
+- `area/workflows` — it is about extracting a workflow.

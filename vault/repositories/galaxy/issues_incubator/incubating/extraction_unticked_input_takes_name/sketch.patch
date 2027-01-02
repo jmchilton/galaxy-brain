@@ -1,0 +1,66 @@
+--- a/client/src/components/History/WorkflowExtractionForm.vue
++++ b/client/src/components/History/WorkflowExtractionForm.vue
+@@ -318,6 +318,12 @@
+     return label;
+ }
+ 
++/** Names of the ticked inputs, except the one at `exceptIndex`. Only ticked inputs are sent to the server. */
++function selectedInputNames(rows: ExtractionRow[], exceptIndex: number): Set<string> {
++    const others = rows.filter((_, index) => index !== exceptIndex);
++    return new Set(others.filter((row): row is InputStep => isInputStep(row) && row.checked).map((row) => row.newName));
++}
++
+ async function extractWorkflow() {
+     try {
+         const result: WorkflowExtractionSummary = fromPageId.value
+@@ -325,19 +331,19 @@
+             : await extractWorkflowFromHistory(props.historyId);
+         if (result.jobs) {
+             const rows = result.jobs.map(toExtractionRow);
++            if (fromPageId.value) {
++                // Pre-check the producing subgraph rather than the default non-deleted heuristic.
++                rows.forEach((row) => {
++                    row.checked = row.seeded;
++                });
++            }
+             const taken = new Set<string>();
+             for (const row of rows) {
+-                if (isInputStep(row)) {
++                if (isInputStep(row) && row.checked) {
+                     row.newName = uniqueInputLabel(row.newName, taken);
+                 }
+             }
+             jobsList.value = rows;
+-            if (fromPageId.value) {
+-                // Pre-check the producing subgraph rather than the default non-deleted heuristic.
+-                jobsList.value.forEach((job) => {
+-                    job.checked = job.seeded;
+-                });
+-            }
+         }
+ 
+         warnings.value = result.warnings || [];
+@@ -363,6 +369,9 @@
+     const job = jobsList.value[index];
+     if (job) {
+         job.checked = !job.checked;
++        if (job.checked && isInputStep(job)) {
++            job.newName = uniqueInputLabel(job.newName, selectedInputNames(jobsList.value, index));
++        }
+         if (!job.checked && job.step_type === "tool") {
+             job.outputs.forEach((output) => {
+                 output.exposed = false;
+@@ -424,12 +433,7 @@
+     // Instead of using the computed `toRenameInput`, we directly update the `newName` in the `jobsList`
+     // to ensure reactivity and that the change is reflected in the UI immediately. Re-uniquify so
+     // renaming into a collision suffixes the input just renamed rather than silently colliding.
+-    const taken = new Set<string>();
+-    jobsList.value.forEach((job, index) => {
+-        if (isInputStep(job) && index !== renameIndex.value) {
+-            taken.add(job.newName);
+-        }
+-    });
++    const taken = selectedInputNames(jobsList.value, renameIndex.value);
+     (jobsList.value[renameIndex.value] as InputStep).newName = uniqueInputLabel(newName, taken);
+ }
+ 
