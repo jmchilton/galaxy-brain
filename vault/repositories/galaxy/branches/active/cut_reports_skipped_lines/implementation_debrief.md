@@ -40,9 +40,9 @@ This covers both findings of the [prepared issue](../../../issues_incubator/incu
 - **API tests:** the new one for the last character passes, and so does the older one that uses Cut.
 - **Old against new script,** with the default: the same output on 9 files with all seven delimiters, and in 3,060 runs on random files in the code review, apart from the last character.
 - **Formatting and types:** clean. `mypy` on the two changed Python files finds nothing in them, only one error in `galaxy/managers/notification.py`, which the branch doesn't touch.
-- **CI on the fork:** the tool tests that include Cut, the framework, unit and Tool Shed tests and linting pass. `test_images.py::test_unparsable_metadata` fails in "Test Galaxy packages", which installs the newest versions of Python packages. `tifffile` 2027.1.1 came out the day before, and is the likely reason. The branch doesn't touch images.
+- **CI on the fork:** the tool tests that include Cut, the framework, unit and Tool Shed tests and linting pass. `test_images.py::test_unparsable_metadata` fails in "Test Galaxy packages", which installs the newest versions of Python packages. The likely reason is Pillow 13.1.0, which came out the same day, see the [polish debrief](polish_debrief.md#ci). The branch doesn't touch images.
 
-The message and the setting weren't looked at in the browser.
+The message and the setting were looked at in the browser while polishing, see the [pictures](screenshot_debrief.md).
 
 ## Known limits
 
@@ -56,7 +56,6 @@ The message and the setting weren't looked at in the browser.
 - **Merge Columns** leaves out the same lines without a message.
 - **Convert** and **Change Case** split quoted text.
 - **A `profile`** for Cut, so that text on stderr no longer fails the job.
-- **The [proposal](../../../issues_incubator/incubating/cut_drops_hash_lines/proposal.md)** still says that the setting can follow separately, and doesn't mention the last character. It needs an update before it is filed.
 
 ## Snapshot
 

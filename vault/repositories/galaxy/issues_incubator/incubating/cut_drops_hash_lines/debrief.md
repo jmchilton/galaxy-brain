@@ -1,5 +1,7 @@
 # Debrief: Cut, lines with # and quoted commas
 
+> **Update, later on 2027-01-02:** the proposal now includes the setting and the lost last character (choices 1 and 5 below). The [branch](../../../branches/active/cut_reports_skipped_lines/index.md) has both. Its evaluation showed that the message alone doesn't bring the column names back. The rest of this debrief describes the first version of the proposal, and the choices as they were open then.
+
 ## Result
 
 Both findings are right. Checked on 2027-01-02 with [`reproduce.sh`](reproduce.sh), which runs the tool's script from `dev` at `a6a05e651e6` without a server. `cutWrapper.pl` and `cutWrapper.xml` are the same files in 25.1, 26.0, 26.1, 26.2 and `dev`. The job in Galaxy is from the finding, on 26.2.rc1.
@@ -10,7 +12,7 @@ Both findings are right. Checked on 2027-01-02 with [`reproduce.sh`](reproduce.s
 | Intended? | Yes, since 2011 | Never considered: the tool splits at a character |
 | In the help or a test? | No | No. The help shows an example with commas, without quotation marks |
 | Recommendation | **File** | **Too small** for its own issue |
-| Smallest useful fix | Number of skipped lines on stdout, and a sentence in the help | A sentence in the help |
+| Smallest useful fix (see the update above) | Number of skipped lines on stdout, and a sentence in the help | A sentence in the help |
 
 Everything is in `galaxyproject/galaxy` (`tools/filters/`). **Advanced Cut** (bgruening) and **Column join** (tools-iuc) live elsewhere and need no change.
 
@@ -33,7 +35,7 @@ Splitting only at commas outside quotation marks is possible. It would change ju
 
 ## One issue, one branch
 
-The causes are separate: a deliberate skip, and a split that knows no quotation marks. So the issue is about 33 only. The sentence for 37 goes into the same help text, so it can come with the same branch, which should mention it in its description.
+The causes are separate: a deliberate skip, and a split that knows no quotation marks. So the issue leaves out 37. The sentence for 37 goes into the same help text, so it can come with the same branch, which should mention it in its description.
 
 ## Other tools with the same behaviour
 
@@ -58,11 +60,11 @@ Not in the issue, as each needs its own decision.
 
 ## Choices for the implementer
 
-1. **Message only, or a setting too?** Proposed: the message and the help. A setting is what users need who want the header, and #1190 has a design for it.
-2. **Version.** With a message and help only, keep 1.0.2, as the output is the same. With a setting, go to 1.0.3 and add `Cut1` to the safe updates.
+1. **Message only, or a setting too?** First proposed: the message and the help. Now: the setting too. It is what users need who want the header, and #1190 has a design for it.
+2. **Version.** Now 1.0.3, because of the setting. With a message and help only, keep 1.0.2, as the output is the same. With a setting, go to 1.0.3 and add `Cut1` to the safe updates.
 3. **Base.** `dev`. It is an improvement, not a regression. A message and help text change no output, so `release_26.2`, which isn't released yet, would also be possible. A setting or any change of output belongs on `dev`. 25.1 to 26.1 still take fixes, but this isn't urgent enough.
 4. **stdout, not stderr.** The tool has no `profile`, so anything on stderr turns the job red.
-5. **`chop`.** The same loop removes the last character of a file that has no line break at its end. Checked: `c3` of a last line that ends in `cd` comes out as `c`. The debrief of [#24311](../../../issues/closed/24311/debrief.md) noted it. `chomp` would fix it, on this branch or its own.
+5. **`chop`.** The same loop removes the last character of a file that has no line break at its end. Checked: `c3` of a last line that ends in `cd` comes out as `c`. The debrief of [#24311](../../../issues/closed/24311/debrief.md) noted it. `chomp` fixes it. Now part of the issue and of the branch.
 
 ## Duplicates and overlap
 
@@ -72,4 +74,6 @@ None. Searched issues and PRs, open and closed, for Cut, `cutWrapper`, comments,
 
 A fresh subagent checked the proposal against the code, #1190, the 2011 commit, the sources of ABRicate and **Column join**, and the IWC workflow. It ran `reproduce.sh`, and found no duplicate and no wrong premise. It corrected what the workflow does with the three columns, and narrowed "workflows rely on it" to the one workflow we can show. It made the case for a setting fairer: with today's behaviour as its default, a setting changes no existing workflow. It added **Advanced Cut** as a way round (from its source, not run in Galaxy).
 
-Left over: how the message looks in the history was read in the code (`dataset.info` takes the job's stdout), not seen on the screen.
+The setting and the last character were added to the proposal after this review. The example for the last character was run with the script from `dev`.
+
+The message was later seen in a browser, on a server running the branch: the expanded output dataset shows it (see the [pictures](../../../branches/active/cut_reports_skipped_lines/screenshot_debrief.md)).

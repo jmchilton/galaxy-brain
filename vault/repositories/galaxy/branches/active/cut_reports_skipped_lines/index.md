@@ -10,14 +10,23 @@ related_records: galaxy/issues_incubator/cut_drops_hash_lines
 
 ## Status
 
-- **Branch:** READY, not polished yet, head `a65a59f3dad`, five commits, pushed.
+- **Branch:** polished and ready for final review, head `a65a59f3dad`, five commits, pushed.
 - **PR:** none; the issue isn't filed.
-- **CI:** one failure on the fork, not from this branch (`test_unparsable_metadata` in Test Galaxy packages). On 2027-01-02, the API, Integration and Playwright tests, macOS startup and the build of the docs were unfinished; the rest passed.
+- **CI:** two reds on the fork, neither from this branch: `test_unparsable_metadata` in Test Galaxy packages, most likely because of a new Pillow, and macOS startup, which never got a runner.
+
+## Final review
+
+- [PR description](pr_description.md)
+- [Title options](pr_titles.md)
+- [Labels](pr_tags.md)
+- [Checklist](pr_checklist.md)
+- [Polish debrief](polish_debrief.md), which has the questions for John
 
 ## Background
 
-- [Implementation debrief](implementation_debrief.md): what it does, questions for John, limits
+- [Implementation debrief](implementation_debrief.md): what it does, limits
 - [Scope evaluation](scope_evaluation.md), the second, and the [rescope debrief](implementation_rescope_debrief.md)
+- [Screenshots](screenshot_debrief.md)
 
 ## Alternatives
 

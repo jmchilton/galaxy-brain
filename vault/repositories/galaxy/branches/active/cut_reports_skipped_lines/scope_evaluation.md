@@ -4,7 +4,7 @@ Run via Opus at high effort.
 
 This is the second evaluation. The [first](earlier_drafts/1/scope_evaluation.md) led to the setting, `chomp` and version 1.0.3. Users now learn that lines are missing, and can get them back. What remains is either a different topic or another tool.
 
-Before the issue is filed, its [proposal](../../../issues_incubator/incubating/cut_drops_hash_lines/proposal.md) needs an update: it still says that the setting can follow separately, and doesn't mention the lost last character.
+The issue's [proposal](../../../issues_incubator/incubating/cut_drops_hash_lines/proposal.md) still left the setting for later and didn't mention the lost last character. It was updated while polishing.
 
 ## Possible Decompositions
 

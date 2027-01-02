@@ -1,0 +1,4 @@
+- Let Cut keep lines that start with #, and say how many it leaves out
+- Cut: report skipped # lines, add a setting to keep them, and don't lose the last character
+- Say when Cut leaves out column names that start with #, and let users keep them
+- Keep column names that start with # in Cut, if the user wants them

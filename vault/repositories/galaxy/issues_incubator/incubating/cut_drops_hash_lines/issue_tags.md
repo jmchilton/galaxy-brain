@@ -1,2 +1,2 @@
-- `kind/enhancement` — skipping the lines is intended; what is missing is a message and a sentence in the help.
+- `kind/enhancement` — skipping the lines is intended; what is missing is a message, a sentence in the help and a way to keep them. The lost last character is a bug, but the smaller part.
 - `area/tools` — it is about one tool that ships with Galaxy.
