@@ -1,0 +1,3 @@
+- `kind/bug` — samples or their values are lost or swapped in an import that is reported as successful.
+- `area/dataset-collections` — the sample sheet that is stored lacks samples, or has their values in the wrong column.
+- `area/upload` — it is about importing files from a table.
