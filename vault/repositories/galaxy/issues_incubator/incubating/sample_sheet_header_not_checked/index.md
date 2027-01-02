@@ -1,3 +1,6 @@
+---
+related_records: galaxy/branches/sample_sheet_table_headers_26_2
+---
 # Sample sheet tables with a missing or different header lose or swap values without a message
 
 From 25.1 to `dev`, an uploaded table with its columns in another order is stored with the conditions and batches swapped. Without a header line, the first sample (uploaded) or all values (pasted) are lost. **Recommendation:** post ([proposal](proposal.md), [labels](issue_tags.md), [debrief](debrief.md)).

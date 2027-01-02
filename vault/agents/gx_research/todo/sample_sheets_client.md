@@ -9,3 +9,4 @@ Cover how the client builds a sample sheet collection, from `SampleSheetWizard.v
 ## Requested by
 
 - vault/repositories/galaxy/branches/active/sample_sheet_unique_identifiers_25_1/: where identifiers are made or left empty for each source, and what runs before the sheet is sent.
+- vault/repositories/galaxy/branches/active/sample_sheet_table_headers_26_2/: which pasted and dataset tables go to the server parser or to `uriRow`, with and without a header, for single files and pairs.
